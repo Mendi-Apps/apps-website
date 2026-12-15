@@ -3,11 +3,18 @@
 Mapeamento extraído automaticamente da [referência de dispositivos do Connect IQ](https://developer.garmin.com/connect-iq/device-reference/).
 
 - **Part numbers:** 332 (332 listados hoje no site da Garmin)
-- **Última atualização:** 2026-12-07
+- **Última atualização:** 2026-12-15
 - Arquivo para copiar/colar em planilha: [`garmin-pn-map.tsv`](garmin-pn-map.tsv)
 - Cada seção abaixo é um dia em que algo mudou (mais recente no topo): dispositivos vistos pela 1ª vez, renomeados, removidos do site ou que voltaram a aparecer. Part numbers removidos são mantidos como registro histórico.
 
 ## Histórico de alterações
+
+### 2026-12-15 — 2 renomeado(s)
+
+**Renomeados**
+
+- `006-B4585-00`: "Instinct® 3 Solar 45mm / 50mm" → "Instinct® 3 Solar 45mm / 50mm / Solar Tactical 45mm / 50mm"
+- `006-B4759-00`: "Instinct® 3 Solar 45mm / 50mm" → "Instinct® 3 Solar 45mm / 50mm / Solar Tactical 45mm / 50mm"
 
 ### 2026-11-09 — 2 novo(s)
 
@@ -292,8 +299,8 @@ Mapeamento extraído automaticamente da [referência de dispositivos do Connect 
 | 006-B4394-00 | Instinct® 2X Solar |
 | 006-B4586-00 | Instinct® 3 AMOLED 45mm |
 | 006-B4587-00 | Instinct® 3 AMOLED 50mm |
-| 006-B4585-00 | Instinct® 3 Solar 45mm / 50mm |
-| 006-B4759-00 | Instinct® 3 Solar 45mm / 50mm |
+| 006-B4585-00 | Instinct® 3 Solar 45mm / 50mm / Solar Tactical 45mm / 50mm |
+| 006-B4759-00 | Instinct® 3 Solar 45mm / 50mm / Solar Tactical 45mm / 50mm |
 | 006-B4155-00 | Instinct® Crossover |
 | 006-B4678-00 | Instinct® Crossover AMOLED |
 | 006-B4583-00 | Instinct® E 40mm |
