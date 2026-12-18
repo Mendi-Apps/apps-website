@@ -4970,6 +4970,85 @@ function stopUserPolling() {
   _userCountdownInterval = null;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Keep the screen on while the page is in front (Screen Wake Lock API)
+// ─────────────────────────────────────────────────────────────────────────────
+// Following an athlete means staring at the map with the phone in hand and no
+// touch for minutes, so the phone would dim and lock mid-race. The lock is held
+// whenever the page is VISIBLE: the browser drops it by itself when the tab is
+// hidden, the screen is switched off or the app goes to the background, so it
+// is asked for again each time the page comes back to the front. Where the API
+// does not exist (http, older browsers, iOS before 16.4) nothing happens. A
+// request refused for want of a user gesture is retried on the next tap or key.
+// No video loop fallback for old iOS: it plays media and drains battery for a
+// share of visitors too small to justify it.
+const ScreenWake = (function () {
+  const supported = 'wakeLock' in navigator && window.isSecureContext !== false;
+  let sentinel = null;
+  let pending = null;
+  let waitingForGesture = false;
+
+  function onGesture() {
+    removeGestureRetry();
+    acquire();
+  }
+  function addGestureRetry() {
+    if (waitingForGesture) return;
+    waitingForGesture = true;
+    document.addEventListener('pointerdown', onGesture, true);
+    document.addEventListener('keydown', onGesture, true);
+  }
+  function removeGestureRetry() {
+    if (!waitingForGesture) return;
+    waitingForGesture = false;
+    document.removeEventListener('pointerdown', onGesture, true);
+    document.removeEventListener('keydown', onGesture, true);
+  }
+
+  function acquire() {
+    if (!supported || document.visibilityState !== 'visible') return Promise.resolve(null);
+    if (sentinel && !sentinel.released) return Promise.resolve(sentinel);
+    if (pending) return pending;
+    pending = navigator.wakeLock.request('screen').then((s) => {
+      sentinel = s;
+      removeGestureRetry();
+      s.addEventListener('release', () => { if (sentinel === s) sentinel = null; });
+      // Hidden again before the request resolved: give it straight back.
+      if (document.visibilityState !== 'visible') release();
+      return s;
+    }).catch(() => {
+      // NotAllowedError: no gesture yet, battery saver, or a permissions policy.
+      sentinel = null;
+      if (document.visibilityState === 'visible') addGestureRetry();
+      return null;
+    }).finally(() => { pending = null; });
+    return pending;
+  }
+
+  function release() {
+    const s = sentinel;
+    sentinel = null;
+    if (s && !s.released) s.release().catch(() => {});
+  }
+
+  if (supported) {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') acquire(); else release();
+    });
+    window.addEventListener('pageshow', () => acquire());
+    window.addEventListener('pagehide', release);
+    acquire();
+  }
+
+  return {
+    supported,
+    get active() { return !!(sentinel && !sentinel.released); },
+    acquire,
+    release,
+  };
+})();
+window.LiveTrackerWakeLock = ScreenWake;
+
 (function () {
   const params = new URLSearchParams(window.location.search);
   const mock = params.get('mock');

@@ -28,6 +28,12 @@ A single-page web app for following a Garmin LiveTrack session in real time — 
 - One-tap navigation to athlete via Google Maps (FAB button)
 - Multilingual: the 28 Connect IQ Store languages (`TRANSLATIONS`), Hebrew right-to-left
 - Dark theme, mobile-first layout with safe-area support
+- Keeps the phone's screen on while the page is in front (Screen Wake Lock
+  API, `ScreenWake`): asked for on load, given back when the tab is hidden,
+  asked for again when it returns, retried on the first tap if the browser
+  refused it. Browsers without the API (iOS before 16.4, plain http) simply
+  let the screen sleep as before. `window.LiveTrackerWakeLock.active` reads
+  the current state from the console
 
 ## Usage
 
