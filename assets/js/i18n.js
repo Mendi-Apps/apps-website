@@ -55,7 +55,8 @@
         'Demotivation': 'Beende ein Training (oder lass eins ausfallen), und dein Zifferblatt hat einen sarkastischen Kommentar dazu – direkt unter der Uhrzeit.',
         'Cutout': 'Ein hochwertiges analog-digitales Zifferblatt: Uhrzeit, dein Fortschritt und das Wetter – alles auf einen Blick.',
         'Meridian': 'Zwei Zeitzonen auf einem eleganten Zifferblatt: deine Zeit hier und die Zeit, die dort zählt.',
-        'Nightfield': 'Ein Taucherzifferblatt, dessen ausgeschnittene Ziffern über der Leuchtmasse leuchten, in vier Ausführungen, mit drei Komplikationen deiner Wahl.'
+        'Nightfield': 'Ein Taucherzifferblatt, dessen ausgeschnittene Ziffern über der Leuchtmasse leuchten, in vier Ausführungen, mit drei Komplikationen deiner Wahl.',
+        'Backsweep': 'Ein retrogrades Dress-Zifferblatt: Jeder Zeiger läuft über seinen eigenen Bogen und springt an den Anfang zurück, in vier Ausführungen, mit drei Komplikationen deiner Wahl.'
       },
       momentumTags: {
         trending: '🔥 Trend Diese Woche',
@@ -154,7 +155,8 @@
         'Demotivation': 'Finish a workout (or skip one) and your watch face has a sarcastic comment about it, right under the time.',
         'Cutout': 'A premium analog-digital watch face: the time, your progress and the weather, all in one glance.',
         'Meridian': 'Two time zones on one elegant dial: your time here, and the time that matters there.',
-        'Nightfield': 'A diver\'s dial whose cut-out numerals glow over the lume, in four finishes, with three complications of your choice.'
+        'Nightfield': 'A diver\'s dial whose cut-out numerals glow over the lume, in four finishes, with three complications of your choice.',
+        'Backsweep': 'A retrograde dress dial: each hand sweeps its own arc and flies back to the start, in four finishes, with three complications of your choice.'
       },
       momentumTags: {
         trending: '🔥 Trending This Week',
@@ -253,7 +255,8 @@
         'Demotivation': 'Termina un entrenamiento (o sáltatelo) y tu esfera tiene un comentario sarcástico al respecto, justo debajo de la hora.',
         'Cutout': 'Una esfera analógico-digital premium: la hora, tu progreso y el tiempo, todo de un vistazo.',
         'Meridian': 'Dos husos horarios en una esfera elegante: tu hora aquí y la hora que importa allá.',
-        'Nightfield': 'Una esfera de buceo cuyos números calados brillan sobre el luminiscente, en cuatro acabados, con tres complicaciones a tu elección.'
+        'Nightfield': 'Una esfera de buceo cuyos números calados brillan sobre el luminiscente, en cuatro acabados, con tres complicaciones a tu elección.',
+        'Backsweep': 'Una esfera de vestir retrógrada: cada aguja recorre su propio arco y vuelve al inicio de un salto, en cuatro acabados, con tres complicaciones a tu elección.'
       },
       momentumTags: {
         trending: '🔥 Tendencia Esta Semana',
@@ -352,7 +355,8 @@
         'Demotivation': 'Terminez une séance (ou sautez-la) et votre cadran a un commentaire sarcastique à faire, juste sous l’heure.',
         'Cutout': 'Un cadran analogique-numérique haut de gamme : l’heure, vos progrès et la météo, en un seul coup d’œil.',
         'Meridian': 'Deux fuseaux horaires sur un cadran élégant : votre heure ici, et celle qui compte là-bas.',
-        'Nightfield': 'Un cadran de plongée dont les chiffres découpés brillent sur la matière luminescente, en quatre finitions, avec trois complications de votre choix.'
+        'Nightfield': 'Un cadran de plongée dont les chiffres découpés brillent sur la matière luminescente, en quatre finitions, avec trois complications de votre choix.',
+        'Backsweep': 'Un cadran habillé rétrograde dont chaque aiguille parcourt son propre arc puis revient d\'un bond au départ, en quatre finitions, avec trois complications de votre choix.'
       },
       momentumTags: {
         trending: '🔥 Tendance Cette Semaine',
@@ -451,7 +455,8 @@
         'Demotivation': 'Termine um treino (ou pule um) e o seu mostrador tem um comentário sarcástico sobre isso, logo abaixo da hora.',
         'Cutout': 'Um mostrador analógico-digital premium: a hora, seu progresso e o clima, tudo em um só olhar.',
         'Meridian': 'Dois fusos horários em um mostrador elegante: a sua hora aqui e a hora que importa lá.',
-        'Nightfield': 'Um mostrador de mergulho cujos números vazados brilham sobre o luminescente, em quatro acabamentos, com três complicações à sua escolha.'
+        'Nightfield': 'Um mostrador de mergulho cujos números vazados brilham sobre o luminescente, em quatro acabamentos, com três complicações à sua escolha.',
+        'Backsweep': 'Um mostrador social retrógrado: cada ponteiro percorre o próprio arco e volta ao início num salto, em quatro acabamentos, com três complicações à sua escolha.'
       },
       momentumTags: {
         trending: '🔥 Em Alta Esta Semana',
@@ -549,7 +554,8 @@
         'Demotivation': 'Finisci un allenamento (o saltane uno) e il tuo quadrante ha un commento sarcastico da fare, proprio sotto l’ora.',
         'Cutout': 'Un quadrante analogico-digitale premium: l’ora, i tuoi progressi e il meteo, tutto in un solo sguardo.',
         'Meridian': 'Due fusi orari su un quadrante elegante: la tua ora qui e quella che conta altrove.',
-        'Nightfield': 'Un quadrante da sub con numeri traforati che brillano sul luminescente, in quattro finiture, con tre complicazioni a tua scelta.'
+        'Nightfield': 'Un quadrante da sub con numeri traforati che brillano sul luminescente, in quattro finiture, con tre complicazioni a tua scelta.',
+        'Backsweep': 'Un quadrante elegante retrogrado: ogni lancetta percorre il proprio arco e torna all\'inizio con uno scatto, in quattro finiture, con tre complicazioni a tua scelta.'
       },
       momentumTags: {
         trending: '🔥 Di tendenza questa settimana',
@@ -648,7 +654,8 @@
         'Demotivation': 'Закончите тренировку (или пропустите её) — и у циферблата найдётся саркастичный комментарий прямо под временем.',
         'Cutout': 'Премиальный аналогово-цифровой циферблат: время, ваш прогресс и погода — всё с одного взгляда.',
         'Meridian': 'Два часовых пояса на одном элегантном циферблате: ваше время здесь и время, которое важно там.',
-        'Nightfield': 'Циферблат дайверских часов: прорезанные цифры светятся над люминофором, четыре отделки и три усложнения на ваш выбор.'
+        'Nightfield': 'Циферблат дайверских часов: прорезанные цифры светятся над люминофором, четыре отделки и три усложнения на ваш выбор.',
+        'Backsweep': 'Классический ретроградный циферблат: каждая стрелка идёт по своей дуге и прыжком возвращается к началу, четыре отделки и три усложнения на ваш выбор.'
       },
       momentumTags: {
         trending: '🔥 В тренде на этой неделе',
@@ -747,7 +754,8 @@
         'Demotivation': 'Rond een training af (of sla er een over) en je wijzerplaat heeft er een sarcastische opmerking over, vlak onder de tijd.',
         'Cutout': 'Een premium analoog-digitale wijzerplaat: de tijd, je voortgang en het weer, alles in één oogopslag.',
         'Meridian': 'Twee tijdzones op één elegante wijzerplaat: je tijd hier en de tijd die daar telt.',
-        'Nightfield': 'Een duikwijzerplaat met uitgesneden cijfers die oplichten boven de lichtgevende laag, in vier afwerkingen, met drie complicaties naar keuze.'
+        'Nightfield': 'Een duikwijzerplaat met uitgesneden cijfers die oplichten boven de lichtgevende laag, in vier afwerkingen, met drie complicaties naar keuze.',
+        'Backsweep': 'Een retrograde dress-wijzerplaat: elke wijzer loopt over zijn eigen boog en springt terug naar het begin, in vier afwerkingen, met drie complicaties naar keuze.'
       },
       momentumTags: {
         trending: '🔥 Trending deze week',
@@ -846,7 +854,8 @@
         'Demotivation': 'Termine um treino (ou salte um) e o seu mostrador tem um comentário sarcástico sobre isso, mesmo por baixo da hora.',
         'Cutout': 'Um mostrador analógico-digital premium: a hora, o seu progresso e o tempo, tudo num só olhar.',
         'Meridian': 'Dois fusos horários num mostrador elegante: a sua hora aqui e a hora que importa lá.',
-        'Nightfield': 'Um mostrador de mergulho com números recortados que brilham sobre o luminescente, em quatro acabamentos, com três complicações à sua escolha.'
+        'Nightfield': 'Um mostrador de mergulho com números recortados que brilham sobre o luminescente, em quatro acabamentos, com três complicações à sua escolha.',
+        'Backsweep': 'Um mostrador clássico retrógrado: cada ponteiro percorre o seu próprio arco e regressa ao início num salto, em quatro acabamentos, com três complicações à sua escolha.'
       },
       momentumTags: {
         trending: '🔥 Em Destaque Esta Semana',
@@ -945,7 +954,8 @@
         'Demotivation': 'Skończ trening (albo go odpuść), a tarcza skomentuje to sarkastycznie tuż pod godziną.',
         'Cutout': 'Tarcza analogowo-cyfrowa klasy premium: godzina, twoje postępy i pogoda – wszystko w jednym spojrzeniu.',
         'Meridian': 'Dwie strefy czasowe na jednej eleganckiej tarczy: twój czas tutaj i czas, który liczy się tam.',
-        'Nightfield': 'Tarcza nurkowa z wyciętymi cyframi, które świecą nad masą luminescencyjną, w czterech wykończeniach, z trzema komplikacjami do wyboru.'
+        'Nightfield': 'Tarcza nurkowa z wyciętymi cyframi, które świecą nad masą luminescencyjną, w czterech wykończeniach, z trzema komplikacjami do wyboru.',
+        'Backsweep': 'Elegancka tarcza retrogradowa: każda wskazówka przebiega własny łuk i skokiem wraca na początek, w czterech wykończeniach, z trzema komplikacjami do wyboru.'
       },
       momentumTags: {
         trending: '🔥 Popularne w tym tygodniu',
@@ -1044,7 +1054,8 @@
         'Demotivation': 'Dokončete trénink (nebo ho vynechte) a ciferník k tomu má sarkastický komentář, přímo pod časem.',
         'Cutout': 'Prémiový analogově-digitální ciferník: čas, váš pokrok a počasí, vše na jeden pohled.',
         'Meridian': 'Dvě časová pásma na jednom elegantním ciferníku: váš čas tady a čas, na kterém záleží tam.',
-        'Nightfield': 'Potápěčský ciferník s vyřezanými číslicemi, které svítí nad luminiscenční vrstvou, ve čtyřech provedeních, se třemi komplikacemi podle vašeho výběru.'
+        'Nightfield': 'Potápěčský ciferník s vyřezanými číslicemi, které svítí nad luminiscenční vrstvou, ve čtyřech provedeních, se třemi komplikacemi podle vašeho výběru.',
+        'Backsweep': 'Elegantní retrográdní ciferník: každá ručka přejíždí svůj vlastní oblouk a skokem se vrací na začátek, ve čtyřech provedeních, se třemi komplikacemi podle vašeho výběru.'
       },
       momentumTags: {
         trending: '🔥 Tento týden v kurzu',
@@ -1143,7 +1154,8 @@
         'Demotivation': 'Dokončite tréning (alebo ho vynechajte) a ciferník k tomu má sarkastický komentár, priamo pod časom.',
         'Cutout': 'Prémiový analógovo-digitálny ciferník: čas, váš pokrok a počasie, všetko na jeden pohľad.',
         'Meridian': 'Dve časové pásma na jednom elegantnom ciferníku: váš čas tu a čas, na ktorom záleží tam.',
-        'Nightfield': 'Potápačský ciferník s vyrezanými číslicami, ktoré svietia nad luminiscenčnou vrstvou, v štyroch prevedeniach, s tromi komplikáciami podľa vášho výberu.'
+        'Nightfield': 'Potápačský ciferník s vyrezanými číslicami, ktoré svietia nad luminiscenčnou vrstvou, v štyroch prevedeniach, s tromi komplikáciami podľa vášho výberu.',
+        'Backsweep': 'Elegantný retrográdny ciferník: každá ručička prechádza svojím vlastným oblúkom a skokom sa vracia na začiatok, v štyroch prevedeniach, s tromi komplikáciami podľa vášho výberu.'
       },
       momentumTags: {
         trending: '🔥 Tento týždeň v kurze',
@@ -1242,7 +1254,8 @@
         'Demotivation': 'Končajte trening (ali ga izpustite) in številčnica ima o tem sarkastičen komentar, tik pod uro.',
         'Cutout': 'Vrhunska analogno-digitalna številčnica: ura, vaš napredek in vreme, vse na en pogled.',
         'Meridian': 'Dve časovni območji na eni elegantni številčnici: vaš čas tukaj in čas, ki šteje tam.',
-        'Nightfield': 'Potapljaška številčnica z izrezanimi številkami, ki svetijo nad svetlečo plastjo, v štirih izvedbah, s tremi komplikacijami po vaši izbiri.'
+        'Nightfield': 'Potapljaška številčnica z izrezanimi številkami, ki svetijo nad svetlečo plastjo, v štirih izvedbah, s tremi komplikacijami po vaši izbiri.',
+        'Backsweep': 'Elegantna retrogradna številčnica: vsak kazalec potuje po svojem loku in se s skokom vrne na začetek, v štirih izvedbah, s tremi komplikacijami po vaši izbiri.'
       },
       momentumTags: {
         trending: '🔥 Priljubljeno ta teden',
@@ -1340,7 +1353,8 @@
         'Demotivation': 'Završite trening (ili ga preskočite) i brojčanik ima sarkastičan komentar o tome, odmah ispod vremena.',
         'Cutout': 'Vrhunski analogno-digitalni brojčanik: vrijeme, vaš napredak i vremenska prognoza, sve u jednom pogledu.',
         'Meridian': 'Dvije vremenske zone na jednom elegantnom brojčaniku: vaše vrijeme ovdje i vrijeme koje je važno ondje.',
-        'Nightfield': 'Ronilački brojčanik s izrezanim brojkama koje svijetle iznad svjetlećeg sloja, u četiri izvedbe, s tri komplikacije po vašem izboru.'
+        'Nightfield': 'Ronilački brojčanik s izrezanim brojkama koje svijetle iznad svjetlećeg sloja, u četiri izvedbe, s tri komplikacije po vašem izboru.',
+        'Backsweep': 'Elegantan retrogradni brojčanik: svaka kazaljka prelazi svoj luk i skokom se vraća na početak, u četiri izvedbe, s tri komplikacije po vašem izboru.'
       },
       momentumTags: {
         trending: '🔥 Popularno ovaj tjedan',
@@ -1439,7 +1453,8 @@
         'Demotivation': 'Fejezz be egy edzést (vagy hagyd ki), és az óralapnak lesz hozzá egy szarkasztikus megjegyzése, közvetlenül az idő alatt.',
         'Cutout': 'Prémium analóg-digitális számlap: az idő, a haladásod és az időjárás, mind egy pillantással.',
         'Meridian': 'Két időzóna egy elegáns számlapon: a te időd itt, és az idő, ami ott számít.',
-        'Nightfield': 'Búvárszámlap, amelynek kivágott számai a világító réteg fölött ragyognak, négy kivitelben, három választható komplikációval.'
+        'Nightfield': 'Búvárszámlap, amelynek kivágott számai a világító réteg fölött ragyognak, négy kivitelben, három választható komplikációval.',
+        'Backsweep': 'Elegáns retrográd számlap: mindkét mutató a saját ívén halad, majd egy ugrással visszatér az elejére, négy kivitelben, három választható komplikációval.'
       },
       momentumTags: {
         trending: '🔥 A hét slágere',
@@ -1538,7 +1553,8 @@
         'Demotivation': 'Ολοκληρώστε μια προπόνηση (ή παραλείψτε τη) και το ρολόι σας έχει ένα σαρκαστικό σχόλιο γι’ αυτό, ακριβώς κάτω από την ώρα.',
         'Cutout': 'Ένα premium αναλογικό-ψηφιακό καντράν: η ώρα, η πρόοδός σας και ο καιρός, όλα με μια ματιά.',
         'Meridian': 'Δύο ζώνες ώρας σε ένα κομψό καντράν: η ώρα σας εδώ και η ώρα που μετράει εκεί.',
-        'Nightfield': 'Καντράν καταδύσεων με διάτρητους αριθμούς που λάμπουν πάνω από τη φωτεινή στρώση, σε τέσσερα φινιρίσματα, με τρεις επιπλοκές της επιλογής σας.'
+        'Nightfield': 'Καντράν καταδύσεων με διάτρητους αριθμούς που λάμπουν πάνω από τη φωτεινή στρώση, σε τέσσερα φινιρίσματα, με τρεις επιπλοκές της επιλογής σας.',
+        'Backsweep': 'Κομψό ανάδρομο καντράν: κάθε δείκτης διατρέχει το δικό του τόξο και επιστρέφει με ένα άλμα στην αρχή, σε τέσσερα φινιρίσματα, με τρεις επιπλοκές της επιλογής σας.'
       },
       momentumTags: {
         trending: '🔥 Δημοφιλές αυτή την εβδομάδα',
@@ -1637,7 +1653,8 @@
         'Demotivation': 'Afslut en træning (eller spring en over), og din urskive har en sarkastisk kommentar til det, lige under klokken.',
         'Cutout': 'En premium analog-digital urskive: klokken, dine fremskridt og vejret, alt sammen med ét blik.',
         'Meridian': 'To tidszoner på én elegant urskive: din tid her og den tid, der tæller derude.',
-        'Nightfield': 'En dykkerskive med udskårne tal, der lyser over det selvlysende lag, i fire finish, med tre komplikationer efter eget valg.'
+        'Nightfield': 'En dykkerskive med udskårne tal, der lyser over det selvlysende lag, i fire finish, med tre komplikationer efter eget valg.',
+        'Backsweep': 'En elegant retrograd urskive: hver viser løber over sin egen bue og springer tilbage til start, i fire finish, med tre komplikationer efter eget valg.'
       },
       momentumTags: {
         trending: '🔥 Populær i denne uge',
@@ -1736,7 +1753,8 @@
         'Demotivation': 'Fullfør en økt (eller hopp over en), og urskiven din har en sarkastisk kommentar til det, rett under klokkeslettet.',
         'Cutout': 'En premium analog-digital urskive: klokkeslettet, fremgangen din og været, alt med ett blikk.',
         'Meridian': 'To tidssoner på én elegant urskive: din tid her og tiden som teller der borte.',
-        'Nightfield': 'En dykkerskive med utskårne tall som lyser over det selvlysende laget, i fire utførelser, med tre komplikasjoner etter eget valg.'
+        'Nightfield': 'En dykkerskive med utskårne tall som lyser over det selvlysende laget, i fire utførelser, med tre komplikasjoner etter eget valg.',
+        'Backsweep': 'En elegant retrograd urskive: hver viser går over sin egen bue og hopper tilbake til start, i fire utførelser, med tre komplikasjoner etter eget valg.'
       },
       momentumTags: {
         trending: '🔥 Populær denne uken',
@@ -1835,7 +1853,8 @@
         'Demotivation': 'Avsluta ett pass (eller hoppa över ett) så har urtavlan en sarkastisk kommentar om det, precis under klockan.',
         'Cutout': 'En premium analog-digital urtavla: tiden, dina framsteg och vädret, allt med en blick.',
         'Meridian': 'Två tidszoner på en elegant urtavla: din tid här och tiden som räknas där borta.',
-        'Nightfield': 'En dykarurtavla med utskurna siffror som lyser över det självlysande lagret, i fyra utföranden, med tre komplikationer som du väljer.'
+        'Nightfield': 'En dykarurtavla med utskurna siffror som lyser över det självlysande lagret, i fyra utföranden, med tre komplikationer som du väljer.',
+        'Backsweep': 'En elegant retrograd urtavla: varje visare löper över sin egen båge och hoppar tillbaka till start, i fyra utföranden, med tre komplikationer som du väljer.'
       },
       momentumTags: {
         trending: '🔥 Populär den här veckan',
@@ -1934,7 +1953,8 @@
         'Demotivation': 'Lopeta treeni (tai jätä se väliin), niin kellotaulullasi on siitä sarkastinen kommentti heti kellonajan alla.',
         'Cutout': 'Premium-tason analogis-digitaalinen kellotaulu: aika, edistymisesi ja sää yhdellä silmäyksellä.',
         'Meridian': 'Kaksi aikavyöhykettä yhdessä tyylikkäässä kellotaulussa: sinun aikasi täällä ja aika, jolla on merkitystä siellä.',
-        'Nightfield': 'Sukelluskellon kellotaulu, jonka leikatut numerot hehkuvat valoaineen päällä, neljänä viimeistelynä ja kolmella valitsemallasi komplikaatiolla.'
+        'Nightfield': 'Sukelluskellon kellotaulu, jonka leikatut numerot hehkuvat valoaineen päällä, neljänä viimeistelynä ja kolmella valitsemallasi komplikaatiolla.',
+        'Backsweep': 'Tyylikäs retrogradinen kellotaulu: kumpikin osoitin kulkee omaa kaartaan ja palaa hypäten alkuun, neljänä viimeistelynä ja kolmella valitsemallasi komplikaatiolla.'
       },
       momentumTags: {
         trending: '🔥 Suosittu tällä viikolla',
@@ -2032,7 +2052,8 @@
         'Demotivation': 'ワークアウトを終えると（またはサボると）、時刻のすぐ下にウォッチフェイスが皮肉なひと言を添えます。',
         'Cutout': 'プレミアムなアナログ・デジタル文字盤：時刻、あなたの進捗、天気をひと目で。',
         'Meridian': 'エレガントな文字盤に2つのタイムゾーン。ここでのあなたの時間と、向こうで大切な時間を。',
-        'Nightfield': 'くり抜かれた数字が夜光層の上で光るダイバーズ文字盤。4つの仕上げと、選べる3つのコンプリケーション。'
+        'Nightfield': 'くり抜かれた数字が夜光層の上で光るダイバーズ文字盤。4つの仕上げと、選べる3つのコンプリケーション。',
+        'Backsweep': 'それぞれの針が自分の弧をなぞり、端で一気に戻るレトログラードのドレス文字盤。4つの仕上げと、選べる3つのコンプリケーション。'
       },
       momentumTags: {
         trending: '🔥 今週の注目',
@@ -2131,7 +2152,8 @@
         'Demotivation': '운동을 끝내면(혹은 건너뛰면) 워치 페이스가 시간 바로 아래에 비꼬는 한마디를 남깁니다.',
         'Cutout': '프리미엄 아날로그-디지털 워치 페이스: 시간, 진행 상황, 날씨를 한눈에.',
         'Meridian': '우아한 다이얼 하나에 두 개의 시간대: 이곳의 내 시간과 저곳의 중요한 시간.',
-        'Nightfield': '도려낸 숫자 아래로 야광층이 빛나는 다이버 다이얼. 네 가지 마감과 원하는 컴플리케이션 세 개.'
+        'Nightfield': '도려낸 숫자 아래로 야광층이 빛나는 다이버 다이얼. 네 가지 마감과 원하는 컴플리케이션 세 개.',
+        'Backsweep': '각 바늘이 자신만의 호를 따라 움직이다 끝에서 단숨에 되돌아가는 레트로그레이드 드레스 다이얼. 네 가지 마감과 원하는 컴플리케이션 세 개.'
       },
       momentumTags: {
         trending: '🔥 이번 주 인기',
@@ -2230,7 +2252,8 @@
         'Demotivation': '完成一次训练（或者干脆跳过），表盘就会在时间正下方送上一句讽刺点评。',
         'Cutout': '高端模拟数字表盘：时间、你的进度和天气，一眼尽览。',
         'Meridian': '一枚优雅的表盘，两个时区：此地的你的时间，和彼处重要的时间。',
-        'Nightfield': '镂空数字在夜光层上发光的潜水表盘，四种饰面，三项可自选的复杂功能。'
+        'Nightfield': '镂空数字在夜光层上发光的潜水表盘，四种饰面，三项可自选的复杂功能。',
+        'Backsweep': '每根指针沿各自的弧线走动、到头后瞬间回跳的逆跳正装表盘，四种饰面，三项可自选的复杂功能。'
       },
       momentumTags: {
         trending: '🔥 本周热门',
@@ -2329,7 +2352,8 @@
         'Demotivation': '完成一次訓練（或乾脆跳過），錶面就會在時間正下方送上一句諷刺評語。',
         'Cutout': '高端類比數位錶面：時間、你的進度和天氣，一眼盡覽。',
         'Meridian': '一枚優雅的錶盤，兩個時區：此地的你的時間，和彼處重要的時間。',
-        'Nightfield': '鏤空數字在夜光層上發光的潛水錶盤，四種飾面，三項可自選的複雜功能。'
+        'Nightfield': '鏤空數字在夜光層上發光的潛水錶盤，四種飾面，三項可自選的複雜功能。',
+        'Backsweep': '每根指針沿各自的弧線走動、到頭後瞬間回跳的逆跳正裝錶盤，四種飾面，三項可自選的複雜功能。'
       },
       momentumTags: {
         trending: '🔥 本週熱門',
@@ -2427,7 +2451,8 @@
         'Demotivation': 'ออกกำลังกายเสร็จ (หรือโดดไป) แล้วหน้าปัดจะมีคำประชดให้ทันที ใต้เวลาเลย',
         'Cutout': 'หน้าปัดอนาล็อก-ดิจิทัลระดับพรีเมียม: เวลา ความคืบหน้าของคุณ และสภาพอากาศ ในพริบตาเดียว',
         'Meridian': 'สองเขตเวลาบนหน้าปัดที่สง่างาม: เวลาของคุณที่นี่ และเวลาที่สำคัญที่โน่น',
-        'Nightfield': 'หน้าปัดนาฬิกาดำน้ำที่ตัวเลขฉลุเรืองแสงเหนือชั้นสารเรืองแสง มีสี่แบบผิวสัมผัส และคอมพลิเคชันสามรายการตามที่คุณเลือก'
+        'Nightfield': 'หน้าปัดนาฬิกาดำน้ำที่ตัวเลขฉลุเรืองแสงเหนือชั้นสารเรืองแสง มีสี่แบบผิวสัมผัส และคอมพลิเคชันสามรายการตามที่คุณเลือก',
+        'Backsweep': 'หน้าปัดนาฬิกาแบบเรโทรเกรดสไตล์ทางการ เข็มแต่ละเข็มเดินไปตามส่วนโค้งของตัวเองแล้วดีดกลับไปจุดเริ่มต้น มีสี่แบบผิวสัมผัส และคอมพลิเคชันสามรายการตามที่คุณเลือก'
       },
       momentumTags: {
         trending: '🔥 มาแรงสัปดาห์นี้',
@@ -2526,7 +2551,8 @@
         'Demotivation': 'סיימתם אימון (או דילגתם עליו)? פני השעון יגיבו בהערה עוקצנית, ממש מתחת לשעה.',
         'Cutout': 'פני שעון אנלוגיים-דיגיטליים יוקרתיים: השעה, ההתקדמות שלך ומזג האוויר, הכול במבט אחד.',
         'Meridian': 'שני אזורי זמן על לוח אלגנטי אחד: הזמן שלך כאן, והזמן שחשוב שם.',
-        'Nightfield': 'לוח צולל שספרותיו החתוכות זוהרות מעל שכבת הזוהר, בארבעה גימורים, עם שלוש תצוגות לבחירתך.'
+        'Nightfield': 'לוח צולל שספרותיו החתוכות זוהרות מעל שכבת הזוהר, בארבעה גימורים, עם שלוש תצוגות לבחירתך.',
+        'Backsweep': 'לוח רטרוגרדי אלגנטי: כל מחוג נע לאורך הקשת שלו וקופץ חזרה להתחלה, בארבעה גימורים, עם שלוש תצוגות לבחירתך.'
       },
       momentumTags: {
         trending: '🔥 חם השבוע',
@@ -2625,7 +2651,8 @@
         'Demotivation': 'Selesaikan latihan (atau lewatkan saja) dan muka jam Anda punya komentar sarkastis tentangnya, tepat di bawah jam.',
         'Cutout': 'Tampilan jam analog-digital premium: waktu, kemajuan Anda, dan cuaca, semuanya dalam sekali lihat.',
         'Meridian': 'Dua zona waktu dalam satu dial yang elegan: waktu Anda di sini, dan waktu yang penting di sana.',
-        'Nightfield': 'Dial penyelam dengan angka berlubang yang menyala di atas lapisan luminesen, dalam empat finishing, dengan tiga komplikasi pilihan Anda.'
+        'Nightfield': 'Dial penyelam dengan angka berlubang yang menyala di atas lapisan luminesen, dalam empat finishing, dengan tiga komplikasi pilihan Anda.',
+        'Backsweep': 'Dial dress retrograde: setiap jarum menyusuri busurnya sendiri lalu melompat kembali ke awal, dalam empat finishing, dengan tiga komplikasi pilihan Anda.'
       },
       momentumTags: {
         trending: '🔥 Sedang Tren Minggu Ini',
@@ -2724,7 +2751,8 @@
         'Demotivation': 'Habiskan senaman (atau ponteng) dan muka jam anda ada komen sinis tentangnya, betul-betul di bawah waktu.',
         'Cutout': 'Muka jam analog-digital premium: masa, kemajuan anda dan cuaca, semuanya dalam sekali pandang.',
         'Meridian': 'Dua zon waktu pada satu dail yang elegan: masa anda di sini, dan masa yang penting di sana.',
-        'Nightfield': 'Dail penyelam dengan angka berlubang yang bercahaya di atas lapisan luminesen, dalam empat kemasan, dengan tiga komplikasi pilihan anda.'
+        'Nightfield': 'Dail penyelam dengan angka berlubang yang bercahaya di atas lapisan luminesen, dalam empat kemasan, dengan tiga komplikasi pilihan anda.',
+        'Backsweep': 'Dail dress retrograd: setiap jarum menyusuri lengkungnya sendiri lalu melompat kembali ke permulaan, dalam empat kemasan, dengan tiga komplikasi pilihan anda.'
       },
       momentumTags: {
         trending: '🔥 Trending Minggu Ini',
