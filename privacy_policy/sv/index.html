@@ -186,7 +186,7 @@
 </header>
 
 <main>
-  <p class="meta">Senast uppdaterad: 13 september 2026</p>
+  <p class="meta">Senast uppdaterad: 22 december 2026</p>
 
   <div class="intro"><p style="margin:0;">Den här integritetspolicyn gäller för <strong>alla Garmin Connect IQ-applikationer</strong> som publiceras av M. Mendelson — både datafält och urtavlor, inklusive appar som släpps i framtiden (”Apparna”). Den förklarar vilken användningsinformation Apparna samlar in, varför, och vilka val du har.</p></div>
 
@@ -218,33 +218,37 @@
   <p>Tracker Data Field har en valfri funktion för livespårning. När du ställer in den med ett Track ID och spelar in en aktivitet skickar datafältet liveposter om aktiviteten från din klocka — de värden som funktionen finns till för att dela, som förfluten tid, tempo och distans och, där funktionen tillhandahåller den, din position — till en server som drivs av Utvecklaren, så att spårningssidan på apps.mmendelson.com/tracker kan visa dem för alla som anger det Track ID:t.</p>
   <p>Delningen är frivillig och startas av dig: ingenting skickas om du inte aktivt använder datafältet med ett Track ID, och genom att starta det samtycker du till överföringen. Alla som känner till ditt Track ID kan se de delade posterna, så behandla det som en privat länk och ge det bara till personer du litar på. Posterna sparas bara så länge det behövs för att tillhandahålla funktionen; du kan när som helst stoppa överföringen genom att avsluta aktiviteten eller ta bort datafältet, och du kan begära radering av sparade poster via adressen i avsnittet Kontakt.</p>
 
-  <h2>4. Du kan inte identifieras personligen</h2>
-  <p>Apparna ber inte om och samlar inte in ditt namn, din e-postadress, ditt telefonnummer eller någon kontoinloggning, och informationen ovan är inte kopplad till din identitet i Garmin Connect eller något annat konto. Enhets-ID:t är ett värde som tillhandahålls av Garmin och som bara skiljer en enhet från en annan, så att användningsposter kan räknas och dubbletter tas bort — det är inte ditt namn och används inte för att ta reda på vem du är. Därför kan informationen som Apparna samlar in inte i sig själv identifiera dig som en specifik, namngiven person. Det enda undantaget är den valfria funktionen för livespårning som beskrivs i föregående avsnitt: posterna du aktivt väljer att dela där kan innehålla platsdata, och alla med ditt Track ID kan se dem — det är funktionens syfte.</p>
+  <h2>4. Nästa tidvatten (urtavlor)</h2>
+  <p>Vissa urtavlor kan visa tiden för nästa hög- eller lågvatten. Så länge du har det elementet på urtavlan skickar klockan en ungefärlig position, avrundad till 0,05 grader (cirka 5 km), till en tidvattentjänst som Utvecklaren driver på Google Apps Script och som svarar med tidvattentiderna för området. Den skickas igen när du har förflyttat dig flera kilometer och annars med en till tre dagars mellanrum. Appen lägger inte till något annat i förfrågan: inget namn, inget konto och inget enhets-ID.</p>
+  <p>Positionen används bara för att beräkna tidvattnet. Jag registrerar den inte: för att svara snabbare behåller tjänsten tidvattendata för varje avrundad position i upp till sex timmar, utan något om vem som frågade. Som vid alla internetanslutningar tar Googles servrar emot IP-adressen som förfrågan kommer från; den förs inte vidare till tidvattentjänsten och jag registrerar den inte. Om du inte längre vill skicka din position väljer du ett annat element i stället för tidvattnet eller avinstallerar Appen.</p>
 
-  <h2>5. Hur informationen används</h2>
+  <h2>5. Du kan inte identifieras personligen</h2>
+  <p>Apparna ber inte om och samlar inte in ditt namn, din e-postadress, ditt telefonnummer eller någon kontoinloggning, och informationen ovan är inte kopplad till din identitet i Garmin Connect eller något annat konto. Enhets-ID:t är ett värde som tillhandahålls av Garmin och som bara skiljer en enhet från en annan, så att användningsposter kan räknas och dubbletter tas bort — det är inte ditt namn och används inte för att ta reda på vem du är. Därför kan informationen som Apparna samlar in inte i sig själv identifiera dig som en specifik, namngiven person. Det enda undantaget är den valfria funktionen för livespårning som beskrivs i avsnitt 3: posterna du aktivt väljer att dela där kan innehålla platsdata, och alla med ditt Track ID kan se dem — det är funktionens syfte. Nästa tidvatten (avsnitt 4) använder också din plats, men bara en ungefärlig position, som skickas utan något som säger vem du är.</p>
+
+  <h2>6. Hur informationen används</h2>
   <ul>
     <li>För att förstå vilka enheter, språk och aktivitetstyper Apparna används med.</li>
     <li>För att rätta fel, prioritera förbättringar och ta fram sammanställd användningsstatistik.</li>
   </ul>
   <p>Jag säljer <strong>inte</strong> dina personuppgifter, och jag använder dem <strong>inte</strong> för reklam eller för att bygga reklamprofiler.</p>
 
-  <h2>6. Lagring &amp; säkerhet</h2>
+  <h2>7. Lagring &amp; säkerhet</h2>
   <p>Användningsinformation skickas via krypterade (HTTPS) anslutningar och sparas bara så länge det behövs för att driva Apparna och ta fram statistik, varefter den raderas eller sparas i sammanställd form. Ingen metod för överföring eller lagring är 100 % säker, men jag vidtar rimliga åtgärder för att skydda den begränsade information som samlas in.</p>
 
-  <h2>7. Barns integritet</h2>
+  <h2>8. Barns integritet</h2>
   <p>Apparna är allmänna träningsverktyg och riktar sig inte till barn. Jag samlar inte medvetet in personuppgifter från barn under den ålder som lokal lag kräver. Om du tror att ett barn har lämnat sådana uppgifter, kontakta mig så raderar jag dem.</p>
 
-  <h2>8. Dina rättigheter &amp; val</h2>
+  <h2>9. Dina rättigheter &amp; val</h2>
   <ul>
     <li>Uppgifterna om ålder och kön kommer från din Garmin-profil; du kan när som helst redigera eller rensa de fälten i Garmin Connect.</li>
     <li>Du kan när som helst avinstallera en app så att den slutar köras och skicka användningsinformation; livespårning skickar bara medan du aktivt använder Tracker Data Field med ett Track ID.</li>
     <li>Beroende på var du bor kan du ha rätt att — kostnadsfritt — fråga vilken information som är kopplad till din enhet, och att få tillgång till, rätta eller begära radering av den. På begäran raderar jag allt som är kopplat till din enhet eller ditt Track ID och stoppar all vidare behandling. Mejla mig på adressen nedan.</li>
   </ul>
 
-  <h2>9. Ändringar i den här policyn</h2>
+  <h2>10. Ändringar i den här policyn</h2>
   <p>Jag kan uppdatera den här integritetspolicyn från tid till annan. Datumet ”Senast uppdaterad” högst upp visar den senaste versionen. Väsentliga ändringar kommer att visas på den här sidan.</p>
 
-  <h2>10. Kontakt</h2>
+  <h2>11. Kontakt</h2>
   <p>Frågor, förfrågningar eller funderingar kring den här policyn eller dina data:<br /> <a href="mailto:mateusmendelson@hotmail.com">mateusmendelson@hotmail.com</a></p>
   <h2>Webbplatsanalys och cookies</h2>
   <p>Den här webbplatsen ingår i mmendelson.com-familjen — mmendelson.com, apps.mmendelson.com och run.mmendelson.com — och de tre delar en gemensam Google Analytics-mätning, så att ett besök som går mellan dem räknas som en resa i stället för tre separata besök. Google Analytics registrerar sammanställd användning: sidvisningar, klick och liknande händelser, samt det land, den region, den stad, det språk, den webbläsare, det operativsystem och den enhetstyp som Google härleder ur förfrågan. Lagring för analys (cookies) är avstängd som standard och slås bara på om du godkänner det i cookiebannern. Ett godkännande slår också på Google Signals, som lägger till Googles egna uppskattningar av åldersgrupp, kön och intressen för besökare som är inloggade på ett Google-konto med annonsanpassning påslagen — det är uppskattningar gjorda av Google, aldrig något du har berättat för den här webbplatsen; de rapporteras bara sammanställt, och Google håller inne dem helt när siffrorna är för små för att vara anonyma. Om du avböjer förblir analysen cookiefri: bara sammanställda räkningar, ingen demografi, inga cookies. Du kan när som helst ändra ditt val via länken "Cookies" längst ned på var och en av de tre webbplatserna. Inga personligt identifierbara uppgifter samlas in via webbplatsanalysen, och den är skild från de data från Garmin-apparna som beskrivs ovan.</p>

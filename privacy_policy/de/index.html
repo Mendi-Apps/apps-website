@@ -186,7 +186,7 @@
 </header>
 
 <main>
-  <p class="meta">Zuletzt aktualisiert: 13. September 2026</p>
+  <p class="meta">Zuletzt aktualisiert: 22. Dezember 2026</p>
 
   <div class="intro"><p style="margin:0;">Diese Datenschutzerklärung gilt für <strong>alle Garmin-Connect-IQ-Apps</strong> von M. Mendelson – Datenfelder wie auch Watchfaces, einschließlich künftig veröffentlichter Apps (die „Apps“). Sie erklärt, welche Nutzungsinformationen die Apps erfassen, warum, und welche Wahlmöglichkeiten Sie haben.</p></div>
 
@@ -218,33 +218,37 @@
   <p>Das Tracker-Datenfeld enthält eine optionale Live-Tracking-Funktion. Wenn Sie es mit einer Track-ID konfigurieren und eine Aktivität aufzeichnen, überträgt das Datenfeld laufende Datensätze zu dieser Aktivität von Ihrer Uhr — die Werte, für deren Weitergabe die Funktion gedacht ist, etwa verstrichene Zeit, Pace und Distanz sowie, sofern von der Funktion bereitgestellt, Ihre Position — an ein vom Entwickler betriebenes Backend, damit die Tracking-Seite unter apps.mmendelson.com/tracker sie allen anzeigen kann, die diese Track-ID eingeben.</p>
   <p>Diese Weitergabe ist opt-in und wird von Ihnen ausgelöst: Es wird nichts übertragen, solange Sie das Datenfeld nicht aktiv mit einer Track-ID verwenden; mit dem Start willigen Sie in die Übertragung ein. Jeder, der Ihre Track-ID kennt, kann die geteilten Datensätze sehen — behandeln Sie sie wie einen privaten Link und geben Sie sie nur an Personen weiter, denen Sie vertrauen. Diese Datensätze werden nur so lange gespeichert, wie es für die Funktion nötig ist; Sie können die Übertragung jederzeit beenden, indem Sie die Aktivität beenden oder das Datenfeld entfernen, und die Löschung gespeicherter Datensätze über die Adresse im Abschnitt Kontakt verlangen.</p>
 
-  <h2>4. Sie können nicht persönlich identifiziert werden</h2>
-  <p>Die Apps fragen weder Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer noch eine Konto-Anmeldung ab oder erfassen diese, und die oben genannten Informationen sind nicht mit Ihrer Identität in Garmin Connect oder einem anderen Konto verknüpft. Die Gerätekennung ist ein von Garmin bereitgestellter Wert, der lediglich ein Gerät von einem anderen unterscheidet, damit Nutzungsdatensätze gezählt und entdoppelt werden können – sie ist nicht Ihr Name und wird nicht dazu verwendet, herauszufinden, wer Sie sind. Daher können die von den Apps erfassten Informationen Sie für sich genommen nicht als bestimmte, namentlich benannte Person identifizieren. Die einzige Ausnahme ist die im nächsten Abschnitt beschriebene optionale Live-Tracking-Funktion: Die Datensätze, die Sie dort aktiv teilen, können Standortdaten enthalten, und jeder mit Ihrer Track-ID kann sie sehen — genau das ist der Zweck der Funktion.</p>
+  <h2>4. Nächste Tide (Watchfaces)</h2>
+  <p>Einige Watchfaces können die Uhrzeit des nächsten Hoch- oder Niedrigwassers anzeigen. Solange dieses Element auf dem Watchface ausgewählt ist, sendet die Uhr eine ungefähre Position, gerundet auf 0,05 Grad (etwa 5 km), an einen vom Entwickler auf Google Apps Script betriebenen Gezeitendienst, der mit den Gezeiten für dieses Gebiet antwortet. Sie wird erneut gesendet, wenn Sie sich mehrere Kilometer bewegt haben, sonst alle ein bis drei Tage. Die App fügt der Anfrage nichts weiter hinzu: keinen Namen, kein Konto und keine Gerätekennung.</p>
+  <p>Die Position wird nur zur Berechnung der Gezeiten verwendet. Ich zeichne sie nicht auf: Um schneller zu antworten, hält der Dienst die Gezeitendaten zu jeder gerundeten Position bis zu sechs Stunden vor, ohne jede Angabe dazu, wer gefragt hat. Wie bei jeder Internetverbindung erhalten die Server von Google die IP-Adresse, von der die Anfrage kommt; sie wird nicht an den Gezeitendienst weitergegeben, und ich speichere sie nicht. Um Ihre Position nicht mehr zu senden, wählen Sie statt der Gezeiten ein anderes Element oder deinstallieren Sie die App.</p>
 
-  <h2>5. Wie die Informationen verwendet werden</h2>
+  <h2>5. Sie können nicht persönlich identifiziert werden</h2>
+  <p>Die Apps fragen weder Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer noch eine Konto-Anmeldung ab oder erfassen diese, und die oben genannten Informationen sind nicht mit Ihrer Identität in Garmin Connect oder einem anderen Konto verknüpft. Die Gerätekennung ist ein von Garmin bereitgestellter Wert, der lediglich ein Gerät von einem anderen unterscheidet, damit Nutzungsdatensätze gezählt und entdoppelt werden können – sie ist nicht Ihr Name und wird nicht dazu verwendet, herauszufinden, wer Sie sind. Daher können die von den Apps erfassten Informationen Sie für sich genommen nicht als bestimmte, namentlich benannte Person identifizieren. Die einzige Ausnahme ist die in Abschnitt 3 beschriebene optionale Live-Tracking-Funktion: Die Datensätze, die Sie dort aktiv teilen, können Standortdaten enthalten, und jeder mit Ihrer Track-ID kann sie sehen — genau das ist der Zweck der Funktion. Auch die nächste Tide (Abschnitt 4) nutzt Ihren Standort, aber nur eine ungefähre Position, die ohne jede Angabe dazu gesendet wird, wer Sie sind.</p>
+
+  <h2>6. Wie die Informationen verwendet werden</h2>
   <ul>
     <li>Um zu verstehen, mit welchen Geräten, Sprachen und Aktivitätsarten die Apps genutzt werden.</li>
     <li>Um Fehler zu beheben, Verbesserungen zu priorisieren und aggregierte Nutzungsstatistiken zu erstellen.</li>
   </ul>
   <p>Ich verkaufe Ihre personenbezogenen Daten <strong>nicht</strong> und verwende sie <strong>nicht</strong> für Werbung oder zum Erstellen von Werbeprofilen.</p>
 
-  <h2>6. Speicherung &amp; Sicherheit</h2>
+  <h2>7. Speicherung &amp; Sicherheit</h2>
   <p>Nutzungsinformationen werden über verschlüsselte (HTTPS-)Verbindungen übertragen und nur so lange gespeichert, wie es für den Betrieb der Apps und die Erstellung von Statistiken erforderlich ist; danach werden sie gelöscht oder in aggregierter Form aufbewahrt. Keine Übertragungs- oder Speichermethode ist zu 100 % sicher, aber ich treffe angemessene Maßnahmen, um die wenigen erfassten Informationen zu schützen.</p>
 
-  <h2>7. Datenschutz von Kindern</h2>
+  <h2>8. Datenschutz von Kindern</h2>
   <p>Die Apps sind allgemeine Fitness-Tools und richten sich nicht an Kinder. Ich erfasse wissentlich keine personenbezogenen Daten von Kindern unter dem nach lokalem Recht erforderlichen Alter. Wenn Sie glauben, dass ein Kind solche Daten übermittelt hat, kontaktieren Sie mich, und ich werde sie löschen.</p>
 
-  <h2>8. Ihre Rechte &amp; Wahlmöglichkeiten</h2>
+  <h2>9. Ihre Rechte &amp; Wahlmöglichkeiten</h2>
   <ul>
     <li>Die Angaben zu Alter und Geschlecht stammen aus Ihrem Garmin-Profil; Sie können diese Felder jederzeit in Garmin Connect bearbeiten oder löschen.</li>
     <li>Sie können eine App jederzeit deinstallieren, um zu verhindern, dass sie läuft und Nutzungsinformationen sendet; Live-Tracking überträgt nur, während Sie das Tracker-Datenfeld aktiv mit einer Track-ID verwenden.</li>
     <li>Je nach Wohnort haben Sie möglicherweise das Recht, kostenlos zu erfahren, welche Informationen mit Ihrem Gerät verbunden sind, und auf sie zuzugreifen, sie zu korrigieren oder deren Löschung zu verlangen. Auf Anfrage lösche ich alles, was mit Ihrem Gerät oder Ihrer Track-ID verbunden ist, und stelle jede weitere Verarbeitung ein. Schreiben Sie mir an die unten stehende Adresse.</li>
   </ul>
 
-  <h2>9. Änderungen dieser Erklärung</h2>
+  <h2>10. Änderungen dieser Erklärung</h2>
   <p>Ich kann diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Das Datum „Zuletzt aktualisiert“ oben gibt die neueste Version an. Wesentliche Änderungen werden auf dieser Seite kenntlich gemacht.</p>
 
-  <h2>10. Kontakt</h2>
+  <h2>11. Kontakt</h2>
   <p>Fragen, Anfragen oder Bedenken zu dieser Erklärung oder Ihren Daten:<br /> <a href="mailto:mateusmendelson@hotmail.com">mateusmendelson@hotmail.com</a></p>
   <h2>Website-Analyse & Cookies</h2>
   <p>Diese Website gehört zur mmendelson.com-Familie — mmendelson.com, apps.mmendelson.com und run.mmendelson.com — und die drei teilen sich eine einzige Google-Analytics-Messung, sodass ein Besuch, der zwischen ihnen wechselt, als eine Reise erfasst wird und nicht als drei unabhängige. Google Analytics erfasst die aggregierte Nutzung: Seitenaufrufe, Klicks und ähnliche Ereignisse sowie Land, Region, Stadt, Sprache, Browser, Betriebssystem und Gerätetyp, die Google aus der Anfrage ableitet. Der Analyse-Speicher (Cookies) ist standardmäßig deaktiviert und wird nur aktiviert, wenn Sie über das Cookie-Banner zustimmen. Mit der Zustimmung wird auch Google Signals aktiviert: Es ergänzt Googles eigene Schätzungen zu Altersgruppe, Geschlecht und Interessen für Besucher, die in einem Google-Konto mit aktivierter Anzeigenpersonalisierung angemeldet sind — das sind Schätzungen von Google, niemals Angaben, die Sie dieser Website gemacht haben; sie werden nur aggregiert berichtet, und Google hält sie vollständig zurück, wenn die Zahlen zu klein für Anonymität sind. Bei Ablehnung bleibt die Analyse cookielos: nur aggregierte Zählungen, keine Demografie, keine Cookies. Sie können Ihre Wahl jederzeit über den Link "Cookies" in der Fußzeile jeder der drei Websites ändern. Über die Website-Analyse werden keine personenbezogenen Daten erhoben; sie ist getrennt von den oben beschriebenen Garmin-App-Daten.</p>

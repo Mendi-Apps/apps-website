@@ -186,7 +186,7 @@
 </header>
 
 <main>
-  <p class="meta">Sist oppdatert: 13. september 2026</p>
+  <p class="meta">Sist oppdatert: 22. desember 2026</p>
 
   <div class="intro"><p style="margin:0;">Denne personvernerklæringen gjelder for <strong>alle Garmin Connect IQ-applikasjoner</strong> som er publisert av M. Mendelson — både datafelt og urskiver, inkludert apper som lanseres i fremtiden («Appene»). Den forklarer hvilken bruksinformasjon Appene samler inn, hvorfor, og hvilke valg du har.</p></div>
 
@@ -218,33 +218,37 @@
   <p>Tracker Data Field har en valgfri funksjon for live-sporing. Når du setter den opp med en Track ID og registrerer en aktivitet, sender datafeltet live-registreringer om aktiviteten fra klokken din — verdiene funksjonen finnes for å dele, for eksempel medgått tid, tempo og distanse og, der funksjonen gir den, posisjonen din — til en server som drives av Utvikleren, slik at sporingssiden på apps.mmendelson.com/tracker kan vise dem til alle som skriver inn den Track ID-en.</p>
   <p>Delingen er frivillig og startes av deg: ingenting sendes med mindre du aktivt bruker datafeltet med en Track ID, og ved å starte det samtykker du til overføringen. Alle som kjenner Track ID-en din, kan se de delte registreringene, så behandle den som en privat lenke og gi den bare til folk du stoler på. Registreringene lagres bare så lenge det er nødvendig for å levere funksjonen; du kan når som helst stoppe overføringen ved å avslutte aktiviteten eller fjerne datafeltet, og du kan be om sletting av lagrede registreringer via adressen i avsnittet Kontakt.</p>
 
-  <h2>4. Du kan ikke identifiseres personlig</h2>
-  <p>Appene ber ikke om og samler ikke inn navnet ditt, e-postadressen din, telefonnummeret ditt eller noen kontopålogging, og informasjonen ovenfor er ikke knyttet til identiteten din i Garmin Connect eller noen annen konto. Enhets-ID-en er en verdi levert av Garmin som bare skiller én enhet fra en annen, slik at bruksregistreringer kan telles og duplikater fjernes — den er ikke navnet ditt og brukes ikke til å finne ut hvem du er. Derfor kan informasjonen Appene samler inn, ikke i seg selv identifisere deg som en bestemt, navngitt person. Det eneste unntaket er den valgfrie funksjonen for live-sporing som er beskrevet i forrige avsnitt: registreringene du aktivt velger å dele der, kan inneholde posisjonsdata, og alle med Track ID-en din kan se dem — det er formålet med funksjonen.</p>
+  <h2>4. Neste tidevann (urskiver)</h2>
+  <p>Noen urskiver kan vise tidspunktet for neste flo eller fjære. Så lenge du har dette elementet på urskiven, sender klokken en omtrentlig posisjon, avrundet til 0,05 grader (ca. 5 km), til en tidevannstjeneste som Utvikleren driver på Google Apps Script, og som svarer med tidevannstidene for området. Den sendes på nytt når du har flyttet deg flere kilometer, og ellers med én til tre dagers mellomrom. Appen legger ikke til noe annet i forespørselen: ikke navn, ikke konto og ikke enhets-ID.</p>
+  <p>Posisjonen brukes bare til å beregne tidevannet. Jeg registrerer den ikke: For å svare raskere beholder tjenesten tidevannsdataene for hver avrundede posisjon i opptil seks timer, uten noe om hvem som spurte. Som ved enhver internettforbindelse mottar Googles servere IP-adressen forespørselen kommer fra; den sendes ikke videre til tidevannstjenesten, og jeg registrerer den ikke. Vil du slutte å sende posisjonen din, velger du et annet element i stedet for tidevannet eller avinstallerer Appen.</p>
 
-  <h2>5. Hvordan informasjonen brukes</h2>
+  <h2>5. Du kan ikke identifiseres personlig</h2>
+  <p>Appene ber ikke om og samler ikke inn navnet ditt, e-postadressen din, telefonnummeret ditt eller noen kontopålogging, og informasjonen ovenfor er ikke knyttet til identiteten din i Garmin Connect eller noen annen konto. Enhets-ID-en er en verdi levert av Garmin som bare skiller én enhet fra en annen, slik at bruksregistreringer kan telles og duplikater fjernes — den er ikke navnet ditt og brukes ikke til å finne ut hvem du er. Derfor kan informasjonen Appene samler inn, ikke i seg selv identifisere deg som en bestemt, navngitt person. Det eneste unntaket er den valgfrie funksjonen for live-sporing som er beskrevet i avsnitt 3: registreringene du aktivt velger å dele der, kan inneholde posisjonsdata, og alle med Track ID-en din kan se dem — det er formålet med funksjonen. Neste tidevann (avsnitt 4) bruker også posisjonen din, men bare en omtrentlig posisjon, som sendes uten noe som sier hvem du er.</p>
+
+  <h2>6. Hvordan informasjonen brukes</h2>
   <ul>
     <li>For å forstå hvilke enheter, språk og aktivitetstyper Appene brukes med.</li>
     <li>For å rette feil, prioritere forbedringer og lage samlet bruksstatistikk.</li>
   </ul>
   <p>Jeg selger <strong>ikke</strong> personopplysningene dine, og jeg bruker dem <strong>ikke</strong> til reklame eller til å bygge reklameprofiler.</p>
 
-  <h2>6. Lagring &amp; sikkerhet</h2>
+  <h2>7. Lagring &amp; sikkerhet</h2>
   <p>Bruksinformasjon overføres via krypterte (HTTPS) forbindelser og lagres bare så lenge det er nødvendig for å drifte Appene og lage statistikk, og deretter slettes den eller lagres i samlet form. Ingen metode for overføring eller lagring er 100 % sikker, men jeg treffer rimelige tiltak for å beskytte den begrensede informasjonen som samles inn.</p>
 
-  <h2>7. Barns personvern</h2>
+  <h2>8. Barns personvern</h2>
   <p>Appene er generelle treningsverktøy og er ikke rettet mot barn. Jeg samler ikke bevisst inn personopplysninger fra barn under den alderen lokal lov krever. Hvis du mener at et barn har gitt slike opplysninger, kontakt meg, så sletter jeg dem.</p>
 
-  <h2>8. Dine rettigheter &amp; valg</h2>
+  <h2>9. Dine rettigheter &amp; valg</h2>
   <ul>
     <li>Dataene om alder og kjønn kommer fra Garmin-profilen din; du kan når som helst redigere eller tømme disse feltene i Garmin Connect.</li>
     <li>Du kan når som helst avinstallere en app slik at den slutter å kjøre og sende bruksinformasjon; live-sporing sender bare mens du aktivt bruker Tracker Data Field med en Track ID.</li>
     <li>Avhengig av hvor du bor, kan du ha rett til — kostnadsfritt — å spørre hvilken informasjon som er knyttet til enheten din, og til å få innsyn i, rette eller be om sletting av den. På forespørsel sletter jeg alt som er knyttet til enheten din eller Track ID-en din, og stanser all videre behandling. Send meg en e-post på adressen nedenfor.</li>
   </ul>
 
-  <h2>9. Endringer i denne erklæringen</h2>
+  <h2>10. Endringer i denne erklæringen</h2>
   <p>Jeg kan oppdatere denne personvernerklæringen fra tid til annen. Datoen «Sist oppdatert» øverst viser den nyeste versjonen. Vesentlige endringer vil vises på denne siden.</p>
 
-  <h2>10. Kontakt</h2>
+  <h2>11. Kontakt</h2>
   <p>Spørsmål, forespørsler eller bekymringer om denne erklæringen eller dataene dine:<br /> <a href="mailto:mateusmendelson@hotmail.com">mateusmendelson@hotmail.com</a></p>
   <h2>Nettstedsanalyse og informasjonskapsler</h2>
   <p>Dette nettstedet er en del av mmendelson.com-familien — mmendelson.com, apps.mmendelson.com og run.mmendelson.com — og de tre deler én Google Analytics-måling, slik at et besøk som går mellom dem, regnes som én reise i stedet for tre uavhengige besøk. Google Analytics registrerer samlet bruk: sidevisninger, klikk og lignende hendelser, i tillegg til landet, regionen, byen, språket, nettleseren, operativsystemet og enhetstypen som Google utleder av forespørselen. Lagring for analyse (informasjonskapsler) er slått av som standard og slås bare på hvis du godtar det i informasjonskapselbanneret. Godkjenning slår også på Google Signals, som legger til Googles egne anslag over aldersgruppe, kjønn og interesser for besøkende som er logget inn på en Google-konto med annonsetilpasning slått på — dette er anslag fra Google, aldri noe du har fortalt dette nettstedet; de rapporteres bare samlet, og Google holder dem helt tilbake når tallene er for små til å være anonyme. Avslag holder analysen fri for informasjonskapsler: bare samlede tellinger, ingen demografi, ingen informasjonskapsler. Du kan endre valget ditt når som helst via lenken "Cookies" nederst på hvert av de tre nettstedene. Ingen personidentifiserbar informasjon samles inn gjennom nettstedsanalysen, og den er atskilt fra dataene fra Garmin-appene som er beskrevet ovenfor.</p>

@@ -186,7 +186,7 @@
 </header>
 
 <main>
-  <p class="meta">Last updated: 13 September 2026</p>
+  <p class="meta">Last updated: 22 December 2026</p>
 
   <div class="intro"><p style="margin:0;">This Privacy Policy applies to <strong>all Garmin Connect IQ applications</strong> published by M. Mendelson — data fields and watch faces alike, including any apps released in the future (the “Apps”). It explains what usage information the Apps collect, why, and the choices you have.</p></div>
 
@@ -218,33 +218,37 @@
   <p>The Tracker Data Field includes an optional live-tracking feature. When you configure it with a Track ID and record an activity, the data field transmits live records about that activity from your watch — the values the feature exists to share, such as elapsed time, pace and distance and, where provided by the feature, your position — to a backend operated by the Developer, so the tracking page at apps.mmendelson.com/tracker can display them to whoever enters that Track ID.</p>
   <p>This sharing is opt-in and user-initiated: nothing is transmitted unless you actively use the data field with a Track ID, and starting it is how you consent to the transfer. Anyone who knows your Track ID can view the shared records, so treat it like a private link and give it only to people you trust. These records are kept only as long as needed to provide the feature; you can stop transmission at any time by ending the activity or removing the data field, and you can request deletion of stored records via the address in the Contact section.</p>
 
-  <h2>4. You cannot be personally identified</h2>
-  <p>The Apps do not ask for or collect your name, email address, phone number, or any account login, and the information above is not linked to your identity in Garmin Connect or any other account. The device identifier is a value provided by Garmin that only distinguishes one device from another so usage records can be counted and de-duplicated — it is not your name and is not used to work out who you are. Because of this, the information the Apps collect cannot, on its own, identify you as a specific, named person. The one exception is the optional live-tracking feature described in the next section: the records you actively choose to share there may include location data, and anyone with your Track ID can see them — that is the feature’s purpose.</p>
+  <h2>4. Next tide (watch faces)</h2>
+  <p>Some watch faces can show the time of the next high or low tide. While you have that item on the watch face, the watch sends an approximate position, rounded to 0.05 degrees (about 5 km), to a tide service operated by the Developer on Google Apps Script, which replies with the tide times for that area. It is sent again when you have moved several kilometres, and otherwise every one to three days. The App adds nothing else to the request: no name, no account and no device identifier.</p>
+  <p>The position is used only to work out the tide. I keep no record of it: to answer faster, the service holds the tide data for each rounded position for up to six hours, with nothing about who asked. As with any internet connection, Google’s servers receive the IP address the request comes from; it is not passed to the tide service, and I do not record it. To stop sending your position, choose another item instead of the tide, or uninstall the App.</p>
 
-  <h2>5. How the information is used</h2>
+  <h2>5. You cannot be personally identified</h2>
+  <p>The Apps do not ask for or collect your name, email address, phone number, or any account login, and the information above is not linked to your identity in Garmin Connect or any other account. The device identifier is a value provided by Garmin that only distinguishes one device from another so usage records can be counted and de-duplicated — it is not your name and is not used to work out who you are. Because of this, the information the Apps collect cannot, on its own, identify you as a specific, named person. The one exception is the optional live-tracking feature described in section 3: the records you actively choose to share there may include location data, and anyone with your Track ID can see them — that is the feature’s purpose. The next tide (section 4) also uses your location, but only an approximate position, sent with nothing that says who you are.</p>
+
+  <h2>6. How the information is used</h2>
   <ul>
     <li>To understand which devices, languages and activity types the Apps are used with.</li>
     <li>To fix bugs, prioritise improvements, and produce aggregate usage statistics.</li>
   </ul>
   <p>I do <strong>not</strong> sell your personal information, and I do <strong>not</strong> use it for advertising or to build advertising profiles.</p>
 
-  <h2>6. Data retention &amp; security</h2>
+  <h2>7. Data retention &amp; security</h2>
   <p>Usage information is transmitted over encrypted (HTTPS) connections and retained only as long as needed to operate the Apps and produce statistics, after which it is deleted or kept in aggregated form. No method of transmission or storage is 100% secure, but I take reasonable measures to protect the limited information collected.</p>
 
-  <h2>7. Children’s privacy</h2>
+  <h2>8. Children’s privacy</h2>
   <p>The Apps are general-purpose fitness tools and are not directed to children. I do not knowingly collect personal information from children under the age required by local law. If you believe a child has provided such information, contact me and I will delete it.</p>
 
-  <h2>8. Your rights &amp; choices</h2>
+  <h2>9. Your rights &amp; choices</h2>
   <ul>
     <li>The age and gender data come from your Garmin profile; you can edit or clear those fields in Garmin Connect at any time.</li>
     <li>You can uninstall an App at any time to stop it from running and sending any usage information; live tracking transmits only while you actively use the Tracker Data Field with a Track ID.</li>
     <li>Depending on where you live, you may have the right to ask — free of charge — what information is associated with your device, and to access, correct, or request deletion of it. On request I will erase everything associated with your device or Track ID and halt any further processing. Email me at the address below.</li>
   </ul>
 
-  <h2>9. Changes to this policy</h2>
+  <h2>10. Changes to this policy</h2>
   <p>I may update this Privacy Policy from time to time. The “Last updated” date at the top reflects the latest version. Material changes will be reflected on this page.</p>
 
-  <h2>10. Contact</h2>
+  <h2>11. Contact</h2>
   <p>Questions, requests, or concerns about this policy or your data:<br /> <a href="mailto:mateusmendelson@hotmail.com">mateusmendelson@hotmail.com</a></p>
   <h2>Website analytics & cookies</h2>
   <p>This website is part of the mmendelson.com family — mmendelson.com, apps.mmendelson.com and run.mmendelson.com — and the three share a single Google Analytics measurement, so a visit that moves between them is seen as one journey rather than three unrelated ones. Google Analytics records aggregate usage: page views, clicks and similar events, plus the country, region, city, language, browser, operating system and device type that Google derives from the request. Analytics storage (cookies) is disabled by default and is only enabled if you accept via the cookie banner. Accepting also enables Google Signals, which adds Google's own estimates of age bracket, gender and interests for visitors who are signed in to a Google account with Ads Personalization switched on — these are estimates made by Google, never anything you told this site, they are reported only in aggregate, and Google withholds them entirely when the numbers are too small to be anonymous. Declining keeps analytics cookieless: aggregate counts only, no demographics, no cookies. You can change your choice at any time through the "Cookies" link in the footer of any of the three sites. No personally identifying information is collected through website analytics, and it is separate from the Garmin app data described above.</p>
