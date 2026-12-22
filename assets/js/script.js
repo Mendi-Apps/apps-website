@@ -12,7 +12,7 @@ document.getElementById('search').addEventListener('input', e => {
    EMAIL
 ========================================================== */
 document.getElementById('emailBtn').addEventListener('click', () => {
-  window.location.href = "mailto:mateusmendelson@hotmail.com";
+  window.location.href = "mailto:apps@mmendelson.com";
 });
 
 /* ==========================================================

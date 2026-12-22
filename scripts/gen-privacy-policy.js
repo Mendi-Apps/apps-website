@@ -3,7 +3,7 @@ const path = require("path");
 
 const SITE = path.join(__dirname, "..");
 const ROOT = path.join(SITE, "privacy_policy");
-const EMAIL = "mateusmendelson@hotmail.com";
+const EMAIL = "apps@mmendelson.com";
 const GARMIN_URL = "https://www.garmin.com/en-US/privacy/connect/";
 
 // The 28 locales of the Connect IQ Store listings — the same set as the
