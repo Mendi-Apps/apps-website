@@ -186,7 +186,7 @@
 </header>
 
 <main>
-  <p class="meta">Päivitetty viimeksi: 13. syyskuuta 2026</p>
+  <p class="meta">Päivitetty viimeksi: 22. joulukuuta 2026</p>
 
   <div class="intro"><p style="margin:0;">Tämä tietosuojakäytäntö koskee <strong>kaikkia M. Mendelsonin julkaisemia Garmin Connect IQ -sovelluksia</strong> — sekä tietokenttiä että kellotauluja, myös tulevaisuudessa julkaistavia sovelluksia (”Sovellukset”). Siinä kerrotaan, mitä käyttötietoja Sovellukset keräävät, miksi, ja mitä valintoja sinulla on.</p></div>
 
@@ -218,33 +218,37 @@
   <p>Tracker Data Field sisältää valinnaisen live-seurantatoiminnon. Kun määrität sen Track ID:llä ja tallennat aktiviteettia, tietokenttä lähettää kellostasi reaaliaikaisia tietueita aktiviteetista — arvoja, joiden jakamista varten toiminto on olemassa, kuten kulunut aika, vauhti ja matka sekä, kun toiminto sen tarjoaa, sijaintisi — Kehittäjän ylläpitämälle palvelimelle, jotta seurantasivu osoitteessa apps.mmendelson.com/tracker voi näyttää ne kenelle tahansa, joka syöttää kyseisen Track ID:n.</p>
   <p>Tämä jakaminen on vapaaehtoista ja sinun käynnistämääsi: mitään ei lähetetä, ellet aktiivisesti käytä tietokenttää Track ID:n kanssa, ja käynnistämällä sen annat suostumuksesi siirtoon. Kuka tahansa, joka tietää Track ID:si, voi nähdä jaetut tietueet, joten käsittele sitä kuin yksityistä linkkiä ja anna se vain ihmisille, joihin luotat. Näitä tietueita säilytetään vain niin kauan kuin toiminnon tarjoaminen edellyttää; voit lopettaa lähetyksen milloin tahansa lopettamalla aktiviteetin tai poistamalla tietokentän, ja voit pyytää tallennettujen tietueiden poistamista Yhteystiedot-osiossa olevasta osoitteesta.</p>
 
-  <h2>4. Sinua ei voida tunnistaa henkilökohtaisesti</h2>
-  <p>Sovellukset eivät pyydä eivätkä kerää nimeäsi, sähköpostiosoitettasi, puhelinnumeroasi tai tilin kirjautumistietoja, eikä edellä mainittuja tietoja yhdistetä henkilöllisyyteesi Garmin Connectissa tai missään muussa tilissä. Laitetunniste on Garminin antama arvo, joka vain erottaa laitteen toisesta, jotta käyttötietueet voidaan laskea ja kaksoiskappaleet poistaa — se ei ole nimesi eikä sitä käytetä sen selvittämiseen, kuka olet. Siksi Sovellusten keräämät tiedot eivät yksinään voi tunnistaa sinua tietyksi, nimetyksi henkilöksi. Ainoa poikkeus on edellisessä osiossa kuvattu valinnainen live-seurantatoiminto: tietueet, jotka siellä aktiivisesti päätät jakaa, voivat sisältää sijaintitietoja, ja kuka tahansa Track ID:si tietävä voi nähdä ne — se on toiminnon tarkoitus.</p>
+  <h2>4. Seuraava vuorovesi (kellotaulut)</h2>
+  <p>Jotkin kellotaulut voivat näyttää seuraavan nousu- tai laskuveden ajan. Niin kauan kuin tämä kohde on kellotaulussa, kello lähettää likimääräisen sijainnin, pyöristettynä 0,05 asteeseen (noin 5 km), vuorovesipalveluun, jota Kehittäjä ylläpitää Google Apps Script -alustalla ja joka vastaa alueen vuorovesiajoilla. Sijainti lähetetään uudelleen, kun olet liikkunut useita kilometrejä, ja muuten yhden–kolmen päivän välein. Sovellus ei lisää pyyntöön mitään muuta: ei nimeä, ei tiliä eikä laitetunnistetta.</p>
+  <p>Sijaintia käytetään vain vuoroveden laskemiseen. En tallenna sitä: jotta palvelu vastaisi nopeammin, se säilyttää kunkin pyöristetyn sijainnin vuorovesitiedot enintään kuusi tuntia ilman mitään tietoa siitä, kuka kysyi. Kuten kaikissa internetyhteyksissä, Googlen palvelimet saavat IP-osoitteen, josta pyyntö tulee; sitä ei välitetä vuorovesipalvelulle, enkä tallenna sitä. Jos et enää halua lähettää sijaintiasi, valitse vuoroveden tilalle toinen kohde tai poista Sovellus.</p>
 
-  <h2>5. Miten tietoja käytetään</h2>
+  <h2>5. Sinua ei voida tunnistaa henkilökohtaisesti</h2>
+  <p>Sovellukset eivät pyydä eivätkä kerää nimeäsi, sähköpostiosoitettasi, puhelinnumeroasi tai tilin kirjautumistietoja, eikä edellä mainittuja tietoja yhdistetä henkilöllisyyteesi Garmin Connectissa tai missään muussa tilissä. Laitetunniste on Garminin antama arvo, joka vain erottaa laitteen toisesta, jotta käyttötietueet voidaan laskea ja kaksoiskappaleet poistaa — se ei ole nimesi eikä sitä käytetä sen selvittämiseen, kuka olet. Siksi Sovellusten keräämät tiedot eivät yksinään voi tunnistaa sinua tietyksi, nimetyksi henkilöksi. Ainoa poikkeus on osiossa 3 kuvattu valinnainen live-seurantatoiminto: tietueet, jotka siellä aktiivisesti päätät jakaa, voivat sisältää sijaintitietoja, ja kuka tahansa Track ID:si tietävä voi nähdä ne — se on toiminnon tarkoitus. Myös seuraava vuorovesi (osio 4) käyttää sijaintiasi, mutta vain likimääräisesti ja ilman mitään, mikä kertoisi, kuka olet.</p>
+
+  <h2>6. Miten tietoja käytetään</h2>
   <ul>
     <li>Sen ymmärtämiseen, millä laitteilla, kielillä ja aktiviteettityypeillä Sovelluksia käytetään.</li>
     <li>Virheiden korjaamiseen, parannusten priorisointiin ja koottujen käyttötilastojen laatimiseen.</li>
   </ul>
   <p>En <strong>myy</strong> henkilötietojasi, enkä <strong>käytä</strong> niitä mainontaan tai mainosprofiilien rakentamiseen.</p>
 
-  <h2>6. Tietojen säilytys &amp; turvallisuus</h2>
+  <h2>7. Tietojen säilytys &amp; turvallisuus</h2>
   <p>Käyttötiedot siirretään salattuja (HTTPS) yhteyksiä pitkin ja säilytetään vain niin kauan kuin Sovellusten toiminta ja tilastojen laatiminen edellyttävät, minkä jälkeen ne poistetaan tai säilytetään koottuina. Mikään siirto- tai tallennustapa ei ole 100-prosenttisen turvallinen, mutta toteutan kohtuulliset toimet kerättyjen vähäisten tietojen suojaamiseksi.</p>
 
-  <h2>7. Lasten yksityisyys</h2>
+  <h2>8. Lasten yksityisyys</h2>
   <p>Sovellukset ovat yleiskäyttöisiä kuntoilutyökaluja, eikä niitä ole suunnattu lapsille. En tietoisesti kerää henkilötietoja lapsilta, jotka ovat paikallisen lain edellyttämää ikää nuorempia. Jos uskot, että lapsi on antanut tällaisia tietoja, ota minuun yhteyttä, niin poistan ne.</p>
 
-  <h2>8. Oikeutesi &amp; valintasi</h2>
+  <h2>9. Oikeutesi &amp; valintasi</h2>
   <ul>
     <li>Ikää ja sukupuolta koskevat tiedot tulevat Garmin-profiilistasi; voit muokata tai tyhjentää nämä kentät Garmin Connectissa milloin tahansa.</li>
     <li>Voit poistaa Sovelluksen milloin tahansa, jolloin se lakkaa toimimasta ja lähettämästä käyttötietoja; live-seuranta lähettää tietoja vain, kun käytät aktiivisesti Tracker Data Fieldiä Track ID:n kanssa.</li>
     <li>Asuinpaikastasi riippuen sinulla voi olla oikeus kysyä — maksutta — mitä tietoja laitteeseesi liittyy, sekä saada ne nähtäväksi, oikaista ne tai pyytää niiden poistamista. Pyynnöstä poistan kaiken laitteeseesi tai Track ID:hesi liittyvän ja lopetan kaiken jatkokäsittelyn. Lähetä minulle sähköpostia alla olevaan osoitteeseen.</li>
   </ul>
 
-  <h2>9. Muutokset tähän käytäntöön</h2>
+  <h2>10. Muutokset tähän käytäntöön</h2>
   <p>Voin päivittää tätä tietosuojakäytäntöä ajoittain. Ylhäällä oleva ”Päivitetty viimeksi” -päivämäärä kertoo uusimman version. Olennaiset muutokset näkyvät tällä sivulla.</p>
 
-  <h2>10. Yhteystiedot</h2>
+  <h2>11. Yhteystiedot</h2>
   <p>Kysymykset, pyynnöt tai huolenaiheet tästä käytännöstä tai tiedoistasi:<br /> <a href="mailto:mateusmendelson@hotmail.com">mateusmendelson@hotmail.com</a></p>
   <h2>Sivuston analytiikka ja evästeet</h2>
   <p>Tämä sivusto kuuluu mmendelson.com-perheeseen — mmendelson.com, apps.mmendelson.com ja run.mmendelson.com — ja kaikki kolme jakavat yhden Google Analytics -mittauksen, joten niiden välillä liikkuva käynti nähdään yhtenä polkuna eikä kolmena erillisenä käyntinä. Google Analytics tallentaa koottua käyttötietoa: sivunkatselut, klikkaukset ja vastaavat tapahtumat sekä maan, alueen, kaupungin, kielen, selaimen, käyttöjärjestelmän ja laitetyypin, jotka Google päättelee pyynnöstä. Analytiikan tallennus (evästeet) on oletuksena pois päältä, ja se otetaan käyttöön vain, jos hyväksyt sen evästeilmoituksessa. Hyväksyminen ottaa käyttöön myös Google Signalsin, joka lisää Googlen omat arviot ikäryhmästä, sukupuolesta ja kiinnostuksen kohteista sellaisille kävijöille, jotka ovat kirjautuneet Google-tiliin, jossa mainosten personointi on päällä — nämä ovat Googlen tekemiä arvioita, eivät koskaan mitään, mitä olet kertonut tälle sivustolle; ne raportoidaan vain koottuina, ja Google jättää ne kokonaan pois, kun luvut ovat liian pieniä pysyäkseen nimettöminä. Kieltäytyminen pitää analytiikan evästeettömänä: vain kootut laskennat, ei demografisia tietoja, ei evästeitä. Voit muuttaa valintaasi milloin tahansa minkä tahansa kolmen sivuston alatunnisteen "Cookies"-linkistä. Sivuston analytiikalla ei kerätä henkilön tunnistavia tietoja, ja se on erillinen edellä kuvatuista Garmin-sovellusten tiedoista.</p>

@@ -186,7 +186,7 @@
 </header>
 
 <main>
-  <p class="meta">Ultimo aggiornamento: 13 settembre 2026</p>
+  <p class="meta">Ultimo aggiornamento: 22 dicembre 2026</p>
 
   <div class="intro"><p style="margin:0;">Questa informativa si applica a <strong>tutte le applicazioni Garmin Connect IQ</strong> pubblicate da M. Mendelson — campi dati e quadranti, comprese le app pubblicate in futuro (le “App”). Spiega quali informazioni d’uso le App raccolgono, perché, e quali scelte hai a disposizione.</p></div>
 
@@ -218,33 +218,37 @@
   <p>Il Tracker Data Field include una funzione facoltativa di tracciamento dal vivo. Quando la configuri con un Track ID e registri un’attività, il campo dati trasmette dal tuo orologio i record dal vivo di quell’attività — i valori che la funzione esiste per condividere, come tempo trascorso, ritmo e distanza e, dove la funzione lo prevede, la tua posizione — a un backend gestito dallo Sviluppatore, così che la pagina apps.mmendelson.com/tracker possa mostrarli a chi inserisce quel Track ID.</p>
   <p>Questa condivisione è facoltativa e avviata da te: nulla viene trasmesso se non usi attivamente il campo dati con un Track ID, e avviarlo è il modo in cui acconsenti al trasferimento. Chiunque conosca il tuo Track ID può vedere i record condivisi, quindi trattalo come un link privato e dallo solo a persone di cui ti fidi. Questi record sono conservati solo per il tempo necessario a fornire la funzione; puoi interrompere la trasmissione in qualsiasi momento terminando l’attività o rimuovendo il campo dati, e puoi chiederne la cancellazione all’indirizzo nella sezione Contatti.</p>
 
-  <h2>4. Non puoi essere identificato personalmente</h2>
-  <p>Le App non chiedono né raccolgono il tuo nome, indirizzo email, numero di telefono o credenziali di accesso, e le informazioni sopra non sono collegate alla tua identità in Garmin Connect o in altri account. L’identificativo del dispositivo è un valore fornito da Garmin che serve solo a distinguere un dispositivo da un altro, per contare e deduplicare i record d’uso — non è il tuo nome e non viene usato per capire chi sei. Per questo, le informazioni raccolte dalle App non possono, da sole, identificarti come persona determinata. L’unica eccezione è la funzione facoltativa di tracciamento descritta nella sezione successiva: i record che scegli attivamente di condividere possono includere dati di posizione, e chiunque abbia il tuo Track ID può vederli — è lo scopo della funzione.</p>
+  <h2>4. Prossima marea (quadranti)</h2>
+  <p>Alcuni quadranti possono mostrare l’ora della prossima alta o bassa marea. Finché tieni questo elemento sul quadrante, l’orologio invia una posizione approssimativa, arrotondata a 0,05 gradi (circa 5 km), a un servizio di maree gestito dallo Sviluppatore su Google Apps Script, che risponde con gli orari delle maree di quella zona. Viene inviata di nuovo quando ti sposti di diversi chilometri e, altrimenti, ogni uno-tre giorni. L’App non aggiunge altro alla richiesta: nessun nome, nessun account e nessun identificativo del dispositivo.</p>
+  <p>La posizione serve solo a calcolare la marea. Non ne conservo alcuna traccia: per rispondere più in fretta, il servizio tiene fino a sei ore i dati di marea di ogni posizione arrotondata, senza nulla su chi ha fatto la richiesta. Come in ogni connessione a internet, i server di Google ricevono l’indirizzo IP da cui arriva la richiesta; non viene trasmesso al servizio di maree e io non lo registro. Per non inviare più la tua posizione, scegli un altro elemento al posto della marea o disinstalla l’App.</p>
 
-  <h2>5. Come vengono usate le informazioni</h2>
+  <h2>5. Non puoi essere identificato personalmente</h2>
+  <p>Le App non chiedono né raccolgono il tuo nome, indirizzo email, numero di telefono o credenziali di accesso, e le informazioni sopra non sono collegate alla tua identità in Garmin Connect o in altri account. L’identificativo del dispositivo è un valore fornito da Garmin che serve solo a distinguere un dispositivo da un altro, per contare e deduplicare i record d’uso — non è il tuo nome e non viene usato per capire chi sei. Per questo, le informazioni raccolte dalle App non possono, da sole, identificarti come persona determinata. L’unica eccezione è la funzione facoltativa di tracciamento descritta nella sezione 3: i record che scegli attivamente di condividere possono includere dati di posizione, e chiunque abbia il tuo Track ID può vederli — è lo scopo della funzione. Anche la prossima marea (sezione 4) usa la tua posizione, ma solo in modo approssimativo, inviata senza nulla che dica chi sei.</p>
+
+  <h2>6. Come vengono usate le informazioni</h2>
   <ul>
     <li>Per capire con quali dispositivi, lingue e tipi di attività vengono usate le App.</li>
     <li>Per correggere errori, dare priorità ai miglioramenti e produrre statistiche d’uso aggregate.</li>
   </ul>
   <p><strong>Non</strong> vendo le tue informazioni personali e <strong>non</strong> le uso per pubblicità né per costruire profili pubblicitari.</p>
 
-  <h2>6. Conservazione &amp; sicurezza dei dati</h2>
+  <h2>7. Conservazione &amp; sicurezza dei dati</h2>
   <p>Le informazioni d’uso sono trasmesse su connessioni cifrate (HTTPS) e conservate solo per il tempo necessario a far funzionare le App e produrre statistiche, dopodiché sono eliminate o mantenute in forma aggregata. Nessun metodo di trasmissione o archiviazione è sicuro al 100%, ma adotto misure ragionevoli per proteggere le limitate informazioni raccolte.</p>
 
-  <h2>7. Privacy dei minori</h2>
+  <h2>8. Privacy dei minori</h2>
   <p>Le App sono strumenti sportivi di uso generale e non sono rivolte ai bambini. Non raccolgo consapevolmente informazioni personali da minori al di sotto dell’età richiesta dalla legge locale. Se ritieni che un minore abbia fornito tali informazioni, contattami e le cancellerò.</p>
 
-  <h2>8. I tuoi diritti &amp; le tue scelte</h2>
+  <h2>9. I tuoi diritti &amp; le tue scelte</h2>
   <ul>
     <li>Età e genere provengono dal tuo profilo Garmin; puoi modificarli o cancellarli in Garmin Connect in qualsiasi momento.</li>
     <li>Puoi disinstallare un’App in qualsiasi momento per impedirle di funzionare e di inviare informazioni d’uso; il tracciamento dal vivo trasmette solo mentre usi attivamente il Tracker Data Field con un Track ID.</li>
     <li>A seconda del luogo in cui vivi, puoi avere il diritto di chiedere — gratuitamente — quali informazioni sono associate al tuo dispositivo, e di accedervi, correggerle o chiederne la cancellazione. Su richiesta cancellerò tutto ciò che è associato al tuo dispositivo o Track ID e interromperò ogni ulteriore trattamento. Scrivimi all’indirizzo qui sotto.</li>
   </ul>
 
-  <h2>9. Modifiche a questa informativa</h2>
+  <h2>10. Modifiche a questa informativa</h2>
   <p>Potrei aggiornare questa informativa di tanto in tanto. La data di “Ultimo aggiornamento” in alto indica la versione più recente. Le modifiche sostanziali saranno riportate su questa pagina.</p>
 
-  <h2>10. Contatti</h2>
+  <h2>11. Contatti</h2>
   <p>Domande, richieste o dubbi su questa informativa o sui tuoi dati:<br /> <a href="mailto:mateusmendelson@hotmail.com">mateusmendelson@hotmail.com</a></p>
   <h2>Analisi del sito e cookie</h2>
   <p>Questo sito fa parte della famiglia mmendelson.com — mmendelson.com, apps.mmendelson.com e run.mmendelson.com — e i tre condividono un’unica misurazione di Google Analytics, così una visita che passa dall’uno all’altro viene vista come un solo percorso e non come tre visite separate. Google Analytics registra l’utilizzo aggregato: visualizzazioni di pagina, clic ed eventi simili, oltre a paese, regione, città, lingua, browser, sistema operativo e tipo di dispositivo che Google ricava dalla richiesta. L’archiviazione a fini analitici (cookie) è disattivata per impostazione predefinita e viene abilitata solo se la accetti dal banner dei cookie. Accettare attiva anche Google Signals, che aggiunge le stime di Google su fascia d’età, genere e interessi per i visitatori che hanno effettuato l’accesso a un account Google con la personalizzazione degli annunci attiva: sono stime di Google, mai qualcosa che tu abbia comunicato a questo sito, vengono riportate solo in forma aggregata e Google le trattiene del tutto quando i numeri sono troppo piccoli per restare anonimi. Se rifiuti, l’analisi resta senza cookie: solo conteggi aggregati, nessun dato demografico. Puoi cambiare idea in qualsiasi momento dal link "Cookie" nel piè di pagina di ognuno dei tre siti. Attraverso le analisi del sito non viene raccolta alcuna informazione che identifichi personalmente, e sono separate dai dati delle app Garmin descritti sopra.</p>

@@ -227,6 +227,10 @@ ${rows}
   <p>${t.sTrackBody1}</p>
   <p>${t.sTrackBody2}</p>
 
+  <h2>${t.sTideTitle}</h2>
+  <p>${t.sTideBody1}</p>
+  <p>${t.sTideBody2}</p>
+
   <h2>${t.sIdTitle}</h2>
   <p>${t.sIdBody}</p>
 
