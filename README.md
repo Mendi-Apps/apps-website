@@ -72,6 +72,27 @@ there, not in the generated files. **Do not hand-edit the 28 generated
 - **Thumbnail** in `img/`; for Split Pacer Pro the icon is exported from `../SplitPacerPro/resources/drawables/launcher_icon.svg` (512px PNG as `img/split-pacer-pro.png` — regenerate with the `SplitPacerPro` script `npm run export-launcher-icons` or a one-off `node` + `@resvg/resvg-js` resize if the SVG changes).
 - **Featured carousel**: first slide uses API field **`app_age_approx_days`** (computed in Apps Script, same rules as the sheet text) or falls back to parsing `app_age` in the browser. **Not** `launch_date`. Ties → higher 7‑day installs, then total downloads. Alongside the all‑time favorite (top app by `total_downloads`), the carousel also features the top app of the **other** category — top data field if the favorite is a watch face, and vice‑versa (`topDataField` / `topWatchFace` reasons, category read from the `#data-fields` / `#watch-faces` section) — so both categories are always represented. Config: [`assets/js/script.js`](assets/js/script.js) (`buildFeaturedCarousel`); reason copy in [`assets/js/i18n.js`](assets/js/i18n.js) (`featuredReasons`). The web app must be **redeployed** after editing [`scripts/garmin-metrics-cache-sync.gs`](scripts/garmin-metrics-cache-sync.gs); run `updateCache()` so the cache sheet matches the source.
 
+## Checking the pictures
+
+No picture may be cut, on any phone, in any language (owner, 2026-12-23). The
+check is a page, because only a real browser knows where a picture ends up:
+
+1. Open <https://apps.mmendelson.com/scripts/image-check.html> and press **Run
+   the check**. It opens the current site and `/v2/` in the 28 languages, at 26
+   screen sizes from 240 px wide, shows every highlight, and repeats everything
+   as it looks after a tap and with larger text. Widths under 360 px are ordinary
+   phones with a larger display or page zoom, which narrows the page.
+2. Each line that starts with `WRONG` names the picture, what cuts it, the widths
+   and by how many pixels. The last line sums it up.
+3. To try a change before publishing it, push the branch (named `claude/…`) and
+   add `?ref=claude/the-branch` to the address: the pages are then built with the
+   files of that branch.
+
+`?view=320,360&lang=pt&slide=2` shows the pages instead of measuring them, and
+`?times=1&lang=pt` times the highlights. The other options are at the top of
+[`scripts/image-check.html`](scripts/image-check.html). It leaves Google
+Analytics out of the pages it opens, so running it adds nothing to the reports.
+
 ## Watch pairing link
 
 Route Silhouette and Premium Route Silhouette show a code on the watch that is
