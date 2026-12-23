@@ -98,8 +98,8 @@ main .searching #search-close{display:flex}
 .app.watch .open{display:flex;flex-direction:column;text-align:center}
 .app.watch .pic{width:100%;height:auto;aspect-ratio:1}
 .app.watch [data-slot=tag]:not(:empty){display:flex;justify-content:center;margin-top:8px}
-.app.watch .col{display:flex;flex-direction:column;align-items:center;justify-content:center;flex-grow:1;width:100%;padding:8px 2px 10px}
-.app.watch .proof{padding-top:4px}
+.app.watch .col{display:flex;flex-direction:column;align-items:center;flex-grow:1;width:100%;padding:8px 2px 12px}
+.app.watch .proof{padding-top:6px}
 .app.data{padding:12px}
 .app.data .open{display:grid;grid-template:auto 1fr/116px minmax(0,1fr);gap:0 14px;margin-bottom:12px}
 .app.data .shot{display:contents}
