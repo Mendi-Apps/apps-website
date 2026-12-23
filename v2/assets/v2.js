@@ -129,12 +129,11 @@
   /* Only the figures, each in its place: what the visitor sees does not move. */
   function renderNumbers() {
     $('stats').innerHTML = V.stats(model);
-    document.querySelectorAll('.app').forEach(function (el) {
-      var a = findApp(el.dataset.name);
+    document.querySelectorAll('[data-open]').forEach(function (el) {
+      var a = findApp(el.dataset.open);
       if (!a) return;
-      el.querySelector('[data-slot="tag"]').innerHTML = V.tag(a);
-      el.querySelector('[data-slot="proof"]').innerHTML = V.proof(a);
-      el.querySelector('[data-open]').setAttribute('aria-label', V.label(a));
+      el.querySelectorAll('[data-slot]').forEach(function (s) { s.innerHTML = V[s.dataset.slot](a); });
+      el.setAttribute('aria-label', V.label(a));
     });
     ['watch', 'data'].forEach(function (k) {
       document.querySelectorAll('[data-count="' + k + '"]').forEach(function (el) { el.textContent = model[k].length; });
@@ -160,9 +159,12 @@
     }).catch(function () {
       /* The baked page is already right without them: totals and launch dates
          stay, weekly figures and tags simply do not show. */
-    });
+    }).then(settled);
   }
+  /* Until the figures come, each card keeps their place, so nothing jumps under a finger. */
+  function settled() { document.body.classList.remove('waiting'); }
   function useNumbers(data) {
+    settled();
     /* An app the service left out keeps its last known total. */
     rows = Object.assign({}, D.snapshot, data);
     setModel();

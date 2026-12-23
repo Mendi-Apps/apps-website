@@ -131,7 +131,7 @@
     };
     var topTotal = best(function (a) { return a.n.total; });
     var topWeek = live ? best(function (a) { return a.n.week || 0; }) : null;
-    if (topWeek && topWeek.n.week < config.show.weekFrom) topWeek = null;
+    if (topWeek && topWeek.n.week < config.tags.hotWeek) topWeek = null;
     /* First highlight, always the newest launch (owner, 2026-11-18). Same tie
        rule as the current site: more installs in the week, then more in total. */
     var newest = all.reduce(function (b, a) {
@@ -213,14 +213,20 @@
       var main = buttons(a, C).main;
       return button(a, main, place, 'cta', MAIN[main]);
     }
-    /* One figure per app: an icon stands for the word, which screen readers get
-       with the name of the app (label below). */
+    /* The three figures of an app, each with its words, in the open on every card
+       (owner, 2026-12-23): downloads, downloads in 7 days, active users in 7 days.
+       Each one stands by itself, from the same number as on the current site. */
+    function figures(a) {
+      return [[a.n.total, S.downloads, T.num], [a.n.week, S.week, T.plus], [a.n.users, S.active, T.num, S.users]]
+        .filter(function (f) { return f[0] !== null && f[0] >= C.showFrom; })
+        .map(function (f) { return { n: f[2](f[0]), text: f[1], name: f[3] || T.label(f[1]) }; });
+    }
     function proof(a) {
-      return a.n.total >= C.show.totalFrom ? icon('down', 14) + ltr(T.num(a.n.total)) : '';
+      return figures(a).map(function (f) { return '<span>' + fill(esc(f.text), { n: '<b>' + ltr(f.n) + '</b>' }) + '</span>'; }).join('');
     }
     function label(a) {
-      return [S.view.replace('{title}', a.name), a.tag && S['tag_' + a.tag],
-        a.n.total >= C.show.totalFrom && fill(S.downloads, { n: T.num(a.n.total) })].filter(Boolean).join(', ');
+      return [S.view.replace('{title}', a.name), a.tag && S['tag_' + a.tag]]
+        .concat(figures(a).map(function (f) { return fill(f.text, { n: f.n }); })).filter(Boolean).join(', ');
     }
     function opener(a, place, cls, inner) {
       return '<button type="button" class="open' + cls + '" data-open="' + esc(a.name) + '" data-place="' + place +
@@ -233,6 +239,7 @@
     function desc(a) { return (ctx.desc && ctx.desc[a.name]) || a.en; }
     /* What the wearer gets. An app without a line of its own keeps the site's text. */
     function line(a) { return (ctx.lines && ctx.lines[a.name]) || desc(a); }
+    function slot(a) { return '<span class="proof" data-slot="proof">' + proof(a) + '</span>'; }
     function cell(n, l) { return '<div><b>' + n + '</b><span>' + esc(l) + '</span></div>'; }
 
     return {
@@ -241,27 +248,23 @@
       label: label,
       stats: function (m) {
         return (m.total ? cell(ltr(T.num(m.total)), T.label(S.downloads)) : '') +
-          (m.week !== null && m.week >= C.show.weekFrom ? cell(ltr(T.plus(m.week)), T.label(S.week)) : '');
+          (m.week !== null && m.week >= C.showFrom ? cell(ltr(T.plus(m.week)), T.label(S.week)) : '');
       },
       launch: function (a) {
         return opener(a, 'launch', '', pic(a, true) + '<span class="col">' +
           (a.age !== null && a.age <= 90 ? '<span class="tag new">' + esc(S.tag_new) + '</span>' : tag(a)) + name(a) +
-          '<span class="text">' + esc(line(a)) + '</span></span>') + act(a, 'launch');
+          '<span class="text">' + esc(line(a)) + '</span>' + slot(a) + '</span>') + act(a, 'launch');
       },
       tile: function (a) {
         return '<article class="app ' + a.kind + '" data-name="' + esc(a.name) + '">' +
           opener(a, 'list', '', '<span class="shot">' + pic(a) + '<span data-slot="tag">' + tag(a) + '</span></span><span class="col">' + name(a) +
-            (a.kind === 'data' ? '<span class="text">' + esc(line(a)) + '</span>' : '') + '<span class="proof" data-slot="proof">' + proof(a) + '</span></span>') +
+            (a.kind === 'data' ? '<span class="text">' + esc(line(a)) + '</span>' : '') + slot(a) + '</span>') +
           act(a, 'list') + '</article>';
       },
       sheet: function (a) {
-        var b = buttons(a, C), cells = '';
+        var b = buttons(a, C);
+        var cells = figures(a).map(function (f) { return cell(ltr(f.n), f.name); }).join('');
         var LONG = Object.assign({}, MAIN, { trial: fill(S.try_sheet, { h: T.num(C.trialHours) }) });
-        if (a.n.total >= C.show.totalFrom) {
-          cells += cell(ltr(T.num(a.n.total)), T.label(S.downloads));
-          if (a.n.week !== null && a.n.week >= C.show.weekFrom) cells += cell(ltr(T.plus(a.n.week)), T.label(S.week));
-          if (a.n.users !== null && a.n.users >= C.show.usersFrom) cells += cell(ltr(T.num(a.n.users)), T.label(S.users));
-        }
         return '<div class="shot">' + pic(a, true) + tag(a) + '</div><h2 id="sheet-name" dir="auto">' + esc(a.name) + '</h2>' +
           '<p class="sheet-text">' + esc(a.kind === 'data' ? line(a) : desc(a)) + '</p>' +
           (cells ? '<div class="stats boxed">' + cells + '</div>' : '') +

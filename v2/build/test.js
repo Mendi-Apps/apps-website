@@ -46,6 +46,7 @@ async function open(lang, o = {}) {
   w.HTMLDialogElement.prototype.close = function () { this.removeAttribute('open'); this.dispatchEvent(new w.Event('close')); };
   w.fetch = (url) => {
     asked.push(String(url));
+    if (url === api && typeof o.metrics === 'function') return o.metrics();
     if (url === api) return o.metrics === 'down' ? Promise.reject(new Error('down')) : o.metrics === 'odd' ? Promise.resolve({ json: async () => ({ error: 'quota' }) }) : Promise.resolve({ json: async () => LIVE });
     if (url === '/index.html') return Promise.resolve({ ok: true, text: async () => o.site || indexHtml });
     if (url === '/assets/js/i18n.js') return Promise.resolve({ text: async () => o.i18n || i18nSrc });
@@ -209,13 +210,51 @@ test('live numbers show, with the rules of the design', async () => {
   const t = (sel) => p.d.querySelector(sel).textContent.replace(/\s+/g, ' ').trim();
   assert.match(t('#stats'), /^[\d.]+downloads\+\d+em 7 dias$/);
   const label = (n) => p.d.querySelector(`.app[data-name="${n}"] .open`).getAttribute('aria-label');
-  assert.strictEqual(t('.app[data-name="Route Silhouette"] .open'), 'Nº 1 da semanaRoute Silhouette1.026');
-  assert.strictEqual(label('Route Silhouette'), 'Ver Route Silhouette, Nº 1 da semana, 1.026 downloads');
+  const lines = (n) => [...p.d.querySelectorAll(`.app[data-name="${n}"] .proof span`)].map((e) => e.textContent.replace(/\s+/g, ' '));
+  assert.deepStrictEqual(lines('Route Silhouette'), ['1.026 downloads', '+135 em 7 dias', '174 usuários ativos (7 dias)']);
+  assert.strictEqual(label('Route Silhouette').replace(/\s+/g, ' '), 'Ver Route Silhouette, Nº 1 da semana, 1.026 downloads, +135 em 7 dias, 174 usuários ativos (7 dias)');
   assert.match(t('.app[data-name="Live Time Predictor"] .open'), /^O mais baixado/);
-  assert.strictEqual(t('.app[data-name="Football Matches"] .open'), 'Football Matches', 'below 100 downloads the number stays out');
-  assert(!/downloads/.test(label('Football Matches')));
+  /* Each figure from 7 up, as on the current site, whatever the other two are. */
+  assert.deepStrictEqual(lines('Football Matches'), ['70 downloads']);
+  assert.deepStrictEqual(lines('Split Pacer Pro'), ['86 downloads', '19 usuários ativos (7 dias)']);
+  assert.deepStrictEqual(lines('Nightfield'), ['7 downloads', '+7 em 7 dias', '7 usuários ativos (7 dias)']);
+  assert.deepStrictEqual(lines('Sunwell'), []);
+  assert.strictEqual(label('Sunwell'), 'Ver Sunwell, Lançamento');
+  assert.strictEqual(p.d.querySelector('#launch .proof').textContent, '');
   p.click('.app[data-name="Pacer Data Field"] [data-open]');
   assert.match(t('#sheet-body'), /881downloads36Usuários ativos \(7 dias\)Testar grátis por 24 hVersão Garmin Pay/);
+});
+
+test('the figures of a card follow the floor of the current site, and nothing else', () => {
+  const current = fs.readFileSync(path.join(V2, '..', 'assets/js/script.js'), 'utf8');
+  assert.deepStrictEqual([...current.matchAll(/\$\{(total|installs|users)\s*>= (\d+)/g)].map((x) => x[1] + +x[2]), ['total', 'installs', 'users'].map((k) => k + config.showFrom));
+  const m = Core.model(apps, LIVE, config, NOW);
+  languages.forEach(({ code, tag }) => {
+    const V = Core.view({ S: stringsFor(code).S, tag, config }), nf = new Intl.NumberFormat(tag);
+    m.apps.forEach((a) => {
+      const got = [...new JSDOM(V.proof(a)).window.document.querySelectorAll('span')].map((e) => [e.querySelector('b').textContent, e.textContent]);
+      const want = [[a.n.total, ''], [a.n.week, '+'], [a.n.users, '']].filter(([n]) => n >= 7).map(([n, plus]) => plus + nf.format(n));
+      assert.deepStrictEqual(got.map((x) => x[0]), want, code + ' ' + a.name);
+      got.forEach(([n, line]) => assert(/\p{L}{2}|\p{Script=Han}/u.test(line.replace(n, '')) && !/[{}]/.test(line), code + ' "' + line + '" has no word beside the figure'));
+    });
+  });
+});
+
+test('figures that arrive while someone is using the page go in their place, the launch included', async () => {
+  let answer;
+  const p = await open('pt', { cookies: NO, metrics: () => new Promise((ok) => { answer = ok; }) });
+  const launch = p.d.querySelector('#launch [data-open]'), first = p.d.querySelector('.app'), name = launch.dataset.open;
+  assert(p.d.body.classList.contains('waiting'), 'the cards keep the place of the figures to come');
+  p.click('h1');
+  answer({ json: async () => ({ ...LIVE, [name]: { ...LIVE[name], total_downloads: 40, installs_7_days: 12, users_7_days: 6 } }) });
+  await wait(30);
+  assert(!p.d.body.classList.contains('waiting'));
+  assert.strictEqual(p.d.querySelector('#launch [data-open]'), launch);
+  assert.strictEqual(p.d.querySelector('.app'), first);
+  assert.strictEqual(launch.querySelector('.proof').textContent, '40 downloads+12 em 7 dias');
+  assert.match(launch.getAttribute('aria-label'), /40 downloads, \+12 em 7 dias$/);
+  assert.match(p.d.querySelector('.app[data-name="Route Silhouette"] .proof').textContent, /^1\.026 downloads\+135/);
+  assert.deepStrictEqual(p.errors, []);
 });
 
 test('without the numbers the page stays whole', async () => {
@@ -223,7 +262,9 @@ test('without the numbers the page stays whole', async () => {
     const p = await open('pt', { cookies: NO, metrics });
     assert.strictEqual(p.shown().length, 20);
     assert.match(p.d.getElementById('stats').textContent, /^[\d.]+downloads$/);
-    assert(!/7 dias|Em alta|Nº 1/.test(p.d.getElementById('lists').textContent));
+    assert(!p.d.body.classList.contains('waiting'));
+    assert(!/7 dias|Em alta|Nº 1/.test(p.d.querySelector('main').textContent.replace(/\s+/g, ' ')));
+    assert.match(p.d.querySelector('.app[data-name="Route Silhouette"] .proof').textContent, /^[\d.]+ downloads$/);
     assert(p.d.querySelectorAll('.app a.cta').length === 20);
     assert.deepStrictEqual(p.errors, []);
   }
@@ -281,7 +322,7 @@ test('one button on each card, and nothing said twice', async () => {
       const a = apps.find((x) => x.name === el.dataset.name);
       assert.strictEqual(el.querySelectorAll('a').length, 1, code + ' ' + a.name);
       assert(el.querySelectorAll('.tag').length <= 1);
-      assert(!/\p{L}/u.test(el.querySelector('.proof').textContent), code + ' ' + a.name + ' has words beside the figure');
+      assert(el.querySelectorAll('.proof span').length <= 1, code + ' ' + a.name + ' has a weekly figure baked in, which would grow old');
     });
     const main = d.querySelector('main').textContent;
     [S.gpay, S.opens].forEach((t) => assert(!main.includes(t), code + ' shows "' + t + '" outside the details'));
