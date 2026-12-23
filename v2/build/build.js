@@ -82,6 +82,15 @@ const detector = (() => {
 
 const clean = (s) => String(s || '').replace(/[▾→←]/g, '').replace(/\s*[:：]\s*$/, '').trim();
 
+/* Where a number can stand in front of the site's "Active users (7 days)" as it
+   is. Elsewhere the noun would have to change, so the number follows the label. */
+const COUNTED = ['en', 'pt', 'pt-pt', 'es', 'fr', 'it', 'de', 'nl', 'da', 'nb', 'sv', 'id', 'ms'];
+function activeUsers(lang, text) {
+  const label = text.trim().replace(/[(（].*?[)）]/, (days) => days.replace(/ /g, '\u00a0'));
+  if (!COUNTED.includes(lang)) return label + (label.endsWith('：') ? '{n}' : ' {n}');
+  return '{n} ' + (lang === 'de' ? label[0].toLowerCase() + clean(label).slice(1) : clean(label).toLowerCase());
+}
+
 function stringsFor(lang) {
   const site = must(Core.readStrings(i18nSrc, lang), 'no strings for ' + lang);
   const own = must(T[lang], 'strings.js has no ' + lang);
@@ -89,7 +98,7 @@ function stringsFor(lang) {
   const S = Object.fromEntries(KEYS.map((k, i) => [k, own[i]]));
   Object.assign(S, {
     watch: site.navWatchFaces, data: site.navDataFields,
-    users: clean(site.metrics.activeUsers), tag_new: site.featuredReasons.new.badge.word,
+    users: clean(site.metrics.activeUsers), active: activeUsers(lang, site.metrics.activeUsers), tag_new: site.featuredReasons.new.badge.word,
     view: site.viewApp, versions: clean(site.moreVersions), search: site.searchPlaceholder,
     pair: site.pairLink, pair_hint: site.pairHint
   }, SECTIONS[lang]);
@@ -97,7 +106,6 @@ function stringsFor(lang) {
 }
 
 const ICONS = {
-  down: '<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   close: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>'
 };
@@ -148,7 +156,7 @@ ${head}
 <link rel="stylesheet" href="/v2/assets/${version('family.css')}">
 <link rel="stylesheet" href="/v2/assets/${version('v2.css')}">
 </head>
-<body>
+<body class="waiting">
 ${sprite}
 <header class="bar">
 ${brand}

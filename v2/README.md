@@ -9,8 +9,11 @@ page here is `noindex`, so search engines keep only the current site.
   and the same 28 languages as `/`.
 - One tap from the first screen to the store. Two lists that never overlap,
   Watch faces and Data fields.
-- It sells, it does not explain: a card is the picture, the name, one figure, at
+- It sells, it does not explain: a card is the picture, the name, its figures, at
   most one tag and one button. Everything else waits in the app's sheet.
+- The figures are on every card, without a tap: downloads, downloads in the last 7
+  days and active users in 7 days, each with its words (owner, 2026-12-23). The
+  launch at the top and the sheet show the same three.
 
 This folder follows the standard of the mmendelson.com family:
 `BRAND_STANDARDIZATION.md` and `ANALYTICS_TRACKING.md` in the hub repo
@@ -70,11 +73,12 @@ of the apps that use it and in a search with no result. It comes from the
   button, the only one on a card, and leaves the Garmin Pay listing as the second
   button of the sheet. `"garmin_pay"` swaps the two. Rebuild after changing it.
 - `trialHours`: how long the trial lasts, written on the sheet's button.
-- `show`: totals show from 100 downloads, weekly installs and active users from
-  10. Below that the figure is left out.
-- `tags`: one per app at most, in this order: first of the week, most downloaded,
-  new (30 days), rising (10 or more installs in the week, 100 or more in total,
-  and the week worth at least 15% of the total).
+- `showFrom`: from which number on a figure shows, 7 as on the current site. Each
+  of the three stands by itself: an app with 74 downloads and 2 active users shows
+  only the downloads.
+- `tags`: one per app at most, in this order: first of the week (10 or more
+  installs), most downloaded, new (30 days), rising (10 or more installs in the
+  week, 100 or more in total, and the week worth at least 15% of the total).
 
 The order of each list uses the same weights as `RANK_WEIGHTS` in the current
 `script.js`, so a comparison between the two sites measures the design. If they
