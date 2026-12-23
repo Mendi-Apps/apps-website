@@ -62,6 +62,21 @@
         'Backsweep': 'Ein retrogrades Dress-Zifferblatt: Jeder Zeiger läuft über seinen eigenen Bogen und springt an den Anfang zurück, in vier Ausführungen, mit drei Komplikationen deiner Wahl.',
         'Sunwell': 'Ein Lauf-Chronograph, dessen farbiges Sonnenschliff-Band bis an den Rand des Bildschirms reicht, in vier Ausführungen, mit drei Komplikationen deiner Wahl.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Deine neueste Strava-Route auf einem Premium-Zifferblatt.',
+        'Football Matches': 'Die Spiele deines Vereins live auf dem Zifferblatt.',
+        'Dynamic Hours': 'Ein analoges Zifferblatt, auf dem 1 Uhr und 13 Uhr nie gleich aussehen.',
+        'Volty': 'Volty ist eine kleine Batterie, die mit dir trainiert.',
+        'Discomfort': 'Ein Zifferblatt, bei dem immer etwas leicht daneben ist.',
+        'Demotivation': 'Sarkastische Kommentare zu deinem Training, direkt unter der Uhrzeit.',
+        'Cutout': 'Uhrzeit, dein Fortschritt und das Wetter, alles auf einen Blick.',
+        'Meridian': 'Zwei Zeitzonen auf einem eleganten Zifferblatt.',
+        'Nightfield': 'Ein Taucherzifferblatt mit ausgeschnittenen, leuchtenden Ziffern.',
+        'Backsweep': 'Jeder Zeiger läuft über seinen eigenen Bogen und springt zurück.',
+        'Sunwell': 'Ein Lauf-Chronograph mit farbigem Sonnenschliff bis zum Rand.',
+        'Split Pacer Pro': 'Das nötige Tempo für jede Zwischenzeit und für die Ziellinie.',
+        'Time Across The Galaxy': 'Ein Zifferblatt, inspiriert von einer weit entfernten Galaxie.'
+      },
       momentumTags: {
         trending: '🔥 Trend Diese Woche',
         popular: '🏆 Beliebt und Weit Verbreitet',
@@ -165,6 +180,20 @@
         'Nightfield': 'A diver\'s dial whose cut-out numerals glow over the lume, in four finishes, with three complications of your choice.',
         'Backsweep': 'A retrograde dress dial: each hand sweeps its own arc and flies back to the start, in four finishes, with three complications of your choice.',
         'Sunwell': 'A running chronograph whose coloured sunray band reaches the screen\'s edge, in four finishes, with three complications of your choice.'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Your latest Strava route on a premium watch face.',
+        'Football Matches': 'Your club’s matches, live on the watch face.',
+        'Dynamic Hours': 'An analog watch face where 1 AM and 1 PM never look the same.',
+        'Volty': 'Volty is a little battery that trains with you.',
+        'Discomfort': 'A watch face where something is always slightly wrong.',
+        'Demotivation': 'Sarcastic comments about your workouts, right under the time.',
+        'Cutout': 'The time, your progress and the weather, all in one glance.',
+        'Meridian': 'Two time zones on one elegant dial.',
+        'Nightfield': 'A diver’s dial whose cut-out numerals glow over the lume.',
+        'Backsweep': 'Each hand sweeps its own arc and flies back to the start.',
+        'Sunwell': 'A running chronograph whose sunray band reaches the screen’s edge.',
+        'Split Pacer Pro': 'The pace you need for every split and for the finish line.'
       },
       momentumTags: {
         trending: '🔥 Trending This Week',
@@ -270,6 +299,20 @@
         'Backsweep': 'Una esfera de vestir retrógrada: cada aguja recorre su propio arco y vuelve al inicio de un salto, en cuatro acabados, con tres complicaciones a tu elección.',
         'Sunwell': 'Un cronógrafo de running cuya banda de rayos de sol en color llega hasta el borde de la pantalla, en cuatro acabados, con tres complicaciones a tu elección.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Tu última ruta de Strava en una esfera premium.',
+        'Football Matches': 'Los partidos de tu equipo, en vivo en la esfera.',
+        'Dynamic Hours': 'Una esfera analógica en la que la 1 AM y la 1 PM nunca se ven iguales.',
+        'Volty': 'Volty es una pequeña batería que entrena contigo.',
+        'Discomfort': 'Una esfera en la que siempre hay algo ligeramente mal.',
+        'Demotivation': 'Comentarios sarcásticos sobre tus entrenamientos, bajo la hora.',
+        'Cutout': 'La hora, tu progreso y el tiempo, todo de un vistazo.',
+        'Meridian': 'Dos husos horarios en una esfera elegante.',
+        'Nightfield': 'Una esfera de buceo con números calados que brillan.',
+        'Backsweep': 'Cada aguja recorre su propio arco y vuelve al inicio de un salto.',
+        'Sunwell': 'Un cronógrafo de running con rayos de sol hasta el borde.',
+        'Split Pacer Pro': 'El ritmo que necesitas para cada parcial y para la meta.'
+      },
       momentumTags: {
         trending: '🔥 Tendencia Esta Semana',
         popular: '🏆 Popular y Ampliamente Usada',
@@ -373,6 +416,20 @@
         'Nightfield': 'Un cadran de plongée dont les chiffres découpés brillent sur la matière luminescente, en quatre finitions, avec trois complications de votre choix.',
         'Backsweep': 'Un cadran habillé rétrograde dont chaque aiguille parcourt son propre arc puis revient d\'un bond au départ, en quatre finitions, avec trois complications de votre choix.',
         'Sunwell': 'Un chronographe de course dont la bande soleillée colorée s\'étend jusqu\'au bord de l\'écran, en quatre finitions, avec trois complications de votre choix.'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Votre dernier parcours Strava sur un cadran premium.',
+        'Football Matches': 'Les matchs de ton club en direct sur le cadran.',
+        'Dynamic Hours': 'Un cadran analogique où 1 h et 13 h ne se ressemblent jamais.',
+        'Volty': 'Volty est une petite batterie qui s’entraîne avec vous.',
+        'Discomfort': 'Un cadran où quelque chose cloche toujours un peu.',
+        'Demotivation': 'Des commentaires sarcastiques sur vos séances, juste sous l’heure.',
+        'Cutout': 'L’heure, vos progrès et la météo, en un seul coup d’œil.',
+        'Meridian': 'Deux fuseaux horaires sur un cadran élégant.',
+        'Nightfield': 'Un cadran de plongée aux chiffres découpés et lumineux.',
+        'Backsweep': 'Chaque aiguille parcourt son propre arc puis revient d’un bond.',
+        'Sunwell': 'Un chronographe de course au décor soleillé jusqu’au bord de l’écran.',
+        'Split Pacer Pro': 'L’allure requise pour chaque split et pour la ligne d’arrivée.'
       },
       momentumTags: {
         trending: '🔥 Tendance Cette Semaine',
@@ -478,6 +535,20 @@
         'Backsweep': 'Um mostrador social retrógrado: cada ponteiro percorre o próprio arco e volta ao início num salto, em quatro acabamentos, com três complicações à sua escolha.',
         'Sunwell': 'Um cronógrafo de corrida cuja faixa colorida em raios de sol chega até a borda da tela, em quatro acabamentos, com três complicações à sua escolha.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Sua última rota do Strava em um mostrador premium.',
+        'Football Matches': 'Os jogos do seu time, ao vivo no mostrador.',
+        'Dynamic Hours': 'Um mostrador analógico em que 1h e 13h nunca parecem iguais.',
+        'Volty': 'Volty é uma pequena bateria que treina com você.',
+        'Discomfort': 'Um mostrador em que sempre tem algo levemente errado.',
+        'Demotivation': 'Comentários sarcásticos sobre os seus treinos, logo abaixo da hora.',
+        'Cutout': 'A hora, seu progresso e o clima, tudo em um só olhar.',
+        'Meridian': 'Dois fusos horários em um mostrador elegante.',
+        'Nightfield': 'Um mostrador de mergulho com números vazados que brilham.',
+        'Backsweep': 'Cada ponteiro percorre o próprio arco e volta ao início num salto.',
+        'Sunwell': 'Um cronógrafo de corrida com raios de sol até a borda da tela.',
+        'Split Pacer Pro': 'O ritmo necessário para cada parcial e para a linha de chegada.'
+      },
       momentumTags: {
         trending: '🔥 Em Alta Esta Semana',
         popular: '🏆 Popular e Amplamente Usado',
@@ -580,6 +651,20 @@
         'Nightfield': 'Un quadrante da sub con numeri traforati che brillano sul luminescente, in quattro finiture, con tre complicazioni a tua scelta.',
         'Backsweep': 'Un quadrante elegante retrogrado: ogni lancetta percorre il proprio arco e torna all\'inizio con uno scatto, in quattro finiture, con tre complicazioni a tua scelta.',
         'Sunwell': 'Un cronografo da corsa la cui fascia soleil colorata arriva fino al bordo dello schermo, in quattro finiture, con tre complicazioni a tua scelta.'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Il tuo ultimo percorso Strava su un quadrante premium.',
+        'Football Matches': 'Le partite della tua squadra in diretta sul quadrante.',
+        'Dynamic Hours': 'Un quadrante analogico in cui l’1 e le 13 non sembrano mai uguali.',
+        'Volty': 'Volty è una piccola batteria che si allena con te.',
+        'Discomfort': 'Un quadrante in cui c’è sempre qualcosa di leggermente sbagliato.',
+        'Demotivation': 'Commenti sarcastici sui tuoi allenamenti, proprio sotto l’ora.',
+        'Cutout': 'L’ora, i tuoi progressi e il meteo, tutto in un solo sguardo.',
+        'Meridian': 'Due fusi orari su un quadrante elegante.',
+        'Nightfield': 'Un quadrante da sub con numeri traforati che brillano.',
+        'Backsweep': 'Ogni lancetta percorre il proprio arco e torna all’inizio di scatto.',
+        'Sunwell': 'Un cronografo da corsa con fascia soleil fino al bordo dello schermo.',
+        'Split Pacer Pro': 'Il ritmo necessario per ogni parziale e per il traguardo.'
       },
       momentumTags: {
         trending: '🔥 Di tendenza questa settimana',
@@ -685,6 +770,20 @@
         'Backsweep': 'Классический ретроградный циферблат: каждая стрелка идёт по своей дуге и прыжком возвращается к началу, четыре отделки и три усложнения на ваш выбор.',
         'Sunwell': 'Беговой хронограф, цветная полоса «солнечные лучи» которого доходит до края экрана, четыре отделки и три усложнения на ваш выбор.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Ваш последний маршрут Strava на премиум-циферблате.',
+        'Football Matches': 'Матчи вашей команды на циферблате в реальном времени.',
+        'Dynamic Hours': 'Аналоговый циферблат, где час ночи и час дня всегда выглядят по-разному.',
+        'Volty': 'Volty — маленькая батарейка, которая тренируется с вами.',
+        'Discomfort': 'Циферблат, в котором всегда что-то слегка не так.',
+        'Demotivation': 'Саркастичные комментарии о ваших тренировках прямо под временем.',
+        'Cutout': 'Время, ваш прогресс и погода — всё с одного взгляда.',
+        'Meridian': 'Два часовых пояса на одном элегантном циферблате.',
+        'Nightfield': 'Циферблат дайверских часов со светящимися прорезанными цифрами.',
+        'Backsweep': 'Каждая стрелка идёт по своей дуге и прыжком возвращается к началу.',
+        'Sunwell': 'Беговой хронограф с узором «солнечные лучи» до края экрана.',
+        'Split Pacer Pro': 'Нужный темп для каждой отсечки и для финиша.'
+      },
       momentumTags: {
         trending: '🔥 В тренде на этой неделе',
         popular: '🏆 Популярно и широко используется',
@@ -788,6 +887,20 @@
         'Nightfield': 'Een duikwijzerplaat met uitgesneden cijfers die oplichten boven de lichtgevende laag, in vier afwerkingen, met drie complicaties naar keuze.',
         'Backsweep': 'Een retrograde dress-wijzerplaat: elke wijzer loopt over zijn eigen boog en springt terug naar het begin, in vier afwerkingen, met drie complicaties naar keuze.',
         'Sunwell': 'Een hardloopchronograaf waarvan de gekleurde zonnestraalband tot aan de rand van het scherm loopt, in vier afwerkingen, met drie complicaties naar keuze.'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Je laatste Strava-route op een premium wijzerplaat.',
+        'Football Matches': 'De wedstrijden van je club, live op de wijzerplaat.',
+        'Dynamic Hours': 'Een analoge wijzerplaat waarop 1 uur en 13 uur er nooit hetzelfde uitzien.',
+        'Volty': 'Volty is een kleine batterij die met je meetraint.',
+        'Discomfort': 'Een wijzerplaat waar altijd iets net niet klopt.',
+        'Demotivation': 'Sarcastische opmerkingen over je trainingen, vlak onder de tijd.',
+        'Cutout': 'De tijd, je voortgang en het weer, alles in één oogopslag.',
+        'Meridian': 'Twee tijdzones op één elegante wijzerplaat.',
+        'Nightfield': 'Een duikwijzerplaat met uitgesneden cijfers die oplichten.',
+        'Backsweep': 'Elke wijzer loopt over zijn eigen boog en springt terug naar het begin.',
+        'Sunwell': 'Een hardloopchronograaf met zonnestralen tot aan de schermrand.',
+        'Split Pacer Pro': 'Het tempo dat je nodig hebt voor elke tussentijd en de finish.'
       },
       momentumTags: {
         trending: '🔥 Trending deze week',
@@ -893,6 +1006,20 @@
         'Backsweep': 'Um mostrador clássico retrógrado: cada ponteiro percorre o seu próprio arco e regressa ao início num salto, em quatro acabamentos, com três complicações à sua escolha.',
         'Sunwell': 'Um cronógrafo de corrida cuja faixa colorida em raios de sol chega até à orla do ecrã, em quatro acabamentos, com três complicações à sua escolha.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'O seu último percurso do Strava num mostrador premium.',
+        'Football Matches': 'Os jogos do seu clube, ao vivo no mostrador.',
+        'Dynamic Hours': 'Um mostrador analógico em que a 1h e as 13h nunca parecem iguais.',
+        'Volty': 'Volty é uma pequena bateria que treina consigo.',
+        'Discomfort': 'Um mostrador em que há sempre algo ligeiramente errado.',
+        'Demotivation': 'Comentários sarcásticos sobre os seus treinos, por baixo da hora.',
+        'Cutout': 'A hora, o seu progresso e o tempo, tudo num só olhar.',
+        'Meridian': 'Dois fusos horários num mostrador elegante.',
+        'Nightfield': 'Um mostrador de mergulho com números recortados que brilham.',
+        'Backsweep': 'Cada ponteiro percorre o seu próprio arco e regressa num salto.',
+        'Sunwell': 'Um cronógrafo de corrida com raios de sol até à orla do ecrã.',
+        'Split Pacer Pro': 'O ritmo necessário para cada parcial e para a meta.'
+      },
       momentumTags: {
         trending: '🔥 Em Destaque Esta Semana',
         popular: '🏆 Popular e Muito Utilizado',
@@ -996,6 +1123,20 @@
         'Nightfield': 'Tarcza nurkowa z wyciętymi cyframi, które świecą nad masą luminescencyjną, w czterech wykończeniach, z trzema komplikacjami do wyboru.',
         'Backsweep': 'Elegancka tarcza retrogradowa: każda wskazówka przebiega własny łuk i skokiem wraca na początek, w czterech wykończeniach, z trzema komplikacjami do wyboru.',
         'Sunwell': 'Chronograf biegowy, którego kolorowy pas o promienistym szlifie sięga krawędzi ekranu, w czterech wykończeniach, z trzema komplikacjami do wyboru.'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Twoja ostatnia trasa ze Stravy na tarczy premium.',
+        'Football Matches': 'Mecze Twojego klubu na żywo na tarczy.',
+        'Dynamic Hours': 'Analogowa tarcza, na której 1:00 i 13:00 nigdy nie wyglądają tak samo.',
+        'Volty': 'Volty to mała bateria, która trenuje razem z Tobą.',
+        'Discomfort': 'Tarcza, na której zawsze coś jest odrobinę nie tak.',
+        'Demotivation': 'Sarkastyczne komentarze o Twoich treningach, tuż pod godziną.',
+        'Cutout': 'Godzina, twoje postępy i pogoda, wszystko w jednym spojrzeniu.',
+        'Meridian': 'Dwie strefy czasowe na jednej eleganckiej tarczy.',
+        'Nightfield': 'Tarcza nurkowa z wyciętymi, świecącymi cyframi.',
+        'Backsweep': 'Każda wskazówka przebiega własny łuk i skokiem wraca na początek.',
+        'Sunwell': 'Chronograf biegowy z promienistym szlifem aż po krawędź ekranu.',
+        'Split Pacer Pro': 'Wymagane tempo na każdy międzyczas i na metę.'
       },
       momentumTags: {
         trending: '🔥 Popularne w tym tygodniu',
@@ -1101,6 +1242,20 @@
         'Backsweep': 'Elegantní retrográdní ciferník: každá ručka přejíždí svůj vlastní oblouk a skokem se vrací na začátek, ve čtyřech provedeních, se třemi komplikacemi podle vašeho výběru.',
         'Sunwell': 'Běžecký chronograf, jehož barevný paprskovitý pruh sahá až k okraji displeje, ve čtyřech provedeních, se třemi komplikacemi podle vašeho výběru.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Vaše poslední trasa ze Stravy na prémiovém ciferníku.',
+        'Football Matches': 'Zápasy vašeho klubu živě na ciferníku.',
+        'Dynamic Hours': 'Analogový ciferník, na kterém 1 a 13 hodin nikdy nevypadá stejně.',
+        'Volty': 'Volty je malá baterka, která trénuje s vámi.',
+        'Discomfort': 'Ciferník, na kterém je vždy něco trochu špatně.',
+        'Demotivation': 'Sarkastické komentáře k vašim tréninkům, přímo pod časem.',
+        'Cutout': 'Čas, váš pokrok a počasí, vše na jeden pohled.',
+        'Meridian': 'Dvě časová pásma na jednom elegantním ciferníku.',
+        'Nightfield': 'Potápěčský ciferník s vyřezanými číslicemi, které svítí.',
+        'Backsweep': 'Každá ručka přejíždí svůj oblouk a skokem se vrací na začátek.',
+        'Sunwell': 'Běžecký chronograf s paprskovitým pruhem až k okraji displeje.',
+        'Split Pacer Pro': 'Potřebné tempo pro každý mezičas i pro cíl.'
+      },
       momentumTags: {
         trending: '🔥 Tento týden v kurzu',
         popular: '🏆 Oblíbené a hojně používané',
@@ -1204,6 +1359,20 @@
         'Nightfield': 'Potápačský ciferník s vyrezanými číslicami, ktoré svietia nad luminiscenčnou vrstvou, v štyroch prevedeniach, s tromi komplikáciami podľa vášho výberu.',
         'Backsweep': 'Elegantný retrográdny ciferník: každá ručička prechádza svojím vlastným oblúkom a skokom sa vracia na začiatok, v štyroch prevedeniach, s tromi komplikáciami podľa vášho výberu.',
         'Sunwell': 'Bežecký chronograf, ktorého farebný lúčovitý pás siaha až k okraju displeja, v štyroch prevedeniach, s tromi komplikáciami podľa vášho výberu.'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Vaša posledná trasa zo Stravy na prémiovom ciferníku.',
+        'Football Matches': 'Zápasy vášho klubu naživo na ciferníku.',
+        'Dynamic Hours': 'Analógový ciferník, na ktorom 1 a 13 hodín nikdy nevyzerá rovnako.',
+        'Volty': 'Volty je malá batéria, ktorá trénuje s vami.',
+        'Discomfort': 'Ciferník, na ktorom je vždy niečo trochu zle.',
+        'Demotivation': 'Sarkastické komentáre k vašim tréningom, priamo pod časom.',
+        'Cutout': 'Čas, váš pokrok a počasie, všetko na jeden pohľad.',
+        'Meridian': 'Dve časové pásma na jednom elegantnom ciferníku.',
+        'Nightfield': 'Potápačský ciferník s vyrezanými číslicami, ktoré svietia.',
+        'Backsweep': 'Každá ručička prechádza svojím oblúkom a skokom sa vracia na začiatok.',
+        'Sunwell': 'Bežecký chronograf s lúčovitým pásom až k okraju displeja.',
+        'Split Pacer Pro': 'Potrebné tempo pre každý medzičas aj pre cieľ.'
       },
       momentumTags: {
         trending: '🔥 Tento týždeň v kurze',
@@ -1309,6 +1478,20 @@
         'Backsweep': 'Elegantna retrogradna številčnica: vsak kazalec potuje po svojem loku in se s skokom vrne na začetek, v štirih izvedbah, s tremi komplikacijami po vaši izbiri.',
         'Sunwell': 'Tekaški kronograf, katerega barvni pas sončnih žarkov sega do roba zaslona, v štirih izvedbah, s tremi komplikacijami po vaši izbiri.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Vaša zadnja pot iz Strave na premium številčnici.',
+        'Football Matches': 'Tekme vašega kluba v živo na številčnici.',
+        'Dynamic Hours': 'Analogna številčnica, na kateri 1. in 13. ura nikoli nista videti enako.',
+        'Volty': 'Volty je majhna baterija, ki trenira z vami.',
+        'Discomfort': 'Številčnica, na kateri je vedno nekaj rahlo narobe.',
+        'Demotivation': 'Sarkastični komentarji o vaših treningih, tik pod uro.',
+        'Cutout': 'Ura, vaš napredek in vreme, vse na en pogled.',
+        'Meridian': 'Dve časovni območji na eni elegantni številčnici.',
+        'Nightfield': 'Potapljaška številčnica z izrezanimi številkami, ki svetijo.',
+        'Backsweep': 'Vsak kazalec potuje po svojem loku in se s skokom vrne na začetek.',
+        'Sunwell': 'Tekaški kronograf s pasom sončnih žarkov do roba zaslona.',
+        'Split Pacer Pro': 'Potreben tempo za vsak vmesni čas in za cilj.'
+      },
       momentumTags: {
         trending: '🔥 Priljubljeno ta teden',
         popular: '🏆 Priljubljeno in razširjeno',
@@ -1411,6 +1594,20 @@
         'Nightfield': 'Ronilački brojčanik s izrezanim brojkama koje svijetle iznad svjetlećeg sloja, u četiri izvedbe, s tri komplikacije po vašem izboru.',
         'Backsweep': 'Elegantan retrogradni brojčanik: svaka kazaljka prelazi svoj luk i skokom se vraća na početak, u četiri izvedbe, s tri komplikacije po vašem izboru.',
         'Sunwell': 'Trkački kronograf čiji obojeni pojas sunčevih zraka seže do ruba zaslona, u četiri izvedbe, s tri komplikacije po vašem izboru.'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Vaša posljednja ruta sa Strave na premium brojčaniku.',
+        'Football Matches': 'Utakmice vašeg kluba uživo na brojčaniku.',
+        'Dynamic Hours': 'Analogni brojčanik na kojem 1 i 13 sati nikad ne izgledaju isto.',
+        'Volty': 'Volty je mala baterija koja trenira s vama.',
+        'Discomfort': 'Brojčanik na kojem je uvijek nešto malo krivo.',
+        'Demotivation': 'Sarkastični komentari o vašim treninzima, odmah ispod vremena.',
+        'Cutout': 'Vrijeme, vaš napredak i vremenska prognoza, sve u jednom pogledu.',
+        'Meridian': 'Dvije vremenske zone na jednom elegantnom brojčaniku.',
+        'Nightfield': 'Ronilački brojčanik s izrezanim brojkama koje svijetle.',
+        'Backsweep': 'Svaka kazaljka prelazi svoj luk i skokom se vraća na početak.',
+        'Sunwell': 'Trkački kronograf s pojasom sunčevih zraka do ruba zaslona.',
+        'Split Pacer Pro': 'Potreban tempo za svako međuvrijeme i za cilj.'
       },
       momentumTags: {
         trending: '🔥 Popularno ovaj tjedan',
@@ -1516,6 +1713,20 @@
         'Backsweep': 'Elegáns retrográd számlap: mindkét mutató a saját ívén halad, majd egy ugrással visszatér az elejére, négy kivitelben, három választható komplikációval.',
         'Sunwell': 'Futókronográf, amelynek színes, napsugaras sávja a kijelző széléig ér, négy kivitelben, három választható komplikációval.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'A legutóbbi Strava-útvonalad egy prémium óralapon.',
+        'Football Matches': 'A klubod meccsei élőben az óralapon.',
+        'Dynamic Hours': 'Analóg óralap, amelyen hajnali 1 és délután 1 sosem néz ki ugyanúgy.',
+        'Volty': 'Volty egy kis akkumulátor, amely veled edz.',
+        'Discomfort': 'Óralap, amelyen mindig van valami kicsit elcsúszva.',
+        'Demotivation': 'Szarkasztikus megjegyzések az edzéseidről, közvetlenül az idő alatt.',
+        'Cutout': 'Az idő, a haladásod és az időjárás, mind egy pillantással.',
+        'Meridian': 'Két időzóna egy elegáns számlapon.',
+        'Nightfield': 'Búvárszámlap kivágott, ragyogó számokkal.',
+        'Backsweep': 'Mindkét mutató a saját ívén halad, majd egy ugrással visszatér.',
+        'Sunwell': 'Futókronográf, amelynek napsugaras sávja a kijelző széléig ér.',
+        'Split Pacer Pro': 'A szükséges tempó minden részidőhöz és a célhoz.'
+      },
       momentumTags: {
         trending: '🔥 A hét slágere',
         popular: '🏆 Népszerű és széles körben használt',
@@ -1619,6 +1830,20 @@
         'Nightfield': 'Καντράν καταδύσεων με διάτρητους αριθμούς που λάμπουν πάνω από τη φωτεινή στρώση, σε τέσσερα φινιρίσματα, με τρεις επιπλοκές της επιλογής σας.',
         'Backsweep': 'Κομψό ανάδρομο καντράν: κάθε δείκτης διατρέχει το δικό του τόξο και επιστρέφει με ένα άλμα στην αρχή, σε τέσσερα φινιρίσματα, με τρεις επιπλοκές της επιλογής σας.',
         'Sunwell': 'Χρονογράφος τρεξίματος με χρωματιστή ζώνη ηλιακών ακτίνων που φτάνει ως την άκρη της οθόνης, σε τέσσερα φινιρίσματα, με τρεις επιπλοκές της επιλογής σας.'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Η τελευταία σας διαδρομή στο Strava σε premium πρόσοψη.',
+        'Football Matches': 'Οι αγώνες της ομάδας σας ζωντανά στην πρόσοψη.',
+        'Dynamic Hours': 'Αναλογική πρόσοψη όπου η 1 π.μ. και η 1 μ.μ. δεν μοιάζουν ποτέ.',
+        'Volty': 'Ο Volty είναι μια μικρή μπαταρία που προπονείται μαζί σας.',
+        'Discomfort': 'Ένα ρολόι όπου κάτι είναι πάντα λίγο λάθος.',
+        'Demotivation': 'Σαρκαστικά σχόλια για τις προπονήσεις σας, ακριβώς κάτω από την ώρα.',
+        'Cutout': 'Η ώρα, η πρόοδός σας και ο καιρός, όλα με μια ματιά.',
+        'Meridian': 'Δύο ζώνες ώρας σε ένα κομψό καντράν.',
+        'Nightfield': 'Καντράν καταδύσεων με διάτρητους αριθμούς που λάμπουν.',
+        'Backsweep': 'Κάθε δείκτης διατρέχει το δικό του τόξο και επιστρέφει με ένα άλμα.',
+        'Sunwell': 'Χρονογράφος τρεξίματος με ηλιακές ακτίνες ως την άκρη της οθόνης.',
+        'Split Pacer Pro': 'Ο ρυθμός που χρειάζεστε για κάθε ενδιάμεσο χρόνο και τον τερματισμό.'
       },
       momentumTags: {
         trending: '🔥 Δημοφιλές αυτή την εβδομάδα',
@@ -1724,6 +1949,20 @@
         'Backsweep': 'En elegant retrograd urskive: hver viser løber over sin egen bue og springer tilbage til start, i fire finish, med tre komplikationer efter eget valg.',
         'Sunwell': 'En løbekronograf, hvis farvede solstrålebånd når helt ud til skærmens kant, i fire finish, med tre komplikationer efter eget valg.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Din seneste Strava-rute på en premium-urskive.',
+        'Football Matches': 'Din klubs kampe live på urskiven.',
+        'Dynamic Hours': 'En analog urskive, hvor kl. 1 og kl. 13 aldrig ser ens ud.',
+        'Volty': 'Volty er et lille batteri, der træner med dig.',
+        'Discomfort': 'En urskive, hvor noget altid er en smule forkert.',
+        'Demotivation': 'Sarkastiske kommentarer til din træning, lige under klokken.',
+        'Cutout': 'Klokken, dine fremskridt og vejret, alt sammen med ét blik.',
+        'Meridian': 'To tidszoner på én elegant urskive.',
+        'Nightfield': 'En dykkerskive med udskårne tal, der lyser.',
+        'Backsweep': 'Hver viser løber over sin egen bue og springer tilbage til start.',
+        'Sunwell': 'En løbekronograf med solstråler helt ud til skærmens kant.',
+        'Split Pacer Pro': 'Det nødvendige tempo til hver mellemtid og til mål.'
+      },
       momentumTags: {
         trending: '🔥 Populær i denne uge',
         popular: '🏆 Populær og udbredt',
@@ -1827,6 +2066,20 @@
         'Nightfield': 'En dykkerskive med utskårne tall som lyser over det selvlysende laget, i fire utførelser, med tre komplikasjoner etter eget valg.',
         'Backsweep': 'En elegant retrograd urskive: hver viser går over sin egen bue og hopper tilbake til start, i fire utførelser, med tre komplikasjoner etter eget valg.',
         'Sunwell': 'En løpekronograf der det fargede solstrålebåndet går helt ut til skjermkanten, i fire utførelser, med tre komplikasjoner etter eget valg.'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Din siste Strava-rute på en premium-urskive.',
+        'Football Matches': 'Klubbens kamper live på urskiven.',
+        'Dynamic Hours': 'En analog urskive der klokken 1 og 13 aldri ser like ut.',
+        'Volty': 'Volty er et lite batteri som trener sammen med deg.',
+        'Discomfort': 'En urskive der noe alltid er litt feil.',
+        'Demotivation': 'Sarkastiske kommentarer til øktene dine, rett under klokkeslettet.',
+        'Cutout': 'Klokkeslettet, fremgangen din og været, alt med ett blikk.',
+        'Meridian': 'To tidssoner på én elegant urskive.',
+        'Nightfield': 'En dykkerskive med utskårne tall som lyser.',
+        'Backsweep': 'Hver viser går over sin egen bue og hopper tilbake til start.',
+        'Sunwell': 'En løpekronograf med solstråler helt ut til skjermkanten.',
+        'Split Pacer Pro': 'Nødvendig tempo for hver mellomtid og for mål.'
       },
       momentumTags: {
         trending: '🔥 Populær denne uken',
@@ -1932,6 +2185,20 @@
         'Backsweep': 'En elegant retrograd urtavla: varje visare löper över sin egen båge och hoppar tillbaka till start, i fyra utföranden, med tre komplikationer som du väljer.',
         'Sunwell': 'En löparkronograf vars färgade solstrålemönstrade band når ända ut till skärmens kant, i fyra utföranden, med tre komplikationer som du väljer.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Din senaste Strava-rutt på en premium-urtavla.',
+        'Football Matches': 'Klubbens matcher live på urtavlan.',
+        'Dynamic Hours': 'En analog urtavla där klockan 1 och 13 aldrig ser likadana ut.',
+        'Volty': 'Volty är ett litet batteri som tränar med dig.',
+        'Discomfort': 'En urtavla där något alltid är lite fel.',
+        'Demotivation': 'Sarkastiska kommentarer om dina pass, precis under klockan.',
+        'Cutout': 'Tiden, dina framsteg och vädret, allt med en blick.',
+        'Meridian': 'Två tidszoner på en elegant urtavla.',
+        'Nightfield': 'En dykarurtavla med utskurna siffror som lyser.',
+        'Backsweep': 'Varje visare löper över sin egen båge och hoppar tillbaka till start.',
+        'Sunwell': 'En löparkronograf med solstrålar ända ut till skärmens kant.',
+        'Split Pacer Pro': 'Tempot du behöver för varje mellantid och för målet.'
+      },
       momentumTags: {
         trending: '🔥 Populär den här veckan',
         popular: '🏆 Populär och flitigt använd',
@@ -2036,6 +2303,20 @@
         'Backsweep': 'Tyylikäs retrogradinen kellotaulu: kumpikin osoitin kulkee omaa kaartaan ja palaa hypäten alkuun, neljänä viimeistelynä ja kolmella valitsemallasi komplikaatiolla.',
         'Sunwell': 'Juoksukronografi, jonka värillinen auringonsädekuvioitu kaista ulottuu näytön reunaan asti, neljänä viimeistelynä ja kolmella valitsemallasi komplikaatiolla.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Viimeisin Strava-reittisi premium-kellotaulussa.',
+        'Football Matches': 'Seurasi ottelut livenä kellotaululla.',
+        'Dynamic Hours': 'Analoginen kellotaulu, jossa kello 1 ja 13 eivät koskaan näytä samalta.',
+        'Volty': 'Volty on pieni akku, joka treenaa kanssasi.',
+        'Discomfort': 'Kellotaulu, jossa jokin on aina hieman pielessä.',
+        'Demotivation': 'Sarkastisia kommentteja treeneistäsi heti kellonajan alla.',
+        'Cutout': 'Aika, edistymisesi ja sää yhdellä silmäyksellä.',
+        'Meridian': 'Kaksi aikavyöhykettä yhdessä tyylikkäässä kellotaulussa.',
+        'Nightfield': 'Sukelluskellon kellotaulu, jonka leikatut numerot hehkuvat.',
+        'Backsweep': 'Kumpikin osoitin kulkee omaa kaartaan ja palaa hypäten alkuun.',
+        'Sunwell': 'Juoksukronografi, jonka auringonsäteet ulottuvat näytön reunaan.',
+        'Split Pacer Pro': 'Tarvittava vauhti jokaiseen väliaikaan ja maaliin.'
+      },
       momentumTags: {
         trending: '🔥 Suosittu tällä viikolla',
         popular: '🏆 Suosittu ja laajalti käytetty',
@@ -2138,6 +2419,20 @@
         'Nightfield': 'くり抜かれた数字が夜光層の上で光るダイバーズ文字盤。4つの仕上げと、選べる3つのコンプリケーション。',
         'Backsweep': 'それぞれの針が自分の弧をなぞり、端で一気に戻るレトログラードのドレス文字盤。4つの仕上げと、選べる3つのコンプリケーション。',
         'Sunwell': '色付きのサンレイのバンドが画面の端まで広がるランニングクロノグラフ。4つの仕上げと、選べる3つのコンプリケーション。'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': '最新の Strava ルートをプレミアムな文字盤に。',
+        'Football Matches': '応援するクラブの試合をウォッチフェイスでライブに。',
+        'Dynamic Hours': '午前1時と午後1時が同じに見えないアナログ文字盤。',
+        'Volty': 'Volty は、あなたと一緒に鍛える小さなバッテリー。',
+        'Discomfort': 'いつもどこかが少しだけおかしいウォッチフェイス。',
+        'Demotivation': 'トレーニングへの皮肉なひと言を、時刻のすぐ下に。',
+        'Cutout': '時刻、あなたの進捗、天気をひと目で。',
+        'Meridian': 'エレガントな文字盤に2つのタイムゾーン。',
+        'Nightfield': 'くり抜かれた数字が光るダイバーズ文字盤。',
+        'Backsweep': '針が自分の弧をなぞり、端で一気に戻る文字盤。',
+        'Sunwell': 'サンレイが画面の端まで広がるランニングクロノグラフ。',
+        'Split Pacer Pro': '各スプリットとゴールに必要なペースをライブで。'
       },
       momentumTags: {
         trending: '🔥 今週の注目',
@@ -2243,6 +2538,20 @@
         'Backsweep': '각 바늘이 자신만의 호를 따라 움직이다 끝에서 단숨에 되돌아가는 레트로그레이드 드레스 다이얼. 네 가지 마감과 원하는 컴플리케이션 세 개.',
         'Sunwell': '색을 입힌 선레이 밴드가 화면 가장자리까지 이어지는 러닝 크로노그래프. 네 가지 마감과 원하는 컴플리케이션 세 개.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': '최근 Strava 경로를 프리미엄 워치 페이스에.',
+        'Football Matches': '응원하는 클럽의 경기를 워치 페이스에서 실시간으로.',
+        'Dynamic Hours': '오전 1시와 오후 1시가 절대 같아 보이지 않는 아날로그 다이얼.',
+        'Volty': 'Volty는 함께 훈련하는 작은 배터리입니다.',
+        'Discomfort': '항상 무언가가 살짝 어긋나 있는 워치 페이스.',
+        'Demotivation': '운동에 대한 비꼬는 한마디를 시간 바로 아래에.',
+        'Cutout': '시간, 진행 상황, 날씨를 한눈에.',
+        'Meridian': '우아한 다이얼 하나에 두 개의 시간대.',
+        'Nightfield': '도려낸 숫자 아래로 야광이 빛나는 다이버 다이얼.',
+        'Backsweep': '각 바늘이 자신만의 호를 따라가다 단숨에 되돌아갑니다.',
+        'Sunwell': '선레이 밴드가 화면 가장자리까지 이어지는 러닝 크로노그래프.',
+        'Split Pacer Pro': '구간마다, 그리고 결승선까지 필요한 페이스.'
+      },
       momentumTags: {
         trending: '🔥 이번 주 인기',
         popular: '🏆 인기 · 많이 쓰는 앱',
@@ -2346,6 +2655,20 @@
         'Nightfield': '镂空数字在夜光层上发光的潜水表盘，四种饰面，三项可自选的复杂功能。',
         'Backsweep': '每根指针沿各自的弧线走动、到头后瞬间回跳的逆跳正装表盘，四种饰面，三项可自选的复杂功能。',
         'Sunwell': '彩色太阳纹饰带延伸至屏幕边缘的跑步计时表盘，四种饰面，三项可自选的复杂功能。'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': '把你最近的 Strava 路线放上高级表盘。',
+        'Football Matches': '在表盘上实时关注你的球队。',
+        'Dynamic Hours': '让凌晨 1 点和下午 1 点看起来永远不同的指针表盘。',
+        'Volty': 'Volty 是一块陪你一起训练的小电池。',
+        'Discomfort': '总有哪里不太对劲的表盘。',
+        'Demotivation': '在时间正下方，讽刺点评你的训练。',
+        'Cutout': '时间、你的进度和天气，一眼尽览。',
+        'Meridian': '一枚优雅的表盘，两个时区。',
+        'Nightfield': '镂空数字在夜光层上发光的潜水表盘。',
+        'Backsweep': '每根指针沿各自的弧线走动，到头后瞬间回跳。',
+        'Sunwell': '太阳纹饰带延伸至屏幕边缘的跑步计时表盘。',
+        'Split Pacer Pro': '每个分段和终点所需的配速。'
       },
       momentumTags: {
         trending: '🔥 本周热门',
@@ -2451,6 +2774,20 @@
         'Backsweep': '每根指針沿各自的弧線走動、到頭後瞬間回跳的逆跳正裝錶盤，四種飾面，三項可自選的複雜功能。',
         'Sunwell': '彩色太陽紋飾帶延伸至螢幕邊緣的跑步計時錶盤，四種飾面，三項可自選的複雜功能。'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': '把你最近的 Strava 路線放上進階錶面。',
+        'Football Matches': '在錶面上即時關注你的球隊。',
+        'Dynamic Hours': '讓凌晨 1 點與下午 1 點看起來永遠不同的指針錶面。',
+        'Volty': 'Volty 是一顆陪你一起訓練的小電池。',
+        'Discomfort': '總有哪裡不太對勁的錶面。',
+        'Demotivation': '在時間正下方，諷刺評論你的訓練。',
+        'Cutout': '時間、你的進度和天氣，一眼盡覽。',
+        'Meridian': '一枚優雅的錶盤，兩個時區。',
+        'Nightfield': '鏤空數字在夜光層上發光的潛水錶盤。',
+        'Backsweep': '每根指針沿各自的弧線走動，到頭後瞬間回跳。',
+        'Sunwell': '太陽紋飾帶延伸至螢幕邊緣的跑步計時錶盤。',
+        'Split Pacer Pro': '每個分段與終點所需的配速。'
+      },
       momentumTags: {
         trending: '🔥 本週熱門',
         popular: '🏆 人氣之選',
@@ -2553,6 +2890,20 @@
         'Nightfield': 'หน้าปัดนาฬิกาดำน้ำที่ตัวเลขฉลุเรืองแสงเหนือชั้นสารเรืองแสง มีสี่แบบผิวสัมผัส และคอมพลิเคชันสามรายการตามที่คุณเลือก',
         'Backsweep': 'หน้าปัดนาฬิกาแบบเรโทรเกรดสไตล์ทางการ เข็มแต่ละเข็มเดินไปตามส่วนโค้งของตัวเองแล้วดีดกลับไปจุดเริ่มต้น มีสี่แบบผิวสัมผัส และคอมพลิเคชันสามรายการตามที่คุณเลือก',
         'Sunwell': 'โครโนกราฟสำหรับนักวิ่ง แถบลายรัศมีสีทอดยาวถึงขอบหน้าจอ มีสี่แบบผิวสัมผัส และคอมพลิเคชันสามรายการตามที่คุณเลือก'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': 'เส้นทาง Strava ล่าสุดของคุณบนหน้าปัดพรีเมียม',
+        'Football Matches': 'แมตช์ของสโมสรคุณแบบสดบนหน้าปัด',
+        'Dynamic Hours': 'หน้าปัดแบบเข็มที่ตีหนึ่งกับบ่ายโมงไม่มีวันดูเหมือนกัน',
+        'Volty': 'Volty คือแบตเตอรี่ตัวน้อยที่ฝึกซ้อมไปกับคุณ',
+        'Discomfort': 'หน้าปัดที่มีบางอย่างผิดเพี้ยนเล็กน้อยเสมอ',
+        'Demotivation': 'คำประชดเรื่องการออกกำลังกายของคุณ ใต้เวลาเลย',
+        'Cutout': 'เวลา ความคืบหน้าของคุณ และสภาพอากาศ ในพริบตาเดียว',
+        'Meridian': 'สองเขตเวลาบนหน้าปัดที่สง่างาม',
+        'Nightfield': 'หน้าปัดนาฬิกาดำน้ำที่ตัวเลขฉลุเรืองแสง',
+        'Backsweep': 'เข็มแต่ละเข็มเดินไปตามส่วนโค้งของตัวเองแล้วดีดกลับ',
+        'Sunwell': 'โครโนกราฟสำหรับนักวิ่ง ลายรัศมีทอดยาวถึงขอบหน้าจอ',
+        'Split Pacer Pro': 'เพซที่ต้องใช้สำหรับทุกสปลิตและเส้นชัย'
       },
       momentumTags: {
         trending: '🔥 มาแรงสัปดาห์นี้',
@@ -2658,6 +3009,20 @@
         'Backsweep': 'לוח רטרוגרדי אלגנטי: כל מחוג נע לאורך הקשת שלו וקופץ חזרה להתחלה, בארבעה גימורים, עם שלוש תצוגות לבחירתך.',
         'Sunwell': 'כרונוגרף ריצה שרצועת קרני השמש הצבעונית שלו מגיעה עד קצה המסך, בארבעה גימורים, עם שלוש תצוגות לבחירתך.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'מסלול ה־Strava האחרון שלכם על פני שעון פרימיום.',
+        'Football Matches': 'המשחקים של הקבוצה שלכם, בשידור חי על פני השעון.',
+        'Dynamic Hours': 'פני שעון אנלוגיים שבהם 1 בלילה ו־1 בצהריים לעולם לא נראים אותו דבר.',
+        'Volty': 'Volty היא סוללה קטנה שמתאמנת איתכם.',
+        'Discomfort': 'פני שעון שבהם תמיד משהו קצת לא בסדר.',
+        'Demotivation': 'הערות עוקצניות על האימונים שלכם, ממש מתחת לשעה.',
+        'Cutout': 'השעה, ההתקדמות שלך ומזג האוויר, הכול במבט אחד.',
+        'Meridian': 'שני אזורי זמן על לוח אלגנטי אחד.',
+        'Nightfield': 'לוח צולל שספרותיו החתוכות זוהרות.',
+        'Backsweep': 'כל מחוג נע לאורך הקשת שלו וקופץ חזרה להתחלה.',
+        'Sunwell': 'כרונוגרף ריצה עם קרני שמש שמגיעות עד קצה המסך.',
+        'Split Pacer Pro': 'הקצב הנדרש לכל זמן ביניים ולקו הסיום.'
+      },
       momentumTags: {
         trending: '🔥 חם השבוע',
         popular: '🏆 פופולרי ונפוץ',
@@ -2761,6 +3126,20 @@
         'Nightfield': 'Dial penyelam dengan angka berlubang yang menyala di atas lapisan luminesen, dalam empat finishing, dengan tiga komplikasi pilihan Anda.',
         'Backsweep': 'Dial dress retrograde: setiap jarum menyusuri busurnya sendiri lalu melompat kembali ke awal, dalam empat finishing, dengan tiga komplikasi pilihan Anda.',
         'Sunwell': 'Kronograf lari dengan pita sunray berwarna yang membentang hingga tepi layar, dalam empat finishing, dengan tiga komplikasi pilihan Anda.'
+      },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Rute Strava terbaru Anda di tampilan jam premium.',
+        'Football Matches': 'Pertandingan klub Anda, langsung di tampilan jam.',
+        'Dynamic Hours': 'Tampilan jam analog dengan pukul 1 dini hari dan 1 siang yang selalu beda.',
+        'Volty': 'Volty adalah baterai kecil yang berlatih bersama Anda.',
+        'Discomfort': 'Muka jam yang selalu sedikit keliru.',
+        'Demotivation': 'Komentar sarkastis tentang latihan Anda, tepat di bawah jam.',
+        'Cutout': 'Waktu, kemajuan Anda, dan cuaca, semuanya dalam sekali lihat.',
+        'Meridian': 'Dua zona waktu dalam satu dial yang elegan.',
+        'Nightfield': 'Dial penyelam dengan angka berlubang yang menyala.',
+        'Backsweep': 'Setiap jarum menyusuri busurnya sendiri lalu melompat kembali.',
+        'Sunwell': 'Kronograf lari dengan pita sunray yang membentang ke tepi layar.',
+        'Split Pacer Pro': 'Pace yang Anda butuhkan untuk setiap split dan garis finis.'
       },
       momentumTags: {
         trending: '🔥 Sedang Tren Minggu Ini',
@@ -2866,6 +3245,20 @@
         'Backsweep': 'Dail dress retrograd: setiap jarum menyusuri lengkungnya sendiri lalu melompat kembali ke permulaan, dalam empat kemasan, dengan tiga komplikasi pilihan anda.',
         'Sunwell': 'Kronograf larian dengan jalur sunray berwarna yang menjangkau hingga ke tepi skrin, dalam empat kemasan, dengan tiga komplikasi pilihan anda.'
       },
+      carouselDesc: {
+        'Premium Route Silhouette': 'Laluan Strava terkini anda pada muka jam premium.',
+        'Football Matches': 'Perlawanan kelab anda, secara langsung pada muka jam.',
+        'Dynamic Hours': 'Muka jam analog dengan pukul 1 pagi dan 1 petang yang sentiasa berbeza.',
+        'Volty': 'Volty ialah bateri kecil yang berlatih bersama anda.',
+        'Discomfort': 'Muka jam yang sentiasa ada sesuatu yang sedikit tidak kena.',
+        'Demotivation': 'Komen sinis tentang senaman anda, betul-betul di bawah waktu.',
+        'Cutout': 'Masa, kemajuan anda dan cuaca, semuanya dalam sekali pandang.',
+        'Meridian': 'Dua zon waktu pada satu dail yang elegan.',
+        'Nightfield': 'Dail penyelam dengan angka berlubang yang bercahaya.',
+        'Backsweep': 'Setiap jarum menyusuri lengkungnya sendiri lalu melompat kembali.',
+        'Sunwell': 'Kronograf larian dengan jalur sunray hingga ke tepi skrin.',
+        'Split Pacer Pro': 'Rentak yang anda perlukan untuk setiap split dan garisan penamat.'
+      },
       momentumTags: {
         trending: '🔥 Trending Minggu Ini',
         popular: '🏆 Popular dan Digunakan Meluas',
@@ -2968,6 +3361,30 @@
   window._T = tr;
   window.TOOLTIP_TEXT = tr.tooltips;
   window.FEATURED_REASON_COPY = tr.featuredReasons;
+
+  /* ── What the highlights carousel says, and for how long ─────────────────── */
+  /* An app's text in the carousel: the main idea (carouselDesc) when the text of
+     its card (appDesc) is too long to read in one turn, the card's text otherwise. */
+  window.carouselText = function (name) {
+    return (tr.carouselDesc && tr.carouselDesc[name]) || (tr.appDesc && tr.appDesc[name]) || '';
+  };
+  /* Length for the eye: a Chinese character counts 3 letters, a kana or a Korean
+     syllable 2, and the marks written over a letter (Thai, Hebrew) nothing. */
+  window.textLength = function (text) {
+    var n = 0;
+    String(text).normalize('NFC').replace(/[\s\S]/g, function (c) {
+      if (/[\u0300-\u036f\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c)) return;
+      n += /[\u4e00-\u9fff]/.test(c) ? 3 : /[\u3040-\u30ff\uac00-\ud7a3]/.test(c) ? 2 : 1;
+    });
+    return n;
+  };
+  /* How long a highlight stays: 1.3 s for the picture, the label and the name, and
+     0.05 s a letter, never under 3.5 s nor over 5 s. A text that would need more
+     than 5 s stops scripts/gen-index-pages.js: it needs a carouselDesc. */
+  window.CAROUSEL_TEXT_MAX = 74;
+  window.carouselTime = function (text) {
+    return Math.max(3500, Math.min(5000, 1300 + 50 * window.textLength(text)));
+  };
 
   /* ── Apply static DOM translations ───────────────────────────────────────── */
   function resolve(key) {

@@ -120,8 +120,9 @@ function initExternalLinks() {
   });
 }
 
-const CAROUSEL_AUTOPLAY_MS = 6500;
-const CAROUSEL_RESUME_AFTER_INTERACTION_MS = 4200;
+/* A highlight stays as long as its text takes to read (carouselTime, in i18n.js).
+   After a swipe, a tap or an arrow it stays this much longer. */
+const CAROUSEL_AFTER_TOUCH_MS = 1000;
 
 function scrollToAppCard(card) {
   if (!card) return;
@@ -653,8 +654,12 @@ function buildFeaturedCarousel(data) {
   let dragDx = 0;
   let swipeBeganOnThumb = false;
   let suppressNextThumbClick = false;
-  let carouselInView = true;
+  let heldPointerId = null;
+  let carouselInView = false;
   let autoplayTimer = null;
+  const slideMs = [];
+  /* In Hebrew the slides run from right to left. */
+  const slideStep = getComputedStyle(track).direction === "rtl" ? 1 : -1;
 
   function goTo(i, animate = true) {
     const n = entries.length;
@@ -662,50 +667,41 @@ function buildFeaturedCarousel(data) {
     track.style.transition = animate
       ? "transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1)"
       : "none";
-    track.style.transform = `translateX(-${index * 100}%)`;
+    track.style.transform = `translateX(${slideStep * index * 100}%)`;
     dots.querySelectorAll(".indicator").forEach((d, j) =>
       d.classList.toggle("active", j === index)
     );
   }
 
   function stopCarouselAutoplay() {
-    if (autoplayTimer !== null) {
-      clearTimeout(autoplayTimer);
-      autoplayTimer = null;
-    }
+    clearTimeout(autoplayTimer);
+    autoplayTimer = null;
   }
 
-  function armCarouselAutoplay() {
+  /* Starts the time of the highlight on screen. It does not run while the loading
+     screen covers the page, the carousel or the tab is out of sight, or a finger is
+     on it: whatever ends one of those calls this again. */
+  function armCarouselAutoplay(extraMs = 0) {
     stopCarouselAutoplay();
-    if (entries.length <= 1) return;
-
-    const step = () => {
-      if (entries.length <= 1) return;
-      if (dragging || !carouselInView || document.visibilityState !== "visible") {
-        autoplayTimer = setTimeout(step, 400);
-        return;
-      }
-      goTo(index + 1);
-      autoplayTimer = setTimeout(step, CAROUSEL_AUTOPLAY_MS);
-    };
-
-    autoplayTimer = setTimeout(step, CAROUSEL_AUTOPLAY_MS);
-  }
-
-  function resumeCarouselAfterUserGesture() {
-    stopCarouselAutoplay();
-    if (entries.length <= 1) return;
+    if (
+      entries.length <= 1 ||
+      heldPointerId !== null ||
+      !carouselInView ||
+      document.visibilityState !== "visible" ||
+      document.querySelector("#preloader:not(.hide)")
+    ) return;
     autoplayTimer = setTimeout(() => {
-      autoplayTimer = null;
+      goTo(index + 1);
       armCarouselAutoplay();
-    }, CAROUSEL_RESUME_AFTER_INTERACTION_MS);
+    }, slideMs[index] + extraMs);
   }
 
   entries.forEach(({ card, reason }, i) => {
     const headline = FEATURED_REASON_COPY[reason].headline;
     const img = card.querySelector(".thumb")?.src || "";
     const title = card.querySelector("h3")?.textContent || "";
-    const desc = card.querySelector("p")?.textContent || "";
+    const desc = window.carouselText(card.dataset.name) || card.querySelector("p")?.textContent || "";
+    slideMs[i] = window.carouselTime(desc);
     const safeTitle = escapeHtml(title);
     const safeDesc = escapeHtml(desc);
     const _viewTpl = (window._T?.viewApp) || "View {title}";
@@ -755,24 +751,21 @@ function buildFeaturedCarousel(data) {
     const _slideOfTpl = (window._T?.slideOf) || "Show slide {n} of {total}";
     dot.setAttribute("aria-label", _slideOfTpl.replace("{n}", String(i + 1)).replace("{total}", String(entries.length)));
     dot.addEventListener("click", () => {
-      stopCarouselAutoplay();
       goTo(i);
-      resumeCarouselAfterUserGesture();
+      armCarouselAutoplay(CAROUSEL_AFTER_TOUCH_MS);
     });
     dot.addEventListener("keydown", e => {
       if (e.key !== "Enter" && e.key !== " ") return;
       e.preventDefault();
-      stopCarouselAutoplay();
       goTo(i);
-      resumeCarouselAfterUserGesture();
+      armCarouselAutoplay(CAROUSEL_AFTER_TOUCH_MS);
     });
     dots.appendChild(dot);
   });
 
   function navGo(delta) {
-    stopCarouselAutoplay();
     goTo(index + delta);
-    resumeCarouselAfterUserGesture();
+    armCarouselAutoplay(CAROUSEL_AFTER_TOUCH_MS);
   }
 
   prevBtn?.addEventListener("click", () => navGo(-1));
@@ -810,18 +803,21 @@ function buildFeaturedCarousel(data) {
         }, 400);
       }
       goTo(index);
-    } else if (dx > 60) goTo(index - 1);
-    else if (dx < -60) goTo(index + 1);
+    } else if (dx > 60) goTo(index + slideStep);
+    else if (dx < -60) goTo(index - slideStep);
     else goTo(index);
 
     dragDx = 0;
-    resumeCarouselAfterUserGesture();
+    heldPointerId = null;
+    armCarouselAutoplay(CAROUSEL_AFTER_TOUCH_MS);
   }
 
   function onDocumentPointerEnd(e) {
-    if (!dragging || activePointerId === null) return;
-    if (e.pointerId !== activePointerId) return;
-    endPointerDrag(e);
+    if (dragging && e.pointerId === activePointerId) endPointerDrag(e);
+    else if (e.pointerId === heldPointerId) {
+      heldPointerId = null;
+      armCarouselAutoplay(CAROUSEL_AFTER_TOUCH_MS);
+    }
   }
 
   document.addEventListener("pointerup", onDocumentPointerEnd, true);
@@ -829,6 +825,8 @@ function buildFeaturedCarousel(data) {
 
   track.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    heldPointerId = e.pointerId;
+    stopCarouselAutoplay();
     if (e.target.closest(".featured-cta")) return;
     activePointerId = e.pointerId;
     dragging = true;
@@ -836,7 +834,6 @@ function buildFeaturedCarousel(data) {
     startX = e.clientX;
     startY = e.clientY;
     swipeBeganOnThumb = !!e.target.closest(".featured-thumb");
-    stopCarouselAutoplay();
     track.style.transition = "none";
     try {
       track.setPointerCapture(e.pointerId);
@@ -846,7 +843,7 @@ function buildFeaturedCarousel(data) {
   track.addEventListener("pointermove", e => {
     if (e.pointerId !== activePointerId || !dragging) return;
     dragDx = e.clientX - startX;
-    track.style.transform = `translateX(calc(${-index * 100}% + ${dragDx}px))`;
+    track.style.transform = `translateX(calc(${slideStep * index * 100}% + ${dragDx}px))`;
   });
 
   track.addEventListener("pointerup", endPointerDrag);
@@ -855,26 +852,22 @@ function buildFeaturedCarousel(data) {
     if (dragging && e.pointerId === activePointerId) endPointerDrag(e);
   });
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") stopCarouselAutoplay();
-    else resumeCarouselAfterUserGesture();
-  });
+  document.addEventListener("visibilitychange", () => armCarouselAutoplay());
+  document.addEventListener("preloaderdone", () => armCarouselAutoplay());
 
   const io = new IntersectionObserver(
     ioEntries => {
       const en = ioEntries[0];
       carouselInView = !!(en && en.isIntersecting);
-      if (!carouselInView) stopCarouselAutoplay();
-      else resumeCarouselAfterUserGesture();
+      armCarouselAutoplay();
     },
-    { threshold: 0, rootMargin: "80px 0px 80px 0px" }
+    /* In sight once it reaches the middle half of the screen, not when only its
+       edge shows: the first highlight waits for whoever is still scrolling to it. */
+    { threshold: 0, rootMargin: "-25% 0px -25% 0px" }
   );
   io.observe(root);
 
   goTo(0, false);
-  requestAnimationFrame(() => {
-    armCarouselAutoplay();
-  });
 
   entries.forEach((_, si) => {
     const slide = track.children[si];

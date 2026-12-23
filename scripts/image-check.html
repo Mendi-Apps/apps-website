@@ -28,6 +28,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
   ?view=320,360&lang=pt&slide=2       look at it: highlight 2 at those widths
   ?view=360&drawing=7                 look at a loading drawing (1, 4, 6, 7 or 8)
   ?times=1&lang=pt                    how long each highlight stays, on a real run
+  &run=1                              start the measuring at once
   &ref=claude/some-branch             the same, with the files of a branch of this
                                       repository that is not published yet
 -->
@@ -321,7 +322,8 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
     $('run').hidden = true;
     LANGS.slice(0, q.get('lang') ? 9 : 1).reduce(function (p, l) { return p.then(function () { return times(l); }); }, Promise.resolve())
       .then(function () { $('verdict').textContent = 'Done'; }, function (e) { say(false, e.message); });
-  } else $('run').onclick = run;
+  } else if (q.get('run')) run();
+  else $('run').onclick = run;
 })();
 </script>
 </body>
