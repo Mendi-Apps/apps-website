@@ -90,7 +90,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/visual.css?v=33" />
+<link rel="stylesheet" href="/assets/css/visual.css?v=34" />
 <style>
 .header-subtitle-row{display:flex;align-items:center;justify-content:center;gap:8px;}
 .header-subtitle-row p{margin:0;}
@@ -538,6 +538,10 @@
 
 <div class="search-container">
   <input type="text" id="search" data-i18n="searchPlaceholder" placeholder="Search apps…">
+  <div id="search-none" role="status">
+    <p hidden><span data-i18n="searchNone">No app with that name.</span> <span data-i18n="pairHint">Did Route Silhouette show a code on your watch?</span>
+    <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Connect your watch to Strava</a></p>
+  </div>
 </div>
 
 <!-- ================= FEATURED ================= -->
@@ -589,6 +593,8 @@
     <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
     <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
   </a>
+
+  <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Connect your watch to Strava</a>
 </div>
 
 <!-- PREMIUM ROUTE SILHOUETTE -->
@@ -623,6 +629,8 @@
       <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
     </a>
   </div>
+
+  <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Connect your watch to Strava</a>
 </div>
 
 <!-- TIME ACROSS THE GALAXY -->
@@ -1289,7 +1297,7 @@
 </div>
 
 <script src="/assets/js/i18n.js"></script>
-<script src="/assets/js/script.js?v=10"></script>
+<script src="/assets/js/script.js?v=11"></script>
 <script src="/assets/js/consent.js?v=3"></script>
 
 <script>

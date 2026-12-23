@@ -3,9 +3,15 @@
 ========================================================== */
 document.getElementById('search').addEventListener('input', e => {
   const q = e.target.value.toLowerCase();
+  let found = 0;
   document.querySelectorAll('.card').forEach(c => {
-    c.style.display = c.dataset.name.toLowerCase().includes(q) ? '' : 'none';
+    const match = c.dataset.name.toLowerCase().includes(q);
+    c.style.display = match ? '' : 'none';
+    if (match) found++;
   });
+  /* People type the code their watch shows in here, so a search that finds no
+     app also says where that code goes. */
+  document.querySelector('#search-none p').hidden = found > 0;
 });
 
 /* ==========================================================
@@ -943,6 +949,18 @@ document.querySelectorAll(".ciq-badge").forEach(badge => {
     gtag("event", "ciq_click", {
       app_name: card?.dataset.name || "unknown",
       ciq_url: badge.href
+    });
+  });
+});
+
+/* ========== 3b. TRACK: Click on "Connect your watch to Strava" ==========
+   Never send here what was typed in the search: it may be a pairing code. */
+document.querySelectorAll(".pair-link").forEach(link => {
+  link.addEventListener("click", () => {
+    const card = link.closest(".card");
+    gtag("event", "pair_click", {
+      app_name: card?.dataset.name || "none",
+      location: card ? "card" : "search"
     });
   });
 });

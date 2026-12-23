@@ -72,6 +72,21 @@ there, not in the generated files. **Do not hand-edit the 28 generated
 - **Thumbnail** in `img/`; for Split Pacer Pro the icon is exported from `../SplitPacerPro/resources/drawables/launcher_icon.svg` (512px PNG as `img/split-pacer-pro.png` — regenerate with the `SplitPacerPro` script `npm run export-launcher-icons` or a one-off `node` + `@resvg/resvg-js` resize if the SVG changes).
 - **Featured carousel**: first slide uses API field **`app_age_approx_days`** (computed in Apps Script, same rules as the sheet text) or falls back to parsing `app_age` in the browser. **Not** `launch_date`. Ties → higher 7‑day installs, then total downloads. Alongside the all‑time favorite (top app by `total_downloads`), the carousel also features the top app of the **other** category — top data field if the favorite is a watch face, and vice‑versa (`topDataField` / `topWatchFace` reasons, category read from the `#data-fields` / `#watch-faces` section) — so both categories are always represented. Config: [`assets/js/script.js`](assets/js/script.js) (`buildFeaturedCarousel`); reason copy in [`assets/js/i18n.js`](assets/js/i18n.js) (`featuredReasons`). The web app must be **redeployed** after editing [`scripts/garmin-metrics-cache-sync.gs`](scripts/garmin-metrics-cache-sync.gs); run `updateCache()` so the cache sheet matches the source.
 
+## Watch pairing link
+
+Route Silhouette and Premium Route Silhouette show a code on the watch that is
+typed at `https://api.mmendelson.com/pair`. People were typing it in the search
+of this page, so there is a quiet link to that address (`.pair-link`):
+
+- on the cards of those two apps, below the store badge. An app that starts to
+  use the same pairing gets the same line in its card. **Football Matches does
+  not**: its codes belong to `/fm-pair/`;
+- below the search box, only when nothing matches what was typed.
+
+Texts: `pairLink`, `searchNone` and `pairHint` in `assets/js/i18n.js`, 28
+languages. Event: `pair_click`, with `app_name` (`none` from the search) and
+`location` (`card` or `search`). The typed text never goes in it.
+
 ## Structured data
 
 The home page carries an `ItemList` of `schema.org/SoftwareApplication`
