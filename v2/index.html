@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- An alternative design under test: search engines keep only the current site. -->
+<meta name="robots" content="noindex">
+<title>Garmin Apps – M. Mendelson</title>
+<script>
+(function(){var p=location.pathname;var s=['de','en','es','fr','it','pt','ru','nl','pt-pt','pl','cs','sk','sl','hr','hu','el','da','nb','sv','fi','ja','ko','zh-cn','zh-tw','th','he','id','ms'];function t(g){var q=String(g||'').toLowerCase().replace(/_/g,'-').split('-'),b=q[0],u=q.slice(1);function h(a){for(var i=0;i<u.length;i++){if(a.indexOf(u[i])>=0)return true;}return false;}if(b==='pt')return h(['pt','ao','mz','cv','gw','st','tl'])?'pt-pt':'pt';if(b==='zh')return h(['hans'])?'zh-cn':(h(['hant','tw','hk','mo'])?'zh-tw':'zh-cn');if(b==='no'||b==='nn')return 'nb';if(b==='iw')return 'he';if(b==='in')return 'id';return s.indexOf(b)>=0?b:null;}var n=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language],l=null;for(var i=0;i<n.length&&!l;i++){l=t(n[i]);}location.replace('/v2/'+(l||'en')+'/'+location.search);})();
+</script>
+</head>
+<body><noscript><a href="/v2/en/">Garmin Apps</a></noscript></body>
+</html>

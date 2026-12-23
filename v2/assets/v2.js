@@ -1,0 +1,300 @@
+/*
+ * v2.js: what the baked page cannot do alone. Live numbers, apps added to the
+ * site since the last build, search, the details sheet, consent and events.
+ *
+ * Every event of this design has its own name, `v2_*`, and nothing leaves the
+ * page before the visitor accepts. List of events: v2/README.md.
+ */
+(function () {
+  'use strict';
+
+  var C = window.V2Core;
+  var D = JSON.parse(document.getElementById('v2-data').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var GA_ID = 'G-0MHS4QK452';
+
+  /* ---------- consent: one answer for the whole mmendelson.com family ---------- */
+
+  function consentGet(k) {
+    var m = document.cookie.match('(^|; )' + k + '=([^;]*)');
+    if (m) return decodeURIComponent(m[2]);
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function consentSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+    try { document.cookie = k + '=' + v + '; domain=.mmendelson.com; path=/; max-age=15552000; SameSite=Lax; Secure'; } catch (e) {}
+  }
+
+  /* ---------- events ---------- */
+
+  var on = false;
+  function gtag() { window.dataLayer.push(arguments); }
+
+  /* Google's script is only requested here, so without a yes there is nothing
+     on the page that could send anything. */
+  function startAnalytics() {
+    if (on || consentGet('mm_consent') !== 'granted') return;
+    on = true;
+    /* Only banner version 2 names the demographic signals. */
+    var ads = consentGet('mm_consent_v') === '2' ? 'granted' : 'denied';
+    var is = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
+    window.dataLayer = window.dataLayer || [];
+    gtag('js', new Date());
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: ads, ad_user_data: ads, ad_personalization: ads });
+    /* send_page_view: page_view belongs to the current site. content_group and
+       the next three ride along on every event, Google's own included. */
+    gtag('config', GA_ID, {
+      send_page_view: false,
+      content_group: 'v2',
+      ui_lang: document.documentElement.lang,
+      ui_theme: is('(prefers-color-scheme: dark)') ? 'dark' : 'light',
+      display_mode: is('(display-mode: standalone)') ? 'standalone' : 'browser'
+    });
+    track('page_view');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function track(name, params) {
+    if (on) gtag('event', 'v2_' + name, params || {});
+  }
+
+  /* Google's script also counts outbound clicks and scrolling by itself, as
+     `click` and `scroll`, the same names it uses on the current site. It listens
+     on document and window; links stop at <body> (see the click handler) and
+     scrolling stops here. This page reads scrolling with IntersectionObserver. */
+  window.addEventListener('scroll', function (e) { e.stopImmediatePropagation(); }, true);
+
+  function linkParams(a) {
+    return { link_url: a.href.split(/[?#]/)[0], link_domain: a.hostname };
+  }
+  function trackLink(a) {
+    var p = linkParams(a), d = a.dataset;
+    if (d.store) {
+      p.content_id = d.app;
+      p.link_id = d.place;
+      if (d.store === 'other_version') { p.link_text = a.textContent.trim(); track('version_click', p); }
+      else { p.method = d.store; track('ciq_click', p); }
+    } else if (a.protocol === 'mailto:') track('contact_click');
+    else track('link_click', p);
+  }
+
+  /* ---------- the page ---------- */
+
+  var ctx = { S: D.S, tag: D.tag, config: D.config, desc: D.desc, versionNames: D.versionNames };
+  var V = C.view(ctx);
+  var apps = D.apps, rows = D.snapshot, model = null, haystack = {};
+  var sheet = $('sheet'), input = $('q'), tools = $('tools');
+  var touched = false;
+
+  function findApp(name) { return model.apps.filter(function (a) { return a.name === name; })[0]; }
+
+  function setModel() {
+    model = C.model(apps, rows, D.config, Date.now());
+    model.apps.forEach(function (a) { haystack[a.name] = C.searchText(a, ctx); });
+  }
+
+  /* Whole page again, new order included. */
+  function render() {
+    $('launch').innerHTML = V.launch(model.launch);
+    $('top-app').innerHTML = model.top ? V.top(model.top) : '';
+    ['watch', 'data'].forEach(function (k) {
+      $(k + '-grid').innerHTML = model[k].map(V.tile).join('');
+      $(k + '-line').innerHTML = V.sectionLine(model[k]);
+    });
+    renderNumbers();
+    if (input.value) filter();
+  }
+  /* Only the figures, each in its place: what the visitor sees does not move. */
+  function renderNumbers() {
+    $('stats').innerHTML = V.stats(model);
+    document.querySelectorAll('.app').forEach(function (el) {
+      var a = findApp(el.dataset.name);
+      if (!a) return;
+      el.querySelector('[data-slot="tag"]').innerHTML = V.tag(a);
+      el.querySelector('[data-slot="proof"]').innerHTML = V.proof(a);
+    });
+    ['watch', 'data'].forEach(function (k) {
+      document.querySelectorAll('[data-count="' + k + '"]').forEach(function (el) { el.textContent = model[k].length; });
+    });
+  }
+
+  /* ---------- live numbers ---------- */
+
+  var CACHE = 'v2_metrics', FRESH = 10 * 60 * 1000;
+
+  function loadNumbers() {
+    try {
+      var kept = JSON.parse(sessionStorage.getItem(CACHE));
+      if (kept && Date.now() - kept.at < FRESH) return useNumbers(kept.rows);
+    } catch (e) {}
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, 15000);
+    fetch(D.api, stop ? { signal: stop.signal } : {}).then(function (r) { return r.json(); }).then(function (data) {
+      clearTimeout(timer);
+      if (!apps.some(function (a) { return data && data[a.name] && Number(data[a.name].total_downloads) > 0; })) return;
+      useNumbers(data);
+      try { sessionStorage.setItem(CACHE, JSON.stringify({ at: Date.now(), rows: data })); } catch (e) {}
+    }).catch(function () {
+      /* The baked page is already right without them: totals and launch dates
+         stay, weekly figures and tags simply do not show. */
+    });
+  }
+  function useNumbers(data) {
+    /* An app the service left out keeps its last known total. */
+    rows = Object.assign({}, D.snapshot, data);
+    setModel();
+    if (touched || sheet.open || window.pageYOffset > 0) renderNumbers();
+    else render();
+  }
+
+  /* ---------- apps added to the site after this page was built ---------- */
+
+  function checkForNewApps() {
+    fetch('/index.html').then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+      var now = C.parseSite(html);
+      if (!now.length || C.signature(now) === C.signature(apps)) return;
+      var unknown = now.some(function (a) { return !D.desc[a.name]; });
+      return (unknown ? fetch('/assets/js/i18n.js').then(function (r) { return r.text(); }) : Promise.resolve('')).then(function (src) {
+        try { if (src) Object.assign(D.desc, (C.readStrings(src, D.lang) || {}).appDesc); } catch (e) {}
+        var apply = function () { apps = now; setModel(); render(); };
+        if (sheet.open) sheet.addEventListener('close', apply, { once: true }); else apply();
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------- search ---------- */
+
+  var searchTimer, lastSearch = '';
+
+  function filter() {
+    var words = C.plain(input.value).split(/\s+/).filter(Boolean), found = 0;
+    ['watch', 'data'].forEach(function (k) {
+      var here = 0;
+      document.querySelectorAll('#' + k + '-grid .app').forEach(function (el) {
+        var text = haystack[el.dataset.name] || '';
+        var ok = words.every(function (w) { return text.indexOf(w) >= 0; });
+        el.hidden = !ok;
+        if (ok) here++;
+      });
+      $(k).hidden = !here;
+      found += here;
+    });
+    document.body.classList.toggle('filtering', words.length > 0);
+    $('none').hidden = found > 0;
+    $('none-text').textContent = C.fill(D.S.none, { q: input.value.trim() });
+    return found;
+  }
+  function onSearch() {
+    var found = filter();
+    toTools(false);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () { sendSearch(found); }, 1200);
+  }
+  /* The word is what shows which apps people look for and do not find. Anything
+     that looks like a contact or a document number stays out of it. */
+  function sendSearch(found) {
+    var term = input.value.trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 40);
+    if (term.length < 2 || term === lastSearch || /@|\d{6}/.test(term)) return;
+    lastSearch = term;
+    track('search', { search_term: term, results: found });
+  }
+  function toTools(smooth) {
+    var y = $('lists').getBoundingClientRect().top + window.pageYOffset;
+    if (window.pageYOffset > y || smooth) window.scrollTo({ top: y, behavior: smooth && !reduced ? 'smooth' : 'auto' });
+  }
+  function searchMode(open) {
+    tools.classList.toggle('searching', open);
+    if (open) { toTools(true); input.focus({ preventScroll: true }); }
+    else { input.value = ''; lastSearch = ''; filter(); }
+  }
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- details ---------- */
+
+  function openApp(name, place) {
+    var a = findApp(name);
+    if (!a) return;
+    $('sheet-body').innerHTML = V.sheet(a);
+    sheet.showModal();
+    sheet.scrollTop = 0;
+    track('app_open', { content_id: name, link_id: place });
+  }
+
+  /* ---------- wiring ---------- */
+
+  document.body.addEventListener('click', function (e) {
+    touched = true;
+    var el = e.target.closest('a, button');
+    if (e.target === sheet) return sheet.close();
+    if (!el) return;
+    if (el.tagName === 'A') {
+      if (el.hash && el.getAttribute('href').charAt(0) === '#') {
+        /* In-page jumps leave the address alone: Google's script counts an
+           address change as a page_view. */
+        e.preventDefault();
+        var target = el.hash === '#top' ? 0 : $(el.hash.slice(1)).getBoundingClientRect().top + window.pageYOffset - tools.offsetHeight + 1;
+        window.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
+        if (el.dataset.tab) track('tab_click', { content_type: el.dataset.tab });
+        return;
+      }
+      trackLink(el);
+      if (el.hostname !== location.hostname) e.stopPropagation();
+      return;
+    }
+    if (el.dataset.open) openApp(el.dataset.open, el.dataset.place);
+    else if (el.id === 'sheet-close') sheet.close();
+    else if (el.id === 'search-open') searchMode(true);
+    else if (el.id === 'search-close' || el.id === 'none-clear') searchMode(false);
+    else if (el.dataset.consent) onConsent(el.dataset.consent);
+  });
+  input.addEventListener('input', onSearch);
+  input.addEventListener('focus', function () { touched = true; });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') input.blur();
+    if (e.key === 'Escape') searchMode(false);
+  });
+
+  $('lang').addEventListener('change', function () {
+    track('language_change', { content_id: this.value });
+    location.href = '/v2/' + this.value + '/';
+  });
+
+  function onConsent(answer) {
+    var bar = $('consent');
+    if (answer === 'reset') { bar.hidden = false; return; }
+    consentSet('mm_consent', answer);
+    consentSet('mm_consent_v', '2');
+    bar.hidden = true;
+    /* A no after a yes: Google's script is already in the page, so load it anew. */
+    if (answer === 'denied' && on) location.reload();
+    else startAnalytics();
+  }
+
+  /* Which list is on screen: lights its tab, and is reported once per visit to the page. */
+  var seen = {};
+  function watchLists() {
+    if (!window.IntersectionObserver) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var k = en.target.id;
+        document.querySelectorAll('[data-tab]').forEach(function (t) {
+          if (t.dataset.tab === k) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+        });
+        if (!seen[k]) { seen[k] = true; track('section_view', { content_type: k }); }
+      });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    io.observe($('watch'));
+    io.observe($('data'));
+  }
+
+  setModel();
+  renderNumbers(); /* a "new" tag baked weeks ago may be old by now */
+  if (consentGet('mm_consent_v') !== '2') $('consent').hidden = false;
+  startAnalytics();
+  watchLists();
+  loadNumbers();
+  (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(checkForNewApps);
+})();
