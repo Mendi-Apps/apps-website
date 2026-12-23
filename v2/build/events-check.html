@@ -98,9 +98,11 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       Object.defineProperty(T.prototype, 'src', { configurable: true, get: d.get, set: function (u) { if (!take(u)) d.set.call(this, u); } });
     });
     /* No tab opens and the page stays put, while Google's script still sees an
-       ordinary click: it ignores the cancelled ones. */
+       ordinary click: it ignores the cancelled ones. Only the language opens for
+       real, so that the check sees whether its event outlives the page. */
     w.addEventListener('click', function (e) {
-      if (!e.target.closest || !e.target.closest('a')) return;
+      var a = e.target.closest && e.target.closest('a');
+      if (!a || a.classList.contains('lang-option')) return;
       e.preventDefault();
       Object.defineProperty(e, 'defaultPrevented', { value: false });
       Object.defineProperty(e, 'returnValue', { value: true });
