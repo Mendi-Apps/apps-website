@@ -51,9 +51,9 @@ h1{font-size:29px;line-height:1.24;text-wrap:balance}
 /* Pictures of the apps are never cut, dimmed or covered (owner, 2026-12-23): build/pictures-check.html measures it. */
 .launch .pic{position:absolute;top:28px;inset-inline-end:12px;width:148px;height:148px}
 .launch .pic.watch{box-shadow:0 0 0 1px #3a4a6e,0 0 0 9px #202020}
-.launch-text{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:calc(100% - 172px);min-height:196px;flex-grow:1;padding-block:18px 12px;padding-inline-start:16px}
-.launch-text .name{font-size:clamp(24px,7.7vw,30px);line-height:1.14}
-.launch-text .name.long{font-size:23px}
+.launch-text{overflow-wrap:anywhere;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:calc(100% - 172px);min-height:196px;flex-grow:1;padding-block:18px 12px;padding-inline-start:16px}
+.launch-text .name{overflow-wrap:inherit;font-size:clamp(22px,18.3vw - 43px,30px);line-height:1.14}
+.launch-text .name.long{font-size:clamp(18px,14.8vw - 35px,24px)}
 .launch-text .text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;font-size:14px;line-height:20px;color:#d0d0d0}
 .launch .acts{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 16px 14px}
 .top-app{display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px}
@@ -202,8 +202,8 @@ footer nav a:hover,.cookies:hover{color:var(--strong)}
   .launch{min-height:384px;border-radius:22px}
   .launch .pic{top:28px;inset-inline-end:20px;width:calc(48% - 32px);height:auto;aspect-ratio:1}
   .launch-text{gap:12px;width:52%;padding-block:28px 16px;padding-inline-start:28px}
-  .launch-text .name{font-size:clamp(30px,3.4vw,44px)}
-  .launch-text .name.long{font-size:clamp(24px,2.6vw,34px)}
+  .launch-text .name{font-size:clamp(24px,3.4vw - 1px,44px)}
+  .launch-text .name.long{font-size:clamp(21px,2.6vw,34px)}
   .launch-text .text{-webkit-line-clamp:7;font-size:16px;line-height:23px}
   .launch .acts{display:flex;flex-direction:column;gap:4px;width:52%;padding-inline:28px 0;padding-bottom:18px}
   .launch .cta{min-height:50px;font-size:17px}
