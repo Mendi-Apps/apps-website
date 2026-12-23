@@ -39,6 +39,7 @@
     var ads = consentGet('mm_consent_v') === '2' ? 'granted' : 'denied';
     var is = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
     window.dataLayer = window.dataLayer || [];
+    ownEventsOnly(window.dataLayer);
     gtag('js', new Date());
     gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: ads, ad_user_data: ads, ad_personalization: ads });
     /* send_page_view: page_view belongs to the current site. content_group and
@@ -60,11 +61,23 @@
     if (on) gtag('event', 'v2_' + name, params || {});
   }
 
-  /* Google's script also counts outbound clicks and scrolling by itself, as
-     `click` and `scroll`, the same names it uses on the current site. It listens
-     on document and window; links stop at <body> (see the click handler) and
-     scrolling stops here. This page reads scrolling with IntersectionObserver. */
-  window.addEventListener('scroll', function (e) { e.stopImmediatePropagation(); }, true);
+  /* Google's script also counts by itself: scrolling, outbound clicks, address
+     changes, forms. Those carry the names of the current site, and arrive through
+     dataLayer as `gtm.something`. Only the stages of its own start get in here.
+     Google swaps `push` for its own when it loads, hence the gate on the property. */
+  function ownEventsOnly(layer) {
+    var push = layer.push;
+    Object.defineProperty(layer, 'push', {
+      configurable: true,
+      get: function () { return push; },
+      set: function (next) {
+        push = function (m) {
+          if (m && /^gtm\.(?!js$|init|dom$|load$)/.test(m.event)) return true;
+          return next.apply(layer, arguments);
+        };
+      }
+    });
+  }
 
   function linkParams(a) {
     return { link_url: a.href.split(/[?#]/)[0], link_domain: a.hostname };
@@ -231,8 +244,7 @@
     if (!el) return;
     if (el.tagName === 'A') {
       if (el.hash && el.getAttribute('href').charAt(0) === '#') {
-        /* In-page jumps leave the address alone: Google's script counts an
-           address change as a page_view. */
+        /* In-page jumps leave the address alone. */
         e.preventDefault();
         var target = el.hash === '#top' ? 0 : $(el.hash.slice(1)).getBoundingClientRect().top + window.pageYOffset - tools.offsetHeight + 1;
         window.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
@@ -240,7 +252,6 @@
         return;
       }
       trackLink(el);
-      if (el.hostname !== location.hostname) e.stopPropagation();
       return;
     }
     if (el.dataset.open) openApp(el.dataset.open, el.dataset.place);

@@ -51,7 +51,7 @@ h1{font-size:29px;line-height:1.24;text-wrap:balance}
 .launch .pic{position:absolute;top:12px;inset-inline-end:-38px;width:196px;height:196px}
 .launch .pic.watch{box-shadow:0 0 0 1px #3a4a6e,0 0 0 9px #202020}
 .launch-text{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:calc(100% - 172px);min-height:196px;flex-grow:1;padding-block:18px 12px;padding-inline-start:16px}
-.launch-text .name{font-size:30px;line-height:1.14}
+.launch-text .name{font-size:clamp(24px,7.7vw,30px);line-height:1.14}
 .launch-text .name.long{font-size:23px}
 .launch-text .text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;font-size:14px;line-height:20px;color:#d0d0d0}
 .launch .acts{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 16px 14px}

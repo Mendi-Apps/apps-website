@@ -102,9 +102,9 @@ has an `@` or six digits in a row. ANALYTICS_TRACKING.md in the hub repo says to
 never send the text of a search; the current site already does, and it is what
 shows which apps people look for and do not find.
 
-**What Google counts by itself.** The automatic `scroll` and outbound `click`
-are held back here, because they would carry the same names as on the current
-site. `session_start`, `first_visit` and `user_engagement` cannot be renamed or
+**What Google counts by itself.** The automatic `scroll`, outbound `click` and
+the like are held back here (`ownEventsOnly` in `assets/v2.js`), because they
+would carry the same names as on the current site. `session_start`, `first_visit` and `user_engagement` cannot be renamed or
 turned off for one page: they do exist for `/v2/`, and are told apart by the
 address (`/v2/`) or by the content group `v2`. So totals of users and sessions
 of the whole property include `/v2/`; filter by one of the two. Only a second
