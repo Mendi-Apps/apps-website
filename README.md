@@ -35,6 +35,7 @@ decisions, and phase checklist live in
 |---|---|
 | `/` | Language detector → redirects to `/{lang}/` |
 | `/{lang}/` (28: `/de/ /en/ /es/ … /pt/ /pt-pt/ /zh-cn/ /zh-tw/ /he/ …`) | The apps showcase. Same page in every language; the crawler-facing head (`<html lang>`, `<title>`, `<meta description>`, self-canonical) is baked per language, the visible text is swapped client-side by `assets/js/i18n.js`. Generated from `index.html` — see below. |
+| `/v2/`, `/v2/{lang}/` | Alternative design of the apps showcase, live side by side with the current one: `noindex`, own analytics events (`v2_*`), not linked from anywhere. Reads the apps from `index.html`. See [`v2/README.md`](v2/README.md). |
 | `/tracker/` | Garmin Tracker Data Field companion (reads `?trackId=…`; migrated here from mmendelson.com/tracker, which redirects here preserving the query) |
 | `/live_tracker/` | Real-time Garmin LiveTrack map follower (renamed from `/tracker/`; per-user links `/live_tracker/?user=<user>`) |
 | `/tracker/<user>` (legacy) | Caught by `404.html` → `/live_tracker/?user=<user>` (old Live Track share links) |

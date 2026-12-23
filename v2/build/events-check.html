@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>v2: events check</title>
+<style>
+body{margin:0;padding:16px;background:#111;color:#eee;font:15px/1.5 system-ui,sans-serif}
+button{min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:#2563eb;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+iframe{border:1px solid #444;background:#111}
+.row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border-top:1px solid #333}
+</style>
+</head>
+<body>
+<!--
+  Two tools for /v2/, neither of them for visitors.
+
+  Events check: opens a real page of /v2/ below, uses it the way a person would
+  and reads what Google's own script tries to send. The hits are read here and
+  go no further, so running it adds nothing to the reports. The cookie answer
+  of this browser is put back at the end.
+
+  Preview: ?view=390x844&lang=pt,en,he shows those pages at that size, side by side.
+-->
+<div id="check">
+<h1>v2: events check</h1>
+<p>Uses a page of /v2/ and lists what would reach Google Analytics. Nothing is sent.</p>
+<p><button type="button" id="run">Run the check</button> <strong id="verdict" role="status"></strong></p>
+<ol id="log"></ol>
+<table id="events"></table>
+</div>
+<div class="row" id="stage"></div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var q = new URLSearchParams(location.search);
+
+  function frame(src, w, h) {
+    var f = document.createElement('iframe');
+    f.width = w; f.height = h; f.title = src;
+    return new Promise(function (ok) { f.onload = function () { f.onload = null; ok(f); }; f.src = src; $('stage').appendChild(f); });
+  }
+
+  if (q.get('view')) {
+    var size = q.get('view').split('x');
+    $('check').hidden = true;
+    (q.get('lang') || 'pt').split(',').forEach(function (l) { if (/^[a-z-]+$/.test(l)) frame('/v2/' + l + '/', parseInt(size[0], 10), parseInt(size[1], 10) || 844); });
+    return;
+  }
+
+  /* ---------- the cookie answer ---------- */
+
+  var KEYS = ['mm_consent', 'mm_consent_v'];
+  function cookie(k) { var m = document.cookie.match('(^|; )' + k + '=([^;]*)'); return m ? m[2] : null; }
+  function setCookie(k, v) {
+    document.cookie = k + '=' + (v || '') + '; domain=.mmendelson.com; path=/; max-age=' + (v ? 15552000 : 0) + '; SameSite=Lax; Secure';
+  }
+  function remember() { return KEYS.map(function (k) { return [k, cookie(k), localStorage.getItem(k)]; }); }
+  function forget() { KEYS.forEach(function (k) { setCookie(k, null); localStorage.removeItem(k); }); }
+  function putBack(was) {
+    forget();
+    was.forEach(function (x) { if (x[1]) setCookie(x[0], x[1]); if (x[2]) localStorage.setItem(x[0], x[2]); });
+  }
+
+  /* ---------- between Google's script and the network ---------- */
+
+  var GOOGLE = /google-analytics\.com|analytics\.google\.com|doubleclick\.net|googlesyndication|googleadservices|\/\/www\.google\.[a-z.]+\/|googletagmanager\.com\/(?!gtag\/)/;
+
+  function intercept(w, hits) {
+    var take = function (url, body) {
+      url = String(url && url.url || url);
+      if (!GOOGLE.test(url)) return false;
+      var common = new URLSearchParams(url.split('?')[1] || '');
+      var lines = typeof body === 'string' && body ? body.split('\n').filter(Boolean) : [''];
+      if (!/\/collect/.test(url)) { hits.push({ name: '(not an event) ' + url.split('?')[0], params: {} }); return true; }
+      lines.forEach(function (line) {
+        var all = {};
+        common.forEach(function (v, k) { all[k] = v; });
+        new URLSearchParams(line).forEach(function (v, k) { all[k] = v; });
+        var params = {};
+        Object.keys(all).forEach(function (k) { if (/^epn?\./.test(k)) params[k.replace(/^epn?\./, '')] = all[k]; });
+        hits.push({ name: all.en || '(no name) ' + url.split('?')[0], params: params, page: all.dl, group: all['ep.content_group'] });
+      });
+      return true;
+    };
+    var fetch0 = w.fetch.bind(w), beacon0 = w.navigator.sendBeacon.bind(w.navigator);
+    w.fetch = function (u, o) { return take(u, o && o.body) ? w.Promise.resolve(new w.Response(null, { status: 204 })) : fetch0(u, o); };
+    w.navigator.sendBeacon = function (u, b) { return take(u, b) || beacon0(u, b); };
+    var open0 = w.XMLHttpRequest.prototype.open, send0 = w.XMLHttpRequest.prototype.send;
+    w.XMLHttpRequest.prototype.open = function (m, u) { this.__u = u; return open0.apply(this, arguments); };
+    w.XMLHttpRequest.prototype.send = function (b) { if (!take(this.__u, b)) send0.apply(this, arguments); };
+    [w.HTMLImageElement, w.HTMLIFrameElement].forEach(function (T) {
+      var d = Object.getOwnPropertyDescriptor(T.prototype, 'src');
+      Object.defineProperty(T.prototype, 'src', { configurable: true, get: d.get, set: function (u) { if (!take(u)) d.set.call(this, u); } });
+    });
+    /* No tab opens and the page stays put. */
+    w.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) e.preventDefault(); }, true);
+  }
+  var reached = function (w) {
+    return w.performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (u) { return GOOGLE.test(u) || /googletagmanager/.test(u); });
+  };
+
+  /* ---------- the visit ---------- */
+
+  function say(ok, text) {
+    var li = document.createElement('li');
+    li.textContent = (ok === null ? '' : ok ? 'OK: ' : 'WRONG: ') + text;
+    $('log').appendChild(li);
+    if (ok === false) say.bad = true;
+  }
+
+  async function run() {
+    $('run').disabled = true;
+    $('verdict').textContent = 'Running';
+    var was = remember(), hits = [];
+    try {
+      forget();
+      var f = await frame('/v2/pt/', 390, 700), w = f.contentWindow, d = w.document;
+      intercept(w, hits);
+      var click = function (sel) { var el = d.querySelector(sel); if (!el) say(false, 'not on the page: ' + sel); else el.click(); };
+      var type = function (text) { var i = d.getElementById('q'); i.value = text; i.dispatchEvent(new w.Event('input', { bubbles: true })); };
+
+      await wait(2500);
+      click('a[data-store="trial"]'); type('volty'); await wait(1500);
+      say(!hits.length && !reached(w).length && !w.dataLayer, 'before an answer to the cookie notice: ' + hits.length + ' hits, ' + reached(w).length + ' requests to Google Analytics');
+      type('');
+
+      click('[data-consent="granted"]');
+      for (var i = 0; i < 40 && !hits.length; i++) await wait(500);
+      say(hits.length > 0, 'after a yes: Google\'s script is running');
+
+      click('.launch [data-store="trial"]'); await wait(300);
+      click('.launch [data-store="garmin_pay"]'); await wait(300);
+      click('.top-app [data-store="free"]'); await wait(300);
+      click('.app[data-name="Pacer Data Field"] [data-open]'); await wait(300);
+      click('#sheet [data-store="other_version"]'); await wait(300);
+      click('#sheet-close');
+      click('[data-tab="data"]'); await wait(1500);
+      type('futebol'); await wait(1600);
+      type(''); await wait(300);
+      click('footer nav a'); await wait(300);
+      click('footer a[href^="mailto"]'); await wait(300);
+      w.scrollTo(0, d.documentElement.scrollHeight); await wait(2500);
+      var before = hits.filter(function (h) { return h.name === 'click'; }).length;
+
+      /* The same kind of link outside <body>, where /v2/ does not hold the click
+         back: shows that Google's own `click` would have been counted. */
+      var a = d.createElement('a');
+      a.href = 'https://example.com/control';
+      d.documentElement.appendChild(a);
+      a.click(); await wait(6000);
+      var after = hits.filter(function (h) { return h.name === 'click'; }).length;
+      say(before === 0, 'store and outside links did not raise the automatic `click`');
+      say(null, 'control link: the automatic `click` ' + (after > before ? 'fired, so it is on and /v2/ really holds it back' : 'did not fire, so this run cannot tell'));
+
+      forget(); /* the next page must not start counting for real */
+      var s = d.getElementById('lang'); s.value = 'he'; s.dispatchEvent(new w.Event('change', { bubbles: true }));
+      await wait(4000);
+
+      var list = {};
+      hits.forEach(function (h) {
+        if (h.name === 'click' && /control/.test(h.params.link_url || '')) return;
+        var x = list[h.name] = list[h.name] || { n: 0, params: {} };
+        x.n++;
+        Object.keys(h.params).forEach(function (k) { x.params[k] = h.params[k]; });
+        if (h.group !== 'v2') say(false, h.name + ' left without the content group');
+        if (!/\/v2\//.test(h.page || '')) say(false, h.name + ' left with another address: ' + h.page);
+      });
+      var names = Object.keys(list).sort();
+      var foreign = names.filter(function (n) { return n.indexOf('v2_') !== 0; });
+      var rest = foreign.filter(function (n) { return n !== 'user_engagement'; });
+      say(!rest.length, rest.length ? 'names that are not of v2: ' + rest.join(', ') : 'every event name starts with v2_' + (foreign.length ? ' (plus user_engagement, which Google adds alone and does not let anyone rename)' : ''));
+      ['v2_page_view', 'v2_ciq_click', 'v2_version_click', 'v2_app_open', 'v2_tab_click', 'v2_section_view', 'v2_search', 'v2_language_change', 'v2_link_click', 'v2_contact_click'].forEach(function (n) {
+        if (!list[n]) say(false, n + ' was not seen');
+      });
+      names.forEach(function (n) {
+        var tr = $('events').insertRow();
+        tr.insertCell().textContent = n;
+        tr.insertCell().textContent = list[n].n;
+        tr.insertCell().textContent = Object.keys(list[n].params).sort().map(function (k) { return k + ' = ' + list[n].params[k]; }).join(' | ');
+      });
+    } catch (e) { say(false, 'the check stopped: ' + e.message); }
+    putBack(was);
+    say(JSON.stringify(remember()) === JSON.stringify(was), 'the cookie answer of this browser is back as it was');
+    $('verdict').textContent = say.bad ? 'Something is wrong' : 'All good';
+  }
+  $('run').addEventListener('click', run);
+})();
+</script>
+</body>
+</html>
