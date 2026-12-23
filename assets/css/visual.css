@@ -134,7 +134,7 @@ nav a:hover {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
   gap: 30px;
 }
 
@@ -158,8 +158,9 @@ nav a:hover {
 
 .card .thumb {
   width: 100%;
+  height: auto;
   aspect-ratio: 1/1;
-  object-fit: cover;
+  object-fit: contain; /* never cover: a picture is shown whole */
   border-radius: 14px;
 }
 
@@ -404,6 +405,17 @@ nav a:hover {
   right: -6px;
 }
 
+/* Hebrew reads from the right: the next highlight comes from the left. */
+[dir="rtl"] .carousel-prev {
+  left: auto;
+  right: -6px;
+}
+
+[dir="rtl"] .carousel-next {
+  right: auto;
+  left: -6px;
+}
+
 @media (min-width: 768px) {
   #featured-carousel {
     max-width: 560px;
@@ -429,16 +441,23 @@ nav a:hover {
   cursor: grabbing;
 }
 
+/* Exactly as wide as the carousel, whatever is inside: the track moves by 100%
+   of the carousel per slide. When a slide could grow to the 300 px of its
+   picture, a narrower screen drifted further with every slide and cut the
+   pictures (2026-12-23; README, "Checking the pictures and the carousel"). */
 .carousel-slide {
-  min-width: 100%;
+  width: 100%;
+  min-width: 0;
   display: flex;
   justify-content: center;
   padding: 10px 0;
-  flex-shrink: 0;
+  flex: 0 0 100%;
 }
 
 .featured-slide-content {
   text-align: center;
+  width: 100%;
+  min-width: 0;
   max-width: 300px;
 }
 
@@ -471,15 +490,19 @@ nav a:hover {
   outline-offset: 3px;
 }
 
-.featured-thumb:hover {
-  transform: scale(1.02);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+/* Only with a mouse: a phone keeps the last picture touched "hovered". */
+@media (hover: hover) and (pointer: fine) {
+  .featured-thumb:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
 }
 
 .featured-thumb img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1/1;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   pointer-events: none;
 }
