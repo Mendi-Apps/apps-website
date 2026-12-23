@@ -1,0 +1,222 @@
+/* Made by v2/build/build.js from assets/css/visual.css. Do not edit. */
+
+/* ===========================
+   DESIGN TOKENS
+   Cross-site visual-identity standardization (see
+   website/BRAND_STANDARDIZATION.md). Apps' accent is blue #3b82f6 —
+   already the de-facto accent of /tracker/, /live_tracker/ and the
+   privacy pages before tokenization. Values mirror the previous
+   hardcoded grays exactly, so tokenizing changes no pixels by itself.
+=========================== */
+
+:root {
+  --bg: #111;
+  --bg2: #1a1a1a;
+  --bg3: #444;        /* raised controls (buttons) */
+  --bg3-hover: #555;
+  --fg: #eee;
+  --muted: #9a9a9a;
+  --line: #333;
+  --accent: #3b82f6;
+  --accent-dim: rgba(59, 130, 246, 0.15);
+  --accent-ink: #fff;
+}
+
+/* ===========================
+   LANGUAGE SELECTOR
+=========================== */
+
+.lang-selector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  order: 10; /* rightmost in the single nav bar, after the section links */
+}
+
+.lang-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.lang-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.lang-dropdown {
+  display: none;
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  background: #1e1e1e;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  /* 28 languages: scroll inside the menu instead of running off-screen. */
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-width: 140px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+}
+
+.lang-selector.open .lang-dropdown {
+  display: block;
+}
+
+.lang-option {
+  display: block;
+  padding: 9px 16px;
+  color: #bbb;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.lang-option:hover {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.lang-option.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .lang-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+}
+
+/* ===========================
+   FAMILY CHROME (header brand group + footer)
+   Shared structural pattern across mmendelson.com / apps / run — see
+   website/BRAND_STANDARDIZATION.md. The brand group (staircase mark +
+   Home/Apps/Run switcher) lives inside the app's single sticky <nav> bar;
+   page-specific menus (nav links / hamburger, 🌐) sit on the right.
+=========================== */
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg);
+  text-decoration: none;
+  min-height: 40px;
+}
+
+.brand-logo:hover { color: var(--accent); }
+
+.site-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.site-switch a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  padding: 8px 10px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-switch a:hover { color: var(--accent); }
+
+.site-switch a.active {
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+footer.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg2);
+  margin-top: 48px;
+  padding: 26px 20px 30px;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.foot-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.foot-social a,
+.foot-switch a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.foot-social a:hover,
+.foot-switch a:hover { color: var(--accent); }
+
+.foot-switch {
+  display: flex;
+  gap: 14px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.foot-switch a.active { color: var(--accent); }
+
+.foot-copy {
+  max-width: 1100px;
+  margin: 14px auto 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===========================
+   CONSENT BAR (GA4 Consent Mode)
+=========================== */
+.foot-cookies { color: var(--muted); text-decoration: none; }
+.foot-cookies:hover { color: var(--accent); }
+.consent-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 12px 20px; padding: 14px 20px;
+  background: var(--bg2); border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 20px rgba(0,0,0,.4);
+}
+.consent-bar[hidden] { display: none; }
+.consent-text { margin: 0; font-size: 13.5px; color: var(--fg); max-width: 60ch; }
+.consent-actions { display: flex; gap: 10px; }
+.consent-btn {
+  min-height: 40px; padding: 0 18px; border-radius: 8px; border: 0; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 600;
+  background: var(--accent); color: var(--accent-ink, #fff);
+}
+.consent-btn:hover { filter: brightness(1.1); }
+.consent-btn--ghost { background: none; border: 1px solid var(--line); color: var(--fg); font-weight: 500; }
+.consent-btn--ghost:hover { border-color: var(--accent); filter: none; }

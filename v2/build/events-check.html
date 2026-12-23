@@ -7,7 +7,7 @@
 <title>v2: events check</title>
 <style>
 body{margin:0;padding:16px;background:#111;color:#eee;font:15px/1.5 system-ui,sans-serif}
-button{min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:#2563eb;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button{min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:#3b82f6;color:#fff;font:inherit;font-weight:600;cursor:pointer}
 iframe{border:1px solid #444;background:#111}
 .row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border-top:1px solid #333}
@@ -149,15 +149,19 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       listen(w, noticed);
 
       click('.launch [data-store="trial"]'); await wait(300);
-      click('.launch [data-store="garmin_pay"]'); await wait(300);
-      click('.top-app [data-store="free"]'); await wait(300);
+      click('.app [data-store="free"]'); await wait(300);
+      click('.app[data-name="Route Silhouette"] [data-open]'); await wait(300);
+      click('#sheet [data-pair]'); await wait(300);
+      click('#sheet-close'); await wait(300);
       click('.app[data-name="Pacer Data Field"] [data-open]'); await wait(300);
+      click('#sheet [data-store="garmin_pay"]'); await wait(300);
       click('#sheet [data-store="other_version"]'); await wait(300);
       click('#sheet-close');
       click('[data-tab="data"]'); await wait(1500);
       type('futebol'); await wait(1600);
       type(''); await wait(300);
-      click('footer nav a'); await wait(300);
+      click('.site-switch a[href*="run."]'); await wait(300);
+      click('.foot-social a'); await wait(300);
       click('footer a[href^="mailto"]'); await wait(300);
       w.scrollTo(0, d.documentElement.scrollHeight); await wait(1500);
       w.dispatchEvent(new w.Event('resize')); await wait(2500);
@@ -176,7 +180,8 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       });
 
       forget(); /* the next page must not start counting for real */
-      var s = d.getElementById('lang'); s.value = 'he'; s.dispatchEvent(new w.Event('change', { bubbles: true }));
+      click('.lang-btn'); await wait(300);
+      click('.lang-option[href="/v2/he/"]');
       await wait(4000);
 
       var list = {};
@@ -191,7 +196,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       var foreign = names.filter(function (n) { return n.indexOf('v2_') !== 0; });
       var rest = foreign.filter(function (n) { return n !== 'user_engagement'; });
       say(!rest.length, rest.length ? 'names that are not of v2: ' + rest.join(', ') : 'every event name starts with v2_' + (foreign.length ? ' (plus user_engagement, which Google adds alone and does not let anyone rename)' : ''));
-      ['v2_page_view', 'v2_ciq_click', 'v2_version_click', 'v2_app_open', 'v2_tab_click', 'v2_section_view', 'v2_search', 'v2_language_change', 'v2_link_click', 'v2_contact_click'].forEach(function (n) {
+      ['v2_page_view', 'v2_ciq_click', 'v2_version_click', 'v2_app_open', 'v2_tab_click', 'v2_section_view', 'v2_search', 'v2_pair_click', 'v2_language_change', 'v2_site_switch_click', 'v2_link_click', 'v2_contact_click'].forEach(function (n) {
         if (!list[n]) say(false, n + ' was not seen');
       });
       names.forEach(function (n) {

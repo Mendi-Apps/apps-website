@@ -7,7 +7,9 @@
  *
  * It only reads the current site and only writes inside /v2/. There is no list
  * of apps here on purpose: names, pictures and links come from the cards of
- * index.html and the texts from assets/js/i18n.js.
+ * index.html and the texts from assets/js/i18n.js. The header, the footer and
+ * the cookie bar are the current site's own blocks and rules, copied at build
+ * time (family.css), so the family looks the same without a second version.
  */
 'use strict';
 const fs = require('fs');
@@ -17,7 +19,7 @@ const crypto = require('crypto');
 const V2 = path.join(__dirname, '..');
 const ROOT = path.join(V2, '..');
 const Core = require('../assets/core.js');
-const { KEYS, T, SECTIONS } = require('./strings.js');
+const { KEYS, T, LINES, SECTIONS } = require('./strings.js');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const must = (ok, msg) => { if (!ok) throw new Error('build.js: ' + msg); return ok; };
 const { esc, icon } = Core;
@@ -45,6 +47,29 @@ const consentTexts = (() => {
   return new Function(consentSrc.slice(start, end) + '\n  }; return I18N;')();
 })();
 
+/* The header, footer and cookie bar of the current site. Only the addresses
+   change: the mark and "Apps" stay on this page, the menu keeps to /v2/. */
+const block = (re, what) => must(re.exec(indexHtml), 'no ' + what + ' in index.html')[0];
+const here = (html) => html.replace(/href="\/"/g, 'href="#top"').replace(/href="\/([a-z-]+)\/"/g, 'href="/v2/$1/"');
+const brand = here(block(/<a class="brand-logo"[\s\S]*?<\/a>/, 'brand mark') + '\n' + block(/<div class="site-switch"[\s\S]*?<\/div>/, 'site switch'));
+const social = block(/<div class="foot-social"[\s\S]*?<\/div>/, 'social links');
+const footSwitch = here(block(/<div class="foot-switch"[\s\S]*?<\/div>/, 'footer switch'));
+const copyright = block(/<div class="foot-copy"[\s\S]*?<\/div>/, 'copyright').replace(/ data-i18n="[^"]*"/, '');
+must(/data-consent="reset"/.test(copyright), 'no cookies link in the footer of index.html');
+
+const FAMILY = ['DESIGN TOKENS', 'LANGUAGE SELECTOR', 'FAMILY CHROME', 'CONSENT BAR'];
+const familyCss = (() => {
+  const parts = read('assets/css/visual.css').split(/(?=^\/\* =+\n)/m);
+  return '/* Made by v2/build/build.js from assets/css/visual.css. Do not edit. */\n\n' + FAMILY.map((title) => {
+    const found = parts.filter((x) => x.split('\n')[1].trim().startsWith(title));
+    must(found.length === 1, 'the part "' + title + '" of visual.css could not be read');
+    return found[0].trim();
+  }).join('\n\n') + '\n';
+})();
+
+/* The pairing page of the apps that show Strava activities, off their cards. */
+const pairPage = (apps.find((a) => a.pair) || {}).pair;
+
 /* The detector of the current home page, pointed at /v2/. */
 const detector = (() => {
   const src = must(/<script>\s*(\(function\(\)\{var p=location\.pathname;[\s\S]*?\}\)\(\);)\s*<\/script>/.exec(indexHtml), 'no language detector in index.html')[1];
@@ -65,24 +90,20 @@ function stringsFor(lang) {
   Object.assign(S, {
     watch: site.navWatchFaces, data: site.navDataFields,
     users: clean(site.metrics.activeUsers), tag_new: site.featuredReasons.new.badge.word,
-    view: site.viewApp, versions: clean(site.moreVersions), search: site.searchPlaceholder
+    view: site.viewApp, versions: clean(site.moreVersions), search: site.searchPlaceholder,
+    pair: site.pairLink, pair_hint: site.pairHint
   }, SECTIONS[lang]);
   return { site, S };
 }
 
 const ICONS = {
-  out: '<path d="M7 17 17 7"/><path d="M9 7h8v8"/>',
-  up: '<path d="M4 16l6-6 4 4 6-7"/><path d="M15 7h5v5"/>',
+  down: '<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
-  close: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',
-  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 3 15 0 18c-3-3-3-15 0-18"/>'
+  close: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>'
 };
 const sprite = '<svg class="sprite" aria-hidden="true">' + Object.entries(ICONS).map(([k, d]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${d}</symbol>`).join('') + '</svg>';
-const LOGO = '<svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g transform="translate(2 0)" stroke="currentColor" stroke-width="4"><path d="M6 7H23V25H38V42"/><path d="M6 13H17V30H34V42"/></g></svg>';
-const social = [...must(/<div class="foot-social"[\s\S]*?<\/div>/.exec(indexHtml), 'no social links in index.html')[0]
-  .matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, url, name]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join('');
 
-const version = (f) => f + '?v=' + crypto.createHash('sha256').update(fs.readFileSync(path.join(V2, 'assets', f))).digest('hex').slice(0, 8);
+const version = (f) => f + '?v=' + crypto.createHash('sha256').update(f === 'family.css' ? familyCss : fs.readFileSync(path.join(V2, 'assets', f))).digest('hex').slice(0, 8);
 const head = `<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- An alternative design under test: search engines keep only the current site. -->
@@ -92,20 +113,25 @@ function page(lang, rows, now) {
   const { site, S } = stringsFor(lang.code);
   const versionNames = Object.fromEntries(['liteVersion', 'mirrorB', 'mirrorC', 'milesVersion'].map((k) => [k, site[k]]));
   const desc = Object.fromEntries(apps.map((a) => [a.name, (site.appDesc && site.appDesc[a.name]) || a.en]));
-  const ctx = { S, tag: lang.tag, config, desc, versionNames };
+  const lines = Object.fromEntries(apps.filter((a) => LINES[a.name]).map((a) => [a.name, must(LINES[a.name][lang.code], 'no line for ' + a.name + ' in ' + lang.code)]));
+  const ctx = { S, tag: lang.tag, config, desc, lines, versionNames };
   const V = Core.view(ctx);
   const m = Core.model(apps, rows, config, now);
   const title = must(/<title>([\s\S]*?)<\/title>/.exec(read(lang.code + '/index.html')), 'no title in ' + lang.code)[1];
   const c = consentTexts[lang.code] || consentTexts.en;
-  const data = { built: new Date(now).toISOString().slice(0, 10), lang: lang.code, tag: lang.tag, S, desc, versionNames, config, api, apps, snapshot: rows };
+  /* The two cards of the family end alike: the tracker's text takes the full stop of its neighbor. */
+  const trackerLine = site.trackerWebDesc.split(/[:：]/)[0].trim().replace(/[.。]$/, '') + (/[.。]$/.exec(site.runWebDesc) || [''])[0];
+  const data = { built: new Date(now).toISOString().slice(0, 10), lang: lang.code, tag: lang.tag, S, desc, lines, versionNames, config, api, apps, snapshot: rows };
   const count = (k) => `<span class="count" data-count="${k}">${m[k].length}</span>`;
-  const section = (k, intro) => `<section id="${k}" aria-labelledby="${k}-h">
-<div class="head"><h2 id="${k}-h">${esc(S[k])}</h2>${count(k)}
-<p>${intro ? esc(intro) + ' ' : ''}<span id="${k}-line">${V.sectionLine(m[k])}</span></p></div>
+  const section = (k) => `<section id="${k}" aria-labelledby="${k}-h">
+<h2 id="${k}-h">${esc(S[k])}</h2>
 <div class="grid" id="${k}-grid">
 ${m[k].map(V.tile).join('\n')}
 </div>
 </section>`;
+  /* The language in use comes first, as on the current site. */
+  const menu = [lang, ...languages.filter((l) => l !== lang)].map((l) =>
+    `<a href="/v2/${l.code}/" class="lang-option${l === lang ? ' active' : ''}" lang="${l.tag}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('');
 
   return `<!DOCTYPE html>
 <html lang="${lang.tag}"${/^(he|ar|fa|ur)$/.test(lang.code) ? ' dir="rtl"' : ''}>
@@ -118,26 +144,23 @@ ${head}
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/v2/assets/${version('family.css')}">
 <link rel="stylesheet" href="/v2/assets/${version('v2.css')}">
 </head>
 <body>
 ${sprite}
-<header class="bar"><div class="wrap">
-<a class="logo" href="https://mmendelson.com" aria-label="mmendelson.com">${LOGO}</a>
-<nav aria-label="mmendelson.com"><a href="https://mmendelson.com">Home</a><a href="#top" aria-current="page">Apps</a><a href="https://run.mmendelson.com">Run</a></nav>
-<label class="lang">${icon('globe', 18)}<span class="hide">${esc(site.langLabel)}</span><select id="lang" autocomplete="off">${languages.map((l) =>
-    `<option value="${l.code}" lang="${l.tag}"${l.code === lang.code ? ' selected' : ''}>${l.name}</option>`).join('')}</select></label>
-</div></header>
+<header class="bar">
+${brand}
+<div class="lang-selector" id="lang"><button type="button" class="lang-btn" aria-label="${esc(site.langLabel)}" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu">${menu}</div></div>
+</header>
 <main id="top">
 <div class="hero wrap">
 <div class="intro">
 <h1>${esc(S.h1)}</h1>
 <div class="stats" id="stats">${V.stats(m)}</div>
-<article class="card top-app" id="top-app">${V.top(m.top)}</article>
-<p class="trust">${icon('out', 16)}<span>${esc(S.trust)}</span></p>
 </div>
-<article class="card launch" id="launch">${V.launch(m.launch)}</article>
+<article class="launch" id="launch">${V.launch(m.launch)}</article>
 </div>
 <div class="tools" id="tools"><div class="wrap">
 <nav class="tabs" aria-label="${esc(S.categories)}"><a href="#watch" data-tab="watch" aria-current="true"><span>${esc(S.watch)}</span>${count('watch')}</a><a href="#data" data-tab="data"><span>${esc(S.data)}</span>${count('data')}</a></nav>
@@ -146,22 +169,25 @@ ${sprite}
 <button type="button" class="round" id="search-close" aria-label="${esc(S.clear)}">${icon('close', 20)}</button>
 </div></div>
 <div class="wrap" id="lists">
-${section('watch', '')}
-${section('data', site.dataFieldsDesc)}
-<div class="none-found" id="none" role="status" hidden><p id="none-text"></p><button type="button" class="ghost" id="none-clear">${esc(S.clear)}</button></div>
+${section('watch')}
+${section('data')}
+<div class="none-found" id="none" role="status" hidden><p id="none-text"></p>${pairPage ? `<p>${esc(S.pair_hint)} <a class="pair" href="${esc(pairPage)}" data-pair data-place="search">${esc(S.pair)}</a></p>` : ''}<button type="button" class="ghost" id="none-clear">${esc(S.clear)}</button></div>
 </div>
 <div class="wrap more">
-<a href="/live_tracker/"><strong>${esc(site.navTracker)}</strong><span class="text">${esc(site.trackerWebDesc)}</span><span class="go">${esc(clean(site.trackerWebBtn))}${icon('out', 14)}</span></a>
-<a href="https://run.mmendelson.com"><strong>${esc(site.navRun)}</strong><span class="text">${esc(site.runWebDesc)}</span><span class="go">${esc(clean(site.runWebBtn))}${icon('out', 14)}</span></a>
+<a href="/live_tracker/"><strong>${esc(site.navTracker)}</strong><span>${esc(trackerLine)}</span></a>
+<a href="https://run.mmendelson.com"><strong>${esc(site.navRun)}</strong><span>${esc(site.runWebDesc)}</span></a>
 </div>
 </main>
-<footer><div class="wrap">
-<div class="contact"><p>${esc(site.contactText)}</p><a class="ghost" href="mailto:apps@mmendelson.com">${esc(site.contactBtn)}</a></div>
-<nav aria-label="M. Mendelson">${social}</nav>
-<div class="copy"><span>${esc(site.footer)}</span><button type="button" class="cookies" data-consent="reset">Cookies</button></div>
-</div></footer>
+<footer class="site-footer">
+<div class="footer-inner">
+<a class="contact" href="mailto:apps@mmendelson.com">${esc(site.contactTitle)}</a>
+${social}
+${footSwitch}
+</div>
+${copyright}
+</footer>
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-name"><button type="button" class="round" id="sheet-close" aria-label="${esc(S.close)}">${icon('close', 20)}</button><div id="sheet-body"></div></dialog>
-<div class="consent" id="consent" role="region" aria-label="Cookies" hidden><p>${esc(c.t)} <a href="/privacy_policy/${consentTexts[lang.code] ? lang.code : 'en'}/">${esc(c.p)}</a></p><div><button type="button" data-consent="denied">${esc(c.d)}</button><button type="button" data-consent="granted">${esc(c.a)}</button></div></div>
+<div class="consent-bar" id="consent-bar" role="dialog" aria-live="polite" aria-label="Cookies" hidden><p class="consent-text">${esc(c.t)} <a href="/privacy_policy/${consentTexts[lang.code] ? lang.code : 'en'}/">${esc(c.p)}</a></p><div class="consent-actions"><button type="button" class="consent-btn consent-btn--ghost" data-consent="denied">${esc(c.d)}</button><button type="button" class="consent-btn" data-consent="granted">${esc(c.a)}</button></div></div>
 <script type="application/json" id="v2-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="/v2/assets/${version('core.js')}"></script>
 <script src="/v2/assets/${version('v2.js')}"></script>
@@ -205,7 +231,7 @@ async function refreshNumbers() {
 function build(day = new Date().toISOString().slice(0, 10)) {
   const now = Date.parse(day + 'T12:00:00Z');
   const rows = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
-  const files = { 'index.html': detectorPage };
+  const files = { 'index.html': detectorPage, 'assets/family.css': familyCss };
   languages.forEach((l) => { files[l.code + '/index.html'] = page(l, rows, now); });
   return files;
 }

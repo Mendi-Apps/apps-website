@@ -89,13 +89,22 @@
       p.link_id = d.place;
       if (d.store === 'other_version') { p.link_text = a.textContent.trim(); track('version_click', p); }
       else { p.method = d.store; track('ciq_click', p); }
+    } else if (a.closest('.site-switch, .foot-switch')) {
+      track('site_switch_click', { to_site: a.hostname === 'run.mmendelson.com' ? 'run' : 'home', location: a.closest('.foot-switch') ? 'footer' : 'header' });
+    } else if (a.classList.contains('lang-option')) {
+      track('language_change', { to_lang: a.pathname.split('/')[2], method: 'globe' });
+    } else if ('pair' in d) {
+      /* Never what was typed in the search: it may be a pairing code. */
+      if (d.app) p.content_id = d.app;
+      p.link_id = d.place;
+      track('pair_click', p);
     } else if (a.protocol === 'mailto:') track('contact_click');
     else track('link_click', p);
   }
 
   /* ---------- the page ---------- */
 
-  var ctx = { S: D.S, tag: D.tag, config: D.config, desc: D.desc, versionNames: D.versionNames };
+  var ctx = { S: D.S, tag: D.tag, config: D.config, desc: D.desc, lines: D.lines, versionNames: D.versionNames };
   var V = C.view(ctx);
   var apps = D.apps, rows = D.snapshot, model = null, haystack = {};
   var sheet = $('sheet'), input = $('q'), tools = $('tools');
@@ -111,10 +120,8 @@
   /* Whole page again, new order included. */
   function render() {
     $('launch').innerHTML = V.launch(model.launch);
-    $('top-app').innerHTML = model.top ? V.top(model.top) : '';
     ['watch', 'data'].forEach(function (k) {
       $(k + '-grid').innerHTML = model[k].map(V.tile).join('');
-      $(k + '-line').innerHTML = V.sectionLine(model[k]);
     });
     renderNumbers();
     if (input.value) filter();
@@ -127,6 +134,7 @@
       if (!a) return;
       el.querySelector('[data-slot="tag"]').innerHTML = V.tag(a);
       el.querySelector('[data-slot="proof"]').innerHTML = V.proof(a);
+      el.querySelector('[data-open]').setAttribute('aria-label', V.label(a));
     });
     ['watch', 'data'].forEach(function (k) {
       document.querySelectorAll('[data-count="' + k + '"]').forEach(function (el) { el.textContent = model[k].length; });
@@ -214,7 +222,7 @@
     track('search', { search_term: term, results: found });
   }
   function toTools(smooth) {
-    var y = $('lists').getBoundingClientRect().top + window.pageYOffset;
+    var y = $('lists').getBoundingClientRect().top + window.pageYOffset - tools.offsetHeight;
     if (window.pageYOffset > y || smooth) window.scrollTo({ top: y, behavior: smooth && !reduced ? 'smooth' : 'auto' });
   }
   function searchMode(open) {
@@ -235,13 +243,23 @@
     track('app_open', { content_id: name, link_id: place });
   }
 
+  /* ---------- language menu, as on the current site ---------- */
+
+  function langMenu(open) {
+    $('lang').classList.toggle('open', open);
+    $('lang').firstElementChild.setAttribute('aria-expanded', String(open));
+  }
+
   /* ---------- wiring ---------- */
 
   document.body.addEventListener('click', function (e) {
     touched = true;
     var el = e.target.closest('a, button');
     if (e.target === sheet) return sheet.close();
-    if (!el) return;
+    var inMenu = $('lang').contains(e.target);
+    langMenu(!!el && el.className === 'lang-btn' && !$('lang').classList.contains('open') || inMenu && !el);
+    if (!el || el.className === 'lang-btn') return;
+    if (el.dataset.consent) { e.preventDefault(); return onConsent(el.dataset.consent); }
     if (el.tagName === 'A') {
       if (el.hash && el.getAttribute('href').charAt(0) === '#') {
         /* In-page jumps leave the address alone. */
@@ -258,7 +276,6 @@
     else if (el.id === 'sheet-close') sheet.close();
     else if (el.id === 'search-open') searchMode(true);
     else if (el.id === 'search-close' || el.id === 'none-clear') searchMode(false);
-    else if (el.dataset.consent) onConsent(el.dataset.consent);
   });
   input.addEventListener('input', onSearch);
   input.addEventListener('focus', function () { touched = true; });
@@ -267,13 +284,14 @@
     if (e.key === 'Escape') searchMode(false);
   });
 
-  $('lang').addEventListener('change', function () {
-    track('language_change', { content_id: this.value });
-    location.href = '/v2/' + this.value + '/';
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !$('lang').classList.contains('open')) return;
+    langMenu(false);
+    $('lang').firstElementChild.focus();
   });
 
   function onConsent(answer) {
-    var bar = $('consent');
+    var bar = $('consent-bar');
     if (answer === 'reset') { bar.hidden = false; return; }
     consentSet('mm_consent', answer);
     consentSet('mm_consent_v', '2');
@@ -303,7 +321,7 @@
 
   setModel();
   renderNumbers(); /* a "new" tag baked weeks ago may be old by now */
-  if (consentGet('mm_consent_v') !== '2') $('consent').hidden = false;
+  if (consentGet('mm_consent_v') !== '2') $('consent-bar').hidden = false;
   startAnalytics();
   watchLists();
   loadNumbers();
