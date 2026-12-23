@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head><base href="https://apps.mmendelson.com/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- An alternative design under test: search engines keep only the current site. -->
+<meta name="robots" content="noindex">
+<title>Garmin-alkalmazások – M. Mendelson</title>
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>/* Made by v2/build/build.js from assets/css/visual.css. Do not edit. */
+
+/* ===========================
+   DESIGN TOKENS
+   Cross-site visual-identity standardization (see
+   website/BRAND_STANDARDIZATION.md). Apps' accent is blue #3b82f6 —
+   already the de-facto accent of /tracker/, /live_tracker/ and the
+   privacy pages before tokenization. Values mirror the previous
+   hardcoded grays exactly, so tokenizing changes no pixels by itself.
+=========================== */
+
+:root {
+  --bg: #111;
+  --bg2: #1a1a1a;
+  --bg3: #444;        /* raised controls (buttons) */
+  --bg3-hover: #555;
+  --fg: #eee;
+  --muted: #9a9a9a;
+  --line: #333;
+  --accent: #3b82f6;
+  --accent-dim: rgba(59, 130, 246, 0.15);
+  --accent-ink: #fff;
+}
+
+/* ===========================
+   LANGUAGE SELECTOR
+=========================== */
+
+.lang-selector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  order: 10; /* rightmost in the single nav bar, after the section links */
+}
+
+.lang-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.lang-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.lang-dropdown {
+  display: none;
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  background: #1e1e1e;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  /* 28 languages: scroll inside the menu instead of running off-screen. */
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-width: 140px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+}
+
+.lang-selector.open .lang-dropdown {
+  display: block;
+}
+
+.lang-option {
+  display: block;
+  padding: 9px 16px;
+  color: #bbb;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.lang-option:hover {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.lang-option.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .lang-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+}
+
+/* ===========================
+   FAMILY CHROME (header brand group + footer)
+   Shared structural pattern across mmendelson.com / apps / run — see
+   website/BRAND_STANDARDIZATION.md. The brand group (staircase mark +
+   Home/Apps/Run switcher) lives inside the app's single sticky <nav> bar;
+   page-specific menus (nav links / hamburger, 🌐) sit on the right.
+=========================== */
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg);
+  text-decoration: none;
+  min-height: 40px;
+}
+
+.brand-logo:hover { color: var(--accent); }
+
+.site-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.site-switch a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  padding: 8px 10px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-switch a:hover { color: var(--accent); }
+
+.site-switch a.active {
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+footer.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg2);
+  margin-top: 48px;
+  padding: 26px 20px 30px;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.foot-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.foot-social a,
+.foot-switch a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.foot-social a:hover,
+.foot-switch a:hover { color: var(--accent); }
+
+.foot-switch {
+  display: flex;
+  gap: 14px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.foot-switch a.active { color: var(--accent); }
+
+.foot-copy {
+  max-width: 1100px;
+  margin: 14px auto 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===========================
+   CONSENT BAR (GA4 Consent Mode)
+=========================== */
+.foot-cookies { color: var(--muted); text-decoration: none; }
+.foot-cookies:hover { color: var(--accent); }
+.consent-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 12px 20px; padding: 14px 20px;
+  background: var(--bg2); border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 20px rgba(0,0,0,.4);
+}
+.consent-bar[hidden] { display: none; }
+.consent-text { margin: 0; font-size: 13.5px; color: var(--fg); max-width: 60ch; }
+.consent-actions { display: flex; gap: 10px; }
+.consent-btn {
+  min-height: 40px; padding: 0 18px; border-radius: 8px; border: 0; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 600;
+  background: var(--accent); color: var(--accent-ink, #fff);
+}
+.consent-btn:hover { filter: brightness(1.1); }
+.consent-btn--ghost { background: none; border: 1px solid var(--line); color: var(--fg); font-weight: 500; }
+.consent-btn--ghost:hover { border-color: var(--accent); filter: none; }
+</style>
+<style>/*
+ * v2: the page itself. Colors come only from the tokens in family.css, which
+ * also brings the header, language menu, footer and cookie bar of the current
+ * site. One column on a phone, wider on a computer.
+ */
+:root{
+  color-scheme:dark;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --serif:'IBM Plex Serif',Georgia,serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--sans);-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}
+h1,h2,.name{font-family:var(--serif);font-weight:500;overflow-wrap:break-word}
+a{color:var(--accent);text-decoration:none}
+main button,dialog button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.i{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sprite{position:absolute;width:0;height:0}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding-inline:20px}
+.hide,#watch-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* family bar: the current site's, with the globe easier to hit with a finger */
+.bar{display:flex;align-items:center;gap:10px;padding:4px 20px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.bar .lang-selector{margin-inline-start:auto}
+.lang-btn{position:relative}
+.lang-btn::after{content:'';position:absolute;inset:-8px}
+
+/* first screen */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-block:20px}
+h1{font-size:28px;line-height:1.2;text-wrap:balance}
+.stats{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+.stats div{display:flex;align-items:baseline;gap:6px}
+.stats b{font:500 16px/24px var(--mono)}
+.stats span{font-size:14px;color:var(--muted)}
+.launch{background:var(--bg2);border:1px solid var(--line);border-radius:18px}
+.launch .open{display:flex;flex-direction:row-reverse;align-items:center;gap:14px;width:100%;padding:16px}
+.launch .pic{width:46%;height:auto;aspect-ratio:1}
+.launch .col{display:flex;flex:1 1 0;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;hyphens:auto;overflow-wrap:anywhere}
+.launch .name{font-size:clamp(19px,10vw - 12.5px,27px);line-height:1.15;hyphens:manual;overflow-wrap:inherit}
+.launch .name.long{font-size:clamp(16px,8.5vw - 11px,22px)}
+.launch .text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;font-size:15px;line-height:21px}
+.launch .cta{margin:0 16px 16px}
+
+/* pictures, tags, figures, buttons */
+/* The picture of an app is never cut, dimmed or covered (owner, 2026-12-23): build/pictures-check.html measures it. */
+.pic{display:block;flex:none;object-fit:contain;border-radius:14px;background:var(--bg)}
+.pic.watch{border-radius:0;background:none}
+.tag{display:inline-block;max-width:100%;padding:2px 10px;border:1px solid var(--accent);border-radius:12px;background:linear-gradient(var(--accent-dim),var(--accent-dim)) var(--bg2);font-size:12px;font-weight:600;line-height:18px;text-align:center}
+.tag.first,.tag.top{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.shot{display:block}
+[data-slot]:empty{display:none}
+.proof{display:flex;flex-direction:column;color:var(--muted);font-size:13px;line-height:18px}
+.proof b{color:var(--fg);font:500 13px/18px var(--mono)}
+.waiting .app .proof:not(:empty){min-height:54px}
+.cta,.ghost{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:10px;font-size:15px;font-weight:600;line-height:18px;text-align:center}
+.cta{background:var(--accent);color:var(--accent-ink)}
+main .ghost,.ghost{border:1px solid var(--line);color:var(--fg)}
+@media (hover:hover){
+  .cta:hover{filter:brightness(1.12)}
+  .ghost:hover,.app:hover,.more a:hover{border-color:var(--accent)}
+}
+
+/* categories and search, always at hand */
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools .wrap{display:flex;align-items:center;gap:8px;min-height:52px}
+.tabs{display:flex;gap:20px;flex:1 1 0;min-width:0;align-self:stretch}
+.tabs a{display:flex;align-items:center;gap:7px;min-width:0;color:var(--muted);font-weight:600;font-size:15px;line-height:17px}
+.tabs a:hover{color:var(--accent)}
+.tabs a[aria-current]{color:var(--fg);box-shadow:inset 0 -2px var(--accent)}
+.count{color:var(--muted);font:400 13px/17px var(--mono)}
+main .round,.sheet .round{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%}
+.field{display:none;align-items:center;gap:8px;flex:1 1 0;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--muted)}
+.field:focus-within{border-color:var(--accent)}
+.field input{flex:1 1 0;min-width:0;height:40px;padding:0;border:0;outline:0;background:none;color:var(--fg);font:inherit}
+.field input::placeholder{color:var(--muted);opacity:1}
+.field input::-webkit-search-cancel-button{display:none}
+main #search-close{display:none}
+.searching .field{display:flex}
+main .searching #search-close{display:flex}
+.searching .tabs,main .searching #search-open{display:none}
+
+/* lists */
+#lists{padding-block:16px 28px}
+.filtering #lists{min-height:100vh}
+#data-h{padding-block:32px 14px;font-size:26px;line-height:32px}
+.filtering #watch[hidden]+#data #data-h{padding-top:0}
+.grid{display:grid;gap:12px}
+#watch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#data-grid{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.app{display:flex;flex-direction:column;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:18px}
+.app .open{flex-grow:1;width:100%;border-radius:12px}
+.app .name{font-size:18px;line-height:1.25}
+.app.watch{padding:8px}
+.app.watch .open{display:flex;flex-direction:column;text-align:center}
+.app.watch .pic{width:100%;height:auto;aspect-ratio:1}
+.app.watch [data-slot=tag]:not(:empty){display:flex;justify-content:center;margin-top:8px}
+.app.watch .col{display:flex;flex-direction:column;align-items:center;flex-grow:1;width:100%;padding:8px 2px 12px}
+.app.watch .proof{padding-top:6px}
+.app.data{padding:12px}
+.app.data .open{display:grid;grid-template:auto 1fr/116px minmax(0,1fr);gap:0 14px;margin-bottom:12px}
+.app.data .shot{display:contents}
+.app.data .pic{grid-row:1/3;width:116px;height:116px}
+.app.data [data-slot=tag]{grid-column:2;margin-bottom:6px}
+.app.data .col{grid-column:2;display:flex;flex-direction:column;gap:4px}
+.app.data .text{font-size:15px;line-height:20px;text-wrap:pretty}
+.none-found{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-block:24px}
+.pair{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.pair:hover{color:var(--accent)}
+
+/* the rest of the family */
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.more a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;color:var(--muted);font-size:14px;line-height:20px}
+.more strong{color:var(--fg);font:500 18px/24px var(--serif)}
+.contact{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);font:400 13px var(--mono)}
+.contact:hover{color:var(--accent)}
+
+/* details */
+.sheet{width:100%;max-width:480px;max-height:94%;margin:auto auto 0;padding:24px 20px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:18px 18px 0 0;background:var(--bg2);color:var(--fg);text-align:center}
+.sheet::backdrop{background:rgba(0,0,0,.75)}
+.sheet .round{position:absolute;top:10px;inset-inline-end:10px;z-index:1;background:var(--bg3)}
+#sheet-body{display:flex;flex-direction:column;gap:14px}
+.sheet .shot{display:flex;flex-direction:column;align-items:center;gap:10px}
+.sheet .pic{width:clamp(140px,30vh,220px);max-width:calc(100% - 72px);height:auto;aspect-ratio:1}
+.sheet h2{font-size:26px;line-height:32px}
+.sheet-text{line-height:23px;text-wrap:balance}
+.stats.boxed{flex-wrap:nowrap;gap:8px;margin:0}
+.stats.boxed div{flex:1 1 0;flex-direction:column;align-items:center;gap:0;min-width:0;padding:8px 6px;border-radius:10px;background:var(--bg)}
+.stats.boxed b{font-size:19px}
+.stats.boxed span{font-size:12px;line-height:16px;text-wrap:balance}
+.sheet-acts{display:flex;flex-direction:column;gap:10px}
+.sheet-acts a{min-height:50px;font-size:16px}
+.sheet .pair{align-self:center;padding:8px;font-size:14px}
+.versions{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;font-size:14px;line-height:44px;color:var(--muted)}
+
+@media (min-width:760px){
+  .hero{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:40px;padding-block:40px}
+  h1{font-size:clamp(36px,4.8vw,56px);line-height:1.1}
+  .stats:not(.boxed){gap:4px 28px;margin-top:18px}
+  .stats:not(.boxed) b{font-size:24px;line-height:32px}
+  .stats:not(.boxed) span{font-size:16px}
+  .launch .open{gap:24px;padding:24px}
+  .launch .pic{width:50%}
+  .launch .col{gap:12px}
+  .launch .name{font-size:clamp(20px,4.6vw - 14px,39px)}
+  .launch .name.long{font-size:clamp(17px,3.7vw - 11px,30px)}
+  .launch .text{font-size:17px;line-height:25px}
+  .launch .cta{min-height:50px;margin:0 24px 24px;font-size:16px}
+  .tools .wrap{min-height:60px;gap:24px}
+  .tabs{gap:28px}
+  .tabs a{font-size:16px}
+  .tabs,.searching .tabs{display:flex}
+  .field{display:flex;flex:0 1 320px}
+  main #search-open,main .searching #search-close{display:none}
+  #lists{padding-block:24px 40px}
+  .grid{gap:20px}
+  #watch-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  #data-grid{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+  .app.watch{padding:14px}
+  .app .name{font-size:20px}
+  .app.data{padding:16px}
+  .app.data .open{grid-template-columns:148px minmax(0,1fr);gap:0 18px;margin-bottom:14px}
+  .app.data .pic{width:148px;height:148px}
+  .app.data .text{font-size:16px;line-height:22px}
+  .sheet{margin:auto;padding:28px;border-radius:18px}
+}
+</style>
+</head>
+<body class="waiting">
+<svg class="sprite" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol></svg>
+<header class="bar">
+<a class="brand-logo" href="#top" aria-label="apps.mmendelson.com — home">
+    <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <g transform="translate(2 0)" stroke="currentColor" stroke-width="4" stroke-linejoin="miter">
+        <path d="M6 7H23V25H38V42"></path>
+        <path d="M6 13H17V30H34V42"></path>
+      </g>
+    </svg>
+  </a>
+<div class="site-switch" role="navigation" aria-label="Sister sites">
+    <a href="https://mmendelson.com">Home</a>
+    <a href="#top" class="active" aria-current="page">Apps</a>
+    <a href="https://run.mmendelson.com">Run</a>
+  </div>
+<div class="lang-selector" id="lang"><button type="button" class="lang-btn" aria-label="Nyelv" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu"><a href="/v2/hu/" class="lang-option active" lang="hu" aria-current="true">Magyar</a><a href="/v2/de/" class="lang-option" lang="de">Deutsch</a><a href="/v2/en/" class="lang-option" lang="en">English</a><a href="/v2/es/" class="lang-option" lang="es">Español</a><a href="/v2/fr/" class="lang-option" lang="fr">Français</a><a href="/v2/it/" class="lang-option" lang="it">Italiano</a><a href="/v2/pt/" class="lang-option" lang="pt">Português (Brasil)</a><a href="/v2/ru/" class="lang-option" lang="ru">Русский</a><a href="/v2/nl/" class="lang-option" lang="nl">Nederlands</a><a href="/v2/pt-pt/" class="lang-option" lang="pt-PT">Português (Portugal)</a><a href="/v2/pl/" class="lang-option" lang="pl">Polski</a><a href="/v2/cs/" class="lang-option" lang="cs">Čeština</a><a href="/v2/sk/" class="lang-option" lang="sk">Slovenčina</a><a href="/v2/sl/" class="lang-option" lang="sl">Slovenščina</a><a href="/v2/hr/" class="lang-option" lang="hr">Hrvatski</a><a href="/v2/el/" class="lang-option" lang="el">Ελληνικά</a><a href="/v2/da/" class="lang-option" lang="da">Dansk</a><a href="/v2/nb/" class="lang-option" lang="nb">Norsk bokmål</a><a href="/v2/sv/" class="lang-option" lang="sv">Svenska</a><a href="/v2/fi/" class="lang-option" lang="fi">Suomi</a><a href="/v2/ja/" class="lang-option" lang="ja">日本語</a><a href="/v2/ko/" class="lang-option" lang="ko">한국어</a><a href="/v2/zh-cn/" class="lang-option" lang="zh-CN">简体中文</a><a href="/v2/zh-tw/" class="lang-option" lang="zh-TW">繁體中文</a><a href="/v2/th/" class="lang-option" lang="th">ไทย</a><a href="/v2/he/" class="lang-option" lang="he">עברית</a><a href="/v2/id/" class="lang-option" lang="id">Bahasa Indonesia</a><a href="/v2/ms/" class="lang-option" lang="ms">Bahasa Melayu</a></div></div>
+</header>
+<main id="top">
+<div class="hero wrap">
+<div class="intro">
+<h1>Alkalmazások a Garminodra</h1>
+<div class="stats" id="stats"><div><b><bdi dir="ltr">7767</bdi></b><span>letöltés</span></div></div>
+</div>
+<article class="launch" id="launch"><button type="button" class="open" data-open="Sunwell" data-place="launch" aria-label="Sunwell megtekintése, Új"><img class="pic watch" src="/img/sunwell.png" alt="" width="300" height="300" decoding="async"><span class="col"><span class="tag new">Új</span><span class="name" dir="auto">Sunwell</span><span class="text">Futókronográf, napsugarakkal egészen a kijelző széléig.</span><span class="proof" data-slot="proof"></span></span></button><a class="cta" href="https://apps.garmin.com/apps/a6372767-869e-4d5f-82f7-e3b79e32fcfe" target="_blank" rel="noopener" data-store="trial" data-app="Sunwell" data-place="launch" aria-label="Kipróbálom ingyen: Sunwell (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+</div>
+<div class="tools" id="tools"><div class="wrap">
+<nav class="tabs" aria-label="Kategóriák"><a href="#watch" data-tab="watch" aria-current="true"><span>Óralapok</span><span class="count" data-count="watch">14</span></a><a href="#data" data-tab="data"><span>Adatmezők</span><span class="count" data-count="data">6</span></a></nav>
+<label class="field"><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-search"></use></svg><span class="hide">Alkalmazások keresése…</span><input id="q" type="search" placeholder="Alkalmazások keresése…" autocomplete="off" enterkeyhint="search"></label>
+<button type="button" class="round" id="search-open" aria-label="Alkalmazások keresése…"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-search"></use></svg></button>
+<button type="button" class="round" id="search-close" aria-label="Keresés törlése"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-close"></use></svg></button>
+</div></div>
+<div class="wrap" id="lists">
+<section id="watch" aria-labelledby="watch-h">
+<h2 id="watch-h">Óralapok</h2>
+<div class="grid" id="watch-grid">
+<article class="app watch" data-name="Meridian"><button type="button" class="open" data-open="Meridian" data-place="list" aria-label="Meridian megtekintése, 138 letöltés"><span class="shot"><img class="pic watch" src="/img/meridian.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name" dir="auto">Meridian</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">138</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/363facb2-b001-48eb-b41d-3462981f6626" target="_blank" rel="noopener" data-store="trial" data-app="Meridian" data-place="list" aria-label="Kipróbálom ingyen: Meridian (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app watch" data-name="Cutout"><button type="button" class="open" data-open="Cutout" data-place="list" aria-label="Cutout megtekintése, 145 letöltés"><span class="shot"><img class="pic watch" src="/img/cutout.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name" dir="auto">Cutout</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">145</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/cb888886-eb30-461b-8c92-67eba44fb4e0" target="_blank" rel="noopener" data-store="trial" data-app="Cutout" data-place="list" aria-label="Kipróbálom ingyen: Cutout (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app watch" data-name="Nightfield"><button type="button" class="open" data-open="Nightfield" data-place="list" aria-label="Nightfield megtekintése, Új, 7 letöltés"><span class="shot"><img class="pic watch" src="/img/nightfield.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"><span class="tag new">Új</span></span></span><span class="col"><span class="name long" dir="auto">Nightfield</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">7</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/1b9b6eab-4fbc-44eb-9885-ce987db0e551" target="_blank" rel="noopener" data-store="trial" data-app="Nightfield" data-place="list" aria-label="Kipróbálom ingyen: Nightfield (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app watch" data-name="Sunwell"><button type="button" class="open" data-open="Sunwell" data-place="list" aria-label="Sunwell megtekintése, Új"><span class="shot"><img class="pic watch" src="/img/sunwell.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"><span class="tag new">Új</span></span></span><span class="col"><span class="name" dir="auto">Sunwell</span><span class="proof" data-slot="proof"></span></span></button><a class="cta" href="https://apps.garmin.com/apps/a6372767-869e-4d5f-82f7-e3b79e32fcfe" target="_blank" rel="noopener" data-store="trial" data-app="Sunwell" data-place="list" aria-label="Kipróbálom ingyen: Sunwell (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app watch" data-name="Premium Route Silhouette"><button type="button" class="open" data-open="Premium Route Silhouette" data-place="list" aria-label="Premium Route Silhouette megtekintése, 747 letöltés"><span class="shot"><img class="pic watch" src="/img/premium-route-silhouette.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name long" dir="auto">Premium Route Silhouette</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">747</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/80ff15cd-01ff-4ecc-b9cf-d43c750e8758" target="_blank" rel="noopener" data-store="trial" data-app="Premium Route Silhouette" data-place="list" aria-label="Kipróbálom ingyen: Premium Route Silhouette (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app watch" data-name="Backsweep"><button type="button" class="open" data-open="Backsweep" data-place="list" aria-label="Backsweep megtekintése, Új"><span class="shot"><img class="pic watch" src="/img/backsweep.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"><span class="tag new">Új</span></span></span><span class="col"><span class="name" dir="auto">Backsweep</span><span class="proof" data-slot="proof"></span></span></button><a class="cta" href="https://apps.garmin.com/apps/63463b63-991a-42e8-a538-5b7908af29a7" target="_blank" rel="noopener" data-store="trial" data-app="Backsweep" data-place="list" aria-label="Kipróbálom ingyen: Backsweep (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app watch" data-name="Discomfort"><button type="button" class="open" data-open="Discomfort" data-place="list" aria-label="Discomfort megtekintése, 165 letöltés"><span class="shot"><img class="pic watch" src="/img/discomfort.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name long" dir="auto">Discomfort</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">165</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/4631ca8f-5f11-46f9-9e01-3f738c839b8e" target="_blank" rel="noopener" data-store="trial" data-app="Discomfort" data-place="list" aria-label="Kipróbálom ingyen: Discomfort (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app watch" data-name="Dynamic Hours"><button type="button" class="open" data-open="Dynamic Hours" data-place="list" aria-label="Dynamic Hours megtekintése, 270 letöltés"><span class="shot"><img class="pic watch" src="/img/dynamic-hours.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name" dir="auto">Dynamic Hours</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">270</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/466cecf3-b4db-4f3d-b7b0-ac00f456de12" target="_blank" rel="noopener" data-store="trial" data-app="Dynamic Hours" data-place="list" aria-label="Kipróbálom ingyen: Dynamic Hours (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app watch" data-name="Volty"><button type="button" class="open" data-open="Volty" data-place="list" aria-label="Volty megtekintése, 159 letöltés"><span class="shot"><img class="pic watch" src="/img/volty.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name" dir="auto">Volty</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">159</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/836bd25a-0618-42c8-a58b-813ed84114f3" target="_blank" rel="noopener" data-store="trial" data-app="Volty" data-place="list" aria-label="Kipróbálom ingyen: Volty (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app watch" data-name="Football Matches"><button type="button" class="open" data-open="Football Matches" data-place="list" aria-label="Football Matches megtekintése, 70 letöltés"><span class="shot"><img class="pic watch" src="/img/football-matches.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name" dir="auto">Football Matches</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">70</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/c1a20142-f24b-49dc-81f4-c8ec688e3aa1" target="_blank" rel="noopener" data-store="trial" data-app="Football Matches" data-place="list" aria-label="Kipróbálom ingyen: Football Matches (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app watch" data-name="Demotivation"><button type="button" class="open" data-open="Demotivation" data-place="list" aria-label="Demotivation megtekintése, 378 letöltés"><span class="shot"><img class="pic watch" src="/img/demotivation.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name long" dir="auto">Demotivation</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">378</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/803da4af-5863-42dd-87d8-e5ad1fe2e121" target="_blank" rel="noopener" data-store="free" data-app="Demotivation" data-place="list" aria-label="Telepítés ingyen: Demotivation (megnyitja a Garmin áruházát)">Telepítés ingyen</a></article>
+<article class="app watch" data-name="Route Silhouette"><button type="button" class="open" data-open="Route Silhouette" data-place="list" aria-label="Route Silhouette megtekintése, 1026 letöltés"><span class="shot"><img class="pic watch" src="/img/route-silhouette.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name long" dir="auto">Route Silhouette</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">1026</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/2ee2a842-8ded-4f19-b9cd-f0d6c621454d" target="_blank" rel="noopener" data-store="free" data-app="Route Silhouette" data-place="list" aria-label="Telepítés ingyen: Route Silhouette (megnyitja a Garmin áruházát)">Telepítés ingyen</a></article>
+<article class="app watch" data-name="Time Across The Galaxy"><button type="button" class="open" data-open="Time Across The Galaxy" data-place="list" aria-label="Time Across The Galaxy megtekintése, 427 letöltés"><span class="shot"><img class="pic watch" src="/img/galaxy.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name" dir="auto">Time Across The Galaxy</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">427</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/5f4dad46-077c-4876-b860-9000e3285ef1" target="_blank" rel="noopener" data-store="free" data-app="Time Across The Galaxy" data-place="list" aria-label="Telepítés ingyen: Time Across The Galaxy (megnyitja a Garmin áruházát)">Telepítés ingyen</a></article>
+<article class="app watch" data-name="Solve for X"><button type="button" class="open" data-open="Solve for X" data-place="list" aria-label="Solve for X megtekintése, 366 letöltés"><span class="shot"><img class="pic watch" src="/img/solve-for-x.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name" dir="auto">Solve for X</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">366</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/f6ae5589-7a3a-41c3-8f38-d46d39d898bb" target="_blank" rel="noopener" data-store="free" data-app="Solve for X" data-place="list" aria-label="Telepítés ingyen: Solve for X (megnyitja a Garmin áruházát)">Telepítés ingyen</a></article>
+</div>
+</section>
+<section id="data" aria-labelledby="data-h">
+<h2 id="data-h">Adatmezők</h2>
+<div class="grid" id="data-grid">
+<article class="app data" data-name="Pacer Data Field"><button type="button" class="open" data-open="Pacer Data Field" data-place="list" aria-label="Pacer Data Field megtekintése, 881 letöltés"><span class="shot"><img class="pic data" src="/img/pacer.jpeg" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name" dir="auto">Pacer Data Field</span><span class="text">A pontos tempó a célodhoz, minden lépésnél.</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">881</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/738acc8f-c8eb-44cf-a929-b6a2ed083947" target="_blank" rel="noopener" data-store="trial" data-app="Pacer Data Field" data-place="list" aria-label="Kipróbálom ingyen: Pacer Data Field (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app data" data-name="Tracker Data Field"><button type="button" class="open" data-open="Tracker Data Field" data-place="list" aria-label="Tracker Data Field megtekintése, 717 letöltés"><span class="shot"><img class="pic data" src="/img/tracker.jpeg" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name" dir="auto">Tracker Data Field</span><span class="text">Akik szurkolnak neked, távolról is követhetik az edzésedet.</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">717</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/30200a33-2330-4b15-8a6a-e87045bbf126" target="_blank" rel="noopener" data-store="trial" data-app="Tracker Data Field" data-place="list" aria-label="Kipróbálom ingyen: Tracker Data Field (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app data" data-name="Live Predictor Premium"><button type="button" class="open" data-open="Live Predictor Premium" data-place="list" aria-label="Live Predictor Premium megtekintése, 345 letöltés"><span class="shot"><img class="pic data" src="/img/live-predictor-premium.jpeg" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name" dir="auto">Live Predictor Premium</span><span class="text">Válaszd ki a saját céljaidat, és lásd előre a végső idődet.</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">345</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/f608915d-7edf-49d8-9d8b-69bac9f9db08" target="_blank" rel="noopener" data-store="trial" data-app="Live Predictor Premium" data-place="list" aria-label="Kipróbálom ingyen: Live Predictor Premium (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app data" data-name="Live Pace Speed Calculator"><button type="button" class="open" data-open="Live Pace Speed Calculator" data-place="list" aria-label="Live Pace Speed Calculator megtekintése, 235 letöltés"><span class="shot"><img class="pic data" src="/img/pace-speed-calculator.jpeg" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name long" dir="auto">Live Pace Speed Calculator</span><span class="text">Akár öt cél egy edzésen, és mindegyikhez a megfelelő tempó.</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">235</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/240b756e-1e5b-4374-9d4b-9e67d5049759" target="_blank" rel="noopener" data-store="trial" data-app="Live Pace Speed Calculator" data-place="list" aria-label="Kipróbálom ingyen: Live Pace Speed Calculator (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app data" data-name="Split Pacer Pro"><button type="button" class="open" data-open="Split Pacer Pro" data-place="list" aria-label="Split Pacer Pro megtekintése, 86 letöltés"><span class="shot"><img class="pic data" src="/img/split-pacer-pro.png" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"></span></span><span class="col"><span class="name" dir="auto">Split Pacer Pro</span><span class="text">Minden részidőnél tudod, hogy a terved előtt jársz-e.</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">86</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/c3be19e9-b06e-482c-96b4-bbbc576288b2" target="_blank" rel="noopener" data-store="trial" data-app="Split Pacer Pro" data-place="list" aria-label="Kipróbálom ingyen: Split Pacer Pro (megnyitja a Garmin áruházát)">Kipróbálom ingyen</a></article>
+<article class="app data" data-name="Live Time Predictor"><button type="button" class="open" data-open="Live Time Predictor" data-place="list" aria-label="Live Time Predictor megtekintése, A legtöbbet letöltött, 1597 letöltés"><span class="shot"><img class="pic data" src="/img/live-time-predictor.jpeg" alt="" width="300" height="300" loading="lazy" decoding="async"><span data-slot="tag"><span class="tag top">A legtöbbet letöltött</span></span></span><span class="col"><span class="name" dir="auto">Live Time Predictor</span><span class="text">Az időd 5 km-en, 10 km-en, félmaratonon vagy maratonon, még futás közben.</span><span class="proof" data-slot="proof"><span><b><bdi dir="ltr">1597</bdi></b> letöltés</span></span></span></button><a class="cta" href="https://apps.garmin.com/apps/8faa55af-a318-45a1-a20a-86f3b57e2766" target="_blank" rel="noopener" data-store="free" data-app="Live Time Predictor" data-place="list" aria-label="Telepítés ingyen: Live Time Predictor (megnyitja a Garmin áruházát)">Telepítés ingyen</a></article>
+</div>
+</section>
+<div class="none-found" id="none" role="status" hidden><p id="none-text"></p><p>Kódot mutat a Route Silhouette az órán? <a class="pair" href="https://api.mmendelson.com/pair" data-pair data-place="search">Óra összekapcsolása a Stravával</a></p><button type="button" class="ghost" id="none-clear">Keresés törlése</button></div>
+</div>
+<div class="wrap more">
+<a href="/live_tracker/"><strong>Élő követés</strong><span>Kövesd a sportolókat valós időben a Garmin LiveTrackkel.</span></a>
+<a href="https://run.mmendelson.com"><strong>Versenynaptár</strong><span>Találd meg a következő versenyeidet egy helyen.</span></a>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<a class="contact" href="mailto:apps@mmendelson.com">Kapcsolat</a>
+<div class="foot-social" role="navigation" aria-label="Social profiles">
+      <a href="https://www.linkedin.com/in/mateusmendelson/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/mendelson" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.youtube.com/mateusmendelson" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.strava.com/athletes/9485255" target="_blank" rel="noopener">Strava</a>
+      <a href="https://instagram.com/byte.papo" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://open.spotify.com/show/1zGax7Ftyup8WKN7BQGJ1g" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://t.me/mmendelson" target="_blank" rel="noopener">Telegram</a>
+    </div>
+<div class="foot-switch" role="navigation" aria-label="Sister sites">
+      <a href="https://mmendelson.com">Home</a>
+      <a href="#top" class="active">Apps</a>
+      <a href="https://run.mmendelson.com">Run</a>
+    </div>
+</div>
+<div class="foot-copy">© 2026 M. Mendelson · <a href="#" class="foot-cookies" data-consent="reset">Cookies</a></div>
+</footer>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-name"><button type="button" class="round" id="sheet-close" aria-label="Bezárás"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-close"></use></svg></button><div id="sheet-body"></div></dialog>
+<div class="consent-bar" id="consent-bar" role="dialog" aria-live="polite" aria-label="Cookies" hidden><p class="consent-text">Ez a webhely Google Analytics-sütiket használ, hogy megértse, hogyan használják a mmendelson.com-ot és aloldalait, beleértve a Google életkorra, nemre és érdeklődésre vonatkozó becsléseit. Ha elutasítja, csak névtelen számlálás marad. <a href="/privacy_policy/hu/">Adatvédelmi irányelvek</a></p><div class="consent-actions"><button type="button" class="consent-btn consent-btn--ghost" data-consent="denied">Elutasítom</button><button type="button" class="consent-btn" data-consent="granted">Elfogadom</button></div></div>
+<script type="application/json" id="v2-data">{"built":"2026-12-23","lang":"hu","tag":"hu","S":{"h1":"Alkalmazások a Garminodra","downloads":"{n} letöltés","week":"{n} 7 nap alatt","tag_first":"A hét első helyezettje","tag_top":"A legtöbbet letöltött","tag_hot":"Felkapott","try":"Kipróbálom ingyen","try_sheet":"Kipróbálom {h} órán át ingyen","install":"Telepítés ingyen","gpay":"Garmin Pay verzió","opens":"megnyitja a Garmin áruházát","close":"Bezárás","clear":"Keresés törlése","none":"Nincs alkalmazás erre: „{q}”.","categories":"Kategóriák","football":"foci futball labdarugas","free_words":"ingyenes ingyen","watch":"Óralapok","data":"Adatmezők","users":"Aktív felhasználók (7 nap)","active":"Aktív felhasználók (7 nap): {n}","tag_new":"Új","view":"{title} megtekintése","versions":"További verziók","search":"Alkalmazások keresése…","pair":"Óra összekapcsolása a Stravával","pair_hint":"Kódot mutat a Route Silhouette az órán?"},"desc":{"Route Silhouette":"Megjeleníti az órán a legutóbbi GPS-es Strava-tevékenységedet.","Premium Route Silhouette":"Prémium óralap: a legutóbbi Strava-útvonalad komplikációkkal és több háttérrel.","Time Across The Galaxy":"Kozmikus óralap egy messzi-messzi galaxis ihletésére.","Solve for X":"Oldj meg egy rejtvényt, hogy kiderüljön az idő.","Dynamic Hours":"Analóg óralap 24 órás kijelzéssel, így hajnali 1 és délután 1 sosem néz ki ugyanúgy.","Football Matches":"A klubod meccsei az óralapon: élő eredmény, játékperc és a következő mérkőzés.","Volty":"Animált óralap Volty főszereplésével — egy kis akkumulátor, amely veled edz. A hangulata mutatja, mennyi töltés maradt az órádban.","Discomfort":"Óralap, amelyen mindig van valami kicsit elcsúszva: a középpontot elvétő mutatók, egy ferde vonal, a kijelzőről elkóborló másodpercpont. Három elrendezés.","Demotivation":"Fejezz be egy edzést (vagy hagyd ki), és az óralapnak lesz hozzá egy szarkasztikus megjegyzése, közvetlenül az idő alatt.","Cutout":"Prémium analóg-digitális számlap: az idő, a haladásod és az időjárás, mind egy pillantással.","Meridian":"Két időzóna egy elegáns számlapon: a te időd itt, és az idő, ami ott számít.","Nightfield":"Búvárszámlap, amelynek kivágott számai a világító réteg fölött ragyognak, négy kivitelben, három választható komplikációval.","Backsweep":"Elegáns retrográd számlap: mindkét mutató a saját ívén halad, majd egy ugrással visszatér az elejére, négy kivitelben, három választható komplikációval.","Sunwell":"Futókronográf, amelynek színes, napsugaras sávja a kijelző széléig ér, négy kivitelben, három választható komplikációval.","Live Predictor Premium":"Fejlett valós idejű előrejelzések rugalmas beállításokkal.","Live Time Predictor":"Élő időelőrejelzés egyéni távokra.","Pacer Data Field":"Valós idejű tempóirányítás, hogy pontosan a célon maradj.","Split Pacer Pro":"Cél és részidők: élő szükséges tempó, várható érkezés, előny/hátrány és szakaszhaladás.","Live Pace Speed Calculator":"Szükséges tempó vagy sebesség egyéni célokhoz.","Tracker Data Field":"Oszd meg az edzésedet élőben egy egyedi követési azonosítóval."},"lines":{"Nightfield":"Búvárszámlap világító számokkal.","Backsweep":"Minden mutató bejárja a maga ívét, majd visszaugrik az elejére.","Sunwell":"Futókronográf, napsugarakkal egészen a kijelző széléig.","Live Predictor Premium":"Válaszd ki a saját céljaidat, és lásd előre a végső idődet.","Live Time Predictor":"Az időd 5 km-en, 10 km-en, félmaratonon vagy maratonon, még futás közben.","Pacer Data Field":"A pontos tempó a célodhoz, minden lépésnél.","Split Pacer Pro":"Minden részidőnél tudod, hogy a terved előtt jársz-e.","Live Pace Speed Calculator":"Akár öt cél egy edzésen, és mindegyikhez a megfelelő tempó.","Tracker Data Field":"Akik szurkolnak neked, távolról is követhetik az edzésedet."},"versionNames":{"liteVersion":"Lite verzió","mirrorB":"Mirror B","mirrorC":"Mirror C","milesVersion":"Mérföldes verzió"},"config":{"blueButton":"trial","trialHours":24,"showFrom":7,"tags":{"newDays":30,"hotWeek":10,"hotTotal":100,"hotShare":0.15}},"api":"https://script.google.com/macros/s/AKfycbzgMu_lEW_1zrJjWZX8Sy9hPCojsaARKaitpz5_nBshTZOc8g5C6BHndlNyvFnX4aEb/exec","apps":[{"name":"Route Silhouette","kind":"watch","img":"/img/route-silhouette.png","en":"Shows your latest GPS-based Strava activity on your watch.","links":{"free":"https://apps.garmin.com/apps/2ee2a842-8ded-4f19-b9cd-f0d6c621454d"},"versions":[],"pair":"https://api.mmendelson.com/pair"},{"name":"Premium Route Silhouette","kind":"watch","img":"/img/premium-route-silhouette.png","en":"Premium watch face: your latest Strava route with complications and multiple backgrounds.","links":{"garmin_pay":"https://apps.garmin.com/apps/e392daf7-7b55-4ffa-9f18-e77cd8e83906","trial":"https://apps.garmin.com/apps/80ff15cd-01ff-4ecc-b9cf-d43c750e8758"},"versions":[],"pair":"https://api.mmendelson.com/pair"},{"name":"Time Across The Galaxy","kind":"watch","img":"/img/galaxy.png","en":"Cosmic-themed watch face inspired by a galaxy far away.","links":{"free":"https://apps.garmin.com/apps/5f4dad46-077c-4876-b860-9000e3285ef1"},"versions":[],"pair":""},{"name":"Solve for X","kind":"watch","img":"/img/solve-for-x.png","en":"Solve a puzzle to reveal the time.","links":{"free":"https://apps.garmin.com/apps/f6ae5589-7a3a-41c3-8f38-d46d39d898bb"},"versions":[],"pair":""},{"name":"Dynamic Hours","kind":"watch","img":"/img/dynamic-hours.png","en":"An analog watch face that shows time in 24-hour format, so 1 AM and 1 PM never look the same.","links":{"garmin_pay":"https://apps.garmin.com/apps/aeb269d7-e3df-49f9-95d7-5107084f5fc3","trial":"https://apps.garmin.com/apps/466cecf3-b4db-4f3d-b7b0-ac00f456de12"},"versions":[],"pair":""},{"name":"Football Matches","kind":"watch","img":"/img/football-matches.png","en":"Your club’s matches on the watch face: live score, match clock and the next fixture.","links":{"garmin_pay":"https://apps.garmin.com/apps/009380c9-8085-402d-8f57-a85ec5862da5","trial":"https://apps.garmin.com/apps/c1a20142-f24b-49dc-81f4-c8ec688e3aa1"},"versions":[],"pair":""},{"name":"Volty","kind":"watch","img":"/img/volty.png","en":"An animated watch face starring Volty, a little battery that trains with you. Its mood shows how much charge your watch has left.","links":{"garmin_pay":"https://apps.garmin.com/apps/652e229b-1a38-4f44-87da-d82973c4b622","trial":"https://apps.garmin.com/apps/836bd25a-0618-42c8-a58b-813ed84114f3"},"versions":[],"pair":""},{"name":"Discomfort","kind":"watch","img":"/img/discomfort.png","en":"A watch face where something is always slightly wrong: hands that miss the centre, a tilted line, a seconds dot that wanders off the screen. Three layouts.","links":{"garmin_pay":"https://apps.garmin.com/apps/864768fd-cbd0-45c4-8c2a-010deab9f2cd","trial":"https://apps.garmin.com/apps/4631ca8f-5f11-46f9-9e01-3f738c839b8e"},"versions":[],"pair":""},{"name":"Demotivation","kind":"watch","img":"/img/demotivation.png","en":"Finish a workout (or skip one) and your watch face has a sarcastic comment about it, right under the time.","links":{"free":"https://apps.garmin.com/apps/803da4af-5863-42dd-87d8-e5ad1fe2e121"},"versions":[],"pair":""},{"name":"Cutout","kind":"watch","img":"/img/cutout.png","en":"A premium analog-digital watch face: the time, your progress and the weather, all in one glance.","links":{"garmin_pay":"https://apps.garmin.com/apps/96266569-c295-4098-a2bb-099959899ed6","trial":"https://apps.garmin.com/apps/cb888886-eb30-461b-8c92-67eba44fb4e0"},"versions":[],"pair":""},{"name":"Meridian","kind":"watch","img":"/img/meridian.png","en":"Two time zones on one elegant dial: your time here, and the time that matters there.","links":{"garmin_pay":"https://apps.garmin.com/apps/1bf80cf4-3d4e-4020-819a-894822216685","trial":"https://apps.garmin.com/apps/363facb2-b001-48eb-b41d-3462981f6626"},"versions":[],"pair":""},{"name":"Nightfield","kind":"watch","img":"/img/nightfield.png","en":"A diver's dial whose cut-out numerals glow over the lume, in four finishes, with three complications of your choice.","links":{"garmin_pay":"https://apps.garmin.com/apps/786692e6-99a4-42b6-b178-b045cc598946","trial":"https://apps.garmin.com/apps/1b9b6eab-4fbc-44eb-9885-ce987db0e551"},"versions":[],"pair":""},{"name":"Backsweep","kind":"watch","img":"/img/backsweep.png","en":"A retrograde dress dial: each hand sweeps its own arc and flies back to the start, in four finishes, with three complications of your choice.","links":{"garmin_pay":"https://apps.garmin.com/apps/97f18a14-74f2-4d1e-9636-145a6f12baa2","trial":"https://apps.garmin.com/apps/63463b63-991a-42e8-a538-5b7908af29a7"},"versions":[],"pair":""},{"name":"Sunwell","kind":"watch","img":"/img/sunwell.png","en":"A running chronograph whose coloured sunray band reaches the screen's edge, in four finishes, with three complications of your choice.","links":{"garmin_pay":"https://apps.garmin.com/apps/ef1ae444-df96-4272-901e-6c4443e146a8","trial":"https://apps.garmin.com/apps/a6372767-869e-4d5f-82f7-e3b79e32fcfe"},"versions":[],"pair":""},{"name":"Live Predictor Premium","kind":"data","img":"/img/live-predictor-premium.jpeg","en":"Advanced real-time predictions with flexible configurations.","links":{"garmin_pay":"https://apps.garmin.com/apps/050e3354-5f00-4a72-9a88-3371a131d92f","trial":"https://apps.garmin.com/apps/f608915d-7edf-49d8-9d8b-69bac9f9db08"},"versions":[{"key":"liteVersion","label":"Lite version","url":"https://apps.garmin.com/apps/3df7d8a5-43d4-4d51-b379-abd8b03a84f9"}],"pair":""},{"name":"Live Time Predictor","kind":"data","img":"/img/live-time-predictor.jpeg","en":"Live time predictions for custom distances.","links":{"free":"https://apps.garmin.com/apps/8faa55af-a318-45a1-a20a-86f3b57e2766"},"versions":[],"pair":""},{"name":"Pacer Data Field","kind":"data","img":"/img/pacer.jpeg","en":"Real-time pacing guidance to stay exactly on target.","links":{"garmin_pay":"https://apps.garmin.com/apps/7f0fc44b-4ee7-4b01-b911-ea60205c654b","trial":"https://apps.garmin.com/apps/738acc8f-c8eb-44cf-a929-b6a2ed083947"},"versions":[{"key":"mirrorB","label":"Mirror B","url":"https://apps.garmin.com/apps/d9f06aa8-5905-492f-9951-9e0a7b539a41"},{"key":"mirrorC","label":"Mirror C","url":"https://apps.garmin.com/apps/947be485-d8f3-4bd2-8a7b-c68ef1a92984"},{"key":"milesVersion","label":"Miles version","url":"https://apps.garmin.com/apps/0dd6e1a1-b0b5-4e05-80de-8a4d21c2d857"}],"pair":""},{"name":"Split Pacer Pro","kind":"data","img":"/img/split-pacer-pro.png","en":"Finish line plus intermediate splits: live required pace, ETA, ahead/behind, and segment progress.","links":{"garmin_pay":"https://apps.garmin.com/apps/8a352d96-c19d-4a5c-a922-de362349e240","trial":"https://apps.garmin.com/apps/c3be19e9-b06e-482c-96b4-bbbc576288b2"},"versions":[],"pair":""},{"name":"Live Pace Speed Calculator","kind":"data","img":"/img/pace-speed-calculator.jpeg","en":"Required pace or speed for custom goals.","links":{"garmin_pay":"https://apps.garmin.com/apps/bacd16b3-8f20-4224-bf7e-c7f0f54f5fac","trial":"https://apps.garmin.com/apps/240b756e-1e5b-4374-9d4b-9e67d5049759"},"versions":[{"key":"liteVersion","label":"Lite version","url":"https://apps.garmin.com/apps/41a74229-1e7e-488d-8f43-1d01d28bad27"}],"pair":""},{"name":"Tracker Data Field","kind":"data","img":"/img/tracker.jpeg","en":"Share your activity live with a unique tracker ID.","links":{"garmin_pay":"https://apps.garmin.com/apps/1bcdf5f3-fc2e-460a-80f8-b0c32246f4cd","trial":"https://apps.garmin.com/apps/30200a33-2330-4b15-8a6a-e87045bbf126"},"versions":[],"pair":""}],"snapshot":{"Route Silhouette":{"total_downloads":1026,"launch_date_iso":"2026-01-14"},"Premium Route Silhouette":{"total_downloads":747,"launch_date_iso":"2026-08-04"},"Time Across The Galaxy":{"total_downloads":427,"launch_date_iso":"2025-02-01"},"Solve for X":{"total_downloads":366,"launch_date_iso":"2025-01-30"},"Dynamic Hours":{"total_downloads":270,"launch_date_iso":"2026-09-09"},"Football Matches":{"total_downloads":70,"launch_date_iso":"2026-08-18"},"Volty":{"total_downloads":159,"launch_date_iso":"2026-10-01"},"Discomfort":{"total_downloads":165,"launch_date_iso":"2026-10-13"},"Demotivation":{"total_downloads":378,"launch_date_iso":"2026-10-27"},"Cutout":{"total_downloads":145,"launch_date_iso":"2026-11-17"},"Meridian":{"total_downloads":138,"launch_date_iso":"2026-11-19"},"Nightfield":{"total_downloads":7,"launch_date_iso":"2026-12-19"},"Backsweep":{"total_downloads":4,"launch_date_iso":"2026-12-22"},"Sunwell":{"total_downloads":4,"launch_date_iso":"2026-12-23"},"Live Predictor Premium":{"total_downloads":345,"launch_date_iso":"2024-10-10"},"Live Time Predictor":{"total_downloads":1597,"launch_date_iso":"2024-08-02"},"Pacer Data Field":{"total_downloads":881,"launch_date_iso":"2025-01-16"},"Split Pacer Pro":{"total_downloads":86,"launch_date_iso":"2026-04-09"},"Live Pace Speed Calculator":{"total_downloads":235,"launch_date_iso":"2024-11-21"},"Tracker Data Field":{"total_downloads":717,"launch_date_iso":"2025-06-04"}}}</script>
+<script>/*
+ * core.js: reads the apps out of the current site and renders them for /v2/.
+ *
+ * Shared on purpose by build.js (Node, bakes the pages) and v2.js (the browser,
+ * refreshes the numbers and picks up apps the baked page does not have yet), so
+ * there is one parser, one set of rules and one markup. No DOM in here.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.V2Core = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var DAY = 864e5;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function unesc(s) {
+    return String(s || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+      .replace(/&#0?39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+  }
+
+  /* ---------- reading the current site ---------- */
+
+  /* The cards of the current index.html are the only list of apps there is.
+     The regex mirrors the one in scripts/gen-index-pages.js. */
+  function parseSite(html) {
+    html = html.replace(/<!--[\s\S]*?-->/g, '');
+    var re = /<div class="card" data-name="([^"]+)">([\s\S]*?)(?=<div class="card"|<\/section>)/g;
+    var apps = [], m;
+    while ((m = re.exec(html))) {
+      var before = html.slice(0, m.index), body = m[2];
+      var isData = before.lastIndexOf('id="data-fields"') > before.lastIndexOf('id="watch-faces"');
+      var links = {}, versions = [], pair = '', a;
+      var anchor = /<a\b([^>]*)>([\s\S]*?)<\/a>/g;
+      while ((a = anchor.exec(body))) {
+        var href = attr(a[1], 'href');
+        if (/\bpair-link\b/.test(attr(a[1], 'class')) && /^https:\/\/([\w-]+\.)*mmendelson\.com\//.test(href)) pair = href;
+        if (!/^https:\/\/apps\.garmin\.com\/apps\/[0-9a-f-]{36}$/i.test(href)) continue;
+        if (/\bciq-badge\b/.test(attr(a[1], 'class'))) {
+          var method = attr(a[1], 'data-method');
+          links[method === 'kiezelpay' ? 'trial' : method === 'garmin-pay' ? 'garmin_pay' : 'free'] = href;
+        } else {
+          versions.push({ key: attr(a[1], 'data-i18n'), label: unesc(a[2].replace(/<[^>]+>/g, '')).trim(), url: href });
+        }
+      }
+      var img = /<img[^>]*class="thumb"[^>]*>/.exec(body);
+      var p = /<p>([\s\S]*?)<\/p>/.exec(body);
+      var name = unesc(m[1]);
+      if (!Object.keys(links).length) continue;
+      apps.push({
+        name: name,
+        kind: isData ? 'data' : 'watch',
+        img: img ? attr(img[0], 'src') : '',
+        en: p ? unesc(p[1].replace(/<[^>]+>/g, '')).trim() : '',
+        links: links,
+        versions: versions,
+        pair: pair
+      });
+    }
+    return apps;
+  }
+  function attr(tag, name) {
+    var m = new RegExp('(?:^|\\s)' + name + '="([^"]*)"').exec(tag);
+    return m ? unesc(m[1]) : '';
+  }
+
+  /* The visible strings of one language, out of the current site's i18n.js.
+     The file is a script and not JSON, so it runs against stand-ins: nothing in
+     it can reach the real page, its language or its address. */
+  function readStrings(src, lang) {
+    var win = {};
+    var stub = { readyState: 'loading', addEventListener: function () {} };
+    new Function('window', 'document', 'location', 'navigator', src)(
+      win, stub, { pathname: '/' + lang + '/', replace: function () {} }, { languages: [lang], language: lang });
+    return win._T || null;
+  }
+
+  /* ---------- numbers and rules ---------- */
+
+  /* One app's numbers, from the live service or from the snapshot in the page.
+     The snapshot has only what stays true with time: the total, which only
+     grows, and the launch date. */
+  function numbersOf(row) {
+    if (!row) return { total: 0, week: null, users: null, launched: null };
+    var n = function (v) { v = Number(v); return isFinite(v) && v >= 0 ? v : 0; };
+    var iso = /^\d{4}-\d\d-\d\d$/.test(row.launch_date_iso || '') ? row.launch_date_iso : null;
+    return {
+      total: n(row.total_downloads),
+      week: row.installs_7_days == null ? null : n(row.installs_7_days),
+      users: row.users_7_days == null ? null : n(row.users_7_days),
+      launched: iso
+    };
+  }
+  function ageDays(app, now) {
+    return app.n.launched ? Math.max(0, (now - Date.parse(app.n.launched + 'T00:00:00Z')) / DAY) : null;
+  }
+
+  /* Same weights as RANK_WEIGHTS in the current script.js, so the two sites put
+     the apps in the same order and a comparison measures the design. */
+  function rank(list, now) {
+    var maxWeek = 1, maxLog = 1;
+    list.forEach(function (a) {
+      maxWeek = Math.max(maxWeek, a.n.week || 0);
+      maxLog = Math.max(maxLog, Math.log1p(a.n.total));
+    });
+    return list.map(function (a, i) {
+      var age = ageDays(a, now);
+      var score = 0.35 * (a.n.week || 0) / maxWeek
+        + 0.20 * Math.log1p(a.n.total) / maxLog
+        + 0.15 * (a.n.total >= 25 ? Math.min(1, (a.n.users || 0) / a.n.total) : 0)
+        + 0.15 * (age === null ? 0 : Math.max(0, 1 - Math.floor(age) / 90))
+        + 0.15 * (a.links.free ? 0 : 1);
+      return { a: a, i: i, s: Math.round(score * 100) / 100 };
+    }).sort(function (x, y) { return y.s - x.s || x.i - y.i; }).map(function (x) { return x.a; });
+  }
+
+  /* Puts everything a render needs in one object. */
+  function model(apps, rows, config, now) {
+    var live = false;
+    var all = apps.map(function (a) {
+      var n = numbersOf(rows && rows[a.name]);
+      if (n.week !== null) live = true;
+      return Object.assign({}, a, { n: n });
+    });
+    var best = function (pick) {
+      return all.reduce(function (b, a) { return pick(a) > (b ? pick(b) : 0) ? a : b; }, null);
+    };
+    var topTotal = best(function (a) { return a.n.total; });
+    var topWeek = live ? best(function (a) { return a.n.week || 0; }) : null;
+    if (topWeek && topWeek.n.week < config.tags.hotWeek) topWeek = null;
+    /* First highlight, always the newest launch (owner, 2026-11-18). Same tie
+       rule as the current site: more installs in the week, then more in total. */
+    var newest = all.reduce(function (b, a) {
+      var x = ageDays(a, now), y = b && ageDays(b, now);
+      if (x === null) return b;
+      if (!b || x < y) return a;
+      if (x > y) return b;
+      return ((a.n.week || 0) - (b.n.week || 0) || a.n.total - b.n.total) > 0 ? a : b;
+    }, null);
+    all.forEach(function (a) {
+      var age = ageDays(a, now), t = config.tags;
+      a.age = age;
+      a.tag = a === topWeek ? 'first'
+        : a === topTotal ? 'top'
+        : age !== null && age <= t.newDays ? 'new'
+        : live && a.n.week >= t.hotWeek && a.n.total >= t.hotTotal && a.n.week / a.n.total >= t.hotShare ? 'hot'
+        : null;
+    });
+    var sum = function (k) { return all.reduce(function (s, a) { return s + (a.n[k] || 0); }, 0); };
+    return {
+      live: live,
+      apps: all,
+      watch: rank(all.filter(function (a) { return a.kind === 'watch'; }), now),
+      data: rank(all.filter(function (a) { return a.kind === 'data'; }), now),
+      total: sum('total'),
+      week: live ? sum('week') : null,
+      launch: newest || topTotal || all[0]
+    };
+  }
+
+  /* Which listing the blue button opens, and which one waits in the details. */
+  function buttons(app, config) {
+    if (app.links.free) return { main: 'free', other: null };
+    var first = config.blueButton === 'garmin_pay' ? 'garmin_pay' : 'trial';
+    var second = first === 'trial' ? 'garmin_pay' : 'trial';
+    if (!app.links[first]) return { main: second, other: null };
+    return { main: first, other: app.links[second] ? second : null };
+  }
+
+  /* ---------- text ---------- */
+
+  function fill(t, v) {
+    return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return v[k] == null ? m : v[k]; });
+  }
+  function texts(tag) {
+    var nf = new Intl.NumberFormat(tag);
+    return {
+      num: function (n) { return nf.format(n); },
+      plus: function (n) { return '+' + nf.format(n); },
+      /* "{n} downloads" gives both "1.597 downloads" and the bare label. */
+      label: function (t) { return t.replace('{n}', '').replace(/[:：]/g, '').trim(); }
+    };
+  }
+  var ltr = function (s) { return '<bdi dir="ltr">' + s + '</bdi>'; };
+
+  /* ---------- markup ---------- */
+
+  function icon(id, size, cls) {
+    return '<svg class="i' + (cls ? ' ' + cls : '') + '" width="' + size + '" height="' + size + '" aria-hidden="true"><use href="#i-' + id + '"></use></svg>';
+  }
+
+  function view(ctx) {
+    var S = ctx.S, C = ctx.config, T = texts(ctx.tag);
+    var MAIN = { trial: S.try, free: S.install, garmin_pay: S.gpay };
+
+    function pic(a, eager) {
+      return '<img class="pic ' + a.kind + '" src="' + esc(a.img) + '" alt="" width="300" height="300"' +
+        (eager ? '' : ' loading="lazy"') + ' decoding="async">';
+    }
+    function tag(a) {
+      return a.tag ? '<span class="tag ' + a.tag + '">' + esc(S['tag_' + a.tag]) + '</span>' : '';
+    }
+    function button(a, which, place, cls, label) {
+      return '<a class="' + cls + '" href="' + esc(a.links[which]) + '" target="_blank" rel="noopener" data-store="' + which +
+        '" data-app="' + esc(a.name) + '" data-place="' + place + '" aria-label="' + esc(label + ': ' + a.name + ' (' + S.opens + ')') + '">' +
+        esc(label) + '</a>';
+    }
+    function act(a, place) {
+      var main = buttons(a, C).main;
+      return button(a, main, place, 'cta', MAIN[main]);
+    }
+    /* The three figures of an app, each with its words, in the open on every card
+       (owner, 2026-12-23): downloads, downloads in 7 days, active users in 7 days.
+       Each one stands by itself, from the same number as on the current site. */
+    function figures(a) {
+      return [[a.n.total, S.downloads, T.num], [a.n.week, S.week, T.plus], [a.n.users, S.active, T.num, S.users]]
+        .filter(function (f) { return f[0] !== null && f[0] >= C.showFrom; })
+        .map(function (f) { return { n: f[2](f[0]), text: f[1], name: f[3] || T.label(f[1]) }; });
+    }
+    function proof(a) {
+      return figures(a).map(function (f) { return '<span>' + fill(esc(f.text), { n: '<b>' + ltr(f.n) + '</b>' }) + '</span>'; }).join('');
+    }
+    function label(a) {
+      return [S.view.replace('{title}', a.name), a.tag && S['tag_' + a.tag]]
+        .concat(figures(a).map(function (f) { return fill(f.text, { n: f.n }); })).filter(Boolean).join(', ');
+    }
+    function opener(a, place, cls, inner) {
+      return '<button type="button" class="open' + cls + '" data-open="' + esc(a.name) + '" data-place="' + place +
+        '" aria-label="' + esc(label(a)) + '">' + inner + '</button>';
+    }
+    function name(a) {
+      var longest = Math.max.apply(null, a.name.split(/\s+/).map(function (w) { return w.length; }));
+      return '<span class="name' + (longest > 9 ? ' long' : '') + '" dir="auto">' + esc(a.name) + '</span>';
+    }
+    function desc(a) { return (ctx.desc && ctx.desc[a.name]) || a.en; }
+    /* What the wearer gets. An app without a line of its own keeps the site's text. */
+    function line(a) { return (ctx.lines && ctx.lines[a.name]) || desc(a); }
+    function slot(a) { return '<span class="proof" data-slot="proof">' + proof(a) + '</span>'; }
+    function cell(n, l) { return '<div><b>' + n + '</b><span>' + esc(l) + '</span></div>'; }
+
+    return {
+      tag: tag,
+      proof: proof,
+      label: label,
+      stats: function (m) {
+        return (m.total ? cell(ltr(T.num(m.total)), T.label(S.downloads)) : '') +
+          (m.week !== null && m.week >= C.showFrom ? cell(ltr(T.plus(m.week)), T.label(S.week)) : '');
+      },
+      launch: function (a) {
+        return opener(a, 'launch', '', pic(a, true) + '<span class="col">' +
+          (a.age !== null && a.age <= 90 ? '<span class="tag new">' + esc(S.tag_new) + '</span>' : tag(a)) + name(a) +
+          '<span class="text">' + esc(line(a)) + '</span>' + slot(a) + '</span>') + act(a, 'launch');
+      },
+      tile: function (a) {
+        return '<article class="app ' + a.kind + '" data-name="' + esc(a.name) + '">' +
+          opener(a, 'list', '', '<span class="shot">' + pic(a) + '<span data-slot="tag">' + tag(a) + '</span></span><span class="col">' + name(a) +
+            (a.kind === 'data' ? '<span class="text">' + esc(line(a)) + '</span>' : '') + slot(a) + '</span>') +
+          act(a, 'list') + '</article>';
+      },
+      sheet: function (a) {
+        var b = buttons(a, C);
+        var cells = figures(a).map(function (f) { return cell(ltr(f.n), f.name); }).join('');
+        var LONG = Object.assign({}, MAIN, { trial: fill(S.try_sheet, { h: T.num(C.trialHours) }) });
+        return '<div class="shot">' + pic(a, true) + tag(a) + '</div><h2 id="sheet-name" dir="auto">' + esc(a.name) + '</h2>' +
+          '<p class="sheet-text">' + esc(a.kind === 'data' ? line(a) : desc(a)) + '</p>' +
+          (cells ? '<div class="stats boxed">' + cells + '</div>' : '') +
+          '<div class="sheet-acts">' + button(a, b.main, 'sheet', 'cta', LONG[b.main]) +
+          (b.other ? button(a, b.other, 'sheet', 'ghost', LONG[b.other]) : '') + '</div>' +
+          (a.pair ? '<a class="pair" href="' + esc(a.pair) + '" data-pair data-app="' + esc(a.name) + '" data-place="sheet">' + esc(S.pair) + '</a>' : '') +
+          (a.versions.length ? '<p class="versions"><span>' + esc(S.versions) + '</span>' + a.versions.map(function (v) {
+            var text = (ctx.versionNames && ctx.versionNames[v.key]) || v.label;
+            return '<a href="' + esc(v.url) + '" target="_blank" rel="noopener" data-store="other_version" data-app="' + esc(a.name) +
+              '" data-place="sheet">' + esc(text) + '</a>';
+          }).join('') + '</p>' : '');
+      }
+    };
+  }
+
+  /* Text for the search box: lower case, no accents, Hebrew and Asian scripts kept. */
+  function plain(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/ø/g, 'o').replace(/ß/g, 'ss');
+  }
+  function searchText(a, ctx) {
+    var S = ctx.S;
+    return plain([
+      a.name, a.en, ctx.desc && ctx.desc[a.name], ctx.lines && ctx.lines[a.name],
+      a.kind === 'watch' ? S.watch + ' watch face' : S.data + ' data field',
+      a.links.free ? S.free_words : '',
+      a.name === 'Football Matches' ? S.football + ' soccer' : ''
+    ].join(' '));
+  }
+
+  /* What decides whether the baked list is still the current one. */
+  function signature(apps) {
+    return JSON.stringify(apps.map(function (a) { return [a.name, a.kind, a.img, a.links, a.versions.map(function (v) { return v.url; }), a.pair]; }));
+  }
+
+  return {
+    esc: esc, fill: fill, icon: icon, parseSite: parseSite, readStrings: readStrings, model: model, view: view,
+    buttons: buttons, plain: plain, searchText: searchText, signature: signature
+  };
+});
+</script>
+<script>/*
+ * v2.js: what the baked page cannot do alone. Live numbers, apps added to the
+ * site since the last build, search, the details sheet, consent and events.
+ *
+ * Every event of this design has its own name, `v2_*`, and nothing leaves the
+ * page before the visitor accepts. List of events: v2/README.md.
+ */
+(function () {
+  'use strict';
+
+  var C = window.V2Core;
+  var D = JSON.parse(document.getElementById('v2-data').textContent);
+  var $ = function (id) { return document.getElementById(id); };
+  var GA_ID = 'G-0MHS4QK452';
+
+  /* ---------- consent: one answer for the whole mmendelson.com family ---------- */
+
+  function consentGet(k) {
+    var m = document.cookie.match('(^|; )' + k + '=([^;]*)');
+    if (m) return decodeURIComponent(m[2]);
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function consentSet(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) {}
+    try { document.cookie = k + '=' + v + '; domain=.mmendelson.com; path=/; max-age=15552000; SameSite=Lax; Secure'; } catch (e) {}
+  }
+
+  /* ---------- events ---------- */
+
+  var on = false;
+  function gtag() { window.dataLayer.push(arguments); }
+
+  /* Google's script is only requested here, so without a yes there is nothing
+     on the page that could send anything. */
+  function startAnalytics() {
+    if (on || consentGet('mm_consent') !== 'granted') return;
+    on = true;
+    /* Only banner version 2 names the demographic signals. */
+    var ads = consentGet('mm_consent_v') === '2' ? 'granted' : 'denied';
+    var is = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
+    window.dataLayer = window.dataLayer || [];
+    ownEventsOnly(window.dataLayer);
+    gtag('js', new Date());
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: ads, ad_user_data: ads, ad_personalization: ads });
+    /* send_page_view: page_view belongs to the current site. content_group and
+       the next three ride along on every event, Google's own included. */
+    gtag('config', GA_ID, {
+      send_page_view: false,
+      content_group: 'v2',
+      ui_lang: document.documentElement.lang,
+      ui_theme: is('(prefers-color-scheme: dark)') ? 'dark' : 'light',
+      display_mode: is('(display-mode: standalone)') ? 'standalone' : 'browser'
+    });
+    track('page_view');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'data:text/javascript,' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function track(name, params) {
+    if (on) gtag('event', 'v2_' + name, params || {});
+  }
+
+  /* Google's script also counts by itself: scrolling, outbound clicks, address
+     changes, forms. Those carry the names of the current site, and arrive through
+     dataLayer as `gtm.something`. Only the stages of its own start get in here.
+     Google swaps `push` for its own when it loads, hence the gate on the property. */
+  function ownEventsOnly(layer) {
+    var push = layer.push;
+    Object.defineProperty(layer, 'push', {
+      configurable: true,
+      get: function () { return push; },
+      set: function (next) {
+        push = function (m) {
+          if (m && /^gtm\.(?!js$|init|dom$|load$)/.test(m.event)) return true;
+          return next.apply(layer, arguments);
+        };
+      }
+    });
+  }
+
+  function linkParams(a) {
+    return { link_url: a.href.split(/[?#]/)[0], link_domain: a.hostname };
+  }
+  function trackLink(a) {
+    var p = linkParams(a), d = a.dataset;
+    if (d.store) {
+      p.content_id = d.app;
+      p.link_id = d.place;
+      if (d.store === 'other_version') { p.link_text = a.textContent.trim(); track('version_click', p); }
+      else { p.method = d.store; track('ciq_click', p); }
+    } else if (a.closest('.site-switch, .foot-switch')) {
+      track('site_switch_click', { to_site: a.hostname === 'run.mmendelson.com' ? 'run' : 'home', location: a.closest('.foot-switch') ? 'footer' : 'header' });
+    } else if (a.classList.contains('lang-option')) {
+      track('language_change', { to_lang: a.pathname.split('/')[2], method: 'globe' });
+    } else if ('pair' in d) {
+      /* Never what was typed in the search: it may be a pairing code. */
+      if (d.app) p.content_id = d.app;
+      p.link_id = d.place;
+      track('pair_click', p);
+    } else if (a.protocol === 'mailto:') track('contact_click');
+    else track('link_click', p);
+  }
+
+  /* ---------- the page ---------- */
+
+  var ctx = { S: D.S, tag: D.tag, config: D.config, desc: D.desc, lines: D.lines, versionNames: D.versionNames };
+  var V = C.view(ctx);
+  var apps = D.apps, rows = D.snapshot, model = null, haystack = {};
+  var sheet = $('sheet'), input = $('q'), tools = $('tools');
+  var touched = false;
+
+  function findApp(name) { return model.apps.filter(function (a) { return a.name === name; })[0]; }
+
+  function setModel() {
+    model = C.model(apps, rows, D.config, Date.now());
+    model.apps.forEach(function (a) { haystack[a.name] = C.searchText(a, ctx); });
+  }
+
+  /* Whole page again, new order included. */
+  function render() {
+    $('launch').innerHTML = V.launch(model.launch);
+    ['watch', 'data'].forEach(function (k) {
+      $(k + '-grid').innerHTML = model[k].map(V.tile).join('');
+    });
+    renderNumbers();
+    if (input.value) filter();
+  }
+  /* Only the figures, each in its place: what the visitor sees does not move. */
+  function renderNumbers() {
+    $('stats').innerHTML = V.stats(model);
+    document.querySelectorAll('[data-open]').forEach(function (el) {
+      var a = findApp(el.dataset.open);
+      if (!a) return;
+      el.querySelectorAll('[data-slot]').forEach(function (s) { s.innerHTML = V[s.dataset.slot](a); });
+      el.setAttribute('aria-label', V.label(a));
+    });
+    ['watch', 'data'].forEach(function (k) {
+      document.querySelectorAll('[data-count="' + k + '"]').forEach(function (el) { el.textContent = model[k].length; });
+    });
+  }
+
+  /* ---------- live numbers ---------- */
+
+  var CACHE = 'v2_metrics', FRESH = 10 * 60 * 1000;
+
+  function loadNumbers() {
+    try {
+      var kept = JSON.parse(sessionStorage.getItem(CACHE));
+      if (kept && Date.now() - kept.at < FRESH) return useNumbers(kept.rows);
+    } catch (e) {}
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, 15000);
+    fetch(D.api, stop ? { signal: stop.signal } : {}).then(function (r) { return r.json(); }).then(function (data) {
+      clearTimeout(timer);
+      if (!apps.some(function (a) { return data && data[a.name] && Number(data[a.name].total_downloads) > 0; })) return;
+      useNumbers(data);
+      try { sessionStorage.setItem(CACHE, JSON.stringify({ at: Date.now(), rows: data })); } catch (e) {}
+    }).catch(function () {
+      /* The baked page is already right without them: totals and launch dates
+         stay, weekly figures and tags simply do not show. */
+    }).then(settled);
+  }
+  /* Until the figures come, each card keeps their place, so nothing jumps under a finger. */
+  function settled() { document.body.classList.remove('waiting'); }
+  function useNumbers(data) {
+    settled();
+    /* An app the service left out keeps its last known total. */
+    rows = Object.assign({}, D.snapshot, data);
+    setModel();
+    if (touched || sheet.open || window.pageYOffset > 0) renderNumbers();
+    else render();
+  }
+
+  /* ---------- apps added to the site after this page was built ---------- */
+
+  function checkForNewApps() {
+    fetch('/index.html').then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+      var now = C.parseSite(html);
+      if (!now.length || C.signature(now) === C.signature(apps)) return;
+      var unknown = now.some(function (a) { return !D.desc[a.name]; });
+      return (unknown ? fetch('/assets/js/i18n.js').then(function (r) { return r.text(); }) : Promise.resolve('')).then(function (src) {
+        try { if (src) Object.assign(D.desc, (C.readStrings(src, D.lang) || {}).appDesc); } catch (e) {}
+        var apply = function () { apps = now; setModel(); render(); };
+        if (sheet.open) sheet.addEventListener('close', apply, { once: true }); else apply();
+      });
+    }).catch(function () {});
+  }
+
+  /* ---------- search ---------- */
+
+  var searchTimer, lastSearch = '';
+
+  function filter() {
+    var words = C.plain(input.value).split(/\s+/).filter(Boolean), found = 0;
+    ['watch', 'data'].forEach(function (k) {
+      var here = 0;
+      document.querySelectorAll('#' + k + '-grid .app').forEach(function (el) {
+        var text = haystack[el.dataset.name] || '';
+        var ok = words.every(function (w) { return text.indexOf(w) >= 0; });
+        el.hidden = !ok;
+        if (ok) here++;
+      });
+      $(k).hidden = !here;
+      found += here;
+    });
+    document.body.classList.toggle('filtering', words.length > 0);
+    $('none').hidden = found > 0;
+    $('none-text').textContent = C.fill(D.S.none, { q: input.value.trim() });
+    return found;
+  }
+  function onSearch() {
+    var found = filter();
+    toTools(false);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () { sendSearch(found); }, 1200);
+  }
+  /* The word is what shows which apps people look for and do not find. Anything
+     that looks like a contact or a document number stays out of it. */
+  function sendSearch(found) {
+    var term = input.value.trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 40);
+    if (term.length < 2 || term === lastSearch || /@|\d{6}/.test(term)) return;
+    lastSearch = term;
+    track('search', { search_term: term, results: found });
+  }
+  function toTools(smooth) {
+    var y = $('lists').getBoundingClientRect().top + window.pageYOffset - tools.offsetHeight;
+    if (window.pageYOffset > y || smooth) window.scrollTo({ top: y, behavior: smooth && !reduced ? 'smooth' : 'auto' });
+  }
+  function searchMode(open) {
+    tools.classList.toggle('searching', open);
+    if (open) { toTools(true); input.focus({ preventScroll: true }); }
+    else { input.value = ''; lastSearch = ''; filter(); }
+  }
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- details ---------- */
+
+  function openApp(name, place) {
+    var a = findApp(name);
+    if (!a) return;
+    $('sheet-body').innerHTML = V.sheet(a);
+    sheet.showModal();
+    sheet.scrollTop = 0;
+    track('app_open', { content_id: name, link_id: place });
+  }
+
+  /* ---------- language menu, as on the current site ---------- */
+
+  function langMenu(open) {
+    $('lang').classList.toggle('open', open);
+    $('lang').firstElementChild.setAttribute('aria-expanded', String(open));
+  }
+
+  /* ---------- wiring ---------- */
+
+  document.body.addEventListener('click', function (e) {
+    touched = true;
+    var el = e.target.closest('a, button');
+    if (e.target === sheet) return sheet.close();
+    var inMenu = $('lang').contains(e.target);
+    langMenu(!!el && el.className === 'lang-btn' && !$('lang').classList.contains('open') || inMenu && !el);
+    if (!el || el.className === 'lang-btn') return;
+    if (el.dataset.consent) { e.preventDefault(); return onConsent(el.dataset.consent); }
+    if (el.tagName === 'A') {
+      if (el.hash && el.getAttribute('href').charAt(0) === '#') {
+        /* In-page jumps leave the address alone. */
+        e.preventDefault();
+        var target = el.hash === '#top' ? 0 : $(el.hash.slice(1)).getBoundingClientRect().top + window.pageYOffset - tools.offsetHeight + 1;
+        window.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
+        if (el.dataset.tab) track('tab_click', { content_type: el.dataset.tab });
+        return;
+      }
+      trackLink(el);
+      return;
+    }
+    if (el.dataset.open) openApp(el.dataset.open, el.dataset.place);
+    else if (el.id === 'sheet-close') sheet.close();
+    else if (el.id === 'search-open') searchMode(true);
+    else if (el.id === 'search-close' || el.id === 'none-clear') searchMode(false);
+  });
+  input.addEventListener('input', onSearch);
+  input.addEventListener('focus', function () { touched = true; });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') input.blur();
+    if (e.key === 'Escape') searchMode(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !$('lang').classList.contains('open')) return;
+    langMenu(false);
+    $('lang').firstElementChild.focus();
+  });
+
+  function onConsent(answer) {
+    var bar = $('consent-bar');
+    if (answer === 'reset') { bar.hidden = false; return; }
+    consentSet('mm_consent', answer);
+    consentSet('mm_consent_v', '2');
+    bar.hidden = true;
+    /* A no after a yes: Google's script is already in the page, so load it anew. */
+    if (answer === 'denied' && on) location.reload();
+    else startAnalytics();
+  }
+
+  /* Which list is on screen: lights its tab, and is reported once per visit to the page. */
+  var seen = {};
+  function watchLists() {
+    if (!window.IntersectionObserver) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var k = en.target.id;
+        document.querySelectorAll('[data-tab]').forEach(function (t) {
+          if (t.dataset.tab === k) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+        });
+        if (!seen[k]) { seen[k] = true; track('section_view', { content_type: k }); }
+      });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    io.observe($('watch'));
+    io.observe($('data'));
+  }
+
+  setModel();
+  renderNumbers(); /* a "new" tag baked weeks ago may be old by now */
+  if (consentGet('mm_consent_v') !== '2') $('consent-bar').hidden = false;
+  startAnalytics();
+  watchLists();
+  loadNumbers();
+  (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(checkForNewApps);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>words</title><body style="background:#222;color:#eee;font:14px sans-serif"><p id="v">Running</p><ul id="o"></ul><script>
+/* Does every line of figures stay inside its card, and is any word broken in two? */
+const L='cs da de el en es fi fr he hr hu id it ja ko ms nb nl pl pt-pt pt ru sk sl sv th zh-cn zh-tw'.split(' '),wait=ms=>new Promise(r=>setTimeout(r,ms));
+let seen=0,done=0;const bad={};
+async function one(l){const f=document.createElement('iframe');f.style='position:absolute;left:-9999px;border:0';f.width=360;f.height=800;f.src=l+'.html';document.body.append(f);await new Promise(r=>f.onload=r);
+ const d=f.contentDocument,W=f.contentWindow;const st=d.createElement('style');st.textContent='html{scrollbar-width:none}';d.head.append(st);
+ for(let i=0;i<150&&d.querySelectorAll('.app .proof span').length<30;i++)await wait(100);await d.fonts.ready;
+ const cjk=/^(ja|ko|zh|th)/.test(l);
+ for(const k of [1,1.3]){if(k>1)[...d.querySelectorAll('body *')].map(e=>[e,parseFloat(W.getComputedStyle(e).fontSize),parseFloat(W.getComputedStyle(e).lineHeight)]).forEach(x=>{x[0].style.fontSize=x[1]*k+'px';if(x[2])x[0].style.lineHeight=x[2]*k+'px';});
+  for(const w of [320,344,360,390,412,768,1280]){f.width=w;await wait(60);
+   d.querySelectorAll('.app .proof span').forEach(s=>{seen++;const c=s.closest('.app').getBoundingClientRect(),r=d.createRange();const say=t=>{const key=l+' '+w+(k>1?' larger text':'')+': '+t;bad[key]=(bad[key]||0)+1;};
+    r.selectNodeContents(s);const b=r.getBoundingClientRect();if(b.left<c.left+2||b.right>c.right-2)say('outside the card: '+s.textContent);
+    if(!cjk){const tw=d.createTreeWalker(s,4);let n;while(n=tw.nextNode())for(const m of n.data.matchAll(/[^\s()]+/g)){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const tops=new Set([...r.getClientRects()].filter(x=>x.width>.5).map(x=>Math.round(x.top)));if(tops.size>1)say('broken word: '+m[0]);}}
+   });
+   if(d.documentElement.scrollWidth>w)bad[l+' '+w+' x'+k+': page wider than the screen']=1;
+  }}
+ f.remove();document.getElementById('v').textContent='Running '+(++done)+' of 28';}
+(async()=>{const q=L.slice();await Promise.all([0,1,2,3].map(async()=>{while(q.length){const l=q.shift();try{await one(l);}catch(e){bad[l+' stopped: '+e.message]=1;}}}));
+ Object.entries(bad).forEach(([k,n])=>{const li=document.createElement('li');li.textContent=k+' ('+n+')';document.getElementById('o').append(li);});document.getElementById('v').textContent='Done: '+seen+' lines, '+Object.keys(bad).length+' findings';})();
+</script>

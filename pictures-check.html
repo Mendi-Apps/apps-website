@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>v2: pictures check</title>
+<style>
+body{margin:0;padding:16px;background:#111;color:#eee;font:15px/1.5 system-ui,sans-serif}
+iframe{position:absolute;top:0;inset-inline-start:-4000px;border:0}
+td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
+</style>
+</head>
+<body>
+<!--
+  No picture of an app may be cut (owner, 2026-12-23). Opens /v2/ in every
+  language and measures every picture at every width below: the first screen,
+  the lists, a search and the details of each app. Runs by itself on load,
+  sends nothing to Google Analytics and puts the cookie answer back.
+
+  ?at=/some/path/{lang}.html measures copies of the pages kept elsewhere.
+-->
+<h1>v2: pictures check</h1>
+<p><strong id="verdict" role="status">Running</strong> <span id="where"></span></p>
+<ol id="log"></ol>
+<table id="sizes"></table>
+<script>
+(async function () {
+  'use strict';
+  var WIDTHS = [320, 344, 360, 375, 390, 412, 430, 500, 760, 1024, 1280, 1440, 1920];
+  var LANGS = ['en', 'pt', 'he', 'cs', 'da', 'de', 'el', 'es', 'fi', 'fr', 'hr', 'hu', 'id', 'it', 'ja', 'ko', 'ms', 'nb', 'nl', 'pl', 'pt-pt', 'ru', 'sk', 'sl', 'sv', 'th', 'zh-cn', 'zh-tw'];
+  var at = new URLSearchParams(location.search).get('at') || '/v2/{lang}/';
+  var $ = function (id) { return document.getElementById(id); };
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var measured = 0, bad = {}, sizes = {};
+
+  /* Without a stored yes, /v2/ never loads Google's script. */
+  var KEYS = ['mm_consent', 'mm_consent_v'];
+  function cookie(k) { var m = document.cookie.match('(^|; )' + k + '=([^;]*)'); return m ? m[2] : null; }
+  function setCookie(k, v) { document.cookie = k + '=' + (v || '') + '; domain=.mmendelson.com; path=/; max-age=' + (v ? 15552000 : 0) + '; SameSite=Lax; Secure'; }
+  var was = KEYS.map(function (k) { return [k, cookie(k), localStorage.getItem(k)]; });
+  KEYS.forEach(function (k) { setCookie(k, null); localStorage.removeItem(k); });
+
+  /* Does anything of the card sit on top of the picture? */
+  function covers(b, r, round) {
+    if (!round) return Math.min(b.right, r.right) - Math.max(b.left, r.left) > 1 && Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top) > 1;
+    var cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+    var dx = cx - Math.min(Math.max(cx, b.left), b.right), dy = cy - Math.min(Math.max(cy, b.top), b.bottom);
+    return b.width > 0 && Math.sqrt(dx * dx + dy * dy) < r.width / 2 - 1;
+  }
+
+  function faults(w, img) {
+    var d = w.document, r = img.getBoundingClientRect(), found = [], own = w.getComputedStyle(img);
+    if (r.width < 40 || r.height < 40) found.push('too small to see');
+    if (r.left < -0.5 || r.right > d.documentElement.clientWidth + 0.5) found.push('leaves the page');
+    for (var p = img, seen = 1; p && p !== d.body; p = p.parentElement) {
+      var s = w.getComputedStyle(p);
+      seen *= s.opacity;
+      if (s.clipPath !== 'none') found.push('clipped by a shape');
+      if (p === img) continue;
+      var b = p.getBoundingClientRect(), left = b.left + p.clientLeft, top = b.top + p.clientTop;
+      if (s.overflowX !== 'visible' && (r.left < left - 0.5 || r.right > left + p.clientWidth + 0.5)) found.push('cut at the side by .' + p.className);
+      if (/hidden|clip/.test(s.overflowY) && (r.top < top - 0.5 || r.bottom > top + p.clientHeight + 0.5)) found.push('cut above or below by .' + p.className);
+    }
+    if (seen < 1) found.push('dimmed');
+    if (!img.naturalWidth) found.push('did not load');
+    else if (!/contain|scale-down/.test(own.objectFit) && Math.abs(r.width / r.height / (img.naturalWidth / img.naturalHeight) - 1) > 0.01) found.push('trimmed or stretched to fit its box');
+
+    var card = img.closest('.launch, .app, .top-app, .sheet'), round = img.classList.contains('watch');
+    var walk = d.createTreeWalker(card, 4), range = d.createRange(), over = [];
+    while (walk.nextNode()) if (walk.currentNode.data.trim()) { range.selectNodeContents(walk.currentNode); over.push.apply(over, Array.from(range.getClientRects())); }
+    card.querySelectorAll('.tag, .cta, .round').forEach(function (e) { over.push(e.getBoundingClientRect()); });
+    if (over.some(function (b) { return covers(b, r, round); })) found.push('covered by text or by a button');
+    var name = img.closest('.launch') && card.querySelector('.name');
+    if (name) name.textContent.replace(/\S+/g, function (word, at) {
+      range.setStart(name.firstChild, at); range.setEnd(name.firstChild, at + word.length);
+      if (range.getClientRects().length > 1) found.push('its name breaks in the middle of a word');
+    });
+    return found;
+  }
+
+  function measure(f, lang, state, box) {
+    WIDTHS.forEach(function (width) {
+      f.width = width; f.height = width < 760 ? 844 : 900;
+      var w = f.contentWindow;
+      /* On a phone the scroll bar lies over the page; here it would take 15 px. */
+      w.document.documentElement.style.scrollbarWidth = width < 760 ? 'none' : '';
+      if (w.innerWidth !== width || (width < 760 && w.document.documentElement.clientWidth !== width)) throw new Error('the page did not take the width ' + width);
+      box(w.document).forEach(function (img) {
+        if (!img.getClientRects().length) return;
+        measured++;
+        var kind = state + (img.closest('.launch') ? ', launch' : img.closest('.top-app') ? ', most downloaded' : '') + ', ' + (img.classList.contains('watch') ? 'watch face' : 'data field');
+        var px = Math.round(img.getBoundingClientRect().width), row = sizes[kind] = sizes[kind] || {};
+        row[width] = Math.min(row[width] || px, px);
+        faults(w, img).forEach(function (why) {
+          var k = kind + ': ' + why;
+          (bad[k] = bad[k] || { n: 0, where: [] }).n++;
+          if (bad[k].where.length < 6) bad[k].where.push(img.getAttribute('src').split('/').pop() + ' ' + lang + ' ' + width);
+        });
+      });
+    });
+  }
+
+  async function language(lang) {
+    var f = document.createElement('iframe');
+    f.title = lang;
+    await new Promise(function (ok) { f.onload = ok; f.src = at.replace('{lang}', lang); document.body.appendChild(f); });
+    var w = f.contentWindow, d = w.document;
+    if (d.documentElement.lang.slice(0, 2) !== lang.slice(0, 2)) throw new Error(lang + ' did not open');
+    var loaded = function () { return Promise.all(Array.from(d.images).map(function (i) { i.loading = 'eager'; return i.decode().catch(function () {}); })); };
+    await loaded();
+    await wait(3000); /* the live numbers may change the launch and the order */
+    await loaded();
+    var all = function (d) { return Array.from(d.querySelectorAll('main img.pic')); };
+    measure(f, lang, 'page', all);
+
+    /* Any app may be the next launch or the most downloaded: each one takes both
+       places, with a launch date so the card is as full as it gets. */
+    var D = JSON.parse(d.getElementById('v2-data').textContent), core = w.V2Core;
+    var view = core.view({ S: D.S, tag: D.tag, config: D.config, desc: D.desc, lines: D.lines, versionNames: D.versionNames });
+    for (var app of core.model(D.apps, D.snapshot, D.config, Date.now()).apps) {
+      app.n.launched = new Date().toISOString().slice(0, 10); app.age = 0;
+      d.getElementById('launch').innerHTML = view.launch(app);
+      if (view.top) d.getElementById('top-app').innerHTML = view.top(app);
+      await loaded();
+      measure(f, lang, 'any app', function (d) { return Array.from(d.querySelectorAll('.launch img.pic, .top-app img.pic')); });
+    }
+
+    var q = d.getElementById('q');
+    q.value = 'route'; q.dispatchEvent(new w.Event('input', { bubbles: true }));
+    await wait(300);
+    await loaded(); /* numbers that came late draw the list again */
+    if (all(d).filter(function (i) { return i.closest('.app') && i.getClientRects().length; }).length < 2) throw new Error('the search for "route" did not find its two apps in ' + lang);
+    measure(f, lang, 'search', function (d) { return all(d).filter(function (i) { return i.closest('.app'); }); });
+    q.value = ''; q.dispatchEvent(new w.Event('input', { bubbles: true }));
+    await wait(300);
+
+    for (var card of Array.from(d.querySelectorAll('.app [data-open]'))) {
+      card.click();
+      var pics = d.querySelectorAll('#sheet img.pic');
+      if (!pics.length) throw new Error('no picture in the details of ' + card.dataset.open);
+      await loaded();
+      measure(f, lang, 'details', function (d) { return Array.from(d.querySelectorAll('#sheet img.pic')); });
+      d.getElementById('sheet-close').click();
+    }
+    f.remove();
+    done++;
+    $('where').textContent = done + ' of ' + LANGS.length + ' languages';
+  }
+
+  /* Four languages at a time: most of the work is waiting for the pages. */
+  var stopped = '', done = 0, next = 0;
+  async function worker() { while (next < LANGS.length && !stopped) await language(LANGS[next++]); }
+  try { await Promise.all([worker(), worker(), worker(), worker()]); }
+  catch (e) { stopped = 'The check stopped: ' + e.message + '. '; }
+
+  KEYS.forEach(function (k, i) { if (was[i][1]) setCookie(k, was[i][1]); if (was[i][2]) localStorage.setItem(k, was[i][2]); });
+  Object.keys(bad).forEach(function (k) {
+    var li = document.createElement('li');
+    li.textContent = k + ' (' + bad[k].n + ' times: ' + bad[k].where.join(', ') + ')';
+    $('log').appendChild(li);
+  });
+  var head = $('sizes').insertRow();
+  ['smallest size, px'].concat(WIDTHS).forEach(function (x) { head.appendChild(document.createElement('th')).textContent = x; });
+  Object.keys(sizes).forEach(function (k) {
+    var tr = $('sizes').insertRow();
+    [k].concat(WIDTHS.map(function (x) { return sizes[k][x]; })).forEach(function (x) { tr.insertCell().textContent = x; });
+  });
+  var n = Object.keys(bad).length;
+  $('where').textContent = measured + ' pictures measured, ' + LANGS.length + ' languages, ' + WIDTHS.length + ' widths';
+  document.title = $('verdict').textContent = stopped || (n ? 'Something is wrong: ' + n + ' kinds of fault' : 'All good');
+})();
+</script>
+</body>
+</html>
