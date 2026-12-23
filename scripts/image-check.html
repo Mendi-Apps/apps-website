@@ -101,7 +101,8 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
         return window.frameElement.numbers().then(function (t) { return new Response(t, { headers: { 'content-type': 'application/json' } }); });
       };
     } + ')();' + (first || '') + '<\/script>';
-    html = html.replace(/<head>/, function (m) { return m + start; });
+    /* On a phone the scroll bar lies over the page; here it would narrow it. */
+    html = html.replace(/<head>/, function (m) { return m + start + '<style>html{scrollbar-width:none}</style>'; });
 
     var f = document.createElement('iframe');
     f.width = w; f.height = h; f.title = dir + ' ' + w;
@@ -131,9 +132,10 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
 
   /* ---------- measuring one picture ---------- */
 
-  var file = function (img) { return img.src.split('/').pop().replace(/\.\w+$/, ''); };
+  var file = function (img) { return decodeURIComponent(img.src.split('/').pop()).replace(/\.\w+$/, ''); };
 
-  /* How much of the picture itself, not of its empty corners, a rounded box hides. */
+  /* How much of the picture itself, not of its empty corners, a rounded box hides.
+     The 14 px corners of a card take under 4% of a square picture; a circle, 21%. */
   var corners = {};
   function hidden(img, share) {
     var key = img.src + share.toFixed(2);
@@ -156,22 +158,22 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
     var bw = img.clientWidth, bh = img.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
     if (cs.objectFit === 'cover') { var s = Math.max(bw / nw, bh / nh); add('cropped to fill its box', Math.max(nw * s - bw, nh * s - bh)); }
     if (cs.objectFit === 'none') add('cropped to fill its box', Math.max(nw - bw, nh - bh));
-    if (cs.objectFit === 'fill') add('stretched', Math.abs(bw / bh - nw / nh) > .01 ? Math.abs(bw - bh * nw / nh) : 0);
+    if (cs.objectFit === 'fill') add('stretched', Math.abs(bw - bh * nw / nh) > 2 ? Math.abs(bw - bh * nw / nh) : 0);
 
     var page = w.document.documentElement.clientWidth;
     add('past the edge of the screen', Math.max(-b.left, b.right - page));
 
     for (var a = img.parentElement; a && a !== w.document.body; a = a.parentElement) {
-      var s2 = w.getComputedStyle(a), r = a.getBoundingClientRect(), x = r.left + a.clientLeft, y = r.top + a.clientTop;
-      if (s2.overflowX !== 'visible') add('past the edge of .' + a.className.split(' ')[0], Math.max(x - b.left, b.right - (x + a.clientWidth)));
-      if (s2.overflowY === 'hidden' || s2.overflowY === 'clip') add('past the edge of .' + a.className.split(' ')[0], Math.max(y - b.top, b.bottom - (y + a.clientHeight)));
+      var s2 = w.getComputedStyle(a), r = a.getBoundingClientRect(), k = r.width / a.offsetWidth || 1, x = r.left + a.clientLeft * k, y = r.top + a.clientTop * k;
+      if (s2.overflowX !== 'visible') add('past the edge of .' + a.className.split(' ')[0], Math.max(x - b.left, b.right - (x + a.clientWidth * k)));
+      if (s2.overflowY === 'hidden' || s2.overflowY === 'clip') add('past the edge of .' + a.className.split(' ')[0], Math.max(y - b.top, b.bottom - (y + a.clientHeight * k)));
     }
 
     [img].concat(img.parentElement).forEach(function (e) {
       var c = w.getComputedStyle(e), v = c.borderTopLeftRadius, wide = e.offsetWidth;
       if (e !== img && (c.overflowX === 'visible' || Math.abs(wide - bw) > 4)) return;
       var share = Math.min(.5, /%/.test(v) ? parseFloat(v) / 100 : parseFloat(v) / wide), lost = share ? hidden(img, share) : 0;
-      if (lost > .02) out.push(['the rounded corners hide part of it', Math.round(lost * 100) + '%']);
+      if (lost > .05) out.push(['the rounded corners hide part of it', Math.round(lost * 100) + '%']);
     });
     return out;
   }
@@ -250,7 +252,9 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
     $('run').disabled = true; $('verdict').textContent = 'Running'; $('stage').className = 'small';
     var found = {}, bad = 0, seen = 0, jobs = [], done = 0;
     var note = function (site, lang, place, name, why, px, size, how) {
-      bad++;
+      bad++; size = size.replace('x800', '');
+      var plain = found[[site, place, why, ''].join('|')];
+      if (how && plain && parseFloat(plain.sizes[size]) >= parseFloat(px) - 4) return;
       var k = [site, place, why, how].join('|'), g = found[k] = found[k] || { sizes: {}, names: {}, langs: {} };
       if (!(parseFloat(g.sizes[size]) >= parseFloat(px))) g.sizes[size] = px;
       g.names[name] = g.langs[lang] = 1;
