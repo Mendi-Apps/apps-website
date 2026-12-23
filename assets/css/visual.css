@@ -303,6 +303,42 @@ nav a:hover {
 }
 
 /* ===========================
+   WATCH PAIRING LINK
+   For who already has the app, so it stays quieter than the store badge.
+=========================== */
+
+.pair-link {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 12px 8px;
+  color: #cfcfcf;
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pair-link:hover {
+  color: #fff;
+}
+
+.card > .pair-link {
+  margin-top: 4px;
+}
+
+#search-none p {
+  max-width: 500px;
+  margin: 12px auto 0;
+  font-size: 15px;
+}
+
+#search-none .pair-link {
+  color: var(--fg);
+  font-size: 15px;
+}
+
+/* ===========================
    FEATURED CAROUSEL
 =========================== */
 
