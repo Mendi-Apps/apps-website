@@ -1,7 +1,6 @@
 {
   "blueButton": "trial",
   "trialHours": 24,
-  "priceUSD": { "watch": 3.49, "data": 1.49, "apps": { "Split Pacer Pro": 2.49 } },
   "show": { "totalFrom": 100, "weekFrom": 10, "usersFrom": 10 },
   "tags": { "newDays": 30, "hotWeek": 10, "hotTotal": 100, "hotShare": 0.15 }
 }

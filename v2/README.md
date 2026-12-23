@@ -14,12 +14,12 @@ page here is `noindex`, so search engines keep only the current site.
 
 | File | What it is |
 |---|---|
-| `config.json` | The choices: blue button, prices, from which numbers on things show, tag rules |
+| `config.json` | The choices: blue button, from which numbers on things show, tag rules |
 | `snapshot.json` | Last known total and launch date of each app, for when the live service is down |
 | `assets/core.js` | Rules and markup, the same code in the builder and in the browser |
 | `assets/v2.js` | Runtime: live numbers, search, details, cookies, events |
 | `assets/v2.css` | Phone first, computer from 760 px |
-| `build/strings.js` | The 25 texts that exist only here, in 28 languages |
+| `build/strings.js` | The 24 texts that exist only here, in 28 languages |
 | `build/build.js` | Generates `index.html` and `{lang}/index.html`. **Do not edit those by hand** |
 | `build/test.js` | Tests, no browser needed |
 | `build/events-check.html` | Check of the events against Google's real script, and a phone preview |
@@ -43,18 +43,11 @@ picture, links and texts. The same goes for a changed link or a removed app.
 Running `node v2/build/build.js` and committing puts the app in the page from
 the first moment instead of a second after it opens. Worth doing, not required.
 
-One thing to look at: the price. A new paid app gets the usual price of its list
-(`priceUSD.watch`, `priceUSD.data`). If its price is another one, add it under
-`priceUSD.apps` in `config.json` and rebuild.
-
 ## Choices in config.json
 
 - `blueButton`: `"trial"` puts the 24 hour free trial (KiezelPay listing) on the
   blue button and the Garmin Pay listing on the quiet link. `"garmin_pay"` swaps
   the two. Rebuild after changing it.
-- `priceUSD`: only the KiezelPay price, which is where the trial leads. The page
-  says that the Garmin Pay price shows at the store, because Garmin sets it by
-  country. The values were read at KiezelPay on 2026-12-23.
 - `show`: totals show from 100 downloads, weekly installs and active users from
   10. Below that the app shows its launch date, if it is recent, or nothing.
 - `tags`: one per app at most, in this order: first of the week, most downloaded,

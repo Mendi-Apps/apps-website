@@ -161,11 +161,6 @@
     };
   }
 
-  function priceOf(app, config) {
-    var p = config.priceUSD;
-    return p.apps[app.name] != null ? p.apps[app.name] : p[app.kind];
-  }
-
   /* Which listing goes on the blue button, and which one is the quiet link. */
   function buttons(app, config) {
     if (app.links.free) return { main: 'free', other: null };
@@ -183,17 +178,10 @@
   function texts(tag) {
     var nf = new Intl.NumberFormat(tag);
     var date = new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'short', timeZone: 'UTC' });
-    var money = new Intl.NumberFormat(tag, { style: 'currency', currency: 'USD', currencyDisplay: 'symbol' });
     return {
       num: function (n) { return nf.format(n); },
       plus: function (n) { return '+' + nf.format(n); },
       date: function (iso) { return date.format(Date.parse(iso + 'T00:00:00Z')); },
-      usd: function (n) {
-        var s = money.format(n);
-        /* Right to left text would scatter the pieces of a price. */
-        if (/[\u200e\u200f]/.test(s)) return '\u2066US$ ' + s.replace(/[^\d.,]/g, '') + '\u2069';
-        return /US/.test(s) ? s : s.replace('$', 'US$');
-      },
       /* "{n} downloads" gives both "1.597 downloads" and the bare label. */
       label: function (t) { return t.replace('{n}', '').replace(/[:：]/g, '').trim(); }
     };
@@ -279,10 +267,7 @@
           '<div class="acts">' + acts(a, 'list') + '</div></article>';
       },
       sectionLine: function (list) {
-        var paid = list.filter(function (a) { return a.links.trial; }).map(function (a) { return priceOf(a, C); });
-        if (!paid.length) return '';
-        var min = Math.min.apply(null, paid), max = Math.max.apply(null, paid);
-        return esc(fill(min === max ? S.paid : S.paid_from, { h: T.num(C.trialHours), price: T.usd(min) }));
+        return list.some(function (a) { return a.links.trial; }) ? esc(fill(S.paid, { h: T.num(C.trialHours) })) : '';
       },
       sheet: function (a) {
         var b = buttons(a, C), cells = '';
@@ -293,7 +278,7 @@
           if (a.n.users !== null && a.n.users >= C.show.usersFrom) cells += cell(ltr(T.num(a.n.users)), T.label(S.users));
         }
         var NOTE = {
-          trial: fill(S.trial_note, { h: T.num(C.trialHours), price: T.usd(priceOf(a, C)) }),
+          trial: fill(S.trial_note, { h: T.num(C.trialHours) }),
           free: S.free_note, garmin_pay: S.gpay_note
         };
         var big = function (which, cls) {
@@ -337,6 +322,6 @@
 
   return {
     esc: esc, fill: fill, icon: icon, parseSite: parseSite, readStrings: readStrings, model: model, view: view,
-    buttons: buttons, priceOf: priceOf, plain: plain, searchText: searchText, signature: signature
+    buttons: buttons, plain: plain, searchText: searchText, signature: signature
   };
 });

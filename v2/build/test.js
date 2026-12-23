@@ -96,7 +96,7 @@ test('28 languages, complete, marked noindex, with no link back or forth', () =>
     const { S } = stringsFor(l.code), html = files[l.code + '/index.html'];
     Object.entries(S).forEach(([k, v]) => assert(v && typeof v === 'string', l.code + ' ' + k));
     KEYS.forEach((k, i) => assert.strictEqual(slots(T[l.code][i]), slots(T.en[i]), l.code + ' ' + k));
-    assert(!/undefined|\{(n|h|q|price|date|title)\}/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), l.code + ' shows a hole');
+    assert(!/undefined|\{(n|h|q|date|title)\}/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), l.code + ' shows a hole');
     assert(html.includes('<html lang="' + l.tag + '"'));
   });
   Object.entries(files).forEach(([f, h]) => { assert(h.includes('content="noindex"'), f); assert(!/hreflang|rel="canonical"/.test(h), f); });
@@ -206,7 +206,7 @@ test('live numbers show, with the rules of the design', async () => {
   assert.match(t('.app[data-name="Sunwell"] .open'), /Lançado em 22 de dez/);
   assert(!/downloads/.test(t('.app[data-name="Football Matches"] .open')), 'below 100 downloads the number stays out');
   p.click('.app[data-name="Pacer Data Field"] [data-open]');
-  assert.match(t('#sheet-body'), /881downloads36Usuários ativos \(7 dias\)Testar grátis24 horas sem pagar\. Se gostar, US\$ 1,49 uma vez\.Versão Garmin Pay/);
+  assert.match(t('#sheet-body'), /881downloads36Usuários ativos \(7 dias\)Testar grátis24 horas sem pagar\.Versão Garmin PaySem período de teste\./);
 });
 
 test('without the numbers the page stays whole', async () => {
@@ -230,7 +230,7 @@ test('the first highlight is the newest launch, and each list has the order of t
   assert.strictEqual(alone.launch.name, 'Sunwell');
 });
 
-test('search finds by name, text, section and price, in the language of the page', async () => {
+test('search finds by name, text, section and free, in the language of the page', async () => {
   const find = async (lang, q) => { const p = await open(lang, { cookies: NO }); p.type(q); return p.shown().sort(); };
   assert.deepStrictEqual(await find('pt', 'futebol'), ['Football Matches']);
   assert.deepStrictEqual(await find('en', 'soccer'), ['Football Matches']);
