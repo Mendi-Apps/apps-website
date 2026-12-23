@@ -8,7 +8,16 @@ page here is `noindex`, so search engines keep only the current site.
 - `/v2/` detects the language and goes to `/v2/{lang}/`, with the same detector
   and the same 28 languages as `/`.
 - One tap from the first screen to the store. Two lists that never overlap,
-  Watch faces and Data fields. Real numbers on every app.
+  Watch faces and Data fields.
+- It sells, it does not explain: a card is the picture, the name, one figure, at
+  most one tag and one button. Everything else waits in the app's sheet.
+
+This folder follows the standard of the mmendelson.com family:
+`BRAND_STANDARDIZATION.md` and `ANALYTICS_TRACKING.md` in the hub repo
+(`mendelson/website`). Read both before changing the look or the events here. The
+header, footer, language menu, cookie bar and colors are not written here: the
+build copies them from the current site, so a change there arrives with the next
+rebuild.
 
 ## Files
 
@@ -18,8 +27,9 @@ page here is `noindex`, so search engines keep only the current site.
 | `snapshot.json` | Last known total and launch date of each app, for when the live service is down |
 | `assets/core.js` | Rules and markup, the same code in the builder and in the browser |
 | `assets/v2.js` | Runtime: live numbers, search, details, cookies, events |
-| `assets/v2.css` | Phone first, computer from 760 px |
-| `build/strings.js` | The 24 texts that exist only here, in 28 languages |
+| `assets/family.css` | Family blocks and tokens, copied from the current site by the build. **Do not edit by hand** |
+| `assets/v2.css` | What is only of this design, on those tokens. Phone first, computer from 760 px |
+| `build/strings.js` | The 17 texts that exist only here and the selling lines, in 28 languages |
 | `build/build.js` | Generates `index.html` and `{lang}/index.html`. **Do not edit those by hand** |
 | `build/test.js` | Tests, no browser needed |
 | `build/events-check.html` | Check of the events against Google's real script, and a phone preview |
@@ -43,13 +53,24 @@ picture, links and texts. The same goes for a changed link or a removed app.
 Running `node v2/build/build.js` and committing puts the app in the page from
 the first moment instead of a second after it opens. Worth doing, not required.
 
+**Selling line, optional.** Data fields and the launch at the top show one short
+line on what the wearer gets. Without one, they show the current site's
+description. To add one, put the app in `LINES` (`build/strings.js`), in the 28
+languages, and rebuild; the build stops if a language is missing. Say only what
+the store page confirms, in one sentence, and never a price.
+
+**Pairing link.** The page that connects a watch to Strava is linked in the sheet
+of the apps that use it and in a search with no result. It comes from the
+`.pair-link` of the app's card on the current site; nothing to set here.
+
 ## Choices in config.json
 
-- `blueButton`: `"trial"` puts the 24 hour free trial (KiezelPay listing) on the
-  blue button and the Garmin Pay listing on the quiet link. `"garmin_pay"` swaps
-  the two. Rebuild after changing it.
+- `blueButton`: `"trial"` puts the free trial (KiezelPay listing) on the blue
+  button, the only one on a card, and leaves the Garmin Pay listing as the second
+  button of the sheet. `"garmin_pay"` swaps the two. Rebuild after changing it.
+- `trialHours`: how long the trial lasts, written on the sheet's button.
 - `show`: totals show from 100 downloads, weekly installs and active users from
-  10. Below that the app shows its launch date, if it is recent, or nothing.
+  10. Below that the figure is left out.
 - `tags`: one per app at most, in this order: first of the week, most downloaded,
   new (30 days), rising (10 or more installs in the week, 100 or more in total,
   and the week worth at least 15% of the total).
@@ -76,30 +97,32 @@ called `v2_`.
 | Event | When | Parameters |
 |---|---|---|
 | `v2_page_view` | page opened | |
-| `v2_ciq_click` | **conversion**: opened an app at the store | `link_url`, `link_domain`, `content_id` (app), `method` (`trial`, `garmin_pay`, `free`), `link_id` (`launch`, `top`, `list`, `sheet`: where the button was) |
+| `v2_ciq_click` | **conversion**: opened an app at the store | `link_url`, `link_domain`, `content_id` (app), `method` (`trial`, `garmin_pay`, `free`), `link_id` (`launch`, `list`, `sheet`: where the button was) |
 | `v2_version_click` | opened another version of an app (Lite, Mirror, Miles) | `link_url`, `link_domain`, `content_id`, `link_text`, `link_id` |
 | `v2_app_open` | opened the details of an app | `content_id`, `link_id` |
 | `v2_tab_click` | tapped a category | `content_type` (`watch`, `data`) |
 | `v2_section_view` | a list reached the middle of the screen, once per page | `content_type` |
 | `v2_search` | stopped typing for 1.2 s | `search_term`, `results` |
-| `v2_language_change` | picked a language | `content_id` (language) |
+| `v2_pair_click` | opened the page that connects the watch to Strava | `link_url`, `link_domain`, `content_id` (app, only from the sheet), `link_id` (`sheet`, `search`) |
+| `v2_language_change` | picked a language | `to_lang`, `method` (`globe`) |
+| `v2_site_switch_click` | went to Home or Run | `to_site` (`home`, `run`), `location` (`header`, `footer`) |
 | `v2_link_click` | any other link | `link_url`, `link_domain` |
 | `v2_contact_click` | tapped the e-mail button | |
 
 All of them also carry `content_group` = `v2`, `ui_lang`, `ui_theme` and
-`display_mode`. The parameters are ones Google Analytics already knows, except
-`results`, which needs a custom metric to show in reports.
+`display_mode`. `results`, `to_lang`, `to_site` and `location` need a custom
+metric or dimension to show in reports; the others Google Analytics already knows.
 
 `search_term` goes in lower case, 40 characters at most, and is not sent when it
-has an `@` or six digits in a row. ANALYTICS_TRACKING.md in the hub repo says to
-never send the text of a search; the current site already does, and it is what
-shows which apps people look for and do not find.
+has an `@` or six digits in a row. It shows which apps people look for and do not
+find. The family rule against sending the text of a search has an exception for
+the apps site, written in `ANALYTICS_TRACKING.md` (privacy rule 3).
 
 **What Google counts by itself.** The automatic `scroll`, outbound `click` and
 the like are held back here (`ownEventsOnly` in `assets/v2.js`), because they
-would carry the same names as on the current site. `session_start`, `first_visit` and `user_engagement` cannot be renamed or
-turned off for one page: they do exist for `/v2/`, and are told apart by the
-address (`/v2/`) or by the content group `v2`. So totals of users and sessions
+would carry the same names as on the current site. `session_start`, `first_visit`
+and `user_engagement` cannot be renamed or turned off for one page: they do exist
+for `/v2/`, and are told apart by the address (`/v2/`) or by the content group `v2`. So totals of users and sessions
 of the whole property include `/v2/`; filter by one of the two. Only a second
 property would split them for good.
 

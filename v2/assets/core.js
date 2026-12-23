@@ -34,10 +34,11 @@
     while ((m = re.exec(html))) {
       var before = html.slice(0, m.index), body = m[2];
       var isData = before.lastIndexOf('id="data-fields"') > before.lastIndexOf('id="watch-faces"');
-      var links = {}, versions = [], a;
+      var links = {}, versions = [], pair = '', a;
       var anchor = /<a\b([^>]*)>([\s\S]*?)<\/a>/g;
       while ((a = anchor.exec(body))) {
         var href = attr(a[1], 'href');
+        if (/\bpair-link\b/.test(attr(a[1], 'class')) && /^https:\/\/([\w-]+\.)*mmendelson\.com\//.test(href)) pair = href;
         if (!/^https:\/\/apps\.garmin\.com\/apps\/[0-9a-f-]{36}$/i.test(href)) continue;
         if (/\bciq-badge\b/.test(attr(a[1], 'class'))) {
           var method = attr(a[1], 'data-method');
@@ -56,7 +57,8 @@
         img: img ? attr(img[0], 'src') : '',
         en: p ? unesc(p[1].replace(/<[^>]+>/g, '')).trim() : '',
         links: links,
-        versions: versions
+        versions: versions,
+        pair: pair
       });
     }
     return apps;
@@ -156,12 +158,11 @@
       data: rank(all.filter(function (a) { return a.kind === 'data'; }), now),
       total: sum('total'),
       week: live ? sum('week') : null,
-      launch: newest || topTotal || all[0],
-      top: topTotal
+      launch: newest || topTotal || all[0]
     };
   }
 
-  /* Which listing goes on the blue button, and which one is the quiet link. */
+  /* Which listing the blue button opens, and which one waits in the details. */
   function buttons(app, config) {
     if (app.links.free) return { main: 'free', other: null };
     var first = config.blueButton === 'garmin_pay' ? 'garmin_pay' : 'trial';
@@ -177,11 +178,9 @@
   }
   function texts(tag) {
     var nf = new Intl.NumberFormat(tag);
-    var date = new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'short', timeZone: 'UTC' });
     return {
       num: function (n) { return nf.format(n); },
       plus: function (n) { return '+' + nf.format(n); },
-      date: function (iso) { return date.format(Date.parse(iso + 'T00:00:00Z')); },
       /* "{n} downloads" gives both "1.597 downloads" and the bare label. */
       label: function (t) { return t.replace('{n}', '').replace(/[:：]/g, '').trim(); }
     };
@@ -198,105 +197,82 @@
     var S = ctx.S, C = ctx.config, T = texts(ctx.tag);
     var MAIN = { trial: S.try, free: S.install, garmin_pay: S.gpay };
 
-    function pic(a, cls, eager) {
-      return '<img class="pic ' + a.kind + (cls ? ' ' + cls : '') + '" src="' + esc(a.img) + '" alt="" width="300" height="300"' +
+    function pic(a, eager) {
+      return '<img class="pic ' + a.kind + '" src="' + esc(a.img) + '" alt="" width="300" height="300"' +
         (eager ? '' : ' loading="lazy"') + ' decoding="async">';
     }
     function tag(a) {
-      if (!a.tag) return '';
-      return '<span class="tag ' + a.tag + '">' + (a.tag === 'hot' ? icon('up', 12) : '') + esc(S['tag_' + a.tag]) + '</span>';
+      return a.tag ? '<span class="tag ' + a.tag + '">' + esc(S['tag_' + a.tag]) + '</span>' : '';
     }
-    function link(a, which, place, cls, label) {
+    function button(a, which, place, cls, label) {
       return '<a class="' + cls + '" href="' + esc(a.links[which]) + '" target="_blank" rel="noopener" data-store="' + which +
-        '" data-app="' + esc(a.name) + '" data-place="' + place + '" aria-label="' + esc(label + ': ' + a.name + ' (' + S.opens + ')') + '">';
+        '" data-app="' + esc(a.name) + '" data-place="' + place + '" aria-label="' + esc(label + ': ' + a.name + ' (' + S.opens + ')') + '">' +
+        esc(label) + '</a>';
     }
-    function acts(a, place) {
-      var b = buttons(a, C);
-      return link(a, b.main, place, 'cta', MAIN[b.main]) + '<span>' + esc(MAIN[b.main]) + '</span>' + icon('out', 15) + '</a>' +
-        (b.other ? link(a, b.other, place, 'quiet', MAIN[b.other]) + '<span>' + esc(MAIN[b.other]) + '</span>' + icon('out', 13) + '</a>'
-          : a.links.free ? '<span class="quiet none">' + esc(S.free) + '</span>' : '');
+    function act(a, place) {
+      var main = buttons(a, C).main;
+      return button(a, main, place, 'cta', MAIN[main]);
     }
+    /* One figure per app: an icon stands for the word, which screen readers get
+       with the name of the app (label below). */
     function proof(a) {
-      if (a.n.total >= C.show.totalFrom) {
-        return '<span>' + fill(esc(S.downloads), { n: '<strong>' + ltr(T.num(a.n.total)) + '</strong>' }) + '</span>' +
-          (a.n.week !== null && a.n.week >= C.show.weekFrom
-            ? '<span class="week">' + fill(esc(S.week), { n: ltr(T.plus(a.n.week)) }) + '</span>' : '');
-      }
-      if (a.n.launched && a.age !== null && a.age <= 90) return '<span>' + esc(fill(S.launched, { date: T.date(a.n.launched) })) + '</span>';
-      return '';
+      return a.n.total >= C.show.totalFrom ? icon('down', 14) + ltr(T.num(a.n.total)) : '';
+    }
+    function label(a) {
+      return [S.view.replace('{title}', a.name), a.tag && S['tag_' + a.tag],
+        a.n.total >= C.show.totalFrom && fill(S.downloads, { n: T.num(a.n.total) })].filter(Boolean).join(', ');
     }
     function opener(a, place, cls, inner) {
-      return '<button type="button" class="open ' + cls + '" data-open="' + esc(a.name) + '" data-place="' + place +
-        '" aria-label="' + esc(S.view.replace('{title}', a.name)) + '">' + inner + '</button>';
+      return '<button type="button" class="open' + cls + '" data-open="' + esc(a.name) + '" data-place="' + place +
+        '" aria-label="' + esc(label(a)) + '">' + inner + '</button>';
     }
     function name(a) {
       var longest = Math.max.apply(null, a.name.split(/\s+/).map(function (w) { return w.length; }));
       return '<span class="name' + (longest > 9 ? ' long' : '') + '" dir="auto">' + esc(a.name) + '</span>';
     }
     function desc(a) { return (ctx.desc && ctx.desc[a.name]) || a.en; }
+    /* What the wearer gets. An app without a line of its own keeps the site's text. */
+    function line(a) { return (ctx.lines && ctx.lines[a.name]) || desc(a); }
+    function cell(n, l) { return '<div><b>' + n + '</b><span>' + esc(l) + '</span></div>'; }
 
     return {
-      desc: desc,
       tag: tag,
       proof: proof,
+      label: label,
       stats: function (m) {
-        var cell = function (n, l) { return '<div><b>' + n + '</b><span>' + esc(l) + '</span></div>'; };
         return (m.total ? cell(ltr(T.num(m.total)), T.label(S.downloads)) : '') +
-          (m.week !== null && m.week >= C.show.weekFrom ? cell(ltr(T.plus(m.week)), T.label(S.week)) : '') +
-          cell(ltr(T.num(m.apps.length)), T.label(S.apps));
+          (m.week !== null && m.week >= C.show.weekFrom ? cell(ltr(T.plus(m.week)), T.label(S.week)) : '');
       },
       launch: function (a) {
-        var chip = a.n.launched && a.age !== null && a.age <= 90
-          ? '<span class="tag new">' + esc(fill(S.launched, { date: T.date(a.n.launched) })) + '</span>' : tag(a);
-        return pic(a, 'big', true) +
-          opener(a, 'launch', 'launch-text', chip + name(a) + '<span class="text">' + esc(desc(a)) + '</span>') +
-          '<div class="acts">' + acts(a, 'launch') + '</div>';
-      },
-      top: function (a) {
-        return opener(a, 'top', 'top-text', pic(a, 'small', true) + '<span class="col"><span class="kicker">' + esc(S.tag_top) + '</span>' +
-          name(a) + '<span class="proof">' + proof(a) + '</span></span>') +
-          '<div class="acts">' + acts(a, 'top') + '</div>';
+        return opener(a, 'launch', '', pic(a, true) + '<span class="col">' +
+          (a.age !== null && a.age <= 90 ? '<span class="tag new">' + esc(S.tag_new) + '</span>' : tag(a)) + name(a) +
+          '<span class="text">' + esc(line(a)) + '</span></span>') + act(a, 'launch');
       },
       tile: function (a) {
-        var slots = '<span class="tagslot" data-slot="tag">' + tag(a) + '</span>';
-        var facts = '<span class="proof" data-slot="proof">' + proof(a) + '</span>';
-        var inner = a.kind === 'watch'
-          ? pic(a) + slots + name(a) + facts
-          : pic(a) + '<span class="col"><span class="line">' + name(a) + slots + '</span><span class="text">' + esc(desc(a)) + '</span>' + facts + '</span>';
-        return '<article class="app ' + a.kind + '" data-name="' + esc(a.name) + '">' + opener(a, 'list', '', inner) +
-          '<div class="acts">' + acts(a, 'list') + '</div></article>';
-      },
-      sectionLine: function (list) {
-        return list.some(function (a) { return a.links.trial; }) ? esc(fill(S.paid, { h: T.num(C.trialHours) })) : '';
+        return '<article class="app ' + a.kind + '" data-name="' + esc(a.name) + '">' +
+          opener(a, 'list', '', '<span class="shot">' + pic(a) + '<span data-slot="tag">' + tag(a) + '</span></span><span class="col">' + name(a) +
+            (a.kind === 'data' ? '<span class="text">' + esc(line(a)) + '</span>' : '') + '<span class="proof" data-slot="proof">' + proof(a) + '</span></span>') +
+          act(a, 'list') + '</article>';
       },
       sheet: function (a) {
         var b = buttons(a, C), cells = '';
-        var cell = function (n, l) { return '<div><b>' + n + '</b><span>' + esc(l) + '</span></div>'; };
+        var LONG = Object.assign({}, MAIN, { trial: fill(S.try_sheet, { h: T.num(C.trialHours) }) });
         if (a.n.total >= C.show.totalFrom) {
           cells += cell(ltr(T.num(a.n.total)), T.label(S.downloads));
           if (a.n.week !== null && a.n.week >= C.show.weekFrom) cells += cell(ltr(T.plus(a.n.week)), T.label(S.week));
           if (a.n.users !== null && a.n.users >= C.show.usersFrom) cells += cell(ltr(T.num(a.n.users)), T.label(S.users));
         }
-        var NOTE = {
-          trial: fill(S.trial_note, { h: T.num(C.trialHours) }),
-          free: S.free_note, garmin_pay: S.gpay_note
-        };
-        var big = function (which, cls) {
-          return link(a, which, 'sheet', cls, MAIN[which]) + '<span class="col"><strong>' + esc(MAIN[which]) + '</strong><span>' +
-            esc(NOTE[which]) + '</span></span>' + icon('out', 20) + '</a>';
-        };
-        return '<div class="sheet-head">' + pic(a, '', true) + '<div class="col"><span class="kind">' + esc(a.kind === 'watch' ? S.watch : S.data) + '</span>' +
-          '<h2 id="sheet-name" dir="auto">' + esc(a.name) + '</h2>' + tag(a) + '</div></div>' +
-          '<p class="sheet-text">' + esc(desc(a)) + '</p>' +
+        return '<div class="shot">' + pic(a, true) + tag(a) + '</div><h2 id="sheet-name" dir="auto">' + esc(a.name) + '</h2>' +
+          '<p class="sheet-text">' + esc(a.kind === 'data' ? line(a) : desc(a)) + '</p>' +
           (cells ? '<div class="stats boxed">' + cells + '</div>' : '') +
-          '<div class="sheet-acts">' + big(b.main, 'big-cta') + (b.other ? big(b.other, 'big-other') : '') + '</div>' +
+          '<div class="sheet-acts">' + button(a, b.main, 'sheet', 'cta', LONG[b.main]) +
+          (b.other ? button(a, b.other, 'sheet', 'ghost', LONG[b.other]) : '') + '</div>' +
+          (a.pair ? '<a class="pair" href="' + esc(a.pair) + '" data-pair data-app="' + esc(a.name) + '" data-place="sheet">' + esc(S.pair) + '</a>' : '') +
           (a.versions.length ? '<p class="versions"><span>' + esc(S.versions) + '</span>' + a.versions.map(function (v) {
-            var label = (ctx.versionNames && ctx.versionNames[v.key]) || v.label;
+            var text = (ctx.versionNames && ctx.versionNames[v.key]) || v.label;
             return '<a href="' + esc(v.url) + '" target="_blank" rel="noopener" data-store="other_version" data-app="' + esc(a.name) +
-              '" data-place="sheet">' + esc(label) + icon('out', 13) + '</a>';
-          }).join('') + '</p>' : '') +
-          '<p class="small">' + (a.n.launched ? esc(fill(S.launched, { date: T.date(a.n.launched) + (a.age > 300 ? ' ' + a.n.launched.slice(0, 4) : '') })) + '. ' : '') +
-          esc(S.trust) + '</p>';
+              '" data-place="sheet">' + esc(text) + '</a>';
+          }).join('') + '</p>' : '');
       }
     };
   }
@@ -308,16 +284,16 @@
   function searchText(a, ctx) {
     var S = ctx.S;
     return plain([
-      a.name, a.en, ctx.desc && ctx.desc[a.name],
+      a.name, a.en, ctx.desc && ctx.desc[a.name], ctx.lines && ctx.lines[a.name],
       a.kind === 'watch' ? S.watch + ' watch face' : S.data + ' data field',
-      a.links.free ? S.free + ' ' + S.free_words : '',
+      a.links.free ? S.free_words : '',
       a.name === 'Football Matches' ? S.football + ' soccer' : ''
     ].join(' '));
   }
 
   /* What decides whether the baked list is still the current one. */
   function signature(apps) {
-    return JSON.stringify(apps.map(function (a) { return [a.name, a.kind, a.img, a.links, a.versions.map(function (v) { return v.url; })]; }));
+    return JSON.stringify(apps.map(function (a) { return [a.name, a.kind, a.img, a.links, a.versions.map(function (v) { return v.url; }), a.pair]; }));
   }
 
   return {

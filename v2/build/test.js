@@ -13,7 +13,7 @@ const assert = require('assert');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const Core = require('../assets/core.js');
 const { build, apps, languages, stringsFor, api, config, indexHtml, i18nSrc } = require('./build.js');
-const { KEYS, T } = require('./strings.js');
+const { KEYS, T, LINES } = require('./strings.js');
 
 const V2 = path.join(__dirname, '..');
 const LIVE = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixture-metrics.json'), 'utf8'));
@@ -99,7 +99,7 @@ test('28 languages, complete, marked noindex, with no link back or forth', () =>
     assert(!/undefined|\{(n|h|q|date|title)\}/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), l.code + ' shows a hole');
     assert(html.includes('<html lang="' + l.tag + '"'));
   });
-  Object.entries(files).forEach(([f, h]) => { assert(h.includes('content="noindex"'), f); assert(!/hreflang|rel="canonical"/.test(h), f); });
+  Object.entries(files).filter(([f]) => f.endsWith('.html')).forEach(([f, h]) => { assert(h.includes('content="noindex"'), f); assert(!/hreflang|rel="canonical"/.test(h), f); });
   assert(files['he/index.html'].includes('dir="rtl"'));
   assert(!indexHtml.includes('/v2/'));
 });
@@ -117,7 +117,7 @@ test('the language detector goes to the same language as the current one, under 
 test('nothing goes to Google before a yes, nor after a no', async () => {
   for (const cookies of [{}, NO]) {
     const p = await open('pt', { cookies });
-    assert.strictEqual(p.d.getElementById('consent').hidden, cookies === NO);
+    assert.strictEqual(p.d.getElementById('consent-bar').hidden, cookies === NO);
     p.click('a[data-store]'); p.click('[data-open]'); p.type('volty'); await wait(1300);
     assert.strictEqual(p.google(), 0);
     assert.strictEqual(p.w.dataLayer, undefined);
@@ -132,7 +132,7 @@ test('a yes starts it, for the whole family, without a page_view', async () => {
   assert.strictEqual(p.google(), 1);
   assert.strictEqual(p.w.localStorage.getItem('mm_consent'), 'granted');
   assert.strictEqual(p.w.localStorage.getItem('mm_consent_v'), '2');
-  assert(p.d.getElementById('consent').hidden);
+  assert(p.d.getElementById('consent-bar').hidden);
   const conf = p.calls().find((c) => c[0] === 'config');
   assert.strictEqual(conf[1], 'G-0MHS4QK452');
   assert.strictEqual(conf[2].send_page_view, false);
@@ -140,7 +140,7 @@ test('a yes starts it, for the whole family, without a page_view', async () => {
   assert.deepStrictEqual(p.events().map((e) => e[0]), ['v2_page_view']);
   /* Accepted the older banner: analytics only, and asked again. */
   const old = await open('en', { cookies: { mm_consent: 'granted' } });
-  assert(!old.d.getElementById('consent').hidden);
+  assert(!old.d.getElementById('consent-bar').hidden);
   assert.strictEqual(old.calls().find((c) => c[0] === 'consent')[2].ad_storage, 'denied');
 });
 
@@ -148,26 +148,33 @@ test('every event has a name of its own', async () => {
   const p = await open('pt', { cookies: YES });
   const app = (n) => `.app[data-name="${n}"] `;
   p.click(app('Meridian') + '[data-store="trial"]');
-  p.click(app('Meridian') + '[data-store="garmin_pay"]');
   p.click(app('Route Silhouette') + '[data-store="free"]');
+  p.click(app('Meridian') + '[data-open]');
+  p.click('#sheet [data-store="garmin_pay"]');
+  p.click('#sheet-close');
   p.click(app('Pacer Data Field') + '[data-open]');
   p.click('#sheet [data-store="other_version"]');
   p.click('#sheet-close');
   p.click('[data-tab="data"]');
-  p.click('footer nav a');
+  p.click('.foot-social a');
   p.click('footer a[href^="mailto"]');
-  p.click('a[href="https://run.mmendelson.com"]');
+  p.click('.site-switch a:first-child');
+  p.click('.foot-switch a:last-child');
+  p.click('.foot-switch .active');
   p.type('Futebol '); await wait(1300);
-  const s = p.d.getElementById('lang'); s.value = 'he'; s.dispatchEvent(new p.w.Event('change', { bubbles: true }));
+  p.click('.lang-btn');
+  p.click('.lang-option[href="/v2/he/"]');
   const ev = p.events(), names = new Set(ev.map((e) => e[0]));
-  assert.deepStrictEqual([...names].sort(), ['v2_app_open', 'v2_ciq_click', 'v2_contact_click', 'v2_language_change', 'v2_link_click', 'v2_page_view', 'v2_search', 'v2_tab_click', 'v2_version_click']);
+  assert.deepStrictEqual([...names].sort(), ['v2_app_open', 'v2_ciq_click', 'v2_contact_click', 'v2_language_change', 'v2_link_click', 'v2_page_view', 'v2_search', 'v2_site_switch_click', 'v2_tab_click', 'v2_version_click']);
   assert(currentEvents.size > 12, 'the names of the current site were not read');
   names.forEach((n) => assert(!currentEvents.has(n) && n.startsWith('v2_'), n));
   const clicks = ev.filter((e) => e[0] === 'v2_ciq_click').map((e) => e[1]);
   const m = apps.find((a) => a.name === 'Meridian');
   assert.deepStrictEqual(clicks[0], { link_url: m.links.trial, link_domain: 'apps.garmin.com', content_id: 'Meridian', link_id: 'list', method: 'trial' });
-  assert.deepStrictEqual(clicks.map((c) => c.method), ['trial', 'garmin_pay', 'free']);
-  assert.strictEqual(clicks[1].link_url, m.links.garmin_pay);
+  assert.deepStrictEqual(clicks.map((c) => c.method + ' ' + c.link_id), ['trial list', 'free list', 'garmin_pay sheet']);
+  assert.strictEqual(clicks[2].link_url, m.links.garmin_pay);
+  assert.deepStrictEqual(ev.filter((e) => e[0] === 'v2_site_switch_click').map((e) => e[1]), [{ to_site: 'home', location: 'header' }, { to_site: 'run', location: 'footer' }]);
+  assert.deepStrictEqual(ev.find((e) => e[0] === 'v2_language_change')[1], { to_lang: 'he', method: 'globe' });
   assert.deepStrictEqual(ev.find((e) => e[0] === 'v2_search')[1], { search_term: 'futebol', results: 1 });
   assert.deepStrictEqual(p.errors, []);
 });
@@ -178,7 +185,7 @@ test('what Google counts by itself stays out', async () => {
   const before = layer.push;
   layer.push = function (...m) { read.push(...m); return before.apply(layer, m); };
   ['gtm.js', 'gtm.init', 'gtm.init_consent', 'gtm.dom', 'gtm.load', 'gtm.scrollDepth', 'gtm.linkClick', 'gtm.click', 'gtm.historyChange-v2', 'gtm.formSubmit'].forEach((event) => assert(layer.push({ event }) !== false));
-  p.click('footer nav a');
+  p.click('.foot-social a');
   assert.deepStrictEqual(read.map((m) => m.event || m[1]), ['gtm.js', 'gtm.init', 'gtm.init_consent', 'gtm.dom', 'gtm.load', 'v2_link_click']);
 });
 
@@ -200,20 +207,22 @@ test('contacts and numbers typed in the search are not sent', async () => {
 test('live numbers show, with the rules of the design', async () => {
   const p = await open('pt', { cookies: NO });
   const t = (sel) => p.d.querySelector(sel).textContent.replace(/\s+/g, ' ').trim();
-  assert.match(t('#stats'), /^[\d.]+downloads\+\d+em 7 dias20apps$/);
-  assert.match(t('.app[data-name="Route Silhouette"] .open'), /Nº 1 da semana.*1\.026 downloads\+135 em 7 dias/);
-  assert.match(t('.app[data-name="Live Time Predictor"] .open'), /O mais baixado/);
-  assert.match(t('.app[data-name="Sunwell"] .open'), /Lançado em 22 de dez/);
-  assert(!/downloads/.test(t('.app[data-name="Football Matches"] .open')), 'below 100 downloads the number stays out');
+  assert.match(t('#stats'), /^[\d.]+downloads\+\d+em 7 dias$/);
+  const label = (n) => p.d.querySelector(`.app[data-name="${n}"] .open`).getAttribute('aria-label');
+  assert.strictEqual(t('.app[data-name="Route Silhouette"] .open'), 'Nº 1 da semanaRoute Silhouette1.026');
+  assert.strictEqual(label('Route Silhouette'), 'Ver Route Silhouette, Nº 1 da semana, 1.026 downloads');
+  assert.match(t('.app[data-name="Live Time Predictor"] .open'), /^O mais baixado/);
+  assert.strictEqual(t('.app[data-name="Football Matches"] .open'), 'Football Matches', 'below 100 downloads the number stays out');
+  assert(!/downloads/.test(label('Football Matches')));
   p.click('.app[data-name="Pacer Data Field"] [data-open]');
-  assert.match(t('#sheet-body'), /881downloads36Usuários ativos \(7 dias\)Testar grátis24 horas sem pagar\.Versão Garmin PaySem período de teste\./);
+  assert.match(t('#sheet-body'), /881downloads36Usuários ativos \(7 dias\)Testar grátis por 24 hVersão Garmin Pay/);
 });
 
 test('without the numbers the page stays whole', async () => {
   for (const metrics of ['down', 'odd']) {
     const p = await open('pt', { cookies: NO, metrics });
     assert.strictEqual(p.shown().length, 20);
-    assert.match(p.d.getElementById('stats').textContent, /^[\d.]+downloads20apps$/);
+    assert.match(p.d.getElementById('stats').textContent, /^[\d.]+downloads$/);
     assert(!/7 dias|Em alta|Nº 1/.test(p.d.getElementById('lists').textContent));
     assert(p.d.querySelectorAll('.app a.cta').length === 20);
     assert.deepStrictEqual(p.errors, []);
@@ -263,6 +272,87 @@ test('an app added to the current site shows up here with nothing to do', async 
   /* Same list: nothing is redrawn and the texts are not even fetched. */
   const same = await open('pt', { cookies: NO });
   assert(!same.asked.includes('/assets/js/i18n.js'));
+});
+
+test('one button on each card, and nothing said twice', async () => {
+  for (const { code } of languages) {
+    const { S } = stringsFor(code), d = new JSDOM(files[code + '/index.html']).window.document;
+    d.querySelectorAll('.app').forEach((el) => {
+      const a = apps.find((x) => x.name === el.dataset.name);
+      assert.strictEqual(el.querySelectorAll('a').length, 1, code + ' ' + a.name);
+      assert(el.querySelectorAll('.tag').length <= 1);
+      assert(!/\p{L}/u.test(el.querySelector('.proof').textContent), code + ' ' + a.name + ' has words beside the figure');
+    });
+    const main = d.querySelector('main').textContent;
+    [S.gpay, S.opens].forEach((t) => assert(!main.includes(t), code + ' shows "' + t + '" outside the details'));
+  }
+});
+
+test('the lines that sell: whole in 28 languages, short, and only for apps that exist', () => {
+  Object.entries(LINES).forEach(([name, by]) => {
+    assert(apps.some((a) => a.name === name), name + ' is not on the site');
+    assert.deepStrictEqual(Object.keys(by).sort(), languages.map((l) => l.code).sort(), name);
+    Object.entries(by).forEach(([l, t]) => assert(t.length <= 90, `${name} in ${l} has ${t.length} characters`));
+  });
+  const card = (l, n) => new JSDOM(files[l + '/index.html']).window.document.querySelector(`.app[data-name="${n}"] .text`).textContent;
+  assert.strictEqual(card('pt', 'Pacer Data Field'), LINES['Pacer Data Field'].pt);
+});
+
+test('the pairing link: in the details of two apps, and in a search that finds nothing', async () => {
+  const PAIR = 'https://api.mmendelson.com/pair';
+  assert.deepStrictEqual(apps.filter((a) => a.pair).map((a) => a.name).sort(), ['Premium Route Silhouette', 'Route Silhouette']);
+  for (const { code } of languages) {
+    const { S } = stringsFor(code), links = [...new JSDOM(files[code + '/index.html']).window.document.querySelectorAll('[data-pair]')];
+    assert.deepStrictEqual(links.map((a) => [a.href, a.textContent, a.closest('#none').id]), [[PAIR, S.pair, 'none']], code);
+    if (code !== 'en') assert(S.pair !== stringsFor('en').S.pair && S.pair_hint !== stringsFor('en').S.pair_hint, code);
+  }
+  const p = await open('pt', { cookies: YES });
+  for (const [name, n] of [['Football Matches', 0], ['Premium Route Silhouette', 1]]) {
+    p.click(`.app[data-name="${name}"] [data-open]`);
+    assert.strictEqual(p.d.querySelectorAll('#sheet [data-pair]').length, n, name);
+    if (n) p.click('#sheet [data-pair]');
+    p.click('#sheet-close');
+  }
+  for (const q of ['6dpg', 'pair device']) { p.type(q); assert(!p.d.getElementById('none').hidden, q); }
+  p.click('#none [data-pair]');
+  assert.deepStrictEqual(p.events().filter((e) => e[0] === 'v2_pair_click').map((e) => e[1]), [
+    { link_url: PAIR, link_domain: 'api.mmendelson.com', content_id: 'Premium Route Silhouette', link_id: 'sheet' },
+    { link_url: PAIR, link_domain: 'api.mmendelson.com', link_id: 'search' }]);
+  assert.deepStrictEqual(p.errors, []);
+});
+
+test('the family look: the current site\'s own header, footer and colors', () => {
+  const visual = fs.readFileSync(path.join(V2, '..', 'assets/css/visual.css'), 'utf8'), family = files['assets/family.css'];
+  family.split(/(?=^\/\* =+\n)/m).slice(1).forEach((part) => assert(visual.includes(part.trim()), part.slice(0, 80)));
+  const tokens = new Set(family.match(/--[\w-]+(?=:)/g)), own = asset('v2.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.deepStrictEqual(own.match(/#[0-9a-f]{3,8}\b(?![^{}]*\{)/gi), null, 'a color outside the tokens');
+  own.match(/var\(--[\w-]+/g).forEach((v) => assert(tokens.has(v.slice(4)) || own.includes(v.slice(4) + ':'), v));
+  const site = new JSDOM(indexHtml).window.document;
+  languages.forEach(({ code }) => {
+    const d = new JSDOM(files[code + '/index.html']).window.document;
+    ['.site-switch a', '.foot-social a', '.foot-switch a'].forEach((sel) => {
+      const read = (doc) => [...doc.querySelectorAll(sel)].map((a) => [a.textContent, a.getAttribute('href').replace(/^\/$/, '#top'), a.className]);
+      assert.deepStrictEqual(read(d), read(site), code + ' ' + sel);
+    });
+    assert.strictEqual(d.querySelector('.foot-copy').innerHTML, site.querySelector('.foot-copy').innerHTML);
+    const menu = [...d.querySelectorAll('.lang-option')];
+    assert.strictEqual(menu.length, 28);
+    assert.strictEqual(menu[0].getAttribute('href'), '/v2/' + code + '/');
+    assert.strictEqual(d.querySelectorAll('.lang-option.active').length, 1);
+  });
+});
+
+test('the language menu opens, closes and says so', async () => {
+  const p = await open('pt', { cookies: NO }), box = p.d.getElementById('lang'), btn = p.d.querySelector('.lang-btn');
+  const state = () => [box.classList.contains('open'), btn.getAttribute('aria-expanded')].join();
+  p.click(btn); assert.strictEqual(state(), 'true,true');
+  p.click(btn); assert.strictEqual(state(), 'false,false');
+  p.click(btn); p.click('h1'); assert.strictEqual(state(), 'false,false');
+  p.click(btn); btn.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.strictEqual(state(), 'false,false');
+  assert.strictEqual(p.d.activeElement, btn);
+  p.click('[data-consent="reset"]');
+  assert(!p.d.getElementById('consent-bar').hidden, 'the Cookies link of the footer opens the notice again');
 });
 
 test('the blue button can be swapped in config.json', () => {
