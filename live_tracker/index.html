@@ -1048,7 +1048,7 @@
     <div class="email-reveal" id="email-reveal">
       <p class="email-reveal-label" id="email-lbl">Adicione este e-mail no app Garmin LiveTrack:</p>
       <div class="email-copy-row">
-        <code class="email-display">mendelson.mateus+<span id="email-name"></span>@gmail.com</code>
+        <code class="email-display">apps+<span id="email-name"></span>@mmendelson.com</code>
         <button class="btn-copy" id="copy-email-btn" onclick="copyTrackerEmail()">Copiar</button>
       </div>
       <div class="path2-steps">
@@ -4845,7 +4845,7 @@ function goToUser() {
 
 function copyTrackerEmail() {
   const name = document.getElementById('name-input').value || t('opt2Placeholder');
-  const email = `mendelson.mateus+${name}@gmail.com`;
+  const email = `apps+${name}@mmendelson.com`;
   navigator.clipboard.writeText(email).then(() => {
     const btn = document.getElementById('copy-email-btn');
     btn.textContent = t('copied');
