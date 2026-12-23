@@ -33,6 +33,7 @@ rebuild.
 | `build/build.js` | Generates `index.html` and `{lang}/index.html`. **Do not edit those by hand** |
 | `build/test.js` | Tests, no browser needed |
 | `build/events-check.html` | Check of the events against Google's real script, and a phone preview |
+| `build/pictures-check.html` | Measures that no picture of an app is cut, on 13 widths and in every language |
 
 ## Rebuild
 
@@ -141,6 +142,11 @@ After publishing:
    hits are read and held there, so reports are not affected.
 2. `/v2/build/events-check.html?view=390x844&lang=pt,en,he`: the pages at phone
    size, side by side.
+3. `/v2/build/pictures-check.html`: runs by itself in about a minute and says
+   "All good" or which picture is cut, covered, dimmed or stretched, and where. It
+   opens every language on 13 widths, from 320 to 1920 px, with a search and the
+   details of every app. Nothing goes to Google. To measure a copy before
+   publishing, add `?at=/path/{lang}.html`.
 
 ## Leaving or adopting
 

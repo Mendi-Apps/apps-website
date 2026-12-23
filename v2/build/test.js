@@ -355,6 +355,20 @@ test('the language menu opens, closes and says so', async () => {
   assert(!p.d.getElementById('consent-bar').hidden, 'the Cookies link of the footer opens the notice again');
 });
 
+/* build/pictures-check.html measures this in a browser; here, only what the styles say. */
+test('no style cuts, dims or trims the picture of an app', () => {
+  const css = asset('v2.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /\.pic\b/.test(m[1]));
+  assert(rules.length > 3);
+  rules.forEach(([, who, what]) => {
+    assert(!/(?:inset|margin|top|right|bottom|left)[\w-]*:[^;]*(?<![\w)])-[\d.]/.test(what), who + ' pushes a picture out: ' + what);
+    assert(!/opacity|clip-path|mask|object-fit:\s*(?:cover|fill|none)|transform/.test(what), who + ' cuts or dims a picture: ' + what);
+  });
+  assert(/\.pic\{[^}]*object-fit:contain/.test(css));
+  const page = fs.readFileSync(path.join(__dirname, 'pictures-check.html'), 'utf8');
+  assert.deepStrictEqual(page.match(/LANGS = \[([^\]]*)\]/)[1].match(/[\w-]+/g).sort(), Object.keys(files).filter((f) => /^[\w-]+\/index\.html$/.test(f)).map((f) => f.split('/')[0]).sort());
+});
+
 test('the blue button can be swapped in config.json', () => {
   const m = apps.find((a) => a.name === 'Meridian');
   assert.deepStrictEqual(Core.buttons(m, { blueButton: 'trial' }), { main: 'trial', other: 'garmin_pay' });
