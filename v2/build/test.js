@@ -56,11 +56,8 @@ async function open(lang, o = {}) {
   w.eval(asset('v2.js'));
   await wait(30);
   const d = w.document;
-  /* What reached document would also reach the automatic counting of Google's script. */
-  const leaked = [];
-  d.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a'); if (a && a.hostname !== w.location.hostname) leaked.push(a.href); });
   return {
-    w, d, asked, errors, leaked,
+    w, d, asked, errors,
     calls: () => Array.from(w.dataLayer || [], (a) => Array.from(a)),
     events: () => Array.from(w.dataLayer || [], (a) => Array.from(a)).filter((a) => a[0] === 'event').map(([, n, p]) => [n, { ...p }]),
     google: () => d.querySelectorAll('script[src*="googletagmanager"]').length,
@@ -172,8 +169,17 @@ test('every event has a name of its own', async () => {
   assert.deepStrictEqual(clicks.map((c) => c.method), ['trial', 'garmin_pay', 'free']);
   assert.strictEqual(clicks[1].link_url, m.links.garmin_pay);
   assert.deepStrictEqual(ev.find((e) => e[0] === 'v2_search')[1], { search_term: 'futebol', results: 1 });
-  assert.deepStrictEqual(p.leaked, [], 'clicks on outside links must not reach document');
   assert.deepStrictEqual(p.errors, []);
+});
+
+test('what Google counts by itself stays out', async () => {
+  const p = await open('pt', { cookies: YES }), layer = p.w.dataLayer, read = [];
+  /* The way Google's script takes over dataLayer when it loads. */
+  const before = layer.push;
+  layer.push = function (...m) { read.push(...m); return before.apply(layer, m); };
+  ['gtm.js', 'gtm.init', 'gtm.init_consent', 'gtm.dom', 'gtm.load', 'gtm.scrollDepth', 'gtm.linkClick', 'gtm.click', 'gtm.historyChange-v2', 'gtm.formSubmit'].forEach((event) => assert(layer.push({ event }) !== false));
+  p.click('footer nav a');
+  assert.deepStrictEqual(read.map((m) => m.event || m[1]), ['gtm.js', 'gtm.init', 'gtm.init_consent', 'gtm.dom', 'gtm.load', 'v2_link_click']);
 });
 
 test('it leaves nothing the current site reads as its own', async () => {

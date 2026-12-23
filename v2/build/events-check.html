@@ -97,8 +97,22 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       var d = Object.getOwnPropertyDescriptor(T.prototype, 'src');
       Object.defineProperty(T.prototype, 'src', { configurable: true, get: d.get, set: function (u) { if (!take(u)) d.set.call(this, u); } });
     });
-    /* No tab opens and the page stays put. */
-    w.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) e.preventDefault(); }, true);
+    /* No tab opens and the page stays put, while Google's script still sees an
+       ordinary click: it ignores the cancelled ones. */
+    w.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('a')) return;
+      e.preventDefault();
+      Object.defineProperty(e, 'defaultPrevented', { value: false });
+      Object.defineProperty(e, 'returnValue', { value: true });
+    }, true);
+  }
+  /* What Google's script notices by itself, before /v2/ decides if it counts. */
+  function listen(w, noticed) {
+    var push = w.dataLayer.push;
+    Object.defineProperty(w.dataLayer, 'push', { configurable: true, value: function (m) {
+      if (m && m.event) noticed[m.event] = (noticed[m.event] || 0) + 1;
+      return push.apply(w.dataLayer, arguments);
+    } });
   }
   var reached = function (w) {
     return w.performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (u) { return GOOGLE.test(u) || /googletagmanager/.test(u); });
@@ -116,7 +130,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
   async function run() {
     $('run').disabled = true;
     $('verdict').textContent = 'Running';
-    var was = remember(), hits = [];
+    var was = remember(), hits = [], noticed = {};
     try {
       forget();
       var f = await frame('/v2/pt/', 390, 700), w = f.contentWindow, d = w.document;
@@ -132,6 +146,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       click('[data-consent="granted"]');
       for (var i = 0; i < 40 && !hits.length; i++) await wait(500);
       say(hits.length > 0, 'after a yes: Google\'s script is running');
+      listen(w, noticed);
 
       click('.launch [data-store="trial"]'); await wait(300);
       click('.launch [data-store="garmin_pay"]'); await wait(300);
@@ -144,18 +159,21 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       type(''); await wait(300);
       click('footer nav a'); await wait(300);
       click('footer a[href^="mailto"]'); await wait(300);
-      w.scrollTo(0, d.documentElement.scrollHeight); await wait(2500);
-      var before = hits.filter(function (h) { return h.name === 'click'; }).length;
+      w.scrollTo(0, d.documentElement.scrollHeight); await wait(1500);
+      w.dispatchEvent(new w.Event('resize')); await wait(2500);
 
-      /* The same kind of link outside <body>, where /v2/ does not hold the click
-         back: shows that Google's own `click` would have been counted. */
-      var a = d.createElement('a');
-      a.href = 'https://example.com/control';
-      d.documentElement.appendChild(a);
-      a.click(); await wait(6000);
-      var after = hits.filter(function (h) { return h.name === 'click'; }).length;
-      say(before === 0, 'store and outside links did not raise the automatic `click`');
-      say(null, 'control link: the automatic `click` ' + (after > before ? 'fired, so it is on and /v2/ really holds it back' : 'did not fire, so this run cannot tell'));
+      /* Someone who only answers the notice at the end of the page. */
+      forget();
+      var end = (await frame('/v2/en/', 390, 700)).contentWindow, had = hits.length;
+      intercept(end, hits);
+      end.scrollTo(0, end.document.documentElement.scrollHeight); await wait(500);
+      end.document.querySelector('[data-consent="granted"]').click();
+      for (i = 0; i < 40 && hits.length === had; i++) await wait(500);
+      await wait(6000);
+
+      ['gtm.linkClick', 'gtm.scrollDepth'].forEach(function (n) {
+        say(null, 'Google\'s script noticed ' + n + ' by itself: ' + (noticed[n] ? noticed[n] + ', none may show below' : 'no, so this run does not prove it is held back'));
+      });
 
       forget(); /* the next page must not start counting for real */
       var s = d.getElementById('lang'); s.value = 'he'; s.dispatchEvent(new w.Event('change', { bubbles: true }));
@@ -163,7 +181,6 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
 
       var list = {};
       hits.forEach(function (h) {
-        if (h.name === 'click' && /control/.test(h.params.link_url || '')) return;
         var x = list[h.name] = list[h.name] || { n: 0, params: {} };
         x.n++;
         Object.keys(h.params).forEach(function (k) { x.params[k] = h.params[k]; });
