@@ -71,6 +71,11 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     while (walk.nextNode()) if (walk.currentNode.data.trim()) { range.selectNodeContents(walk.currentNode); over.push.apply(over, Array.from(range.getClientRects())); }
     card.querySelectorAll('.tag, .cta, .round').forEach(function (e) { over.push(e.getBoundingClientRect()); });
     if (over.some(function (b) { return covers(b, r, round); })) found.push('covered by text or by a button');
+    var name = img.closest('.launch') && card.querySelector('.name');
+    if (name) name.textContent.replace(/\S+/g, function (word, at) {
+      range.setStart(name.firstChild, at); range.setEnd(name.firstChild, at + word.length);
+      if (range.getClientRects().length > 1) found.push('its name breaks in the middle of a word');
+    });
     return found;
   }
 
@@ -78,7 +83,9 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     WIDTHS.forEach(function (width) {
       f.width = width; f.height = width < 760 ? 844 : 900;
       var w = f.contentWindow;
-      if (w.innerWidth !== width) throw new Error('the page did not take the width ' + width);
+      /* On a phone the scroll bar lies over the page; here it would take 15 px. */
+      w.document.documentElement.style.scrollbarWidth = width < 760 ? 'none' : '';
+      if (w.innerWidth !== width || (width < 760 && w.document.documentElement.clientWidth !== width)) throw new Error('the page did not take the width ' + width);
       box(w.document).forEach(function (img) {
         if (!img.getClientRects().length) return;
         measured++;
@@ -106,6 +113,18 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     await Promise.all(Array.from(d.images).map(function (i) { return i.decode().catch(function () {}); }));
     var all = function (d) { return Array.from(d.querySelectorAll('main img.pic')); };
     measure(f, lang, 'page', all);
+
+    /* Any app may be the next launch or the most downloaded: each one takes both
+       places, with a launch date so the card is as full as it gets. */
+    var D = JSON.parse(d.getElementById('v2-data').textContent), core = w.V2Core;
+    var view = core.view({ S: D.S, tag: D.tag, config: D.config, desc: D.desc, lines: D.lines, versionNames: D.versionNames });
+    for (var app of core.model(D.apps, D.snapshot, D.config, Date.now()).apps) {
+      app.n.launched = new Date().toISOString().slice(0, 10); app.age = 0;
+      d.getElementById('launch').innerHTML = view.launch(app);
+      if (view.top) d.getElementById('top-app').innerHTML = view.top(app);
+      await Promise.all(all(d).slice(0, 2).map(function (i) { return i.decode().catch(function () {}); }));
+      measure(f, lang, 'any app', function (d) { return Array.from(d.querySelectorAll('.launch img.pic, .top-app img.pic')); });
+    }
 
     var q = d.getElementById('q');
     q.value = 'route'; q.dispatchEvent(new w.Event('input', { bubbles: true }));
