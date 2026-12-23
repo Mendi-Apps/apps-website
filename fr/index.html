@@ -90,7 +90,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/visual.css?v=34" />
+<link rel="stylesheet" href="/assets/css/visual.css?v=35" />
 <style>
 .header-subtitle-row{display:flex;align-items:center;justify-content:center;gap:8px;}
 .header-subtitle-row p{margin:0;}
@@ -1296,8 +1296,8 @@
   </div>
 </div>
 
-<script src="/assets/js/i18n.js"></script>
-<script src="/assets/js/script.js?v=11"></script>
+<script src="/assets/js/i18n.js?v=2"></script>
+<script src="/assets/js/script.js?v=12"></script>
 <script src="/assets/js/consent.js?v=3"></script>
 
 <script>
@@ -1475,6 +1475,7 @@
 
   window.removeEventListener("resize", fitLoader);
   pre.classList.add("hide");
+  document.dispatchEvent(new Event("preloaderdone")); // the highlights start counting now
   setTimeout(() => pre.remove(), 650);
 })();
 </script>

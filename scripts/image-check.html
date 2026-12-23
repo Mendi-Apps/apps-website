@@ -8,9 +8,8 @@
 <style>
 body{margin:0;padding:16px;background:#111;color:#eee;font:15px/1.5 system-ui,sans-serif}
 button{min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:#2563eb;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-iframe{border:1px solid #444;background:#111}
 #stage{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
-#stage.small{position:relative;height:210px;overflow:hidden}#stage.small iframe{position:absolute;top:0;left:0;transform:scale(.25);transform-origin:0 0}
+#stage.small{position:relative;height:210px;overflow:hidden}
 li{overflow-wrap:anywhere}code{color:#9cc2ff}
 </style>
 </head>
@@ -28,6 +27,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
   ?view=320,360&lang=pt&slide=2       look at it: highlight 2 at those widths
   ?view=360&drawing=7                 look at a loading drawing (1, 4, 6, 7 or 8)
   ?times=1&lang=pt                    how long each highlight stays, on a real run
+  &run=1                              start the measuring at once
   &ref=claude/some-branch             the same, with the files of a branch of this
                                       repository that is not published yet
 -->
@@ -69,6 +69,11 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
 
   /* ---------- opening a page ---------- */
 
+  /* Closed, so that whoever reads this page (a screen reader, a tool) gets the
+     results and not the whole content of every page opened in it. */
+  var frames = $('stage').attachShadow({ mode: 'closed' });
+  frames.innerHTML = '<style>iframe{border:1px solid #444;background:#111}:host(.small) iframe{position:absolute;top:0;left:0;transform:scale(.25);transform-origin:0 0}</style>';
+
   var files = {};
   function text(path) {
     return files[path] = files[path] || fetch(REF + path.split('?')[0] + (REF ? '' : '?check=' + Date.now()), { cache: 'no-store' }).then(function (r) {
@@ -108,7 +113,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
     f.width = w; f.height = h; f.title = dir + ' ' + w;
     var hold = /hold/.test(first || '');
     f.numbers = function () { return hold ? new Promise(function () {}) : metrics; };
-    $('stage').appendChild(f);
+    frames.appendChild(f);
     f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
     return f;
   }
@@ -290,13 +295,14 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
     var name = function (n) { return slides[n].querySelector('h3').textContent; };
     await new Promise(function (ok) {
       var turns = 0;
-      new f.contentWindow.MutationObserver(function () {
+      var seen = new f.contentWindow.MutationObserver(function () {
         var t = performance.now(), on = [].findIndex.call(d.querySelectorAll('.indicator'), function (x) { return x.classList.contains('active'); });
         if (on === now) return;
         say(null, lang + ', ' + (turns ? '' : 'first, from the end of the loading screen: ') + name(now) + ': ' + ((t - last) / 1000).toFixed(1) + ' s');
         last = t; now = on;
-        if (++turns > slides.length) ok();
-      }).observe(d.querySelector('.carousel-indicators'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+        if (++turns > slides.length) { seen.disconnect(); ok(); }
+      });
+      seen.observe(d.querySelector('.carousel-indicators'), { subtree: true, attributes: true, attributeFilter: ['class'] });
     });
     last = performance.now(); d.querySelectorAll('.indicator')[1].click(); now = 1;
     await new Promise(function (ok) { var t = setInterval(function () { if (!d.querySelectorAll('.indicator')[1].classList.contains('active')) { clearInterval(t); ok(); } }, 20); });
@@ -321,7 +327,8 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
     $('run').hidden = true;
     LANGS.slice(0, q.get('lang') ? 9 : 1).reduce(function (p, l) { return p.then(function () { return times(l); }); }, Promise.resolve())
       .then(function () { $('verdict').textContent = 'Done'; }, function (e) { say(false, e.message); });
-  } else $('run').onclick = run;
+  } else if (q.get('run')) run();
+  else $('run').onclick = run;
 })();
 </script>
 </body>

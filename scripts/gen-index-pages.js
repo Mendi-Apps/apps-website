@@ -229,6 +229,37 @@ function buildAppsJsonLd(source) {
 
 let template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
+// Every app has a text in all 28 languages, and one short enough for the
+// highlights carousel: any app can become a highlight. i18n.js itself is run once
+// per language, so the text, the way it is counted and the limit are the page's.
+{
+  const src = fs.readFileSync(path.join(ROOT, "assets/js/i18n.js"), "utf8");
+  const names = [...template.matchAll(/<div class="card" data-name="([^"]+)">/g)].map((m) => m[1]);
+  const wrong = [];
+  for (const lang of Object.keys(T)) {
+    const win = {};
+    new Function("window", "document", "location", "navigator", src)(
+      win,
+      { readyState: "loading", addEventListener() {} },
+      { pathname: `/${lang}/`, replace() {} },
+      { languages: [lang], language: lang }
+    );
+    for (const name of names) {
+      const text = win.carouselText(name);
+      const length = win.textLength(text);
+      if (!win._T.appDesc[name]) wrong.push(`${name}, ${lang}: no appDesc`);
+      else if (length > win.CAROUSEL_TEXT_MAX) wrong.push(`${name}, ${lang}: ${length} letters, the carousel takes ${win.CAROUSEL_TEXT_MAX}: "${text}"`);
+      else if (/…|\.\.\./.test(text)) wrong.push(`${name}, ${lang}: the text is cut: "${text}"`);
+    }
+  }
+  if (wrong.length) {
+    throw new Error(
+      "give these apps a one-line carouselDesc in assets/js/i18n.js (README, \"Adding an app\"):\n  " + wrong.join("\n  ")
+    );
+  }
+  console.log(`checked the carousel texts of ${names.length} apps in ${Object.keys(T).length} languages`);
+}
+
 // Refresh the JSON-LD region in the source, then persist it back to index.html
 // so the root page carries current structured data too. The language
 // copies inherit the same block (app names/URLs/categories are language-neutral).
