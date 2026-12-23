@@ -30,7 +30,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .lang-btn::after{content:'';position:absolute;inset:-8px}
 
 /* first screen */
-.hero{display:grid;gap:16px;padding-block:20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-block:20px}
 h1{font-size:28px;line-height:1.2;text-wrap:balance}
 .stats{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
 .stats div{display:flex;align-items:baseline;gap:6px}

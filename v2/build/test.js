@@ -298,6 +298,20 @@ test('the lines that sell: whole in 28 languages, short, and only for apps that 
   assert.strictEqual(card('pt', 'Pacer Data Field'), LINES['Pacer Data Field'].pt);
 });
 
+test('the two family cards end alike, and the lines of each list too, in every language', () => {
+  languages.forEach(({ code }) => {
+    const d = new JSDOM(files[code + '/index.html']).window.document;
+    const ends = (sel) => [...new Set([...d.querySelectorAll(sel)].map((e) => (/[.。]$/.exec(e.textContent.trim()) || [''])[0]))];
+    const family = ends('.more span'), lines = ends('.app .text, .launch .text');
+    assert.strictEqual(family.length, 1, code + ' family'); assert.strictEqual(lines.length, 1, code + ' lines');
+    assert.strictEqual(family[0], lines[0], code);
+  });
+});
+
+test('nothing in the first screen can push the launch past the edge', () => {
+  assert(/\.hero\{[^}]*grid-template-columns:minmax\(0,1fr\)/.test(asset('v2.css')));
+});
+
 test('the pairing link: in the details of two apps, and in a search that finds nothing', async () => {
   const PAIR = 'https://api.mmendelson.com/pair';
   assert.deepStrictEqual(apps.filter((a) => a.pair).map((a) => a.name).sort(), ['Premium Route Silhouette', 'Route Silhouette']);

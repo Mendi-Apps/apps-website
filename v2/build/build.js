@@ -119,6 +119,8 @@ function page(lang, rows, now) {
   const m = Core.model(apps, rows, config, now);
   const title = must(/<title>([\s\S]*?)<\/title>/.exec(read(lang.code + '/index.html')), 'no title in ' + lang.code)[1];
   const c = consentTexts[lang.code] || consentTexts.en;
+  /* The two cards of the family end alike: the tracker's text takes the full stop of its neighbor. */
+  const trackerLine = site.trackerWebDesc.split(/[:：]/)[0].trim().replace(/[.。]$/, '') + (/[.。]$/.exec(site.runWebDesc) || [''])[0];
   const data = { built: new Date(now).toISOString().slice(0, 10), lang: lang.code, tag: lang.tag, S, desc, lines, versionNames, config, api, apps, snapshot: rows };
   const count = (k) => `<span class="count" data-count="${k}">${m[k].length}</span>`;
   const section = (k) => `<section id="${k}" aria-labelledby="${k}-h">
@@ -172,7 +174,7 @@ ${section('data')}
 <div class="none-found" id="none" role="status" hidden><p id="none-text"></p>${pairPage ? `<p>${esc(S.pair_hint)} <a class="pair" href="${esc(pairPage)}" data-pair data-place="search">${esc(S.pair)}</a></p>` : ''}<button type="button" class="ghost" id="none-clear">${esc(S.clear)}</button></div>
 </div>
 <div class="wrap more">
-<a href="/live_tracker/"><strong>${esc(site.navTracker)}</strong><span>${esc(site.trackerWebDesc.split(/[:：]/)[0].trim())}</span></a>
+<a href="/live_tracker/"><strong>${esc(site.navTracker)}</strong><span>${esc(trackerLine)}</span></a>
 <a href="https://run.mmendelson.com"><strong>${esc(site.navRun)}</strong><span>${esc(site.runWebDesc)}</span></a>
 </div>
 </main>
