@@ -48,7 +48,8 @@ h1{font-size:29px;line-height:1.24;text-wrap:balance}
 .stats span{font-size:13px;line-height:17px;color:var(--dim)}
 .card{overflow:hidden;background:var(--tile);border:1px solid var(--line)}
 .launch{position:relative;display:flex;flex-direction:column;border-radius:18px}
-.launch .pic{position:absolute;top:12px;inset-inline-end:-38px;width:196px;height:196px}
+/* Pictures of the apps are never cut, dimmed or covered (owner, 2026-12-23): build/pictures-check.html measures it. */
+.launch .pic{position:absolute;top:28px;inset-inline-end:12px;width:148px;height:148px}
 .launch .pic.watch{box-shadow:0 0 0 1px #3a4a6e,0 0 0 9px #202020}
 .launch-text{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:calc(100% - 172px);min-height:196px;flex-grow:1;padding-block:18px 12px;padding-inline-start:16px}
 .launch-text .name{font-size:clamp(24px,7.7vw,30px);line-height:1.14}
@@ -70,7 +71,7 @@ h1{font-size:29px;line-height:1.24;text-wrap:balance}
 .trust .i{margin-top:1px;color:var(--sky)}
 
 /* pictures, tags, figures, buttons */
-.pic{display:block;flex:none;object-fit:cover;border-radius:12px;background:#000}
+.pic{display:block;flex:none;object-fit:contain;border-radius:12px;background:#000}
 .pic.watch{border-radius:50%;box-shadow:0 0 0 1px #3a3a3a}
 [dir=rtl] .i[data-flip]{transform:scaleX(-1)}
 .tag{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:2px 9px;border-radius:11px;background:var(--text);color:#111;font-size:12px;font-weight:600;line-height:18px;text-align:start}
@@ -123,7 +124,7 @@ h1{font-size:29px;line-height:1.24;text-wrap:balance}
 .app.watch{padding:0 11px 2px}
 .app.watch .open{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 12px;text-align:center}
 .app.watch .pic{width:124px;height:124px}
-.app.watch .tagslot{position:relative;margin-top:-20px;border-radius:14px;box-shadow:0 0 0 3px var(--tile);line-height:0}
+.app.watch .tagslot{margin-top:-4px;line-height:0}
 .app.watch .tag{text-align:center}
 .app.watch .name{font-size:17px;line-height:1.25}
 .app.watch .proof{flex-direction:column;align-items:center;min-height:36px}
@@ -187,8 +188,8 @@ footer nav a:hover,.cookies:hover{color:var(--strong)}
 .consent div{display:flex;gap:8px}
 
 @media (max-width:359px){
-  .launch .pic{opacity:.35}
-  .launch-text{width:100%;padding-inline-end:16px}
+  .launch .pic{width:112px;height:112px}
+  .launch-text{width:calc(100% - 132px)}
 }
 @media (min-width:760px){
   .hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding-block:36px}
@@ -199,8 +200,7 @@ footer nav a:hover,.cookies:hover{color:var(--strong)}
   .stats:not(.boxed) b{font-size:38px;line-height:46px}
   .stats:not(.boxed) span{font-size:15px;line-height:20px}
   .launch{min-height:384px;border-radius:22px}
-  .launch .pic{top:24px;inset-inline-end:-54px;width:clamp(220px,26vw,324px);height:auto;aspect-ratio:1}
-  .launch .pic.watch{box-shadow:0 0 0 1px #3a4a6e,0 0 0 14px #202020}
+  .launch .pic{top:28px;inset-inline-end:20px;width:calc(48% - 32px);height:auto;aspect-ratio:1}
   .launch-text{gap:12px;width:52%;padding-block:28px 16px;padding-inline-start:28px}
   .launch-text .name{font-size:clamp(30px,3.4vw,44px)}
   .launch-text .name.long{font-size:clamp(24px,2.6vw,34px)}
