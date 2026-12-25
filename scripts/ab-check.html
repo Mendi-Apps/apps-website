@@ -58,12 +58,13 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     var take = function (url, body) {
       url = String(url && url.url || url);
       if (!GOOGLE.test(url)) return false;
-      if (/\/collect/.test(url)) (typeof body === 'string' && body ? body.split('\n').filter(Boolean) : ['']).forEach(function (line) {
+      if (/\/collect/.test(url)) (typeof body === 'string' && body ? body.split(/\r?\n/).filter(Boolean) : ['']).forEach(function (line) {
         var all = {}, params = {};
         [url.split('?')[1] || '', line].forEach(function (s) { new URLSearchParams(s).forEach(function (v, k) { all[k] = v; }); });
         Object.keys(all).forEach(function (k) { if (/^epn?\./.test(k)) params[k.replace(/^epn?\./, '')] = all[k]; });
         hits.push({ name: all.en, params: params, page: all.dl, from: all.dr, denied: all.gcs === 'G100' });
       });
+      else hits.others[url.split('?')[0]] = 1;
       return !SEND;
     };
     var fetch0 = w.fetch.bind(w), beacon0 = w.navigator.sendBeacon.bind(w.navigator);
@@ -72,6 +73,8 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     var open0 = w.XMLHttpRequest.prototype.open, send0 = w.XMLHttpRequest.prototype.send;
     w.XMLHttpRequest.prototype.open = function (m, u) { this.__u = u; return open0.apply(this, arguments); };
     w.XMLHttpRequest.prototype.send = function (b) { if (!take(this.__u, b)) send0.apply(this, arguments); };
+    if (w.fetchLater) { var later0 = w.fetchLater.bind(w); w.fetchLater = function (u, o) { hits.late++; return take(u, o && o.body) ? { activated: true } : later0(u, o); }; }
+    if (w.performance.setResourceTimingBufferSize) w.performance.setResourceTimingBufferSize(3000);
     [w.HTMLImageElement, w.HTMLIFrameElement].forEach(function (T) {
       var d = Object.getOwnPropertyDescriptor(T.prototype, 'src');
       Object.defineProperty(T.prototype, 'src', { configurable: true, get: d.get, set: function (u) { if (!take(u)) d.set.call(this, u); } });
@@ -127,7 +130,8 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
   }
 
   async function visit(version) {
-    var hits = [], f = await open(version, hits), w = f.contentWindow, d = w.document, go = DO[version];
+    var hits = []; hits.others = {}; hits.late = 0;
+    var f = await open(version, hits), w = f.contentWindow, d = w.document, go = DO[version];
     var mine = function () { return hits.filter(function (h) { return /^ab_/.test(h.name); }); };
     var click = async function (css) { if (!css) return; var el = d.querySelector(css); if (!el) return say(false, version + ' has no ' + css); el.click(); await wait(150); };
     for (var i = 0; i < 40 && d.querySelector('#preloader'); i++) await wait(500);
@@ -150,6 +154,10 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     var lost = Object.keys(sent).filter(function (k) { return sent[k]; });
     say(!lost.length, version + ': no event is lost on the way' + (lost.length ? ', but for ' + lost.map(function (k) { return k + ' (' + sent[k] + ')'; }).join(', ') : ''));
     say(hits.every(function (h) { return h.name; }), version + ': every hit was read');
+    /* Whatever still went out by a way that is not read above shows here. */
+    var out = w.performance.getEntriesByType('resource').filter(function (x) { return GOOGLE.test(x.name); }).map(function (x) { return x.initiatorType + ' ' + x.name.slice(0, 400); });
+    say(SEND || !out.length, version + ': no request to Google by another way' + (out.length ? ', but for ' + out.join(' | ') : ''));
+    say(true, version + ': ' + hits.late + ' hits left for later; requests that are not hits: ' + (Object.keys(hits.others).join(', ') || 'none'));
     await click('.lang-option[lang="en"]');
     await wait(3500);
     var got = mine();
