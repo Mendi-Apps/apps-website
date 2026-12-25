@@ -104,7 +104,7 @@
 
   /* ---------- the page ---------- */
 
-  var ctx = { S: D.S, tag: D.tag, config: D.config, desc: D.desc, lines: D.lines, versionNames: D.versionNames };
+  var ctx = { S: D.S, tag: D.tag, config: D.config, desc: D.desc, versionNames: D.versionNames };
   var V = C.view(ctx);
   var apps = D.apps, rows = D.snapshot, model = null, haystack = {};
   var sheet = $('sheet'), input = $('q'), tools = $('tools');

@@ -244,9 +244,8 @@
       var longest = Math.max.apply(null, a.name.split(/\s+/).map(function (w) { return w.length; }));
       return '<span class="name' + (longest > 9 ? ' long' : '') + '" dir="auto">' + esc(a.name) + '</span>';
     }
+    /* The site's own description: one text per app, the same in both designs. */
     function desc(a) { return (ctx.desc && ctx.desc[a.name]) || a.en; }
-    /* What the wearer gets. An app without a line of its own keeps the site's text. */
-    function line(a) { return (ctx.lines && ctx.lines[a.name]) || desc(a); }
     function slot(a) { return '<span class="proof" data-slot="proof">' + proof(a) + '</span>'; }
     function cell(n, l) { return '<div><b>' + n + '</b><span>' + esc(l) + '</span></div>'; }
 
@@ -261,12 +260,12 @@
       launch: function (a) {
         return opener(a, 'launch', '', pic(a, true) + '<span class="col">' +
           (a.age !== null && a.age <= 90 ? '<span class="tag new">' + esc(S.tag_new) + '</span>' : tag(a)) + name(a) +
-          '<span class="text">' + esc(line(a)) + '</span>' + slot(a) + '</span>') + act(a, 'launch');
+          '<span class="text">' + esc(desc(a)) + '</span>' + slot(a) + '</span>') + act(a, 'launch');
       },
       tile: function (a) {
         return '<article class="app ' + a.kind + '" data-name="' + esc(a.name) + '">' +
           opener(a, 'list', '', '<span class="shot">' + pic(a) + '<span data-slot="tag">' + tag(a) + '</span></span><span class="col">' + name(a) +
-            (a.kind === 'data' ? '<span class="text">' + esc(line(a)) + '</span>' : '') + slot(a) + '</span>') +
+            (a.kind === 'data' ? '<span class="text">' + esc(desc(a)) + '</span>' : '') + slot(a) + '</span>') +
           act(a, 'list') + '</article>';
       },
       sheet: function (a) {
@@ -274,7 +273,7 @@
         var cells = figures(a, IN_SHEET).map(function (f) { return cell(ltr(f.n), f.name); }).join('');
         var LONG = Object.assign({}, MAIN, { trial: fill(S.try_sheet, { h: T.num(C.trialHours) }) });
         return '<div class="shot">' + pic(a, true) + tag(a) + '</div><h2 id="sheet-name" dir="auto">' + esc(a.name) + '</h2>' +
-          '<p class="sheet-text">' + esc(a.kind === 'data' ? line(a) : desc(a)) + '</p>' +
+          '<p class="sheet-text">' + esc(desc(a)) + '</p>' +
           (cells ? '<div class="stats boxed">' + cells + '</div>' : '') +
           '<div class="sheet-acts">' + button(a, b.main, 'sheet', 'cta', LONG[b.main]) +
           (b.other ? button(a, b.other, 'sheet', 'ghost', LONG[b.other]) : '') + '</div>' +
@@ -295,7 +294,7 @@
   function searchText(a, ctx) {
     var S = ctx.S;
     return plain([
-      a.name, a.en, ctx.desc && ctx.desc[a.name], ctx.lines && ctx.lines[a.name],
+      a.name, a.en, ctx.desc && ctx.desc[a.name],
       a.kind === 'watch' ? S.watch + ' watch face' : S.data + ' data field',
       a.links.free ? S.free_words : '',
       a.name === 'Football Matches' ? S.football + ' soccer' : ''

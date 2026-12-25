@@ -229,12 +229,16 @@ function buildAppsJsonLd(source) {
 
 let template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
-// Every app has a text in all 28 languages, and one short enough for the
-// highlights carousel: any app can become a highlight. i18n.js itself is run once
-// per language, so the text, the way it is counted and the limit are the page's.
+// Every app has one description in all 28 languages, short enough for the highlights
+// carousel (any app can become a highlight), and the English one in the card is the
+// same sentence. i18n.js itself is run once per language, so the text, the way it is
+// counted and the limit are the page's.
 {
   const src = fs.readFileSync(path.join(ROOT, "assets/js/i18n.js"), "utf8");
-  const names = [...template.matchAll(/<div class="card" data-name="([^"]+)">/g)].map((m) => m[1]);
+  const cards = Object.fromEntries(
+    [...template.matchAll(/<div class="card" data-name="([^"]+)">[\s\S]*?<p>([\s\S]*?)<\/p>/g)].map((m) => [m[1], m[2].replace(/&amp;/g, "&").trim()])
+  );
+  const names = Object.keys(cards);
   const wrong = [];
   for (const lang of Object.keys(T)) {
     const win = {};
@@ -250,14 +254,15 @@ let template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
       if (!win._T.appDesc[name]) wrong.push(`${name}, ${lang}: no appDesc`);
       else if (length > win.CAROUSEL_TEXT_MAX) wrong.push(`${name}, ${lang}: ${length} letters, the carousel takes ${win.CAROUSEL_TEXT_MAX}: "${text}"`);
       else if (/…|\.\.\./.test(text)) wrong.push(`${name}, ${lang}: the text is cut: "${text}"`);
+      else if (lang === "en" && cards[name] !== text) wrong.push(`${name}: the card in index.html says "${cards[name]}", appDesc says "${text}"`);
     }
   }
   if (wrong.length) {
     throw new Error(
-      "give these apps a one-line carouselDesc in assets/js/i18n.js (README, \"Adding an app\"):\n  " + wrong.join("\n  ")
+      "fix the description of these apps, appDesc in assets/js/i18n.js (README, \"The description\"):\n  " + wrong.join("\n  ")
     );
   }
-  console.log(`checked the carousel texts of ${names.length} apps in ${Object.keys(T).length} languages`);
+  console.log(`checked the descriptions of ${names.length} apps in ${Object.keys(T).length} languages`);
 }
 
 // Refresh the JSON-LD region in the source, then persist it back to index.html

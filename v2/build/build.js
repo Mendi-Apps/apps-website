@@ -19,7 +19,7 @@ const crypto = require('crypto');
 const V2 = path.join(__dirname, '..');
 const ROOT = path.join(V2, '..');
 const Core = require('../assets/core.js');
-const { KEYS, T, LINES, SECTIONS } = require('./strings.js');
+const { KEYS, T, SECTIONS } = require('./strings.js');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const must = (ok, msg) => { if (!ok) throw new Error('build.js: ' + msg); return ok; };
 const { esc, icon } = Core;
@@ -121,15 +121,14 @@ function page(lang, rows, now) {
   const { site, S } = stringsFor(lang.code);
   const versionNames = Object.fromEntries(['liteVersion', 'mirrorB', 'mirrorC', 'milesVersion'].map((k) => [k, site[k]]));
   const desc = Object.fromEntries(apps.map((a) => [a.name, (site.appDesc && site.appDesc[a.name]) || a.en]));
-  const lines = Object.fromEntries(apps.filter((a) => LINES[a.name]).map((a) => [a.name, must(LINES[a.name][lang.code], 'no line for ' + a.name + ' in ' + lang.code)]));
-  const ctx = { S, tag: lang.tag, config, desc, lines, versionNames };
+  const ctx = { S, tag: lang.tag, config, desc, versionNames };
   const V = Core.view(ctx);
   const m = Core.model(apps, rows, config, now);
   const title = must(/<title>([\s\S]*?)<\/title>/.exec(read(lang.code + '/index.html')), 'no title in ' + lang.code)[1];
   const c = consentTexts[lang.code] || consentTexts.en;
   /* The two cards of the family end alike: the tracker's text takes the full stop of its neighbor. */
   const trackerLine = site.trackerWebDesc.split(/[:：]/)[0].trim().replace(/[.。]$/, '') + (/[.。]$/.exec(site.runWebDesc) || [''])[0];
-  const data = { built: new Date(now).toISOString().slice(0, 10), lang: lang.code, tag: lang.tag, S, desc, lines, versionNames, config, api, apps, snapshot: rows };
+  const data = { built: new Date(now).toISOString().slice(0, 10), lang: lang.code, tag: lang.tag, S, desc, versionNames, config, api, apps, snapshot: rows };
   const count = (k) => `<span class="count" data-count="${k}">${m[k].length}</span>`;
   const section = (k) => `<section id="${k}" aria-labelledby="${k}-h">
 <h2 id="${k}-h">${esc(S[k])}</h2>
