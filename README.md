@@ -138,8 +138,8 @@ test and only after the cookie bar is accepted. The events each site already had
 | `ab_store` | **conversion**: opened an app at the store | `content_id` (app), `method`, `link_id` (place), `link_url`, `link_domain`, `level` (seconds on the site until then: `0-10`, `11-30`, `31-60`, `61-180`, `181+`), `percent_scrolled`, `seconds`, `clicks`, `opens` (first, second... of the visit) |
 | `ab_click` | anything pressed | `content_type` (what it is), `content_id` (which), `link_id` (place), `link_url`, `method`, `seconds`, `clicks` |
 | `ab_app_view` | an app stayed at least half on screen for a whole second, once per visit and place | `content_id` (app), `link_id`, `seconds` |
-| `ab_scroll` | reached 10, 20 ... 100% of the page | `percent_scrolled`, `content_id` (same number) |
-| `ab_time` | reached 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 300, 600 s on the site | `content_id` (seconds), `seconds` |
+| `ab_scroll` | went deeper on the page, once a second at most: 10, 20 ... 100% | `percent_scrolled`, `content_id` (same number) |
+| `ab_time` | reached 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 300, 600 s on the site | `content_id` (seconds), `seconds`, `percent_scrolled` (the deepest mark so far) |
 | `ab_search` | stopped typing for 1.2 s | `search_term`, `content_type` (`found`, `nothing_found`), `seconds` |
 
 - Every one carries `content_group` (the version: `current` or `v2`) and `group_id` (the
@@ -155,6 +155,11 @@ test and only after the cookie bar is accepted. The events each site already had
   after a minute without a sign of the visitor. A visit goes on through a change of
   language and ends after half an hour away. Its state is in `sessionStorage`,
   `mm_ab_visit`.
+- **A mark counts for all the smaller ones.** Google's script throws events away when many
+  come at once: it takes about 20 together and then a few a second, all the events of the
+  page included. A fast scroll on the current site sends some 20 of its own. So `ab_scroll`
+  sends only the deepest mark, `ab_time` repeats it, and "reached 50%" is read as any mark
+  of 50 or more. Never build a number that needs every mark to arrive.
 - Names were picked among those GA4 already shows in reports. `seconds`, `clicks` and
   `opens` need a custom metric to be read there.
 
@@ -183,7 +188,7 @@ NODE_PATH=/tmp/v2-test/node_modules node scripts/test-ab.js
 
 It follows the draw from every address in every language and compares the events of
 the two versions. After publishing, open `/scripts/ab-check.html` and press "Run the
-check": in about a minute it uses both versions the same way in this browser and
+check": in a minute and a half it uses both versions the same way in this browser and
 compares what Google's script would send. Nothing is sent, unless the address has
 `?send=1`; then the events reach the reports with the test `preview`. `?size=1280x800`
 uses a computer's window instead of a phone's, and `?run=1` starts by itself.
