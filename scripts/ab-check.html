@@ -103,7 +103,8 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     sessionStorage.setItem('mm_ab_go', JSON.stringify({ f: 0, r: FROM }));
     var f = document.createElement('iframe');
     f.name = 'ab-check'; f.width = size[0]; f.height = size[1]; f.title = version;
-    f.src = version === 'v2' ? '/v2/pt/?utm_source=ab-check' : '/pt/?utm_source=ab-check';
+    /* The browser keeps a page for ten minutes; a new address brings the one that is live now. */
+    f.src = (version === 'v2' ? '/v2/pt/' : '/pt/') + '?utm_source=ab-check&t=' + Date.now();
     $('stage').appendChild(f);
     return new Promise(function (ok) {
       /* Before Google's script arrives, on this page and on the next one it opens. */
