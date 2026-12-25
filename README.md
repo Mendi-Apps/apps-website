@@ -160,6 +160,10 @@ test and only after the cookie bar is accepted. The events each site already had
   page included. A fast scroll on the current site sends some 20 of its own. So `ab_scroll`
   sends only the deepest mark, `ab_time` repeats it, and "reached 50%" is read as any mark
   of 50 or more. Never build a number that needs every mark to arrive.
+- **What the page notices by itself waits for room** (`ab_scroll`, `ab_time`,
+  `ab_app_view`): `ab.js` counts everything the page sends and lets them out a few a
+  second, and all at once when the visitor leaves. A click, the store and a search never
+  wait. `seconds` is always the moment it happened, not the moment it left.
 - Names were picked among those GA4 already shows in reports. `seconds`, `clicks` and
   `opens` need a custom metric to be read there.
 
