@@ -51,7 +51,10 @@ li{overflow-wrap:anywhere}
     stage.appendChild(f);
     var start = '<script>history.replaceState(null,"","/v2/' + lang + '/");window["ga-disable-G-0MHS4QK452"]=true;(' + function () {
       var given = window.frameElement.figures, real = window.fetch;
-      try { sessionStorage.removeItem('v2_metrics'); } catch (e) {}
+      /* Each page asks for its own figures and keeps none, or the made-up ones
+         would show on the real page, opened later in this tab. */
+      Storage.prototype.getItem = function () { return null; };
+      Storage.prototype.setItem = function () {};
       if (given) window.fetch = function (u) {
         if (String(u).indexOf('script.google.com') < 0) return real.apply(this, arguments);
         return given.then(function (rows) { return new Response(JSON.stringify(rows)); });
@@ -107,6 +110,7 @@ li{overflow-wrap:anywhere}
   }
 
   (async function () {
+    var kept = JSON.stringify(sessionStorage);
     try {
       for (var i = 0; i < langs.length; i++) {
         var f = await open(langs[i]);
@@ -121,6 +125,7 @@ li{overflow-wrap:anywhere}
       }
       await late('watch');
       await late('data');
+      say(JSON.stringify(sessionStorage) === kept, 'none of these figures stayed in the browser');
     } catch (e) { say(false, 'the check stopped: ' + e.message); }
     $('verdict').textContent = bad ? 'Something is wrong' : 'All good';
   })();
