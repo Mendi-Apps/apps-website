@@ -169,8 +169,15 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     var sent = {}, note = function (n, p, x) { var k = JSON.stringify([n, p.content_type || '', p.content_id || p.search_term || '']); sent[k] = (sent[k] || 0) + x; };
     [].forEach.call(w.dataLayer, function (a) { if (a[0] === 'event' && /^ab_/.test(a[1])) note(a[1], a[2], 1); });
     mine().forEach(function (h) { note(h.name, h.params, -1); });
-    var lost = Object.keys(sent).filter(function (k) { return sent[k]; });
-    say(!lost.length, version + ': no event is lost on the way' + (lost.length ? ', but for ' + lost.map(function (k) { return k + ' (' + sent[k] + ')'; }).join(', ') : ''));
+    /* A mark of the page counts for all the smaller ones, so one that got lost under a deeper one that arrived takes nothing from the result. */
+    var arrived = Math.max.apply(null, mine().map(function (h) { return Number(h.params.percent_scrolled) || 0; }));
+    var covered = 0, lost = Object.keys(sent).filter(function (k) {
+      if (!sent[k]) return false;
+      var e = JSON.parse(k), under = e[0] === 'ab_scroll' && Number(e[2]) < arrived;
+      if (under) covered++;
+      return !under;
+    });
+    say(!lost.length && arrived === 100, version + ': no event is lost on the way' + (lost.length ? ', but for ' + lost.map(function (k) { return k + ' (' + sent[k] + ')'; }).join(', ') : '') + ' (deepest mark that arrived: ' + arrived + '%; smaller ones lost under it: ' + covered + ')');
     say(hits.every(function (h) { return h.name; }), version + ': every hit was read');
     /* Whatever still went out by a way that is not read above shows here. */
     var out = w.performance.getEntriesByType('resource').filter(function (x) { return GOOGLE.test(x.name) || /collect|tid=G-/.test(x.name); }).map(function (x) { return x.initiatorType + ' ' + x.name.slice(0, 400); });
