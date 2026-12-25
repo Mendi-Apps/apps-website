@@ -70,10 +70,15 @@ const familyCss = (() => {
 /* The pairing page of the apps that show Strava activities, off their cards. */
 const pairPage = (apps.find((a) => a.pair) || {}).pair;
 
+/* The draw of the A/B test, as it stands at the top of index.html: on these pages it only
+   tells a browser that was sent here by the test from one that came by itself. */
+const abTest = must(/<script id="ab">[\s\S]*?<\/script>/.exec(indexHtml), 'no A/B test in index.html')[0];
+const abEvents = must(/<script src="\/assets\/js\/ab\.js\?v=\d+"><\/script>/.exec(indexHtml), 'no ab.js in index.html')[0];
+
 /* The detector of the current home page, pointed at /v2/. */
 const detector = (() => {
   const src = must(/<script>\s*(\(function\(\)\{var p=location\.pathname;[\s\S]*?\}\)\(\);)\s*<\/script>/.exec(indexHtml), 'no language detector in index.html')[1];
-  const out = src.replace("if(p!=='/'&&p!=='/index.html')return;", '').replace("location.replace('/'+(l||'en')+'/')", "location.replace('/v2/'+(l||'en')+'/'+location.search)");
+  const out = src.replace("if(p!=='/'&&p!=='/index.html')return;", '').replace("(window.mmAbBase||'')+'/'", "'/v2/'");
   must(!out.includes("p!=='/'") && out.includes("'/v2/'+(l||'en')"), 'the language detector of index.html changed shape');
   return out;
 })();
@@ -112,10 +117,13 @@ const ICONS = {
 const sprite = '<svg class="sprite" aria-hidden="true">' + Object.entries(ICONS).map(([k, d]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${d}</symbol>`).join('') + '</svg>';
 
 const version = (f) => f + '?v=' + crypto.createHash('sha256').update(f === 'family.css' ? familyCss : fs.readFileSync(path.join(V2, 'assets', f))).digest('hex').slice(0, 8);
-const head = `<meta charset="UTF-8">
+/* Search engines keep only the current site. By canonical and not noindex: the draw can send
+   a crawler here too, and it must not take that for an order to drop the current page.
+   https://developers.google.com/search/docs/crawling-indexing/website-testing */
+const head = (of) => `<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- An alternative design under test: search engines keep only the current site. -->
-<meta name="robots" content="noindex">`;
+<link rel="canonical" href="https://apps.mmendelson.com${of}">`;
 
 function page(lang, rows, now) {
   const { site, S } = stringsFor(lang.code);
@@ -143,7 +151,8 @@ ${m[k].map(V.tile).join('\n')}
   return `<!DOCTYPE html>
 <html lang="${lang.tag}"${/^(he|ar|fa|ur)$/.test(lang.code) ? ' dir="rtl"' : ''}>
 <head>
-${head}
+${head('/' + lang.code + '/')}
+${abTest}
 <title>${title}</title>
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -198,6 +207,7 @@ ${copyright}
 <script type="application/json" id="v2-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="/v2/assets/${version('core.js')}"></script>
 <script src="/v2/assets/${version('v2.js')}"></script>
+${abEvents}
 </body>
 </html>
 `;
@@ -206,7 +216,7 @@ ${copyright}
 const detectorPage = `<!DOCTYPE html>
 <html lang="en">
 <head>
-${head}
+${head('/')}
 <title>Garmin Apps – M. Mendelson</title>
 <script>
 ${detector}

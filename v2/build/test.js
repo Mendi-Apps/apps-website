@@ -89,7 +89,7 @@ test('every card of the current site is there, with the same links', () => {
   languages.forEach((l) => apps.forEach((a) => assert(files[l.code + '/index.html'].includes(`data-name="${Core.esc(a.name)}"`), l.code + ' misses ' + a.name)));
 });
 
-test('28 languages, complete, marked noindex, with no link back or forth', () => {
+test('28 languages, complete, pointing search engines at the current site, with no link back or forth', () => {
   assert.strictEqual(languages.length, 28);
   assert.deepStrictEqual(Object.keys(T).sort(), languages.map((l) => l.code).sort());
   const slots = (s) => (s.match(/\{\w+\}/g) || []).sort().join();
@@ -100,15 +100,20 @@ test('28 languages, complete, marked noindex, with no link back or forth', () =>
     assert(!/undefined|\{(n|h|q|date|title)\}/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), l.code + ' shows a hole');
     assert(html.includes('<html lang="' + l.tag + '"'));
   });
-  Object.entries(files).filter(([f]) => f.endsWith('.html')).forEach(([f, h]) => { assert(h.includes('content="noindex"'), f); assert(!/hreflang|rel="canonical"/.test(h), f); });
+  Object.entries(files).filter(([f]) => f.endsWith('.html')).forEach(([f, h]) => {
+    /* Not noindex: the A/B test can send a crawler here, and the current page must stay in the results. */
+    assert.strictEqual(/<link rel="canonical" href="([^"]+)">/.exec(h)[1], 'https://apps.mmendelson.com/' + f.replace('index.html', ''), f);
+    assert(!/hreflang|noindex/.test(h), f);
+  });
   assert(files['he/index.html'].includes('dir="rtl"'));
-  assert(!indexHtml.includes('/v2/'));
+  /* Only the A/B test at the top knows this address. */
+  assert(!indexHtml.replace(/<!-- A\/B test:[\s\S]*?<\/script>/, '').includes('/v2/'));
 });
 
 test('the language detector goes to the same language as the current one, under /v2/', () => {
   const run = (html, at, langs) => {
     let to = null;
-    new Function('location', 'navigator', /<script>\s*([\s\S]*?)<\/script>/.exec(html)[1])({ pathname: at, search: '', replace: (u) => { to = u; } }, { languages: langs, language: langs[0] });
+    new Function('window', 'location', 'navigator', /<script>\s*([\s\S]*?)<\/script>/.exec(html)[1])({}, { pathname: at, search: '', hash: '', replace: (u) => { to = u; } }, { languages: langs, language: langs[0] });
     return to;
   };
   [['pt-BR'], ['pt-PT'], ['zh-TW'], ['zh-Hans-HK'], ['no'], ['iw'], ['in'], ['xx', 'fr-CA'], ['xx']].forEach((l) =>

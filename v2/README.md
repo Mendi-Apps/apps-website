@@ -1,9 +1,10 @@
 # /v2/: the alternative design
 
 `apps.mmendelson.com/v2/` is a second design of the apps page, live next to the
-current one. The current site is not touched: nothing outside this folder
-belongs to it, nothing on the current site links or redirects here, and every
-page here is `noindex`, so search engines keep only the current site.
+current one. The two are in an A/B test: half the visitors of the current address
+are sent here (`README.md` at the root, "The A/B test"). Nothing on the current site
+links here, and every page here names its current page as `canonical`, so search
+engines keep only the current site.
 
 - `/v2/` detects the language and goes to `/v2/{lang}/`, with the same detector
   and the same 28 languages as `/`.
@@ -132,6 +133,9 @@ called `v2_`.
 | `v2_link_click` | any other link | `link_url`, `link_domain` |
 | `v2_contact_click` | tapped the e-mail button | |
 
+The A/B test adds its own, `ab_*`, from `/assets/js/ab.js`, only for the visitors it
+sent here: `README.md` at the root.
+
 All of them also carry `content_group` = `v2`, `ui_lang`, `ui_theme` and
 `display_mode`. `results`, `to_lang`, `to_site` and `location` need a custom
 metric or dimension to show in reports; the others Google Analytics already knows.
@@ -177,6 +181,6 @@ After publishing:
 
 ## Leaving or adopting
 
-To drop the design, delete `/v2/` and its line in the path map of the main
+Turn the A/B test off first (`ON=false`, README at the root). To drop the design, delete `/v2/` and its line in the path map of the main
 README. To adopt it, the pages need what the current ones have for search
-engines (canonical, hreflang, description, structured data) and no `noindex`.
+engines (its own canonical, hreflang, description, structured data).
