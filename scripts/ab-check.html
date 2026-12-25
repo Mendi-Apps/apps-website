@@ -23,7 +23,7 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
 <h1>A/B test: events check</h1>
 <p><button type="button" id="run">Run the check</button> <strong id="verdict" role="status"></strong></p>
 <ol id="log"></ol>
-<table id="events"></table>
+<details><summary>The events, side by side</summary><table id="events"></table></details>
 <div id="stage"></div>
 <script>
 (function () {
@@ -69,6 +69,9 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     var fetch0 = w.fetch.bind(w), beacon0 = w.navigator.sendBeacon.bind(w.navigator);
     w.fetch = function (u, o) { return take(u, o && o.body) ? w.Promise.resolve(new w.Response(null, { status: 204 })) : fetch0(u, o); };
     w.navigator.sendBeacon = function (u, b) { return take(u, b) || beacon0(u, b); };
+    var open0 = w.XMLHttpRequest.prototype.open, send0 = w.XMLHttpRequest.prototype.send;
+    w.XMLHttpRequest.prototype.open = function (m, u) { this.__u = u; return open0.apply(this, arguments); };
+    w.XMLHttpRequest.prototype.send = function (b) { if (!take(this.__u, b)) send0.apply(this, arguments); };
     [w.HTMLImageElement, w.HTMLIFrameElement].forEach(function (T) {
       var d = Object.getOwnPropertyDescriptor(T.prototype, 'src');
       Object.defineProperty(T.prototype, 'src', { configurable: true, get: d.get, set: function (u) { if (!take(u)) d.set.call(this, u); } });
@@ -141,7 +144,7 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     await click('.foot-social a'); if (version === 'v2') await click(go.mail);
     w.scrollTo(0, d.documentElement.scrollHeight); await wait(7000);
     /* What the page asked Google's script to send, against what it tried to send. */
-    var sent = {}, note = function (n, p, x) { var k = [n, p.content_type || '', p.content_id || p.search_term || ''].join(' '); sent[k] = (sent[k] || 0) + x; };
+    var sent = {}, note = function (n, p, x) { var k = JSON.stringify([n, p.content_type || '', p.content_id || p.search_term || '']); sent[k] = (sent[k] || 0) + x; };
     [].forEach.call(w.dataLayer, function (a) { if (a[0] === 'event' && /^ab_/.test(a[1])) note(a[1], a[2], 1); });
     mine().forEach(function (h) { note(h.name, h.params, -1); });
     var lost = Object.keys(sent).filter(function (k) { return sent[k]; });
