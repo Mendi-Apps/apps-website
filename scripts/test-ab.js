@@ -315,6 +315,31 @@ test('depth: only the deepest mark goes out, and the marks of time repeat it', a
   });
 });
 
+test('what the page notices waits while Google\'s script has no room, and leaves with the visitor', async () => {
+  await each({ cookies: YES }, (p, v) => {
+    const burst = () => { for (let i = 0; i < 25; i++) p.w.dataLayer.push(['event', 'site_own', {}]); };
+    burst(); p.pass(1);
+    assert.deepStrictEqual(p.ab('scroll'), [], v);
+    p.click('a[href*="apps.garmin.com"]');
+    assert.strictEqual(p.ab('store').length, 1);          // a click never waits
+    p.scroll(4000); p.pass(6, true);
+    assert.deepStrictEqual(p.ab('scroll').map((q) => q.percent_scrolled), [100]);   // the 20% that was waiting is part of it
+    /* Twenty apps at once, on top of a burst of the site: all arrive, a few a second. */
+    burst();
+    const all = [...p.d.querySelectorAll('.app[data-name], .card[data-name]')];
+    all.forEach((el) => p.shown.add(el));
+    p.pass(2, true);
+    const early = p.ab('app_view').length;
+    assert(early <= 4, v + ' sends ' + early + ' at once');
+    p.pass(2, true);
+    assert(p.ab('app_view').length > early && p.ab('app_view').length < all.length, v);
+    p.w.dispatchEvent(new p.w.Event('pagehide'));
+    assert.deepStrictEqual(p.ab('app_view').map((q) => q.content_id).sort(), all.map((el) => el.dataset.name).sort(), v);
+    p.pass(5, true);
+    assert.strictEqual(p.ab('app_view').length, all.length);
+  });
+});
+
 test('the cover of the current site does not count', async () => {
   const p = await open('current', { cookies: YES });
   p.d.getElementById('preloader').classList.remove('hide');

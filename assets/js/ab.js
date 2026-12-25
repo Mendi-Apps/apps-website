@@ -40,6 +40,32 @@
     gtag('event', 'ab_' + name, Object.assign({ content_group: T.version, group_id: T.test }, params));
   }
 
+  /* Google's script throws events away when many come at once (it has room for about 20
+     and gets about 5 back a second), and one fast scroll on a wide screen sends that many
+     of the site's own. So what the page notices by itself (depth, time, apps seen) waits
+     here until there is room, by a count of everything the page sends. What the visitor
+     does (a click, the store, a search) goes out at once. */
+  var FULL = 20, BACK = 4, SPARE = 6;
+  var line = [], room = FULL, counted = Date.now(), newest;
+
+  function count() {
+    var now = Date.now(), all = window.dataLayer, i = all.length;
+    room = Math.min(FULL, room + (now - counted) / 1000 * BACK);
+    counted = now;
+    while (i-- && all[i] !== newest) if (all[i] && all[i][0] === 'event') room--;
+    newest = all[all.length - 1];
+    room = Math.max(0, room);
+  }
+  function release(everything) {
+    count();
+    while (line.length && (everything || room > SPARE)) { send.apply(null, line.shift()); count(); }
+  }
+  /* A mark counts for the smaller ones too, so a new one takes the place of one still waiting. */
+  function markSoon(name, params) {
+    line = line.filter(function (e) { return e[0] !== name; });
+    line.unshift([name, params]);
+  }
+
   /* ---------- the visit: what was already reported, kept through a change of page ---------- */
 
   function begin() {
@@ -60,10 +86,11 @@
     /* drawn: the page where this browser got its version. kept: any page after it. */
     send('view', { content_type: T.first ? 'drawn' : 'kept' });
     T.first = false;
-    clock = setInterval(tick, 1000);
+    clock = setInterval(second, 1000);
   }
   function stop() {
     on = false;
+    line = [];
     clearInterval(clock);
     try { sessionStorage.removeItem(KEEP); } catch (e) {}
   }
@@ -83,24 +110,23 @@
     return w > 0 && h > 0 && w * h >= area / 2;
   }
   function mark(marks, value) { return marks.filter(function (n) { return n <= value; }).pop() || 0; }
+  function second() { tick(); if (on) release(); }
   function tick() {
     if (document.visibilityState !== 'visible' || covered()) return;
     var now = Date.now();
     if (now - alive > IDLE) return;
-    if (now - visit.last > VISIT) { on = false; clearInterval(clock); deepest = 0; watched = {}; return start(); }
+    if (now - visit.last > VISIT) { release(true); on = false; clearInterval(clock); deepest = 0; watched = {}; return start(); }
     visit.last = now;
 
-    /* Only the deepest mark goes out, and the marks of time repeat it: Google's script
-       throws events away when many come at once (about 20, then a few a second), and a
-       fast scroll on the current site already sends some 20 of its own. So a mark counts
+    /* Only the deepest mark goes out, and the marks of time repeat it. So a mark counts
        for all the smaller ones, and none is needed for the others to be read right. */
     lookDown();
     var depth = mark(DEPTHS, deepest);
-    if (depth > mark(DEPTHS, visit.depth)) send('scroll', { content_id: String(depth), percent_scrolled: depth });
+    if (depth > mark(DEPTHS, visit.depth)) markSoon('scroll', { content_id: String(depth), percent_scrolled: depth });
     visit.depth = Math.max(visit.depth, deepest);
 
     visit.secs++;
-    if (SECONDS.indexOf(visit.secs) >= 0) send('time', { content_id: String(visit.secs), seconds: visit.secs, percent_scrolled: mark(DEPTHS, visit.depth) });
+    if (SECONDS.indexOf(visit.secs) >= 0) markSoon('time', { content_id: String(visit.secs), seconds: visit.secs, percent_scrolled: mark(DEPTHS, visit.depth) });
 
     /* An app counts once it stayed at least half on screen for a whole second. */
     var before = watched;
@@ -111,7 +137,7 @@
       watched[key] = true;
       if (!before[key]) return;
       visit.apps[key] = 1;
-      send('app_view', { content_id: app, link_id: placeOf(el), seconds: visit.secs });
+      line.push(['app_view', { content_id: app, link_id: placeOf(el), seconds: visit.secs }]);
     });
     keep();
   }
@@ -229,7 +255,10 @@
     document.addEventListener(n, function () { alive = Date.now(); }, { passive: true, capture: true });
   });
   window.addEventListener('scroll', function () { alive = Date.now(); if (on) lookDown(); }, { passive: true });
-  window.addEventListener('pagehide', keep);
+  /* Whoever leaves takes nothing along that was still waiting. */
+  function leave() { if (on) { release(true); keep(); } }
+  window.addEventListener('pagehide', leave);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
 
   /* The answer to the cookie bar: read after the page itself has saved it. */
   body.addEventListener('click', function (e) {

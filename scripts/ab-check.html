@@ -164,7 +164,7 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     box.value = 'futebol'; box.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(1400);
     box.value = ''; box.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(200);
     await click('.foot-social a'); if (version === 'v2') await click(go.mail);
-    w.scrollTo(0, d.documentElement.scrollHeight); await wait(7000);
+    w.scrollTo(0, d.documentElement.scrollHeight); await wait(9000);   // what the page noticed leaves a few a second
     /* What the page asked Google's script to send, against what it tried to send. */
     var sent = {}, note = function (n, p, x) { var k = JSON.stringify([n, p.content_type || '', p.content_id || p.search_term || '']); sent[k] = (sent[k] || 0) + x; };
     [].forEach.call(w.dataLayer, function (a) { if (a[0] === 'event' && /^ab_/.test(a[1])) note(a[1], a[2], 1); });
