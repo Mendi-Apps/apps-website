@@ -80,16 +80,31 @@ of the apps that use it and in a search with no result. It comes from the
   installs), most downloaded, new (30 days), rising (10 or more installs in the
   week, 100 or more in total, and the week worth at least 15% of the total).
 
-The order of each list uses the same weights as `RANK_WEIGHTS` in the current
-`script.js`, so a comparison between the two sites measures the design. If they
-change there, change them in `core.js` too.
+## Order of the cards
+
+Each list follows the figures printed on its cards, so the order can be checked
+by looking. In three steps, for watch faces and data fields alike:
+
+1. the cards with downloads in the last 7 days, the largest figure first;
+2. the launches (tag "new", first 30 days) that do not have that figure yet, newest first;
+3. the others, the most downloaded first.
+
+Equal figures go by the total. A weekly figure counts from `showFrom` up, as on the
+card, so nothing hidden decides a place, and it is the first line of the card.
+Nothing here is chosen by hand, and an app gets no push for being paid or free. The
+current site keeps its own order (`RANK_WEIGHTS` in `script.js`), so the two differ.
+
+The page opens in the order of the last known figures (`last_week` in
+`snapshot.json`, never shown). When the live ones arrive the cards glide to their
+new places, unless the visitor is reading an app or searching at that moment. If
+the figures do not arrive, that first order stays.
 
 ## Numbers
 
 Same public service as the current site; the address is read from
 `assets/js/script.js` at build time. If it does not answer, the page keeps the
 total and launch date of `snapshot.json` and hides weekly figures and the tags
-that depend on them.
+that depend on them. `node v2/build/build.js --numbers` refreshes that file.
 
 ## Events
 
