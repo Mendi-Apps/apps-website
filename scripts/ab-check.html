@@ -62,7 +62,7 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
       if (!w.dataLayer) return;
       clearInterval(look);
       var push = w.dataLayer.push;
-      w.dataLayer.push = function (a) { if (a && a[0] === 'event') w.__asked.push([Date.now(), a[1] + ' ' + ((a[2] || {}).content_id || '')]); return push.apply(this, arguments); };
+      w.dataLayer.push = function (a) { if (a && a[0] === 'event') w.__asked.push([Date.now(), a[1] + ' ' + ((a[2] || {}).content_id || ''), a[1], a[2] || {}]); return push.apply(this, arguments); };
     }, 2);
     var take = function (url, body) {
       url = String(url && url.url || url);
@@ -164,15 +164,17 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     box.value = 'futebol'; box.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(1400);
     box.value = ''; box.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(200);
     await click('.foot-social a'); if (version === 'v2') await click(go.mail);
-    w.scrollTo(0, d.documentElement.scrollHeight); await wait(9000);   // what the page noticed leaves a few a second
+    w.scrollTo(0, d.documentElement.scrollHeight); await wait(12000);   // what the page noticed leaves a few a second
     /* What the page asked Google's script to send, against what it tried to send. */
     var sent = {}, note = function (n, p, x) { var k = JSON.stringify([n, p.content_type || '', p.content_id || p.search_term || '']); sent[k] = (sent[k] || 0) + x; };
-    [].forEach.call(w.dataLayer, function (a) { if (a[0] === 'event' && /^ab_/.test(a[1])) note(a[1], a[2], 1); });
+    /* Google's script keeps an event up to five seconds to send several together, so the newest are not late yet. */
+    var due = Date.now() - 6000;
+    w.__asked.forEach(function (a) { if (/^ab_/.test(a[2]) && a[0] < due) note(a[2], a[3], 1); });
     mine().forEach(function (h) { note(h.name, h.params, -1); });
     /* A mark of the page counts for all the smaller ones, so one that got lost under a deeper one that arrived takes nothing from the result. */
     var arrived = Math.max.apply(null, mine().map(function (h) { return Number(h.params.percent_scrolled) || 0; }));
     var covered = 0, lost = Object.keys(sent).filter(function (k) {
-      if (!sent[k]) return false;
+      if (!(sent[k] > 0)) return false;
       var e = JSON.parse(k), under = e[0] === 'ab_scroll' && Number(e[2]) < arrived;
       if (under) covered++;
       return !under;
