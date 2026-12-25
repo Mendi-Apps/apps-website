@@ -36,6 +36,7 @@ rebuild.
 | `build/build.js` | Generates `index.html` and `{lang}/index.html`. **Do not edit those by hand** |
 | `build/test.js` | Tests, no browser needed |
 | `build/events-check.html` | Check of the events against Google's real script, and a phone preview |
+| `build/order-check.html` | Reads the order off the cards of the published pages |
 | `build/pictures-check.html` | Measures that no picture of an app is cut, on 13 widths and in every language |
 
 ## Rebuild
@@ -167,6 +168,10 @@ After publishing:
    details of every app and every app in the launch card, since any may be the next
    launch. Nothing goes to Google. To measure a copy before
    publishing, add `?at=/path/{lang}.html`.
+4. `/v2/build/order-check.html`: runs by itself in under a minute. Reads the order off
+   the cards with the live figures, then with made-up ones that arrive after the
+   visitor scrolled, and says "All good" or which card is out of place. It writes
+   today's order too.
 
 ## Leaving or adopting
 

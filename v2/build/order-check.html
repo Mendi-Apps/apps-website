@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>v2: order check</title>
+<style>
+body{margin:0;padding:16px;background:#111;color:#eee;font:15px/1.5 system-ui,sans-serif}
+iframe{border:1px solid #444;background:#111}
+#stage{display:flex;gap:16px;flex-wrap:wrap}
+li{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<!--
+  Not a page for visitors. It reads the order of /v2/ off the cards, the way a
+  person would, on the published pages:
+
+    1. with the live figures, in the languages of ?lang= (pt, en and he);
+    2. with made-up figures that arrive after the visitor scrolled to a list.
+
+  Google Analytics is left out of the pages opened here.
+-->
+<h1>v2: order check</h1>
+<p><strong id="verdict" role="status">Running</strong></p>
+<ul id="log"></ul>
+<div id="stage" aria-hidden="true"></div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var langs = (new URLSearchParams(location.search).get('lang') || 'pt,en,he').split(',').filter(function (l) { return /^[a-z-]+$/.test(l); });
+  var bad = false;
+  function say(ok, text) {
+    var li = document.createElement('li');
+    li.textContent = (ok === null ? '' : ok ? 'OK: ' : 'WRONG: ') + text;
+    $('log').appendChild(li);
+    if (ok === false) bad = true;
+  }
+  var stage = $('stage').attachShadow({ mode: 'closed' });
+  stage.innerHTML = '<style>iframe{border:1px solid #444;margin-right:16px}</style>';
+
+  /* `figures`, a promise of the service's answer, stands in for the live one. */
+  async function open(lang, figures) {
+    var html = await (await fetch('/v2/' + lang + '/?check=' + Date.now(), { cache: 'no-store' })).text();
+    var f = document.createElement('iframe');
+    f.width = 375; f.height = 720;
+    f.figures = figures;
+    stage.appendChild(f);
+    var start = '<script>history.replaceState(null,"","/v2/' + lang + '/");window["ga-disable-G-0MHS4QK452"]=true;(' + function () {
+      var given = window.frameElement.figures, real = window.fetch;
+      try { sessionStorage.removeItem('v2_metrics'); } catch (e) {}
+      if (given) window.fetch = function (u) {
+        if (String(u).indexOf('script.google.com') < 0) return real.apply(this, arguments);
+        return given.then(function (rows) { return new Response(JSON.stringify(rows)); });
+      };
+    } + ')();<\/script><style>html{scrollbar-width:none}</style>';
+    f.contentDocument.open(); f.contentDocument.write(html.replace('<head>', function (m) { return m + start; })); f.contentDocument.close();
+    for (var i = 0; i < 100 && f.contentDocument.readyState !== 'complete'; i++) await wait(100);
+    return f;
+  }
+  async function figuresIn(f) { for (var i = 0; i < 200 && f.contentDocument.body.classList.contains('waiting'); i++) await wait(100); }
+
+  var digits = function (t) { return +t.replace(/\D/g, ''); };
+  function read(d, k) {
+    return [].map.call(d.querySelectorAll('#' + k + '-grid .app'), function (el) {
+      var lines = [].map.call(el.querySelectorAll('.proof b'), function (b) { return b.textContent; });
+      var week = lines.filter(function (t) { return t[0] === '+'; })[0], total = lines.filter(function (t) { return t[0] !== '+'; })[0];
+      return { name: el.dataset.name, week: week ? digits(week) : null, total: total ? digits(total) : 0, fresh: !!el.querySelector('.tag.new') };
+    });
+  }
+  function judge(d, what) {
+    ['watch', 'data'].forEach(function (k) {
+      var list = read(d, k), step = function (c) { return c.week !== null ? 0 : c.fresh ? 1 : 2; };
+      var wrong = list.slice(1).filter(function (c, i) {
+        var b = list[i], s = step(b);
+        if (s !== step(c)) return s > step(c);
+        return s === 0 ? b.week < c.week || (b.week === c.week && b.total < c.total) : s === 2 && b.total < c.total;
+      });
+      say(!wrong.length, what + ', ' + k + ': ' + (wrong.length ? 'out of place: ' + wrong.map(function (c) { return c.name; }).join(', ') : list.map(function (c) {
+        return c.name + ' (' + (c.week !== null ? '+' + c.week : c.fresh ? 'new' : c.total) + ')';
+      }).join(', ')));
+    });
+  }
+
+  /* The visitor is at `k` when made-up figures turn the lists upside down. */
+  async function late(k) {
+    var give, f = await open('pt', new Promise(function (ok) { give = ok; })), w = f.contentWindow, d = f.contentDocument;
+    var names = [].map.call(d.querySelectorAll('.app'), function (el) { return el.dataset.name; }), rows = {};
+    names.forEach(function (n, i) { rows[n] = { total_downloads: 900 + i, installs_7_days: i * 3, users_7_days: 20, launch_date_iso: '2026-01-01' }; });
+    var grid = d.getElementById(k + '-grid');
+    w.scrollTo(0, grid.getBoundingClientRect().top + w.pageYOffset - 40);
+    await wait(800);
+    var pics = [].slice.call(d.querySelectorAll('.app .pic')), top = grid.getBoundingClientRect().top, first = grid.firstElementChild;
+    give(rows);
+    await figuresIn(f);
+    await wait(50);
+    var gliding = d.getAnimations().filter(function (a) { return a.effect.target.classList.contains('app'); }).length;
+    await wait(900);
+    var moved = Math.round(Math.abs(grid.getBoundingClientRect().top - top));
+    judge(d, 'figures that came late, at ' + k);
+    say(gliding > 0 && grid.firstElementChild !== first, gliding + ' cards glided to their places');
+    say(moved <= 1, 'the page moved ' + moved + ' px under the visitor');
+    say(!d.getAnimations().some(function (a) { return a.effect.target.classList.contains('app'); }) && pics.every(function (p) { return p.isConnected; }), 'the cards came to rest, with the same pictures');
+  }
+
+  (async function () {
+    try {
+      for (var i = 0; i < langs.length; i++) {
+        var f = await open(langs[i]);
+        var before = read(f.contentDocument, 'watch').concat(read(f.contentDocument, 'data')).map(function (c) { return c.name; }).join();
+        await figuresIn(f);
+        await wait(600);
+        var after = read(f.contentDocument, 'watch').concat(read(f.contentDocument, 'data'));
+        say(after.some(function (c) { return c.week !== null; }), langs[i] + ': the live figures arrived');
+        judge(f.contentDocument, langs[i]);
+        say(null, langs[i] + ': the order ' + (before === after.map(function (c) { return c.name; }).join() ? 'was already right when the page opened' : 'changed when the figures arrived'));
+        f.remove();
+      }
+      await late('watch');
+      await late('data');
+    } catch (e) { say(false, 'the check stopped: ' + e.message); }
+    $('verdict').textContent = bad ? 'Something is wrong' : 'All good';
+  })();
+})();
+</script>
+</body>
+</html>
