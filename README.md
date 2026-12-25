@@ -182,8 +182,11 @@ NODE_PATH=/tmp/v2-test/node_modules node scripts/test-ab.js
 ```
 
 It follows the draw from every address in every language and compares the events of
-the two versions. After publishing, open `?ab=v2` and `?ab=current` and use each one: the
-events arrive with the test `preview`.
+the two versions. After publishing, open `/scripts/ab-check.html` and press "Run the
+check": in about a minute it uses both versions the same way in this browser and
+compares what Google's script would send. Nothing is sent, unless the address has
+`?send=1`; then the events reach the reports with the test `preview`. `?size=1280x800`
+uses a computer's window instead of a phone's.
 
 ## Watch pairing link
 

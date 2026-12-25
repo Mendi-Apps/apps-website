@@ -8,7 +8,7 @@
 <script id="ab">
 (function(){
   var TEST='v2-1',ON=false,SHARE=50;
-  if(self!==top)return;
+  if(self!==top&&self.name!=='ab-check')return;
   var L=location,p=L.pathname,search=L.search,s,came;
   var q=/[?&]ab=(off|on|v2|current)(?=&|$)/.exec(search);
   /* "test:version", if it is the test under way or somebody's preview. */

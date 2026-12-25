@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A/B test: events check</title>
+<style>
+body { font: 15px/1.5 system-ui, sans-serif; margin: 16px; }
+table { border-collapse: collapse; margin: 16px 0; }
+td, th { border: 1px solid #8888; padding: 3px 8px; text-align: start; vertical-align: top; }
+iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
+</style>
+</head>
+<body>
+<!--
+  Opens the two versions of the A/B test below, uses each one the same way and
+  compares what Google's own script tries to send. The hits are read here and go
+  no further, unless the address has ?send=1: then they reach the reports, with the
+  test named "preview". The answer to the cookie bar and the version of this
+  browser are put back at the end. ?size=1280x800 uses another window size.
+-->
+<h1>A/B test: events check</h1>
+<p><button type="button" id="run">Run the check</button> <strong id="verdict" role="status"></strong></p>
+<ol id="log"></ol>
+<table id="events"></table>
+<div id="stage"></div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var q = new URLSearchParams(location.search), SEND = q.get('send') === '1';
+  var size = (q.get('size') || '390x700').split('x').map(function (n) { return parseInt(n, 10); });
+  var GOOGLE = /google-analytics\.com|analytics\.google\.com|doubleclick\.net|googlesyndication|googleadservices|\/\/www\.google\.[a-z.]+\/|googletagmanager\.com\/(?!gtag\/)/;
+  var FROM = 'https://www.google.com/';
+
+  /* ---------- this browser's own answers ---------- */
+
+  var COOKIES = ['mm_consent', 'mm_consent_v'];
+  function cookie(k) { var m = document.cookie.match('(^|; )' + k + '=([^;]*)'); return m ? m[2] : null; }
+  function setCookie(k, v) { document.cookie = k + '=' + (v || '') + '; domain=.mmendelson.com; path=/; max-age=' + (v ? 15552000 : 0) + '; SameSite=Lax; Secure'; }
+  function forget() {
+    COOKIES.forEach(function (k) { setCookie(k, null); localStorage.removeItem(k); });
+    localStorage.removeItem('mm_ab'); sessionStorage.removeItem('mm_ab_visit'); sessionStorage.removeItem('mm_ab_go');
+  }
+  function remember() { return { ab: localStorage.getItem('mm_ab'), c: COOKIES.map(function (k) { return [k, cookie(k), localStorage.getItem(k)]; }) }; }
+  function putBack(was) {
+    forget();
+    was.c.forEach(function (x) { if (x[1]) setCookie(x[0], x[1]); if (x[2]) localStorage.setItem(x[0], x[2]); });
+    if (was.ab) localStorage.setItem('mm_ab', was.ab);
+  }
+
+  /* ---------- between Google's script and the network ---------- */
+
+  function intercept(w, hits) {
+    w.__checked = true;
+    var take = function (url, body) {
+      url = String(url && url.url || url);
+      if (!GOOGLE.test(url)) return false;
+      if (/\/collect/.test(url)) (typeof body === 'string' && body ? body.split('\n').filter(Boolean) : ['']).forEach(function (line) {
+        var all = {}, params = {};
+        [url.split('?')[1] || '', line].forEach(function (s) { new URLSearchParams(s).forEach(function (v, k) { all[k] = v; }); });
+        Object.keys(all).forEach(function (k) { if (/^epn?\./.test(k)) params[k.replace(/^epn?\./, '')] = all[k]; });
+        hits.push({ name: all.en, params: params, page: all.dl, from: all.dr, denied: all.gcs === 'G100' });
+      });
+      return !SEND;
+    };
+    var fetch0 = w.fetch.bind(w), beacon0 = w.navigator.sendBeacon.bind(w.navigator);
+    w.fetch = function (u, o) { return take(u, o && o.body) ? w.Promise.resolve(new w.Response(null, { status: 204 })) : fetch0(u, o); };
+    w.navigator.sendBeacon = function (u, b) { return take(u, b) || beacon0(u, b); };
+    [w.HTMLImageElement, w.HTMLIFrameElement].forEach(function (T) {
+      var d = Object.getOwnPropertyDescriptor(T.prototype, 'src');
+      Object.defineProperty(T.prototype, 'src', { configurable: true, get: d.get, set: function (u) { if (!take(u)) d.set.call(this, u); } });
+    });
+    /* No tab opens and the page stays put; only the language opens for real, so
+       that the check sees whether its event outlives the page. */
+    w.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (a && !a.classList.contains('lang-option')) e.preventDefault();
+    }, true);
+  }
+
+  /* The frame has the one name under which the test works inside a frame. */
+  function open(version, hits) {
+    forget();
+    localStorage.setItem('mm_ab', 'preview:' + version);
+    sessionStorage.setItem('mm_ab_go', JSON.stringify({ f: 0, r: FROM }));
+    var f = document.createElement('iframe');
+    f.name = 'ab-check'; f.width = size[0]; f.height = size[1]; f.title = version;
+    f.src = version === 'v2' ? '/v2/pt/?utm_source=ab-check' : '/pt/?utm_source=ab-check';
+    $('stage').appendChild(f);
+    return new Promise(function (ok) {
+      /* Before Google's script arrives, on this page and on the next one it opens. */
+      var early = setInterval(function () {
+        var w = f.contentWindow;
+        if (!w) return clearInterval(early);
+        if (w.location.href !== 'about:blank' && !w.__checked && w.document.head) intercept(w, hits);
+      }, 2);
+      f.onload = function () { f.onload = null; ok(f); };
+    });
+  }
+
+  /* ---------- the same visit on both ---------- */
+
+  var DO = {
+    current: {
+      accept: '[data-consent="accept"]', free: '.card[data-name="Route Silhouette"] .ciq-badge', kp: '.card[data-name="Pacer Data Field"] [data-method="kiezelpay"]',
+      gp: '.card[data-name="Pacer Data Field"] [data-method="garmin-pay"]', other: '.card[data-name="Pacer Data Field"] .versions .dropdown a',
+      highlight: '.featured-cta', category: 'nav a[href="#data-fields"]', search: 'search', pair: '.card[data-name="Route Silhouette"] .pair-link', mail: '#emailBtn'
+    },
+    v2: {
+      accept: '[data-consent="granted"]', free: '.app [data-store="free"][data-app="Route Silhouette"]', kp: '.app [data-store="trial"][data-app="Pacer Data Field"]',
+      sheet: '.app[data-name="Pacer Data Field"] [data-open]', gp: '#sheet [data-store="garmin_pay"]', other: '#sheet [data-store="other_version"]', close: '#sheet-close',
+      highlight: '#launch [data-open]', category: '[data-tab="data"]', search: 'q', pair: '#sheet [data-pair]', mail: 'footer a[href^="mailto"]', withPair: '.app[data-name="Route Silhouette"] [data-open]'
+    }
+  };
+
+  function say(ok, text) {
+    var li = document.createElement('li');
+    li.textContent = (ok ? 'OK: ' : 'WRONG: ') + text;
+    $('log').appendChild(li);
+    if (!ok) say.bad = true;
+  }
+
+  async function visit(version) {
+    var hits = [], f = await open(version, hits), w = f.contentWindow, d = w.document, go = DO[version];
+    var mine = function () { return hits.filter(function (h) { return /^ab_/.test(h.name); }); };
+    var click = async function (css) { if (!css) return; var el = d.querySelector(css); if (!el) return say(false, version + ' has no ' + css); el.click(); await wait(150); };
+    for (var i = 0; i < 40 && d.querySelector('#preloader'); i++) await wait(500);
+    await click(go.free);
+    say(!mine().length, version + ': nothing of the test before an answer to the cookie bar');
+    await click(go.accept);
+    await wait(1500);
+    await click(go.highlight); await click(go.close); await click(go.category); await wait(1500);
+    await click(go.free); await click(go.kp); await click(go.sheet); await click(go.gp); await click(go.other); await click(go.close);
+    await click(go.withPair); await click(go.pair); await click(go.close);
+    var box = d.getElementById(go.search);
+    box.value = 'futebol'; box.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(1400);
+    box.value = ''; box.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(200);
+    await click('.foot-social a'); if (version === 'v2') await click(go.mail);
+    w.scrollTo(0, d.documentElement.scrollHeight); await wait(7000);
+    await click('.lang-option[lang="en"]');
+    await wait(3500);
+    var got = mine();
+    say(got.length > 20, version + ': ' + got.length + ' events of the test');
+    say(got.every(function (h) { return h.params.content_group === version && h.params.group_id === 'preview'; }), version + ': every one names the version and the test');
+    say(got.every(function (h) { return !h.denied; }), version + ': every one goes with the visitor\'s yes');
+    say(got[0].from === FROM && /utm_source=ab-check/.test(got[0].page), version + ': the visit keeps where it came from (' + got[0].from + ', ' + got[0].page + ')');
+    say(got.some(function (h) { return h.params.content_type === 'language'; }), version + ': the click that leaves the page arrives too');
+    f.remove();
+    return got;
+  }
+
+  function key(h) {
+    var p = h.params;
+    return [h.name, p.content_type, p.content_id || p.search_term, p.method, /view|click|store/.test(h.name) ? p.link_id : '', p.link_url].map(function (x) { return x || ''; });
+  }
+  async function run() {
+    $('run').disabled = true; $('verdict').textContent = 'Running, about a minute';
+    var was = remember(), got = {};
+    try {
+      got.current = await visit('current');
+      got.v2 = await visit('v2');
+      var stores = function (v) { return got[v].filter(function (h) { return h.name === 'ab_store'; }).map(function (h) { return [h.params.content_id, h.params.method, h.params.link_url].join(' '); }).sort(); };
+      say(stores('v2').length === 4 && stores('v2').join('\n') === stores('current').join('\n'), 'the same four links to the store give the same four conversions: ' + stores('v2').map(function (s) { return s.split(' https')[0]; }).join(', '));
+      ['ab_view', 'ab_time', 'ab_scroll', 'ab_app_view', 'ab_click', 'ab_store', 'ab_search'].forEach(function (n) {
+        var c = ['current', 'v2'].map(function (v) { return got[v].filter(function (h) { return h.name === n; }).length; });
+        say(c[0] > 0 && c[1] > 0, n + ': ' + c[0] + ' on the current site, ' + c[1] + ' on v2');
+      });
+      var rows = {};
+      ['current', 'v2'].forEach(function (v) { got[v].forEach(function (h) { var k = JSON.stringify(key(h)); rows[k] = rows[k] || { current: 0, v2: 0 }; rows[k][v]++; }); });
+      var line = function (cells, tag) { var tr = document.createElement('tr'); cells.forEach(function (c) { var td = document.createElement(tag || 'td'); td.textContent = c; tr.appendChild(td); }); $('events').appendChild(tr); };
+      line(['Event', 'Type', 'What', 'Method', 'Place', 'Address', 'Current', 'v2'], 'th');
+      Object.keys(rows).sort().forEach(function (k) { line(JSON.parse(k).concat(rows[k].current, rows[k].v2)); });
+    } catch (e) { say(false, String(e && e.stack || e)); }
+    putBack(was);
+    $('verdict').textContent = say.bad ? 'Something is wrong' : 'All good';
+  }
+  $('run').onclick = run;
+})();
+</script>
+</body>
+</html>
