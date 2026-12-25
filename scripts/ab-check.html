@@ -150,7 +150,7 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     var hits = []; hits.others = {}; hits.late = 0;
     var f = await open(version, hits), w = f.contentWindow, d = w.document, go = DO[version];
     var mine = function () { return hits.filter(function (h) { return /^ab_/.test(h.name); }); };
-    var click = async function (css) { if (!css) return; var el = d.querySelector(css); if (!el) return say(false, version + ' has no ' + css); el.click(); await wait(150); };
+    var click = async function (css) { if (!css) return; var el = d.querySelector(css); if (!el) return say(false, version + ' has no ' + css); el.click(); await wait(700); };   // the pace of a person: Google's script throws events away when many come at once
     for (var i = 0; i < 40 && d.querySelector('#preloader'); i++) await wait(500);
     await click(go.free);
     say(!mine().length, version + ': nothing of the test before an answer to the cookie bar');
@@ -193,7 +193,7 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     return [h.name, p.content_type, p.content_id || p.search_term, p.method, /view|click|store/.test(h.name) ? p.link_id : '', p.link_url].map(function (x) { return x || ''; });
   }
   async function run() {
-    $('run').disabled = true; $('verdict').textContent = 'Running, about a minute';
+    $('run').disabled = true; $('verdict').textContent = 'Running, about a minute and a half';
     var was = remember(), got = {};
     try {
       got.current = await visit('current');

@@ -302,12 +302,16 @@ test('another page of the same visit goes on from there; half an hour later is a
   });
 });
 
-test('depth: how far down the page, each step once', async () => {
+test('depth: only the deepest mark goes out, and the marks of time repeat it', async () => {
   await each({ cookies: YES }, (p) => {
-    const at = () => p.ab('scroll').map((q) => q.percent_scrolled);
-    p.pass(1); assert.deepStrictEqual(at(), [10, 20]);
-    p.scroll(1500); p.scroll(0); p.pass(2); assert.deepStrictEqual(at(), [10, 20, 30, 40, 50]);
-    p.scroll(4000); p.pass(1); assert.strictEqual(at().length, 10);
+    const at = (n) => p.ab(n).map((q) => q.percent_scrolled);
+    p.pass(1); assert.deepStrictEqual(at('scroll'), [20]);
+    p.scroll(1500); p.scroll(0); p.pass(2); assert.deepStrictEqual(at('scroll'), [20, 50]);
+    p.scroll(1700); p.pass(2, true); assert.deepStrictEqual(at('scroll'), [20, 50]);
+    assert.deepStrictEqual(at('time'), [50]);
+    p.scroll(4000); p.pass(5, true); assert.deepStrictEqual(at('scroll'), [20, 50, 100]);
+    assert.deepStrictEqual(at('time'), [50, 100]);
+    assert.strictEqual(p.ab('scroll')[0].content_id, '20');
   });
 });
 
@@ -371,6 +375,8 @@ test('every other thing that can be pressed has a name, the same on both version
       assert(q.content_type !== 'no_action', v + ' cannot name ' + el.outerHTML.slice(0, 160));
       (got[q.content_type] = got[q.content_type] || new Set()).add(q.content_id);
     });
+    p.click(v === 'v2' ? '[data-tab="data"]' : 'nav a[href="#data-fields"]');
+    assert.deepStrictEqual([p.ab('click').pop().content_id, p.ab('click').pop().link_id], ['data', 'header'], v);
     p.click(p.d.querySelector('h1'));
     assert.strictEqual(p.ab('click').pop().content_type, 'no_action');
     names[v] = got;

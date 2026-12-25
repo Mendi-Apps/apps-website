@@ -82,14 +82,7 @@
     var w = Math.min(r.right, root.clientWidth) - Math.max(r.left, 0), h = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
     return w > 0 && h > 0 && w * h >= area / 2;
   }
-  function passed(marks, from, to, name, key) {
-    marks.forEach(function (n) {
-      if (n <= from || n > to) return;
-      var p = { content_id: String(n) };
-      p[key] = n;
-      send(name, p);
-    });
-  }
+  function mark(marks, value) { return marks.filter(function (n) { return n <= value; }).pop() || 0; }
   function tick() {
     if (document.visibilityState !== 'visible' || covered()) return;
     var now = Date.now();
@@ -97,12 +90,17 @@
     if (now - visit.last > VISIT) { on = false; clearInterval(clock); deepest = 0; watched = {}; return start(); }
     visit.last = now;
 
-    passed(SECONDS, visit.secs, visit.secs + 1, 'time', 'seconds');
-    visit.secs++;
-
+    /* Only the deepest mark goes out, and the marks of time repeat it: Google's script
+       throws events away when many come at once (about 20, then a few a second), and a
+       fast scroll on the current site already sends some 20 of its own. So a mark counts
+       for all the smaller ones, and none is needed for the others to be read right. */
     lookDown();
-    passed(DEPTHS, visit.depth, deepest, 'scroll', 'percent_scrolled');
+    var depth = mark(DEPTHS, deepest);
+    if (depth > mark(DEPTHS, visit.depth)) send('scroll', { content_id: String(depth), percent_scrolled: depth });
     visit.depth = Math.max(visit.depth, deepest);
+
+    visit.secs++;
+    if (SECONDS.indexOf(visit.secs) >= 0) send('time', { content_id: String(visit.secs), seconds: visit.secs, percent_scrolled: mark(DEPTHS, visit.depth) });
 
     /* An app counts once it stayed at least half on screen for a whole second. */
     var before = watched;
@@ -134,6 +132,7 @@
     return up(el, '#sheet') ? 'details'
       : up(el, '#launch, #featured') ? 'highlight'
       : up(el, '.card, .app') ? 'list'
+      : up(el, '.tabs') ? 'header'
       : up(el, '.search-container, .tools, .none-found') ? 'search'
       : up(el, '.consent-bar') ? 'cookies'
       : up(el, 'footer, #contact') ? 'footer'
