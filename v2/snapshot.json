@@ -1,33 +1,33 @@
 {
  "Route Silhouette": {
-  "total_downloads": 1094,
+  "total_downloads": 3110,
   "launch_date_iso": "2026-01-14",
-  "last_week": 144
+  "last_week": 129
  },
  "Premium Route Silhouette": {
-  "total_downloads": 786,
+  "total_downloads": 788,
   "launch_date_iso": "2026-07-14",
-  "last_week": 23
+  "last_week": 26
  },
  "Time Across The Galaxy": {
-  "total_downloads": 429,
+  "total_downloads": 430,
   "launch_date_iso": "2025-02-01",
-  "last_week": 0
+  "last_week": 4
  },
  "Solve for X": {
-  "total_downloads": 366,
+  "total_downloads": 367,
   "launch_date_iso": "2025-01-30",
-  "last_week": 0
- },
- "Dynamic Hours": {
-  "total_downloads": 272,
-  "launch_date_iso": "2026-09-09",
   "last_week": 3
  },
+ "Dynamic Hours": {
+  "total_downloads": 273,
+  "launch_date_iso": "2026-09-09",
+  "last_week": 4
+ },
  "Football Matches": {
-  "total_downloads": 74,
+  "total_downloads": 75,
   "launch_date_iso": "2026-08-18",
-  "last_week": 1
+  "last_week": 2
  },
  "Volty": {
   "total_downloads": 159,
@@ -35,29 +35,29 @@
   "last_week": 2
  },
  "Discomfort": {
-  "total_downloads": 172,
+  "total_downloads": 173,
   "launch_date_iso": "2026-10-13",
-  "last_week": 14
+  "last_week": 15
  },
  "Demotivation": {
-  "total_downloads": 391,
+  "total_downloads": 393,
   "launch_date_iso": "2026-10-27",
-  "last_week": 26
+  "last_week": 28
  },
  "Cutout": {
-  "total_downloads": 152,
+  "total_downloads": 154,
   "launch_date_iso": "2026-11-17",
-  "last_week": 15
+  "last_week": 17
  },
  "Meridian": {
-  "total_downloads": 143,
+  "total_downloads": 145,
   "launch_date_iso": "2026-11-19",
-  "last_week": 23
+  "last_week": 25
  },
  "Nightfield": {
-  "total_downloads": 15,
+  "total_downloads": 18,
   "launch_date_iso": "2026-12-19",
-  "last_week": 15
+  "last_week": 18
  },
  "Backsweep": {
   "total_downloads": 6,
@@ -65,19 +65,19 @@
   "last_week": 6
  },
  "Sunwell": {
-  "total_downloads": 28,
+  "total_downloads": 33,
   "launch_date_iso": "2026-12-23",
-  "last_week": 28
+  "last_week": 33
  },
  "Live Predictor Premium": {
-  "total_downloads": 346,
+  "total_downloads": 356,
   "launch_date_iso": "2024-10-10",
   "last_week": 1
  },
  "Live Time Predictor": {
-  "total_downloads": 1601,
+  "total_downloads": 1729,
   "launch_date_iso": "2024-08-02",
-  "last_week": 19
+  "last_week": 4
  },
  "Pacer Data Field": {
   "total_downloads": 882,
