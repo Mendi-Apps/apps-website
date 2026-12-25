@@ -140,6 +140,13 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     box.value = ''; box.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(200);
     await click('.foot-social a'); if (version === 'v2') await click(go.mail);
     w.scrollTo(0, d.documentElement.scrollHeight); await wait(7000);
+    /* What the page asked Google's script to send, against what it tried to send. */
+    var sent = {}, note = function (n, p, x) { var k = [n, p.content_type || '', p.content_id || p.search_term || ''].join(' '); sent[k] = (sent[k] || 0) + x; };
+    [].forEach.call(w.dataLayer, function (a) { if (a[0] === 'event' && /^ab_/.test(a[1])) note(a[1], a[2], 1); });
+    mine().forEach(function (h) { note(h.name, h.params, -1); });
+    var lost = Object.keys(sent).filter(function (k) { return sent[k]; });
+    say(!lost.length, version + ': no event is lost on the way' + (lost.length ? ', but for ' + lost.map(function (k) { return k + ' (' + sent[k] + ')'; }).join(', ') : ''));
+    say(hits.every(function (h) { return h.name; }), version + ': every hit was read');
     await click('.lang-option[lang="en"]');
     await wait(3500);
     var got = mine();
