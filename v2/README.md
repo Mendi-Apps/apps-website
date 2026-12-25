@@ -32,7 +32,7 @@ rebuild.
 | `assets/v2.js` | Runtime: live numbers, search, details, cookies, events |
 | `assets/family.css` | Family blocks and tokens, copied from the current site by the build. **Do not edit by hand** |
 | `assets/v2.css` | What is only of this design, on those tokens. Phone first, computer from 760 px |
-| `build/strings.js` | The 17 texts that exist only here and the selling lines, in 28 languages |
+| `build/strings.js` | The 17 texts that exist only here, in 28 languages |
 | `build/build.js` | Generates `index.html` and `{lang}/index.html`. **Do not edit those by hand** |
 | `build/test.js` | Tests, no browser needed |
 | `build/events-check.html` | Check of the events against Google's real script, and a phone preview |
@@ -58,11 +58,11 @@ picture, links and texts. The same goes for a changed link or a removed app.
 Running `node v2/build/build.js` and committing puts the app in the page from
 the first moment instead of a second after it opens. Worth doing, not required.
 
-**Selling line, optional.** Data fields and the launch at the top show one short
-line on what the wearer gets. Without one, they show the current site's
-description. To add one, put the app in `LINES` (`build/strings.js`), in the 28
-languages, and rebuild; the build stops if a language is missing. Say only what
-the store page confirms, in one sentence, and never a price.
+**Description.** The one from the current site (`appDesc`), in the launch, in the
+cards of the data fields and in the sheet of every app. There is no second text
+here on purpose (owner, 2026-12-25: the descriptions must be the same on both
+sites). How to write one: README.md at the root, "The description". After changing
+one there, rebuild here, or this design keeps the old sentence.
 
 **Pairing link.** The page that connects a watch to Strava is linked in the sheet
 of the apps that use it and in a search with no result. It comes from the

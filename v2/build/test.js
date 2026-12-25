@@ -13,7 +13,7 @@ const assert = require('assert');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const Core = require('../assets/core.js');
 const { build, apps, languages, stringsFor, api, config, indexHtml, i18nSrc } = require('./build.js');
-const { KEYS, T, LINES } = require('./strings.js');
+const { KEYS, T } = require('./strings.js');
 
 const V2 = path.join(__dirname, '..');
 const LIVE = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixture-metrics.json'), 'utf8'));
@@ -416,17 +416,26 @@ test('one button on each card, and nothing said twice', async () => {
   }
 });
 
-test('the lines that sell: whole in 28 languages, short, and only for apps that exist', () => {
-  Object.entries(LINES).forEach(([name, by]) => {
-    assert(apps.some((a) => a.name === name), name + ' is not on the site');
-    assert.deepStrictEqual(Object.keys(by).sort(), languages.map((l) => l.code).sort(), name);
-    Object.entries(by).forEach(([l, t]) => assert(t.length <= 90, `${name} in ${l} has ${t.length} characters`));
+test('an app has one description, the current site\'s, wherever it is shown', () => {
+  languages.forEach(({ code }) => {
+    const d = new JSDOM(files[code + '/index.html']).window.document, { site } = stringsFor(code);
+    const data = JSON.parse(d.getElementById('v2-data').textContent);
+    const inSheet = new JSDOM('').window.document.createElement('div'), view = Core.view(data);
+    apps.forEach((a) => {
+      const text = site.appDesc[a.name];
+      assert(text, `${a.name} has no description in ${code}`);
+      assert.strictEqual(data.desc[a.name], text, code + ' ' + a.name);
+      const card = d.querySelector(`.app[data-name="${a.name}"] .text`);
+      assert.strictEqual(card ? card.textContent : null, a.kind === 'data' ? text : null, code + ' card of ' + a.name);
+      inSheet.innerHTML = view.sheet(Core.model(apps, data.snapshot, data.config, NOW).apps.find((x) => x.name === a.name));
+      assert.strictEqual(inSheet.querySelector('.sheet-text').textContent, text, code + ' sheet of ' + a.name);
+    });
+    const top = d.querySelector('#launch [data-open]').dataset.open;
+    assert.strictEqual(d.querySelector('#launch .text').textContent, site.appDesc[top], code + ' launch');
   });
-  const card = (l, n) => new JSDOM(files[l + '/index.html']).window.document.querySelector(`.app[data-name="${n}"] .text`).textContent;
-  assert.strictEqual(card('pt', 'Pacer Data Field'), LINES['Pacer Data Field'].pt);
 });
 
-test('the two family cards end alike, and the lines of each list too, in every language', () => {
+test('the two family cards end alike, and the descriptions too, in every language', () => {
   languages.forEach(({ code }) => {
     const d = new JSDOM(files[code + '/index.html']).window.document;
     const ends = (sel) => [...new Set([...d.querySelectorAll(sel)].map((e) => (/[.。]$/.exec(e.textContent.trim()) || [''])[0]))];

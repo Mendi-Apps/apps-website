@@ -117,7 +117,7 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     /* Any app may be the next launch or the most downloaded: each one takes both
        places, with a launch date so the card is as full as it gets. */
     var D = JSON.parse(d.getElementById('v2-data').textContent), core = w.V2Core;
-    var view = core.view({ S: D.S, tag: D.tag, config: D.config, desc: D.desc, lines: D.lines, versionNames: D.versionNames });
+    var view = core.view({ S: D.S, tag: D.tag, config: D.config, desc: D.desc, versionNames: D.versionNames });
     for (var app of core.model(D.apps, D.snapshot, D.config, Date.now()).apps) {
       app.n.launched = new Date().toISOString().slice(0, 10); app.age = 0;
       d.getElementById('launch').innerHTML = view.launch(app);
