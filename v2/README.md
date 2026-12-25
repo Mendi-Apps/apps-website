@@ -96,9 +96,11 @@ Nothing here is chosen by hand, and an app gets no push for being paid or free. 
 current site keeps its own order (`RANK_WEIGHTS` in `script.js`), so the two differ.
 
 The page opens in the order of the last known figures (`last_week` in
-`snapshot.json`, never shown). When the live ones arrive the cards glide to their
-new places, unless the visitor is reading an app or searching at that moment. If
-the figures do not arrive, that first order stays.
+`snapshot.json`). They are never shown: the cards that they put first carry the
+weekly line with a grey bar in place of the number. When the live figures arrive
+the cards glide to their new places, unless the visitor is reading an app or
+searching at that moment. If they do not arrive, the bars go away and steps 2 and
+3 alone give the order, since totals are all that the cards show then.
 
 ## Numbers
 
@@ -169,9 +171,9 @@ After publishing:
    launch. Nothing goes to Google. To measure a copy before
    publishing, add `?at=/path/{lang}.html`.
 4. `/v2/build/order-check.html`: runs by itself in under a minute. Reads the order off
-   the cards with the live figures, then with made-up ones that arrive after the
-   visitor scrolled, and says "All good" or which card is out of place. It writes
-   today's order too.
+   the cards with the live figures, with made-up ones that arrive after the visitor
+   scrolled, and with none at all. Says "All good" or which card is out of place,
+   and writes today's order too.
 
 ## Leaving or adopting
 

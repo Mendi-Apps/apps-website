@@ -225,8 +225,12 @@
       return order.filter(function (k) { return a.n[k] !== null && a.n[k] >= C.showFrom; })
         .map(function (k) { var f = all[k]; return { n: f[1](a.n[k]), text: f[0], name: f[2] || T.label(f[0]) }; });
     }
+    /* Until the live figures come, the cards that lead the list by their last known
+       week say so, with a bar in place of the number: totals alone would make the
+       order look random. */
     function proof(a) {
-      return figures(a, ON_CARD).map(function (f) { return '<span>' + fill(esc(f.text), { n: '<b>' + ltr(f.n) + '</b>' }) + '</span>'; }).join('');
+      var soon = a.n.week === null && a.n.lastWeek >= C.showFrom;
+      return (soon ? '<span class="soon">' + fill(esc(S.week), { n: '<b></b>' }) + '</span>' : '') + figures(a, ON_CARD).map(function (f) { return '<span>' + fill(esc(f.text), { n: '<b>' + ltr(f.n) + '</b>' }) + '</span>'; }).join('');
     }
     function label(a) {
       return [S.view.replace('{title}', a.name), a.tag && S['tag_' + a.tag]]

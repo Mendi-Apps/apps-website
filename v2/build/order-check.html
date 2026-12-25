@@ -18,7 +18,8 @@ li{overflow-wrap:anywhere}
   person would, on the published pages:
 
     1. with the live figures, in the languages of ?lang= (pt, en and he);
-    2. with made-up figures that arrive after the visitor scrolled to a list.
+    2. with made-up figures that arrive after the visitor scrolled to a list;
+    3. with a service that does not answer.
 
   Google Analytics is left out of the pages opened here.
 -->
@@ -97,6 +98,8 @@ li{overflow-wrap:anywhere}
     w.scrollTo(0, grid.getBoundingClientRect().top + w.pageYOffset - 40);
     await wait(800);
     var pics = [].slice.call(d.querySelectorAll('.app .pic')), top = grid.getBoundingClientRect().top, first = grid.firstElementChild;
+    var soon = [].map.call(d.querySelectorAll('.app .soon'), function (el) { return el.getClientRects().length; });
+    say(soon.length > 0 && soon.every(Boolean), 'before the figures, ' + soon.length + ' cards say that the weekly one is coming');
     give(rows);
     await figuresIn(f);
     await wait(50);
@@ -125,6 +128,11 @@ li{overflow-wrap:anywhere}
       }
       await late('watch');
       await late('data');
+      var off = await open('pt', Promise.reject(new Error('down')));
+      await figuresIn(off);
+      await wait(600);
+      judge(off.contentDocument, 'service down');
+      say(!off.contentDocument.querySelector('.soon'), 'service down: no card waits for a figure');
       say(JSON.stringify(sessionStorage) === kept, 'none of these figures stayed in the browser');
     } catch (e) { say(false, 'the check stopped: ' + e.message); }
     $('verdict').textContent = bad ? 'Something is wrong' : 'All good';

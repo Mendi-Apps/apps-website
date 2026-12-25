@@ -174,20 +174,22 @@
     var timer = setTimeout(function () { if (stop) stop.abort(); }, 15000);
     fetch(D.api, stop ? { signal: stop.signal } : {}).then(function (r) { return r.json(); }).then(function (data) {
       clearTimeout(timer);
-      if (!apps.some(function (a) { return data && data[a.name] && Number(data[a.name].total_downloads) > 0; })) return;
+      if (!apps.some(function (a) { return data && data[a.name] && Number(data[a.name].total_downloads) > 0; })) throw new Error('no figures');
       useNumbers(data);
       try { sessionStorage.setItem(CACHE, JSON.stringify({ at: Date.now(), rows: data })); } catch (e) {}
     }).catch(function () {
-      /* The baked page is already right without them: totals and launch dates
-         stay, weekly figures and tags simply do not show. */
-    }).then(settled);
+      /* Totals and launch dates stay, and with them the order they give. Weekly
+         figures and their tags do not show. */
+      useNumbers({});
+    });
   }
-  /* Until the figures come, each card keeps their place, so nothing jumps under a finger. */
-  function settled() { document.body.classList.remove('waiting'); }
   function useNumbers(data) {
-    settled();
+    /* Until now each card kept the place of its figures, so nothing jumps under a finger. */
+    document.body.classList.remove('waiting');
     /* An app the service left out keeps its last known total. */
-    rows = Object.assign({}, D.snapshot, data);
+    rows = {};
+    Object.keys(D.snapshot).forEach(function (k) { rows[k] = Object.assign({}, D.snapshot[k], { last_week: null }); });
+    Object.assign(rows, data);
     setModel();
     if (!touched && !sheet.open && !window.pageYOffset) $('launch').innerHTML = V.launch(model.launch);
     renderNumbers();
@@ -229,6 +231,7 @@
     document.body.classList.toggle('filtering', words.length > 0);
     $('none').hidden = found > 0;
     $('none-text').textContent = C.fill(D.S.none, { q: input.value.trim() });
+    arrange(); /* figures may have come during a search that is now over */
     return found;
   }
   function onSearch() {

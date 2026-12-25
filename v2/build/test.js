@@ -266,6 +266,7 @@ test('without the numbers the page stays whole', async () => {
     assert(!/7 dias|Em alta|Nº 1/.test(p.d.querySelector('main').textContent.replace(/\s+/g, ' ')));
     assert.match(p.d.querySelector('.app[data-name="Route Silhouette"] .proof').textContent, /^[\d.]+ downloads$/);
     assert(p.d.querySelectorAll('.app a.cta').length === 20);
+    assert.strictEqual(readOrder(p)[3], 'Route Silhouette', 'the launches first, then by total');
     assert.deepStrictEqual(p.errors, []);
   }
 });
@@ -332,7 +333,13 @@ test('the page opens in the last known order, says nothing of it, and settles wh
   const shows = (n) => last[n].last_week >= config.showFrom;
   assert.deepStrictEqual(names(baked).filter(shows), Object.keys(last).filter((n) => shows(n) && names(baked).includes(n))
     .sort((x, y) => last[y].last_week - last[x].last_week || last[y].total_downloads - last[x].total_downloads));
-  assert(!/7 dias/.test(baked.querySelector('#lists').textContent), 'an old weekly figure is on the page');
+  /* The old figures stay off the page. The cards they put first say what is coming, on the line where it will be. */
+  const line = (el) => el.querySelector('.proof span');
+  baked.querySelectorAll('#lists .app').forEach((el) => {
+    assert.strictEqual(!!line(el) && line(el).className === 'soon', shows(el.dataset.name), el.dataset.name);
+    if (shows(el.dataset.name)) assert.strictEqual(line(el).textContent.trim(), 'em 7 dias');
+    assert(!el.querySelector('.proof').textContent.includes('+'), 'an old weekly figure is on the page');
+  });
 
   /* Scrolled down, or after answering the cookie notice: the cards still take their places, the same ones, not new copies. */
   let answer;
@@ -351,8 +358,10 @@ test('the page opens in the last known order, says nothing of it, and settles wh
     const q = await open('pt', { cookies: NO, metrics: later }), before = names(q.d);
     use(q); answer(); await wait(30);
     assert.deepStrictEqual(names(q.d), before);
+    assert.strictEqual(q.d.querySelectorAll('.soon').length, 0);
     assert.match(q.d.querySelector('.app[data-name="Meridian"] .proof').textContent, /^\+28 em 7 dias/);
     assert.deepStrictEqual(q.errors, []);
+    if (q.d.getElementById('q').value) { q.type(''); readOrder(q); assert.notDeepStrictEqual(names(q.d), before); }
   }
 });
 
@@ -398,7 +407,9 @@ test('one button on each card, and nothing said twice', async () => {
       const a = apps.find((x) => x.name === el.dataset.name);
       assert.strictEqual(el.querySelectorAll('a').length, 1, code + ' ' + a.name);
       assert(el.querySelectorAll('.tag').length <= 1);
-      assert(el.querySelectorAll('.proof span').length <= 1, code + ' ' + a.name + ' has a weekly figure baked in, which would grow old');
+      const baked = code + ' ' + a.name + ' has a weekly figure baked in, which would grow old';
+      assert(el.querySelectorAll('.proof span:not(.soon)').length <= 1, baked);
+      el.querySelectorAll('.soon').forEach((w) => assert.strictEqual(w.innerHTML, S.week.replace('{n}', '<b></b>'), baked));
     });
     const main = d.querySelector('main').textContent;
     [S.gpay, S.opens].forEach((t) => assert(!main.includes(t), code + ' shows "' + t + '" outside the details'));
