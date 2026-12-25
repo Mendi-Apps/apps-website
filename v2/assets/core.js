@@ -82,15 +82,16 @@
   /* ---------- numbers and rules ---------- */
 
   /* One app's numbers, from the live service or from the snapshot in the page.
-     The snapshot has only what stays true with time: the total, which only
-     grows, and the launch date. */
+     The snapshot shows only what stays true with time: the total, which only
+     grows, and the launch date. Its weekly figure is for the order alone. */
   function numbersOf(row) {
-    if (!row) return { total: 0, week: null, users: null, launched: null };
+    if (!row) return { total: 0, week: null, lastWeek: null, users: null, launched: null };
     var n = function (v) { v = Number(v); return isFinite(v) && v >= 0 ? v : 0; };
     var iso = /^\d{4}-\d\d-\d\d$/.test(row.launch_date_iso || '') ? row.launch_date_iso : null;
     return {
       total: n(row.total_downloads),
       week: row.installs_7_days == null ? null : n(row.installs_7_days),
+      lastWeek: row.last_week == null ? null : n(row.last_week),
       users: row.users_7_days == null ? null : n(row.users_7_days),
       launched: iso
     };
@@ -99,23 +100,24 @@
     return app.n.launched ? Math.max(0, (now - Date.parse(app.n.launched + 'T00:00:00Z')) / DAY) : null;
   }
 
-  /* Same weights as RANK_WEIGHTS in the current script.js, so the two sites put
-     the apps in the same order and a comparison measures the design. */
-  function rank(list, now) {
-    var maxWeek = 1, maxLog = 1;
-    list.forEach(function (a) {
-      maxWeek = Math.max(maxWeek, a.n.week || 0);
-      maxLog = Math.max(maxLog, Math.log1p(a.n.total));
-    });
-    return list.map(function (a, i) {
-      var age = ageDays(a, now);
-      var score = 0.35 * (a.n.week || 0) / maxWeek
-        + 0.20 * Math.log1p(a.n.total) / maxLog
-        + 0.15 * (a.n.total >= 25 ? Math.min(1, (a.n.users || 0) / a.n.total) : 0)
-        + 0.15 * (age === null ? 0 : Math.max(0, 1 - Math.floor(age) / 90))
-        + 0.15 * (a.links.free ? 0 : 1);
-      return { a: a, i: i, s: Math.round(score * 100) / 100 };
-    }).sort(function (x, y) { return y.s - x.s || x.i - y.i; }).map(function (x) { return x.a; });
+  /* The order of a list, in three steps that anyone can check on the cards
+     (owner, 2026-12-23: "bolar uma lógica dinâmica"):
+       1. the cards with downloads in the last 7 days, the largest figure first;
+       2. the launches (tag "new") without that figure yet, the newest first;
+       3. the others, the most downloaded first.
+     Equal cards go by the total. A figure counts from `showFrom` up, as on the
+     card, so no hidden number decides a place. Until the live figures arrive the
+     last known weekly one stands in, for the order only: it is never shown. */
+  function rank(list, live, from) {
+    var place = function (a) {
+      var week = live ? a.n.week : a.n.lastWeek;
+      return week >= from ? [2, week]
+        : a.tag === 'new' ? [1, Date.parse(a.n.launched)]
+        : [0, 0];
+    };
+    return list.map(function (a, i) { return { a: a, i: i, p: place(a) }; }).sort(function (x, y) {
+      return y.p[0] - x.p[0] || y.p[1] - x.p[1] || y.a.n.total - x.a.n.total || x.i - y.i;
+    }).map(function (x) { return x.a; });
   }
 
   /* Puts everything a render needs in one object. */
@@ -154,8 +156,8 @@
     return {
       live: live,
       apps: all,
-      watch: rank(all.filter(function (a) { return a.kind === 'watch'; }), now),
-      data: rank(all.filter(function (a) { return a.kind === 'data'; }), now),
+      watch: rank(all.filter(function (a) { return a.kind === 'watch'; }), live, config.showFrom),
+      data: rank(all.filter(function (a) { return a.kind === 'data'; }), live, config.showFrom),
       total: sum('total'),
       week: live ? sum('week') : null,
       launch: newest || topTotal || all[0]
@@ -214,19 +216,21 @@
       return button(a, main, place, 'cta', MAIN[main]);
     }
     /* The three figures of an app, each with its words, in the open on every card
-       (owner, 2026-12-23): downloads, downloads in 7 days, active users in 7 days.
-       Each one stands by itself, from the same number as on the current site. */
-    function figures(a) {
-      return [[a.n.total, S.downloads, T.num], [a.n.week, S.week, T.plus], [a.n.users, S.active, T.num, S.users]]
-        .filter(function (f) { return f[0] !== null && f[0] >= C.showFrom; })
-        .map(function (f) { return { n: f[2](f[0]), text: f[1], name: f[3] || T.label(f[1]) }; });
+       (owner, 2026-12-23): downloads in 7 days, downloads, active users in 7 days.
+       Each one stands by itself, from the same number as on the current site. On a
+       card the week comes first, because it is what puts the list in order. */
+    var ON_CARD = ['week', 'total', 'users'], IN_SHEET = ['total', 'week', 'users'];
+    function figures(a, order) {
+      var all = { total: [S.downloads, T.num], week: [S.week, T.plus], users: [S.active, T.num, S.users] };
+      return order.filter(function (k) { return a.n[k] !== null && a.n[k] >= C.showFrom; })
+        .map(function (k) { var f = all[k]; return { n: f[1](a.n[k]), text: f[0], name: f[2] || T.label(f[0]) }; });
     }
     function proof(a) {
-      return figures(a).map(function (f) { return '<span>' + fill(esc(f.text), { n: '<b>' + ltr(f.n) + '</b>' }) + '</span>'; }).join('');
+      return figures(a, ON_CARD).map(function (f) { return '<span>' + fill(esc(f.text), { n: '<b>' + ltr(f.n) + '</b>' }) + '</span>'; }).join('');
     }
     function label(a) {
       return [S.view.replace('{title}', a.name), a.tag && S['tag_' + a.tag]]
-        .concat(figures(a).map(function (f) { return fill(f.text, { n: f.n }); })).filter(Boolean).join(', ');
+        .concat(figures(a, ON_CARD).map(function (f) { return fill(f.text, { n: f.n }); })).filter(Boolean).join(', ');
     }
     function opener(a, place, cls, inner) {
       return '<button type="button" class="open' + cls + '" data-open="' + esc(a.name) + '" data-place="' + place +
@@ -263,7 +267,7 @@
       },
       sheet: function (a) {
         var b = buttons(a, C);
-        var cells = figures(a).map(function (f) { return cell(ltr(f.n), f.name); }).join('');
+        var cells = figures(a, IN_SHEET).map(function (f) { return cell(ltr(f.n), f.name); }).join('');
         var LONG = Object.assign({}, MAIN, { trial: fill(S.try_sheet, { h: T.num(C.trialHours) }) });
         return '<div class="shot">' + pic(a, true) + tag(a) + '</div><h2 id="sheet-name" dir="auto">' + esc(a.name) + '</h2>' +
           '<p class="sheet-text">' + esc(a.kind === 'data' ? line(a) : desc(a)) + '</p>' +

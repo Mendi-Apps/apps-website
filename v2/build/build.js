@@ -219,8 +219,9 @@ ${detector}
 
 /* ---------- numbers baked in the page ---------- */
 
-/* Only what stays true as time goes by: totals, which only grow, and launch
-   dates. Weekly figures are never stored, so an old one can never be shown. */
+/* What a page may show from here is only what stays true as time goes by: totals,
+   which only grow, and launch dates. `last_week` just puts the lists in order
+   until the live figures arrive, and has a name of its own so it is never shown. */
 async function refreshNumbers() {
   const live = await (await fetch(api)).json();
   const kept = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
@@ -229,7 +230,8 @@ async function refreshNumbers() {
     const row = live[a.name], was = kept[a.name] || {};
     out[a.name] = {
       total_downloads: Math.max(Number(row && row.total_downloads) || 0, was.total_downloads || 0),
-      launch_date_iso: (row && row.launch_date_iso) || was.launch_date_iso || null
+      launch_date_iso: (row && row.launch_date_iso) || was.launch_date_iso || null,
+      last_week: Number(row ? row.installs_7_days : was.last_week) || 0
     };
   });
   must(Object.values(out).some((r) => r.total_downloads > 0), 'the service answered without numbers, nothing was changed');

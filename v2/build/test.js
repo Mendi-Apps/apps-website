@@ -211,13 +211,13 @@ test('live numbers show, with the rules of the design', async () => {
   assert.match(t('#stats'), /^[\d.]+downloads\+\d+em 7 dias$/);
   const label = (n) => p.d.querySelector(`.app[data-name="${n}"] .open`).getAttribute('aria-label');
   const lines = (n) => [...p.d.querySelectorAll(`.app[data-name="${n}"] .proof span`)].map((e) => e.textContent.replace(/\s+/g, ' '));
-  assert.deepStrictEqual(lines('Route Silhouette'), ['1.026 downloads', '+135 em 7 dias', '174 usuários ativos (7 dias)']);
-  assert.strictEqual(label('Route Silhouette').replace(/\s+/g, ' '), 'Ver Route Silhouette, Nº 1 da semana, 1.026 downloads, +135 em 7 dias, 174 usuários ativos (7 dias)');
+  assert.deepStrictEqual(lines('Route Silhouette'), ['+135 em 7 dias', '1.026 downloads', '174 usuários ativos (7 dias)']);
+  assert.strictEqual(label('Route Silhouette').replace(/\s+/g, ' '), 'Ver Route Silhouette, Nº 1 da semana, +135 em 7 dias, 1.026 downloads, 174 usuários ativos (7 dias)');
   assert.match(t('.app[data-name="Live Time Predictor"] .open'), /^O mais baixado/);
   /* Each figure from 7 up, as on the current site, whatever the other two are. */
   assert.deepStrictEqual(lines('Football Matches'), ['70 downloads']);
   assert.deepStrictEqual(lines('Split Pacer Pro'), ['86 downloads', '19 usuários ativos (7 dias)']);
-  assert.deepStrictEqual(lines('Nightfield'), ['7 downloads', '+7 em 7 dias', '7 usuários ativos (7 dias)']);
+  assert.deepStrictEqual(lines('Nightfield'), ['+7 em 7 dias', '7 downloads', '7 usuários ativos (7 dias)']);
   assert.deepStrictEqual(lines('Sunwell'), []);
   assert.strictEqual(label('Sunwell'), 'Ver Sunwell, Lançamento');
   assert.strictEqual(p.d.querySelector('#launch .proof').textContent, '');
@@ -233,7 +233,7 @@ test('the figures of a card follow the floor of the current site, and nothing el
     const V = Core.view({ S: stringsFor(code).S, tag, config }), nf = new Intl.NumberFormat(tag);
     m.apps.forEach((a) => {
       const got = [...new JSDOM(V.proof(a)).window.document.querySelectorAll('span')].map((e) => [e.querySelector('b').textContent, e.textContent]);
-      const want = [[a.n.total, ''], [a.n.week, '+'], [a.n.users, '']].filter(([n]) => n >= 7).map(([n, plus]) => plus + nf.format(n));
+      const want = [[a.n.week, '+'], [a.n.total, ''], [a.n.users, '']].filter(([n]) => n >= 7).map(([n, plus]) => plus + nf.format(n));
       assert.deepStrictEqual(got.map((x) => x[0]), want, code + ' ' + a.name);
       got.forEach(([n, line]) => assert(/\p{L}{2}|\p{Script=Han}/u.test(line.replace(n, '')) && !/[{}]/.test(line), code + ' "' + line + '" has no word beside the figure'));
     });
@@ -251,9 +251,9 @@ test('figures that arrive while someone is using the page go in their place, the
   assert(!p.d.body.classList.contains('waiting'));
   assert.strictEqual(p.d.querySelector('#launch [data-open]'), launch);
   assert.strictEqual(p.d.querySelector('.app'), first);
-  assert.strictEqual(launch.querySelector('.proof').textContent, '40 downloads+12 em 7 dias');
-  assert.match(launch.getAttribute('aria-label'), /40 downloads, \+12 em 7 dias$/);
-  assert.match(p.d.querySelector('.app[data-name="Route Silhouette"] .proof').textContent, /^1\.026 downloads\+135/);
+  assert.strictEqual(launch.querySelector('.proof').textContent, '+12 em 7 dias40 downloads');
+  assert.match(launch.getAttribute('aria-label'), /\+12 em 7 dias, 40 downloads$/);
+  assert.match(p.d.querySelector('.app[data-name="Route Silhouette"] .proof').textContent, /^\+135 em 7 dias1\.026 downloads/);
   assert.deepStrictEqual(p.errors, []);
 });
 
@@ -270,14 +270,90 @@ test('without the numbers the page stays whole', async () => {
   }
 });
 
-test('the first highlight is the newest launch, and each list has the order of the current site', () => {
+test('the first highlight is the newest launch', () => {
   const m = Core.model(apps, LIVE, config, NOW);
   assert.strictEqual(m.launch.name, 'Backsweep');
   assert.strictEqual(m.watch.length + m.data.length, apps.length);
-  assert.strictEqual(m.watch[0].name, 'Route Silhouette');
-  assert.strictEqual(m.data[0].name, 'Live Time Predictor');
   const alone = Core.model(apps, { Sunwell: { total_downloads: 1, launch_date_iso: '2026-12-23' } }, config, NOW);
   assert.strictEqual(alone.launch.name, 'Sunwell');
+});
+
+/* The order read off the cards themselves, the way a person would: the weekly
+   figures go down, then the "new" ones without a figure, then the totals go down. */
+function readOrder(p) {
+  const num = (t) => +t.replace(/\D/g, '');
+  ['watch', 'data'].forEach((k) => {
+    const cards = [...p.d.querySelectorAll('#' + k + '-grid .app')].map((el) => {
+      const lines = [...el.querySelectorAll('.proof b')].map((b) => b.textContent);
+      const week = lines.find((t) => t[0] === '+');
+      return { name: el.dataset.name, week: week ? num(week) : null, isNew: !!el.querySelector('.tag.new'), total: num(lines.find((t) => t[0] !== '+') || '0') };
+    });
+    const step = (c) => (c.week !== null ? 0 : c.isNew ? 1 : 2);
+    cards.slice(1).forEach((c, i) => {
+      const b = cards[i], at = b.name + ' before ' + c.name;
+      assert(step(b) <= step(c), at);
+      if (step(b) !== step(c)) return;
+      if (step(c) === 0) assert(b.week > c.week || (b.week === c.week && b.total >= c.total), at);
+      if (step(c) === 2) assert(b.total >= c.total, at);
+    });
+  });
+  return p.shown();
+}
+
+test('the order can be read off the cards, whatever the figures are', async () => {
+  const p = await open('pt', { cookies: NO });
+  assert.deepStrictEqual(readOrder(p), ['Route Silhouette', 'Meridian', 'Demotivation', 'Premium Route Silhouette', 'Discomfort', 'Cutout', 'Nightfield',
+    'Backsweep', 'Sunwell', 'Time Across The Galaxy', 'Solve for X', 'Dynamic Hours', 'Volty', 'Football Matches',
+    'Live Time Predictor', 'Pacer Data Field', 'Tracker Data Field', 'Live Predictor Premium', 'Live Pace Speed Calculator', 'Split Pacer Pro']);
+  /* Other weeks, drawn at random but the same on every run. */
+  let seed = 7;
+  const draw = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
+  for (let run = 0; run < 25; run++) {
+    const other = Object.fromEntries(Object.entries(LIVE).map(([k, r]) => {
+      const total = draw(3) ? draw(2000) : draw(30);
+      return [k, { ...r, total_downloads: total, installs_7_days: Math.min(total, draw(3) ? draw(12) : draw(200)), users_7_days: Math.min(total, draw(90)), launch_date_iso: new Date(NOW - draw(120) * 864e5).toISOString().slice(0, 10) }];
+    }));
+    readOrder(await open(languages[run % languages.length].code, { cookies: NO, metrics: () => Promise.resolve({ json: async () => other }) }));
+  }
+});
+
+test('a launch climbs by itself, and leaves the middle of the list after its first month', () => {
+  const place = (row, now) => Core.model(apps, { ...LIVE, Sunwell: { launch_date_iso: '2026-12-22', users_7_days: 0, ...row } }, config, now).watch.findIndex((a) => a.name === 'Sunwell') + 1;
+  assert.strictEqual(place({ total_downloads: 3, installs_7_days: 3 }, NOW), 9);
+  assert.strictEqual(place({ total_downloads: 27, installs_7_days: 27 }, NOW), 3);
+  assert.strictEqual(place({ total_downloads: 400, installs_7_days: 300 }, NOW), 1);
+  assert.strictEqual(place({ total_downloads: 30, installs_7_days: 2 }, NOW + 40 * 864e5), 13);
+});
+
+test('the page opens in the last known order, says nothing of it, and settles when the figures come', async () => {
+  const baked = new JSDOM(files['pt/index.html']).window.document;
+  const names = (d) => [...d.querySelectorAll('#watch-grid .app')].map((e) => e.dataset.name);
+  const last = JSON.parse(fs.readFileSync(path.join(V2, 'snapshot.json'), 'utf8'));
+  const shows = (n) => last[n].last_week >= config.showFrom;
+  assert.deepStrictEqual(names(baked).filter(shows), Object.keys(last).filter((n) => shows(n) && names(baked).includes(n))
+    .sort((x, y) => last[y].last_week - last[x].last_week || last[y].total_downloads - last[x].total_downloads));
+  assert(!/7 dias/.test(baked.querySelector('#lists').textContent), 'an old weekly figure is on the page');
+
+  /* Scrolled down, or after answering the cookie notice: the cards still take their places, the same ones, not new copies. */
+  let answer;
+  const later = () => new Promise((ok) => { answer = () => ok({ json: async () => LIVE }); });
+  const p = await open('pt', { metrics: later });
+  const cards = new Map([...p.d.querySelectorAll('.app')].map((el) => [el.dataset.name, el]));
+  p.click('[data-consent="denied"]');
+  Object.defineProperty(p.w, 'pageYOffset', { value: 700, configurable: true });
+  answer(); await wait(30);
+  readOrder(p);
+  assert.strictEqual(p.shown()[1], 'Meridian');
+  p.d.querySelectorAll('.app').forEach((el) => assert.strictEqual(el, cards.get(el.dataset.name)));
+
+  /* With an app open or a search under way the list keeps still, with the figures in place. */
+  for (const use of [(q) => q.click('.app [data-open]'), (q) => q.type('e'), (q) => q.d.querySelector('.app [data-open]').focus()]) {
+    const q = await open('pt', { cookies: NO, metrics: later }), before = names(q.d);
+    use(q); answer(); await wait(30);
+    assert.deepStrictEqual(names(q.d), before);
+    assert.match(q.d.querySelector('.app[data-name="Meridian"] .proof').textContent, /^\+28 em 7 dias/);
+    assert.deepStrictEqual(q.errors, []);
+  }
 });
 
 test('search finds by name, text, section and free, in the language of the page', async () => {
