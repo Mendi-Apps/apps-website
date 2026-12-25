@@ -18,7 +18,7 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
   compares what Google's own script tries to send. The hits are read here and go
   no further, unless the address has ?send=1: then they reach the reports, with the
   test named "preview". The answer to the cookie bar and the version of this
-  browser are put back at the end. ?size=1280x800 uses another window size.
+  browser are put back at the end. ?size=1280x800 uses another window size. ?run=1 starts by itself.
 -->
 <h1>A/B test: events check</h1>
 <p><button type="button" id="run">Run the check</button> <strong id="verdict" role="status"></strong></p>
@@ -185,6 +185,7 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     $('verdict').textContent = say.bad ? 'Something is wrong' : 'All good';
   }
   $('run').onclick = run;
+  if (q.get('run') === '1') setTimeout(run, 6000);
 })();
 </script>
 </body>

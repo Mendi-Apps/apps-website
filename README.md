@@ -186,7 +186,7 @@ the two versions. After publishing, open `/scripts/ab-check.html` and press "Run
 check": in about a minute it uses both versions the same way in this browser and
 compares what Google's script would send. Nothing is sent, unless the address has
 `?send=1`; then the events reach the reports with the test `preview`. `?size=1280x800`
-uses a computer's window instead of a phone's.
+uses a computer's window instead of a phone's, and `?run=1` starts by itself.
 
 ## Watch pairing link
 
