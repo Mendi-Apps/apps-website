@@ -117,7 +117,7 @@
     model.apps.forEach(function (a) { haystack[a.name] = C.searchText(a, ctx); });
   }
 
-  /* Whole page again, new order included. */
+  /* Whole page again. */
   function render() {
     $('launch').innerHTML = V.launch(model.launch);
     ['watch', 'data'].forEach(function (k) {
@@ -137,6 +137,27 @@
     });
     ['watch', 'data'].forEach(function (k) {
       document.querySelectorAll('[data-count="' + k + '"]').forEach(function (el) { el.textContent = model[k].length; });
+    });
+  }
+
+  /* Each list in the order of its figures. The cards move, they are not drawn
+     again, and glide when they are on the screen. Whoever is reading an app,
+     searching or on a card with the keyboard keeps the list as it is. */
+  function arrange() {
+    if (sheet.open || input.value) return;
+    ['watch', 'data'].forEach(function (k) {
+      var grid = $(k + '-grid'), cards = [].slice.call(grid.children), order = {};
+      model[k].forEach(function (a, i) { order[a.name] = i; });
+      var next = cards.slice().sort(function (x, y) { return order[x.dataset.name] - order[y.dataset.name]; });
+      if (next.every(function (el, i) { return el === cards[i]; }) || grid.contains(document.activeElement)) return;
+      var box = grid.getBoundingClientRect();
+      var glide = !reduced && grid.animate && box.top < window.innerHeight && box.bottom > 0;
+      var from = glide && cards.map(function (el) { return el.getBoundingClientRect(); });
+      next.forEach(function (el) { grid.appendChild(el); });
+      if (glide) cards.forEach(function (el, i) {
+        var to = el.getBoundingClientRect(), x = from[i].left - to.left, y = from[i].top - to.top;
+        if (x || y) el.animate([{ transform: 'translate(' + x + 'px,' + y + 'px)' }, { transform: 'none' }], { duration: 400, easing: 'ease-out' });
+      });
     });
   }
 
@@ -168,8 +189,9 @@
     /* An app the service left out keeps its last known total. */
     rows = Object.assign({}, D.snapshot, data);
     setModel();
-    if (touched || sheet.open || window.pageYOffset > 0) renderNumbers();
-    else render();
+    if (!touched && !sheet.open && !window.pageYOffset) $('launch').innerHTML = V.launch(model.launch);
+    renderNumbers();
+    arrange();
   }
 
   /* ---------- apps added to the site after this page was built ---------- */

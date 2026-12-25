@@ -36,6 +36,7 @@ rebuild.
 | `build/build.js` | Generates `index.html` and `{lang}/index.html`. **Do not edit those by hand** |
 | `build/test.js` | Tests, no browser needed |
 | `build/events-check.html` | Check of the events against Google's real script, and a phone preview |
+| `build/order-check.html` | Reads the order off the cards of the published pages |
 | `build/pictures-check.html` | Measures that no picture of an app is cut, on 13 widths and in every language |
 
 ## Rebuild
@@ -80,16 +81,31 @@ of the apps that use it and in a search with no result. It comes from the
   installs), most downloaded, new (30 days), rising (10 or more installs in the
   week, 100 or more in total, and the week worth at least 15% of the total).
 
-The order of each list uses the same weights as `RANK_WEIGHTS` in the current
-`script.js`, so a comparison between the two sites measures the design. If they
-change there, change them in `core.js` too.
+## Order of the cards
+
+Each list follows the figures printed on its cards, so the order can be checked
+by looking. In three steps, for watch faces and data fields alike:
+
+1. the cards with downloads in the last 7 days, the largest figure first;
+2. the launches (tag "new", first 30 days) that do not have that figure yet, newest first;
+3. the others, the most downloaded first.
+
+Equal figures go by the total. A weekly figure counts from `showFrom` up, as on the
+card, so nothing hidden decides a place, and it is the first line of the card.
+Nothing here is chosen by hand, and an app gets no push for being paid or free. The
+current site keeps its own order (`RANK_WEIGHTS` in `script.js`), so the two differ.
+
+The page opens in the order of the last known figures (`last_week` in
+`snapshot.json`, never shown). When the live ones arrive the cards glide to their
+new places, unless the visitor is reading an app or searching at that moment. If
+the figures do not arrive, that first order stays.
 
 ## Numbers
 
 Same public service as the current site; the address is read from
 `assets/js/script.js` at build time. If it does not answer, the page keeps the
 total and launch date of `snapshot.json` and hides weekly figures and the tags
-that depend on them.
+that depend on them. `node v2/build/build.js --numbers` refreshes that file.
 
 ## Events
 
@@ -152,6 +168,10 @@ After publishing:
    details of every app and every app in the launch card, since any may be the next
    launch. Nothing goes to Google. To measure a copy before
    publishing, add `?at=/path/{lang}.html`.
+4. `/v2/build/order-check.html`: runs by itself in under a minute. Reads the order off
+   the cards with the live figures, then with made-up ones that arrive after the
+   visitor scrolled, and says "All good" or which card is out of place. It writes
+   today's order too.
 
 ## Leaving or adopting
 
