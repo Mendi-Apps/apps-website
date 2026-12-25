@@ -24,6 +24,7 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
 <p><button type="button" id="run">Run the check</button> <strong id="verdict" role="status"></strong></p>
 <ol id="log"></ol>
 <details><summary>The events, side by side</summary><table id="events"></table></details>
+<details><summary>In the order they happened</summary><pre id="order"></pre></details>
 <div id="stage"></div>
 <script>
 (function () {
@@ -55,6 +56,14 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
 
   function intercept(w, hits) {
     w.__checked = true;
+    w.__asked = [];
+    /* The array is made by the page itself, so its push is wrapped once it exists. */
+    var look = setInterval(function () {
+      if (!w.dataLayer) return;
+      clearInterval(look);
+      var push = w.dataLayer.push;
+      w.dataLayer.push = function (a) { if (a && a[0] === 'event') w.__asked.push([Date.now(), a[1] + ' ' + ((a[2] || {}).content_id || '')]); return push.apply(this, arguments); };
+    }, 2);
     var take = function (url, body) {
       url = String(url && url.url || url);
       if (!GOOGLE.test(url)) return false;
@@ -62,7 +71,7 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
         var all = {}, params = {};
         [url.split('?')[1] || '', line].forEach(function (s) { new URLSearchParams(s).forEach(function (v, k) { all[k] = v; }); });
         Object.keys(all).forEach(function (k) { if (/^epn?\./.test(k)) params[k.replace(/^epn?\./, '')] = all[k]; });
-        hits.push({ name: all.en, params: params, page: all.dl, from: all.dr, denied: all.gcs === 'G100' });
+        hits.push({ at: Date.now(), n: all._s, name: all.en, params: params, page: all.dl, from: all.dr, denied: all.gcs === 'G100' });
       });
       else hits.others[url.split('?')[0]] = 1;
       return !SEND;
@@ -129,6 +138,14 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     if (!ok) say.bad = true;
   }
 
+  /* Two columns of time: what the page asked for, and the hits as they left with Google's own number (_s). */
+  function order(version, w, hits) {
+    var rows = hits.map(function (h) { return [h.at, '            sent #' + h.n + ' ' + h.name + ' ' + (h.params.content_id || h.params.search_term || '')]; });
+    w.__asked.forEach(function (a) { rows.push([a[0], 'asked ' + a[1]]); });
+    rows.sort(function (a, b) { return a[0] - b[0]; });
+    $('order').textContent += version + '\n' + rows.map(function (x) { return ((x[0] - rows[0][0]) / 1000).toFixed(2) + ' ' + x[1]; }).join('\n') + '\n\n';
+  }
+
   async function visit(version) {
     var hits = []; hits.others = {}; hits.late = 0;
     var f = await open(version, hits), w = f.contentWindow, d = w.document, go = DO[version];
@@ -155,7 +172,8 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     say(!lost.length, version + ': no event is lost on the way' + (lost.length ? ', but for ' + lost.map(function (k) { return k + ' (' + sent[k] + ')'; }).join(', ') : ''));
     say(hits.every(function (h) { return h.name; }), version + ': every hit was read');
     /* Whatever still went out by a way that is not read above shows here. */
-    var out = w.performance.getEntriesByType('resource').filter(function (x) { return GOOGLE.test(x.name); }).map(function (x) { return x.initiatorType + ' ' + x.name.slice(0, 400); });
+    var out = w.performance.getEntriesByType('resource').filter(function (x) { return GOOGLE.test(x.name) || /collect|tid=G-/.test(x.name); }).map(function (x) { return x.initiatorType + ' ' + x.name.slice(0, 400); });
+    order(version, w, hits);
     say(SEND || !out.length, version + ': no request to Google by another way' + (out.length ? ', but for ' + out.join(' | ') : ''));
     say(true, version + ': ' + hits.late + ' hits left for later; requests that are not hits: ' + (Object.keys(hits.others).join(', ') || 'none'));
     await click('.lang-option[lang="en"]');
