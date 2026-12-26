@@ -55,6 +55,7 @@
       display_mode: is('(display-mode: standalone)') ? 'standalone' : 'browser'
     }, window.mmAbTag));
     track('page_view');
+    if (here) sawList(here);
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -218,6 +219,13 @@
     setModel();
     if (!touched && !sheet.open && !window.pageYOffset) $('launch').innerHTML = V.launch(model.launch);
     renderNumbers();
+    /* Details opened before the live figures came show them now, in the same row. */
+    var old = sheet.open && opened && document.querySelector('#sheet-body .stats');
+    if (old) {
+      var fresh = document.createElement('div');
+      fresh.innerHTML = V.sheet(findApp(opened));
+      if (fresh.querySelector('.stats')) old.replaceWith(fresh.querySelector('.stats'));
+    }
     arrange();
   }
 
@@ -286,9 +294,11 @@
 
   /* ---------- details ---------- */
 
+  var opened = '';
   function openApp(name, place, by) {
     var a = findApp(name);
     if (!a) return;
+    opened = name;
     $('sheet-body').innerHTML = V.sheet(a);
     sheet.showModal();
     sheet.scrollTop = 0;
@@ -365,8 +375,13 @@
     else startAnalytics();
   }
 
-  /* Which list is on screen: lights its tab, and is reported once per visit to the page. */
-  var seen = {};
+  /* Which list is on screen: lights its tab, and is reported once per visit to the
+     page. One seen before the yes to cookies counts if it is still there after it. */
+  var seen = {}, here = '';
+  function sawList(k) {
+    here = k;
+    if (on && !seen[k]) { seen[k] = true; track('section_view', { content_type: k }); }
+  }
   function watchLists() {
     if (!window.IntersectionObserver) return;
     var io = new IntersectionObserver(function (entries) {
@@ -376,7 +391,7 @@
         document.querySelectorAll('[data-tab]').forEach(function (t) {
           if (t.dataset.tab === k) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
         });
-        if (!seen[k]) { seen[k] = true; track('section_view', { content_type: k }); }
+        sawList(k);
       });
     }, { rootMargin: '-45% 0px -54% 0px' });
     io.observe($('watch'));
