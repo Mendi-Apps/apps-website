@@ -63,11 +63,13 @@ the first moment instead of a second after it opens. Worth doing, not required.
 cards of the data fields and in the sheet of every app. There is no second text
 here on purpose (owner, 2026-12-25: the descriptions must be the same on both
 sites). How to write one: README.md at the root, "The description". After changing
-one there, rebuild here, or this design keeps the old sentence.
+one there, rebuild here, or this design keeps the old text.
 
 **Pairing link.** The page that connects a watch to Strava is linked in the sheet
 of the apps that use it and in a search with no result. It comes from the
-`.pair-link` of the app's card on the current site; nothing to set here.
+`.pair-link` of the app's card on the current site; nothing to set here. Typing
+"strava" in the search finds those apps, whatever their descriptions say (`searchText`
+in `core.js`).
 
 ## Choices in config.json
 

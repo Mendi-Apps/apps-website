@@ -297,7 +297,8 @@
       a.name, a.en, ctx.desc && ctx.desc[a.name],
       a.kind === 'watch' ? S.watch + ' watch face' : S.data + ' data field',
       a.links.free ? S.free_words : '',
-      a.name === 'Football Matches' ? S.football + ' soccer' : ''
+      a.name === 'Football Matches' ? S.football + ' soccer' : '',
+      a.pair ? 'strava' : ''
     ].join(' '));
   }
 
