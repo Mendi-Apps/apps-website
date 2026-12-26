@@ -8,8 +8,6 @@
 <style>
 body{margin:0;padding:16px;background:#111;color:#eee;font:15px/1.5 system-ui,sans-serif}
 button{min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:#3b82f6;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-iframe{border:1px solid #444;background:#111}
-.row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border-top:1px solid #333}
 </style>
 </head>
@@ -32,21 +30,24 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
 <ol id="log"></ol>
 <table id="events"></table>
 </div>
-<div class="row" id="stage"></div>
+<div id="stage" aria-hidden="true"></div>
 <script>
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var q = new URLSearchParams(location.search);
+  /* Closed, so that the frames do not fill the text an assistant reads of this page. */
+  var stage = $('stage').attachShadow({ mode: 'closed' });
+  var ROW = '<style>:host{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}iframe{border:1px solid #444;background:#111}</style>';
+  stage.innerHTML = ROW;
 
   /* The frame has the one name under which the test works inside a frame. */
   async function frame(lang, ab, w, h) {
     var f = document.createElement('iframe');
-    f.setAttribute('aria-hidden', 'true'); // the frames would fill the text an assistant reads of this page
     f.name = 'ab-check'; f.width = w; f.height = h; f.title = lang + ' ' + ab;
     f.src = '/' + lang + '/?ab=' + ab + '&t=' + Date.now();
-    $('stage').appendChild(f);
+    stage.appendChild(f);
     for (var i = 0; i < 300 && !(f.contentDocument && f.contentDocument.getElementById('v2-data') && f.contentDocument.readyState === 'complete'); i++) await wait(100);
     return f;
   }
@@ -232,7 +233,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       tr.insertCell().textContent = list[n].n;
       tr.insertCell().textContent = Object.keys(list[n].params).sort().map(function (k) { return k + ' = ' + list[n].params[k]; }).join(' | ');
     });
-    $('stage').textContent = '';
+    stage.innerHTML = ROW;
   }
   $('run').addEventListener('click', run);
 })();

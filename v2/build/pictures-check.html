@@ -7,7 +7,6 @@
 <title>v2: pictures check</title>
 <style>
 body{margin:0;padding:16px;background:#111;color:#eee;font:15px/1.5 system-ui,sans-serif}
-iframe{position:absolute;top:0;inset-inline-start:-4000px;border:0}
 td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
 </style>
 </head>
@@ -23,6 +22,7 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
 <p><strong id="verdict" role="status">Running</strong> <span id="where"></span></p>
 <ol id="log"></ol>
 <table id="sizes"></table>
+<div id="stage" aria-hidden="true"></div>
 <script>
 (async function () {
   'use strict';
@@ -32,6 +32,9 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
   var DESIGNS = (q.get('ab') || 'b,c').split(',').filter(function (x) { return /^[bc]$/.test(x); });
   if (q.get('lang')) LANGS = LANGS.filter(function (l) { return q.get('lang').split(',').indexOf(l) >= 0; });
   var $ = function (id) { return document.getElementById(id); };
+  /* Closed, so that the frames do not fill the text an assistant reads of this page. */
+  var stage = $('stage').attachShadow({ mode: 'closed' });
+  stage.innerHTML = '<style>iframe{position:absolute;top:0;inset-inline-start:-4000px;border:0}</style>';
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var measured = 0, bad = {}, sizes = {};
 
@@ -105,11 +108,10 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
 
   async function language(lang, ab) {
     var f = document.createElement('iframe'), here = function (id) { return f.contentDocument && f.contentDocument.getElementById(id); };
-    f.setAttribute('aria-hidden', 'true'); // the frames would fill the text an assistant reads of this page
     f.title = lang + ' ' + ab;
     f.name = 'ab-check'; /* the one name under which the test works inside a frame */
     f.src = '/' + lang + '/?ab=' + ab;
-    document.body.appendChild(f);
+    stage.appendChild(f);
     for (var i = 0; i < 300 && !(here('v2-data') && f.contentDocument.readyState === 'complete'); i++) await wait(100);
     var w = f.contentWindow, d = w.document;
     if (d.documentElement.lang.slice(0, 2) !== lang.slice(0, 2) || d.documentElement.dataset.ab !== ab.toUpperCase()) throw new Error(lang + ' ' + ab + ' did not open');
