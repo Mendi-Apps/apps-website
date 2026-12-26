@@ -112,7 +112,7 @@ figure *, .says p { animation-play-state: paused; }
 .menu { animation: menu .25s ease-out; }
 .tap { transform-box: fill-box; transform-origin: center; animation: tap .7s ease-out infinite alternate; }
 .caret { animation: caret 1s steps(1) infinite; }
-.fillup { transform-box: fill-box; transform-origin: left; animation: fill 1.6s ease-in-out both; }
+.fillup { transform-box: fill-box; transform-origin: left; animation: fill 1.7s linear both; }
 .spin { animation: spin 1s linear infinite; }
 .fly { animation: fly .9s linear infinite both; }
 @keyframes menu { from { opacity: 0; transform: translateY(26px); } }
