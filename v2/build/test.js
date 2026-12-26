@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * test.js: checks /v2/ without a browser. Needs jsdom, which this repo does not
+ * test.js: checks /v2/, designs B and C, without a browser. Needs jsdom, which this repo does not
  * carry: install it in any scratch folder and point NODE_PATH at it.
  *
  *   (cd /tmp/scratch && npm install jsdom)
@@ -32,13 +32,15 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 
-/* Opens one language the way a visitor would. */
+/* Opens one language the way a visitor of design B sees it (`o.ab: 'C'` for the
+   other), at the address of the home page. */
 async function open(lang, o = {}) {
   const errors = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => { if (!/navigation|scrollTo/i.test(e.message)) errors.push(e.message); });
-  const dom = new JSDOM(files[lang + '/index.html'], { url: 'https://apps.mmendelson.com/v2/' + lang + '/', runScripts: 'outside-only', virtualConsole: vc, pretendToBeVisual: true });
-  const w = dom.window, asked = [];
+  const dom = new JSDOM(files[lang + '/index.html'], { url: 'https://apps.mmendelson.com/' + lang + '/', runScripts: 'outside-only', virtualConsole: vc, pretendToBeVisual: true });
+  const w = dom.window, asked = [], ab = o.ab || 'B';
+  if (o.ab !== null) { w.mmAb = { test: 't', version: ab, draw: 1, before: '' }; w.mmAbTag = { content_group: ab, group_id: 't' }; w.document.documentElement.setAttribute('data-ab', ab); }
   Object.entries(o.cookies || {}).forEach(([k, v]) => { w.document.cookie = `${k}=${v}; path=/`; });
   w.scrollTo = () => {};
   w.Date.now = () => NOW;
@@ -64,7 +66,10 @@ async function open(lang, o = {}) {
     google: () => d.querySelectorAll('script[src*="googletagmanager"]').length,
     click: (sel) => (typeof sel === 'string' ? d.querySelector(sel) : sel).dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true })),
     type: (q) => { const i = d.getElementById('q'); i.value = q; i.dispatchEvent(new w.Event('input', { bubbles: true })); },
-    shown: () => [...d.querySelectorAll('.app')].filter((e) => !e.hidden && !e.closest('section').hidden).map((e) => e.dataset.name)
+    /* What a visitor of this design can see and press: v2.css hides the other one's. */
+    mine: (sel) => [...d.querySelectorAll(sel)].filter((e) => !e.closest(ab === 'C' ? '.only-b' : '.only-c')),
+    /* `true`: only what shows without a tap on "Show more". */
+    shown: (now) => [...d.querySelectorAll('.app')].filter((e) => !now || !e.classList.contains('later') || d.body.classList.contains('filtering')).filter((e) => !e.hidden && !e.closest('section').hidden).map((e) => e.dataset.name)
   };
 }
 const YES = { mm_consent: 'granted', mm_consent_v: '2' }, NO = { mm_consent: 'denied', mm_consent_v: '2' };
@@ -89,7 +94,7 @@ test('every card of the current site is there, with the same links', () => {
   languages.forEach((l) => apps.forEach((a) => assert(files[l.code + '/index.html'].includes(`data-name="${Core.esc(a.name)}"`), l.code + ' misses ' + a.name)));
 });
 
-test('28 languages, complete, pointing search engines at the current site, with no link back or forth', () => {
+test('28 languages, complete, telling search engines the same as the current site', () => {
   assert.strictEqual(languages.length, 28);
   assert.deepStrictEqual(Object.keys(T).sort(), languages.map((l) => l.code).sort());
   const slots = (s) => (s.match(/\{\w+\}/g) || []).sort().join();
@@ -101,23 +106,27 @@ test('28 languages, complete, pointing search engines at the current site, with 
     assert(html.includes('<html lang="' + l.tag + '"'));
   });
   Object.entries(files).filter(([f]) => f.endsWith('.html')).forEach(([f, h]) => {
-    /* Not noindex: the A/B test can send a crawler here, and the current page must stay in the results. */
-    assert.strictEqual(/<link rel="canonical" href="([^"]+)">/.exec(h)[1], 'https://apps.mmendelson.com/' + f.replace('index.html', ''), f);
-    assert(!/hreflang|noindex/.test(h), f);
+    assert.strictEqual(/<link rel="canonical" href="([^"]+)"/.exec(h)[1], 'https://apps.mmendelson.com/' + f.replace('index.html', ''), f);
+    assert(!/noindex/.test(h), f);
+    /* The address bar never says which design it is: no link leads to /v2/. */
+    assert(!/(?:href|action)="[^"]*\/v2\/(?!assets\/)/.test(h), f);
   });
   assert(files['he/index.html'].includes('dir="rtl"'));
-  /* Only the A/B test at the top knows this address. */
-  assert(!indexHtml.replace(/<!-- A\/B test:[\s\S]*?<\/script>/, '').includes('/v2/'));
+  /* Only the draw at the top of the current page knows this address. */
+  assert(!indexHtml.replace(/<!--[\s\S]*?-->/g, '').replace(/<script id="ab">[\s\S]*?<\/script>/, '').includes('/v2/'));
 });
 
-test('the language detector goes to the same language as the current one, under /v2/', () => {
-  const run = (html, at, langs) => {
+test('opened by itself, the page hands over to the home page, same language, section and campaign', () => {
+  const go = (f, at) => {
     let to = null;
-    new Function('window', 'location', 'navigator', /<script>\s*([\s\S]*?)<\/script>/.exec(html)[1])({}, { pathname: at, search: '', hash: '', replace: (u) => { to = u; } }, { languages: langs, language: langs[0] });
+    const u = new URL(at, 'https://apps.mmendelson.com'), none = { getItem: () => null, setItem() {} };
+    new Function('window', 'document', 'location', 'localStorage', 'sessionStorage', /<script>\s*([\s\S]*?)<\/script>/.exec(files[f])[1])({}, { documentElement: { style: {} }, referrer: '' }, { pathname: u.pathname, search: u.search, hash: u.hash, origin: u.origin, replace: (x) => { to = x; } }, none, none);
     return to;
   };
-  [['pt-BR'], ['pt-PT'], ['zh-TW'], ['zh-Hans-HK'], ['no'], ['iw'], ['in'], ['xx', 'fr-CA'], ['xx']].forEach((l) =>
-    assert.strictEqual(run(files['index.html'], '/v2/', l), '/v2' + run(indexHtml, '/', l)));
+  languages.forEach(({ code }) => assert.strictEqual(go(code + '/index.html', '/v2/' + code + '/'), '/' + code + '/'));
+  assert.strictEqual(go('pt/index.html', '/v2/pt/?utm_source=x#watch'), '/pt/?utm_source=x#watch-faces');
+  assert.strictEqual(go('he/index.html', '/v2/he/#data'), '/he/#data-fields');
+  assert.strictEqual(go('index.html', '/v2/?ab=b'), '/?ab=b');
 });
 
 test('nothing goes to Google before a yes, nor after a no', async () => {
@@ -142,47 +151,54 @@ test('a yes starts it, for the whole family, without a page_view', async () => {
   const conf = p.calls().find((c) => c[0] === 'config');
   assert.strictEqual(conf[1], 'G-0MHS4QK452');
   assert.strictEqual(conf[2].send_page_view, false);
-  assert.strictEqual(conf[2].content_group, 'v2');
-  assert.deepStrictEqual(p.events().map((e) => e[0]), ['v2_page_view']);
+  assert.deepStrictEqual([conf[2].content_group, conf[2].group_id], ['B', 't']);
+  assert.deepStrictEqual(p.events().map((e) => e[0]), ['v2b_page_view']);
+  /* Without the draw (the page seen by itself for a moment) nothing starts. */
+  assert.strictEqual((await open('en', { cookies: YES, ab: null })).google(), 0);
   /* Accepted the older banner: analytics only, and asked again. */
   const old = await open('en', { cookies: { mm_consent: 'granted' } });
   assert(!old.d.getElementById('consent-bar').hidden);
   assert.strictEqual(old.calls().find((c) => c[0] === 'consent')[2].ad_storage, 'denied');
 });
 
-test('every event has a name of its own', async () => {
-  const p = await open('pt', { cookies: YES });
-  const app = (n) => `.app[data-name="${n}"] `;
-  p.click(app('Meridian') + '[data-store="trial"]');
-  p.click(app('Route Silhouette') + '[data-store="free"]');
-  p.click(app('Meridian') + '[data-open]');
-  p.click('#sheet [data-store="garmin_pay"]');
-  p.click('#sheet-close');
-  p.click(app('Pacer Data Field') + '[data-open]');
-  p.click('#sheet [data-store="other_version"]');
-  p.click('#sheet-close');
-  p.click('[data-tab="data"]');
-  p.click('.foot-social a');
-  p.click('footer a[href^="mailto"]');
-  p.click('.site-switch a:first-child');
-  p.click('.foot-switch a:last-child');
-  p.click('.foot-switch .active');
-  p.type('Futebol '); await wait(1300);
-  p.click('.lang-btn');
-  p.click('.lang-option[href="/v2/he/"]');
-  const ev = p.events(), names = new Set(ev.map((e) => e[0]));
-  assert.deepStrictEqual([...names].sort(), ['v2_app_open', 'v2_ciq_click', 'v2_contact_click', 'v2_language_change', 'v2_link_click', 'v2_page_view', 'v2_search', 'v2_site_switch_click', 'v2_tab_click', 'v2_version_click']);
-  assert(currentEvents.size > 12, 'the names of the current site were not read');
-  names.forEach((n) => assert(!currentEvents.has(n) && n.startsWith('v2_'), n));
-  const clicks = ev.filter((e) => e[0] === 'v2_ciq_click').map((e) => e[1]);
-  const m = apps.find((a) => a.name === 'Meridian');
-  assert.deepStrictEqual(clicks[0], { link_url: m.links.trial, link_domain: 'apps.garmin.com', content_id: 'Meridian', link_id: 'list', method: 'trial' });
-  assert.deepStrictEqual(clicks.map((c) => c.method + ' ' + c.link_id), ['trial list', 'free list', 'garmin_pay sheet']);
-  assert.strictEqual(clicks[2].link_url, m.links.garmin_pay);
-  assert.deepStrictEqual(ev.filter((e) => e[0] === 'v2_site_switch_click').map((e) => e[1]), [{ to_site: 'home', location: 'header' }, { to_site: 'run', location: 'footer' }]);
-  assert.deepStrictEqual(ev.find((e) => e[0] === 'v2_language_change')[1], { to_lang: 'he', method: 'globe' });
-  assert.deepStrictEqual(ev.find((e) => e[0] === 'v2_search')[1], { search_term: 'futebol', results: 1 });
-  assert.deepStrictEqual(p.errors, []);
+test('every event has a name of its own, and says which design it came from', async () => {
+  for (const ab of ['B', 'C']) {
+    const p = await open('pt', { cookies: YES, ab }), pre = 'v2' + ab.toLowerCase() + '_';
+    const app = (n) => `.app[data-name="${n}"] `, tap = (sel) => { const [el] = p.mine(sel); assert(el, ab + ' has no ' + sel); p.click(el); };
+    if (ab === 'B') ['Meridian', 'Route Silhouette'].forEach((n) => p.mine(app(n) + '[data-store]').forEach((el) => p.click(el)));
+    else assert.strictEqual(p.mine('main [data-store]').length, 0, 'C shows a store button outside the details');
+    tap(app('Meridian') + '.open');
+    p.click('#sheet [data-store="garmin_pay"]'); p.click('#sheet [data-store="trial"]');
+    p.click('#sheet-close');
+    if (ab === 'C') { tap(app('Meridian') + '.cta'); p.click('#sheet-close'); }
+    tap(app('Pacer Data Field') + '[data-open]');
+    p.click('#sheet [data-store="other_version"]');
+    p.click('#sheet-close');
+    p.click('[data-more="watch"]');
+    p.click('[data-tab="data"]');
+    p.click('.foot-social a');
+    p.click('footer a[href^="mailto"]');
+    p.click('.site-switch a:first-child');
+    p.click('.foot-switch a:last-child');
+    p.click('.foot-switch .active');
+    p.type('Futebol '); await wait(1300);
+    p.click('.lang-btn');
+    p.click('.lang-option[href="/he/"]');
+    const ev = p.events(), names = new Set(ev.map((e) => e[0])), of = (n) => ev.filter((e) => e[0] === pre + n).map((e) => e[1]);
+    assert.deepStrictEqual([...names].sort(), ['app_open', 'ciq_click', 'contact_click', 'language_change', 'link_click', 'page_view', 'search', 'show_more', 'site_switch_click', 'tab_click', 'version_click'].map((n) => pre + n));
+    assert(currentEvents.size > 12, 'the names of the current site were not read');
+    names.forEach((n) => assert(!currentEvents.has(n), n));
+    const clicks = of('ciq_click'), m = apps.find((a) => a.name === 'Meridian');
+    if (ab === 'B') assert.deepStrictEqual(clicks[0], { link_url: m.links.trial, link_domain: 'apps.garmin.com', content_id: 'Meridian', link_id: 'list', method: 'trial' });
+    assert.deepStrictEqual(clicks.map((c) => c.method + ' ' + c.link_id), (ab === 'B' ? ['trial list', 'garmin_pay list', 'free list'] : []).concat(['garmin_pay sheet', 'trial sheet']));
+    assert.strictEqual(clicks[clicks.length - 2].link_url, m.links.garmin_pay);
+    assert.deepStrictEqual(of('app_open').map((q) => q.content_id + ' ' + q.link_id + ' ' + q.method), (ab === 'B' ? ['Meridian list picture'] : ['Meridian list picture', 'Meridian list button']).concat('Pacer Data Field list picture'));
+    assert.deepStrictEqual(of('show_more'), [{ content_type: 'watch', results: 12 }]);
+    assert.deepStrictEqual(of('site_switch_click'), [{ to_site: 'home', location: 'header' }, { to_site: 'run', location: 'footer' }]);
+    assert.deepStrictEqual(of('language_change'), [{ to_lang: 'he', method: 'globe' }]);
+    assert.deepStrictEqual(of('search'), [{ search_term: 'futebol', results: 1 }]);
+    assert.deepStrictEqual(p.errors, []);
+  }
 });
 
 test('what Google counts by itself stays out', async () => {
@@ -192,7 +208,7 @@ test('what Google counts by itself stays out', async () => {
   layer.push = function (...m) { read.push(...m); return before.apply(layer, m); };
   ['gtm.js', 'gtm.init', 'gtm.init_consent', 'gtm.dom', 'gtm.load', 'gtm.scrollDepth', 'gtm.linkClick', 'gtm.click', 'gtm.historyChange-v2', 'gtm.formSubmit'].forEach((event) => assert(layer.push({ event }) !== false));
   p.click('.foot-social a');
-  assert.deepStrictEqual(read.map((m) => m.event || m[1]), ['gtm.js', 'gtm.init', 'gtm.init_consent', 'gtm.dom', 'gtm.load', 'v2_link_click']);
+  assert.deepStrictEqual(read.map((m) => m.event || m[1]), ['gtm.js', 'gtm.init', 'gtm.init_consent', 'gtm.dom', 'gtm.load', 'v2b_link_click']);
 });
 
 test('it leaves nothing the current site reads as its own', async () => {
@@ -207,7 +223,7 @@ test('it leaves nothing the current site reads as its own', async () => {
 test('contacts and numbers typed in the search are not sent', async () => {
   const p = await open('pt', { cookies: YES });
   for (const q of ['someone@example.com', '11987654321', 'v']) { p.type(q); await wait(1250); }
-  assert(!p.events().some((e) => e[0] === 'v2_search'));
+  assert(!p.events().some((e) => e[0] === 'v2b_search'));
 });
 
 test('live numbers show, with the rules of the design', async () => {
@@ -215,19 +231,20 @@ test('live numbers show, with the rules of the design', async () => {
   const t = (sel) => p.d.querySelector(sel).textContent.replace(/\s+/g, ' ').trim();
   assert.match(t('#stats'), /^[\d.]+downloads\+\d+em 7 dias$/);
   const label = (n) => p.d.querySelector(`.app[data-name="${n}"] .open`).getAttribute('aria-label');
-  const lines = (n) => [...p.d.querySelectorAll(`.app[data-name="${n}"] .proof span`)].map((e) => e.textContent.replace(/\s+/g, ' '));
-  assert.deepStrictEqual(lines('Route Silhouette'), ['+135 em 7 dias', '1.026 downloads', '174 usuários ativos (7 dias)']);
-  assert.strictEqual(label('Route Silhouette').replace(/\s+/g, ' '), 'Ver Route Silhouette, Nº 1 da semana, +135 em 7 dias, 1.026 downloads, 174 usuários ativos (7 dias)');
+  /* The total on one line, the last 7 days and the active users on the next. */
+  const lines = (n) => [...p.d.querySelectorAll(`.app[data-name="${n}"] .proof > span`)].map((e) => (e.children[0].tagName === 'SPAN' ? [...e.children] : [e]).map((x) => x.textContent.replace(/\s+/g, ' ')).join(' | '));
+  assert.deepStrictEqual(lines('Route Silhouette'), ['1.026 downloads', '+135 em 7 dias | 174 ativos']);
+  assert.strictEqual(label('Route Silhouette').replace(/\s+/g, ' '), 'Ver Route Silhouette, Nº 1 da semana, 1.026 downloads, +135 em 7 dias, 174 usuários ativos (7 dias)');
   assert.match(t('.app[data-name="Live Time Predictor"] .open'), /^O mais baixado/);
   /* Each figure from 7 up, as on the current site, whatever the other two are. */
   assert.deepStrictEqual(lines('Football Matches'), ['70 downloads']);
-  assert.deepStrictEqual(lines('Split Pacer Pro'), ['86 downloads', '19 usuários ativos (7 dias)']);
-  assert.deepStrictEqual(lines('Nightfield'), ['+7 em 7 dias', '7 downloads', '7 usuários ativos (7 dias)']);
+  assert.deepStrictEqual(lines('Split Pacer Pro'), ['86 downloads', '19 ativos']);
+  assert.deepStrictEqual(lines('Nightfield'), ['7 downloads', '+7 em 7 dias | 7 ativos']);
   assert.deepStrictEqual(lines('Sunwell'), []);
   assert.strictEqual(label('Sunwell'), 'Ver Sunwell, Lançamento');
   assert.strictEqual(p.d.querySelector('#launch .proof').textContent, '');
   p.click('.app[data-name="Pacer Data Field"] [data-open]');
-  assert.match(t('#sheet-body'), /881downloads36Usuários ativos \(7 dias\)Testar grátis por 24 hVersão Garmin Pay/);
+  assert.match(t('#sheet-body'), /881downloads36Usuários ativos \(7 dias\)Testar grátis por 24 hComprar direto/);
 });
 
 test('the figures of a card follow the floor of the current site, and nothing else', () => {
@@ -237,8 +254,8 @@ test('the figures of a card follow the floor of the current site, and nothing el
   languages.forEach(({ code, tag }) => {
     const V = Core.view({ S: stringsFor(code).S, tag, config }), nf = new Intl.NumberFormat(tag);
     m.apps.forEach((a) => {
-      const got = [...new JSDOM(V.proof(a)).window.document.querySelectorAll('span')].map((e) => [e.querySelector('b').textContent, e.textContent]);
-      const want = [[a.n.week, '+'], [a.n.total, ''], [a.n.users, '']].filter(([n]) => n >= 7).map(([n, plus]) => plus + nf.format(n));
+      const got = [...new JSDOM(V.proof(a)).window.document.querySelectorAll('span:not(.now)')].map((e) => [e.querySelector('b').textContent, e.textContent]);
+      const want = [[a.n.total, ''], [a.n.week, '+'], [a.n.users, '']].filter(([n]) => n >= 7).map(([n, plus]) => plus + nf.format(n));
       assert.deepStrictEqual(got.map((x) => x[0]), want, code + ' ' + a.name);
       got.forEach(([n, line]) => assert(/\p{L}{2}|\p{Script=Han}/u.test(line.replace(n, '')) && !/[{}]/.test(line), code + ' "' + line + '" has no word beside the figure'));
     });
@@ -256,9 +273,9 @@ test('figures that arrive while someone is using the page go in their place, the
   assert(!p.d.body.classList.contains('waiting'));
   assert.strictEqual(p.d.querySelector('#launch [data-open]'), launch);
   assert.strictEqual(p.d.querySelector('.app'), first);
-  assert.strictEqual(launch.querySelector('.proof').textContent, '+12 em 7 dias40 downloads');
-  assert.match(launch.getAttribute('aria-label'), /\+12 em 7 dias, 40 downloads$/);
-  assert.match(p.d.querySelector('.app[data-name="Route Silhouette"] .proof').textContent, /^\+135 em 7 dias1\.026 downloads/);
+  assert.strictEqual(launch.querySelector('.proof').textContent, '40 downloads+12 em 7 dias');
+  assert.match(launch.getAttribute('aria-label'), /40 downloads, \+12 em 7 dias$/);
+  assert.match(p.d.querySelector('.app[data-name="Route Silhouette"] .proof').textContent, /^1\.026 downloads\+135 em 7 dias174 ativos$/);
   assert.deepStrictEqual(p.errors, []);
 });
 
@@ -270,7 +287,7 @@ test('without the numbers the page stays whole', async () => {
     assert(!p.d.body.classList.contains('waiting'));
     assert(!/7 dias|Em alta|Nº 1/.test(p.d.querySelector('main').textContent.replace(/\s+/g, ' ')));
     assert.match(p.d.querySelector('.app[data-name="Route Silhouette"] .proof').textContent, /^[\d.]+ downloads$/);
-    assert(p.d.querySelectorAll('.app a.cta').length === 20);
+    assert(p.d.querySelectorAll('.app a.cta').length === 20 && p.d.querySelectorAll('.app .only-c').length === 20);
     assert.strictEqual(readOrder(p)[3], 'Route Silhouette', 'the launches first, then by total');
     assert.deepStrictEqual(p.errors, []);
   }
@@ -338,11 +355,11 @@ test('the page opens in the last known order, says nothing of it, and settles wh
   const shows = (n) => last[n].last_week >= config.showFrom;
   assert.deepStrictEqual(names(baked).filter(shows), Object.keys(last).filter((n) => shows(n) && names(baked).includes(n))
     .sort((x, y) => last[y].last_week - last[x].last_week || last[y].total_downloads - last[x].total_downloads));
-  /* The old figures stay off the page. The cards they put first say what is coming, on the line where it will be. */
-  const line = (el) => el.querySelector('.proof span');
+  /* The old figures stay off the page. The cards that had them say what is coming, on the line where it will be. */
   baked.querySelectorAll('#lists .app').forEach((el) => {
-    assert.strictEqual(!!line(el) && line(el).className === 'soon', shows(el.dataset.name), el.dataset.name);
-    if (shows(el.dataset.name)) assert.strictEqual(line(el).textContent.trim(), 'em 7 dias');
+    const n = el.dataset.name, soon = [...el.querySelectorAll('.now > .soon')].map((x) => x.textContent.trim());
+    assert.deepStrictEqual(soon, [shows(n) && 'em 7 dias', last[n].last_users >= config.showFrom && 'ativos'].filter(Boolean), n);
+    assert.strictEqual(el.querySelectorAll('.now > :not(.soon)').length, 0, n);
     assert(!el.querySelector('.proof').textContent.includes('+'), 'an old weekly figure is on the page');
   });
 
@@ -364,7 +381,7 @@ test('the page opens in the last known order, says nothing of it, and settles wh
     use(q); answer(); await wait(30);
     assert.deepStrictEqual(names(q.d), before);
     assert.strictEqual(q.d.querySelectorAll('.soon').length, 0);
-    assert.match(q.d.querySelector('.app[data-name="Meridian"] .proof').textContent, /^\+28 em 7 dias/);
+    assert.match(q.d.querySelector('.app[data-name="Meridian"] .proof').textContent, /\+28 em 7 dias/);
     assert.deepStrictEqual(q.errors, []);
     if (q.d.getElementById('q').value) { q.type(''); readOrder(q); assert.notDeepStrictEqual(names(q.d), before); }
   }
@@ -405,20 +422,47 @@ test('an app added to the current site shows up here with nothing to do', async 
   assert(!same.asked.includes('/assets/js/i18n.js'));
 });
 
-test('one button on each card, and nothing said twice', async () => {
+test('what each design puts on a card, and nothing said twice', async () => {
   for (const { code } of languages) {
     const { S } = stringsFor(code), d = new JSDOM(files[code + '/index.html']).window.document;
-    d.querySelectorAll('.app').forEach((el) => {
-      const a = apps.find((x) => x.name === el.dataset.name);
-      assert.strictEqual(el.querySelectorAll('a').length, 1, code + ' ' + a.name);
+    d.querySelectorAll('.app, #launch').forEach((el) => {
+      const a = apps.find((x) => x.name === el.querySelector('.open').dataset.open), at = code + ' ' + a.name;
+      const read = (sel) => [...el.querySelectorAll(sel)].map((e) => [e.textContent, e.getAttribute('href')]);
+      /* B: the store, one blue button and, on paid apps, the other listing as a link. C: one button to the details. */
+      assert.deepStrictEqual(read('.only-b.acts a'), a.links.free ? [[S.install, a.links.free]] : [[S.try, a.links.trial], [S.gpay, a.links.garmin_pay]], at);
+      assert.deepStrictEqual(read('.only-c'), [[S.details, null]], at);
+      assert.strictEqual(el.querySelectorAll('a, button').length, el.querySelectorAll('.only-b.acts a').length + 2, at);
+      assert.strictEqual(el.querySelector('.only-c').dataset.open, a.name);
       assert(el.querySelectorAll('.tag').length <= 1);
-      const baked = code + ' ' + a.name + ' has a weekly figure baked in, which would grow old';
-      assert(el.querySelectorAll('.proof span:not(.soon)').length <= 1, baked);
-      el.querySelectorAll('.soon').forEach((w) => assert.strictEqual(w.innerHTML, S.week.replace('{n}', '<b></b>'), baked));
+      const baked = at + ' has a weekly figure baked in, which would grow old';
+      assert(el.querySelectorAll('.proof > span:not(.now)').length <= 1 && !el.querySelector('.now > :not(.soon)'), baked);
+      el.querySelectorAll('.soon').forEach((w) => assert([S.week, S.active_short].some((t) => w.innerHTML === t.replace('{n}', '<b></b>')), baked));
     });
-    const main = d.querySelector('main').textContent;
-    [S.gpay, S.opens].forEach((t) => assert(!main.includes(t), code + ' shows "' + t + '" outside the details'));
+    assert(!d.querySelector('main').textContent.includes(S.opens), code + ' shows "' + S.opens + '" on a card');
   }
+  /* The styles hide one of the two, and only through these classes. */
+  assert(asset('v2.css').includes('html[data-ab="C"] .only-b,html:not([data-ab="C"]) .only-c{display:none}') || /html\[data-ab="C"\] \.only-b,\s*html:not\(\[data-ab="C"\]\) \.only-c\s*\{\s*display:\s*none/.test(asset('v2.css')));
+});
+
+test('"Show more": six of each list, six more a tap, on the same page; a search looks at them all', async () => {
+  for (const ab of ['B', 'C']) {
+    const p = await open('pt', { cookies: NO, ab }), n = () => [p.shown(true).length, ...['watch', 'data'].map((k) => p.d.getElementById(k + '-more').hidden)];
+    assert.deepStrictEqual(n(), [12, false, true]);
+    assert.deepStrictEqual(p.shown(true), p.shown().filter((x) => p.d.querySelector(`#watch-grid [data-name="${x}"]`)).slice(0, 6).concat(p.shown().slice(14)), 'the first of each list');
+    p.click('#watch-more');
+    assert.deepStrictEqual(n(), [18, false, true]);
+    assert.strictEqual(p.d.activeElement.dataset.open, p.shown()[6], 'the keyboard goes on from the first new one');
+    p.type('volty'); assert.deepStrictEqual(p.shown(true), ['Volty']); p.type('');
+    assert.strictEqual(p.shown(true).length, 18, 'a search does not undo it');
+    p.click('#watch-more');
+    assert.deepStrictEqual(n(), [20, true, true]);
+    assert.deepStrictEqual(p.errors, []);
+  }
+  /* Baked in too, so that nothing jumps when the script arrives. */
+  languages.forEach(({ code }) => {
+    const d = new JSDOM(files[code + '/index.html']).window.document;
+    assert.deepStrictEqual([d.querySelectorAll('.app:not(.later)').length, d.getElementById('watch-more').hidden, d.getElementById('data-more').hidden], [12, false, true], code);
+  });
 });
 
 test('an app has one description, the current site\'s, wherever it is shown', () => {
@@ -431,7 +475,8 @@ test('an app has one description, the current site\'s, wherever it is shown', ()
       assert(text, `${a.name} has no description in ${code}`);
       assert.strictEqual(data.desc[a.name], text, code + ' ' + a.name);
       const card = d.querySelector(`.app[data-name="${a.name}"] .text`);
-      assert.strictEqual(card ? card.textContent : null, a.kind === 'data' ? text : null, code + ' card of ' + a.name);
+      assert.strictEqual(card.textContent, text, code + ' card of ' + a.name);
+      assert(card.classList.contains('only-b'), 'in C the text waits in the details');
       inSheet.innerHTML = view.sheet(Core.model(apps, data.snapshot, data.config, NOW).apps.find((x) => x.name === a.name));
       assert.strictEqual(inSheet.querySelector('.sheet-text').textContent, text, code + ' sheet of ' + a.name);
     });
@@ -471,7 +516,7 @@ test('the pairing link: in the details of two apps, and in a search that finds n
   }
   for (const q of ['6dpg', 'pair device']) { p.type(q); assert(!p.d.getElementById('none').hidden, q); }
   p.click('#none [data-pair]');
-  assert.deepStrictEqual(p.events().filter((e) => e[0] === 'v2_pair_click').map((e) => e[1]), [
+  assert.deepStrictEqual(p.events().filter((e) => e[0] === 'v2b_pair_click').map((e) => e[1]), [
     { link_url: PAIR, link_domain: 'api.mmendelson.com', content_id: 'Premium Route Silhouette', link_id: 'sheet' },
     { link_url: PAIR, link_domain: 'api.mmendelson.com', link_id: 'search' }]);
   assert.deepStrictEqual(p.errors, []);
@@ -493,7 +538,7 @@ test('the family look: the current site\'s own header, footer and colors', () =>
     assert.strictEqual(d.querySelector('.foot-copy').innerHTML, site.querySelector('.foot-copy').innerHTML);
     const menu = [...d.querySelectorAll('.lang-option')];
     assert.strictEqual(menu.length, 28);
-    assert.strictEqual(menu[0].getAttribute('href'), '/v2/' + code + '/');
+    assert.strictEqual(menu[0].getAttribute('href'), '/' + code + '/');
     assert.strictEqual(d.querySelectorAll('.lang-option.active').length, 1);
   });
 });

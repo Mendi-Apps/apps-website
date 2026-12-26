@@ -10,6 +10,10 @@
  * index.html and the texts from assets/js/i18n.js. The header, the footer and
  * the cookie bar are the current site's own blocks and rules, copied at build
  * time (family.css), so the family looks the same without a second version.
+ *
+ * These pages are the versions B and C of the test and are never visited by
+ * themselves: the script at the top of the home page puts them in the place of
+ * the current one, on the same address. README.md, "The ABC test".
  */
 'use strict';
 const fs = require('fs');
@@ -47,10 +51,9 @@ const consentTexts = (() => {
   return new Function(consentSrc.slice(start, end) + '\n  }; return I18N;')();
 })();
 
-/* The header, footer and cookie bar of the current site. Only the addresses
-   change: the mark and "Apps" stay on this page, the menu keeps to /v2/. */
+/* The header, footer and cookie bar of the current site. The mark and "Apps" stay on this page. */
 const block = (re, what) => must(re.exec(indexHtml), 'no ' + what + ' in index.html')[0];
-const here = (html) => html.replace(/href="\/"/g, 'href="#top"').replace(/href="\/([a-z-]+)\/"/g, 'href="/v2/$1/"');
+const here = (html) => html.replace(/href="\/"/g, 'href="#top"');
 const brand = here(block(/<a class="brand-logo"[\s\S]*?<\/a>/, 'brand mark') + '\n' + block(/<div class="site-switch"[\s\S]*?<\/div>/, 'site switch'));
 const social = block(/<div class="foot-social"[\s\S]*?<\/div>/, 'social links');
 const footSwitch = here(block(/<div class="foot-switch"[\s\S]*?<\/div>/, 'footer switch'));
@@ -70,18 +73,24 @@ const familyCss = (() => {
 /* The pairing page of the apps that show Strava activities, off their cards. */
 const pairPage = (apps.find((a) => a.pair) || {}).pair;
 
-/* The draw of the A/B test, as it stands at the top of index.html: on these pages it only
-   tells a browser that was sent here by the test from one that came by itself. */
-const abTest = must(/<script id="ab">[\s\S]*?<\/script>/.exec(indexHtml), 'no A/B test in index.html')[0];
+/* The events of the test, the same file on the three versions. */
 const abEvents = must(/<script src="\/assets\/js\/ab\.js\?v=\d+"><\/script>/.exec(indexHtml), 'no ab.js in index.html')[0];
 
-/* The detector of the current home page, pointed at /v2/. */
-const detector = (() => {
-  const src = must(/<script>\s*(\(function\(\)\{var p=location\.pathname;[\s\S]*?\}\)\(\);)\s*<\/script>/.exec(indexHtml), 'no language detector in index.html')[1];
-  const out = src.replace("if(p!=='/'&&p!=='/index.html')return;", '').replace("(window.mmAbBase||'')+'/'", "'/v2/'");
-  must(!out.includes("p!=='/'") && out.includes("'/v2/'+(l||'en')"), 'the language detector of index.html changed shape');
-  return out;
-})();
+/* First thing on a page. In the place of the current one (window.mmAb is there), it
+   says which design to show. Opened by its own address, an old link or a page kept by
+   the browser, it hands the visitor to the home page, which makes the draw.
+   ":v2" is how the first test (v2-1) wrote its draw: with a home page of that time still
+   in the browser's cache, the two would send the visitor to each other for ever. */
+const SECTION_HASH = { '#watch': '#watch-faces', '#data': '#data-fields' };
+const enter = `<script>
+(function(){var d=document.documentElement,L=location,m=/^[/]v2[/](?:([a-z-]+)[/])?/.exec(L.pathname);
+if(!m){if(window.mmAb)d.setAttribute('data-ab',mmAb.version);return;}
+d.style.visibility='hidden';
+try{var s=localStorage.getItem('mm_ab')||'',r=document.referrer;
+if(/:v2$/.test(s))localStorage.setItem('mm_ab',s.replace(/v2$/,'current'));
+sessionStorage.setItem('mm_ab_go',JSON.stringify({r:r.indexOf(L.origin+'/')===0?'':r}));}catch(e){}
+L.replace('/'+(m[1]?m[1]+'/':'')+L.search+(${JSON.stringify(SECTION_HASH).replace(/"/g, "'")}[L.hash]||L.hash));})();
+</script>`;
 
 /* ---------- one language ---------- */
 
@@ -112,18 +121,29 @@ function stringsFor(lang) {
 
 const ICONS = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
-  close: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>'
+  close: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',
+  down: '<path d="m6 9 6 6 6-6"/>'
 };
 const sprite = '<svg class="sprite" aria-hidden="true">' + Object.entries(ICONS).map(([k, d]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${d}</symbol>`).join('') + '</svg>';
 
 const version = (f) => f + '?v=' + crypto.createHash('sha256').update(f === 'family.css' ? familyCss : fs.readFileSync(path.join(V2, 'assets', f))).digest('hex').slice(0, 8);
-/* Search engines keep only the current site. By canonical and not noindex: the draw can send
-   a crawler here too, and it must not take that for an order to drop the current page.
+/* A search engine can be drawn too, and gets B or C on the address of the current page.
+   So what describes the page to it is the current page's own, word for word: title,
+   description, canonical, the 28 languages and the list of apps. Never noindex: it could
+   take that for an order to drop the page.
    https://developers.google.com/search/docs/crawling-indexing/website-testing */
-const head = (of) => `<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- An alternative design under test: search engines keep only the current site. -->
-<link rel="canonical" href="https://apps.mmendelson.com${of}">`;
+function describe(code) {
+  const html = read(code + '/index.html');
+  const one = (re, what) => must(re.exec(html), 'no ' + what + ' in ' + code)[0];
+  const alternates = html.match(/<link rel="alternate" hreflang="[^"]+"\s+href="[^"]+"\s*\/?>/g) || [];
+  must(alternates.length === languages.length + 1, 'the languages of ' + code + ' could not be read');
+  const list = must(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html), 'no list of apps in ' + code)[1];
+  return [one(/<title>[\s\S]*?<\/title>/, 'title'), one(/<meta name="description"[^>]*>/, 'description'),
+    one(/<link rel="canonical"[^>]*>/, 'canonical'), ...alternates,
+    `<script type="application/ld+json">${JSON.stringify(JSON.parse(list))}</script>`].join('\n');
+}
+const META = `<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">`;
 
 function page(lang, rows, now) {
   const { site, S } = stringsFor(lang.code);
@@ -132,7 +152,6 @@ function page(lang, rows, now) {
   const ctx = { S, tag: lang.tag, config, desc, versionNames };
   const V = Core.view(ctx);
   const m = Core.model(apps, rows, config, now);
-  const title = must(/<title>([\s\S]*?)<\/title>/.exec(read(lang.code + '/index.html')), 'no title in ' + lang.code)[1];
   const c = consentTexts[lang.code] || consentTexts.en;
   /* The two cards of the family end alike: the tracker's text takes the full stop of its neighbor. */
   const trackerLine = site.trackerWebDesc.split(/[:：]/)[0].trim().replace(/[.。]$/, '') + (/[.。]$/.exec(site.runWebDesc) || [''])[0];
@@ -143,17 +162,18 @@ function page(lang, rows, now) {
 <div class="grid" id="${k}-grid">
 ${m[k].map(V.tile).join('\n')}
 </div>
+<button type="button" class="ghost show-more" id="${k}-more" data-more="${k}" aria-label="${esc(S.more + ': ' + S[k])}"${m[k].length <= config.more ? ' hidden' : ''}>${esc(S.more)}${icon('down', 18)}</button>
 </section>`;
   /* The language in use comes first, as on the current site. */
   const menu = [lang, ...languages.filter((l) => l !== lang)].map((l) =>
-    `<a href="/v2/${l.code}/" class="lang-option${l === lang ? ' active' : ''}" lang="${l.tag}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('');
+    `<a href="/${l.code}/" class="lang-option${l === lang ? ' active' : ''}" lang="${l.tag}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('');
 
   return `<!DOCTYPE html>
 <html lang="${lang.tag}"${/^(he|ar|fa|ur)$/.test(lang.code) ? ' dir="rtl"' : ''}>
 <head>
-${head('/' + lang.code + '/')}
-${abTest}
-<title>${title}</title>
+${META}
+${enter}
+${describe(lang.code)}
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -213,24 +233,24 @@ ${abEvents}
 `;
 }
 
-const detectorPage = `<!DOCTYPE html>
+const oldAddress = `<!DOCTYPE html>
 <html lang="en">
 <head>
-${head('/')}
+${META}
+${enter}
 <title>Garmin Apps – M. Mendelson</title>
-<script>
-${detector}
-</script>
+<link rel="canonical" href="https://apps.mmendelson.com/">
 </head>
-<body><noscript><a href="/v2/en/">Garmin Apps</a></noscript></body>
+<body><noscript><a href="/en/">Garmin Apps</a></noscript></body>
 </html>
 `;
 
 /* ---------- numbers baked in the page ---------- */
 
 /* What a page may show from here is only what stays true as time goes by: totals,
-   which only grow, and launch dates. `last_week` just puts the lists in order
-   until the live figures arrive, and has a name of its own so it is never shown. */
+   which only grow, and launch dates. `last_week` puts the lists in order until the
+   live figures arrive and, with `last_users`, keeps their places on the cards. They
+   have names of their own so they are never shown. */
 async function refreshNumbers() {
   const live = await (await fetch(api)).json();
   const kept = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
@@ -240,7 +260,8 @@ async function refreshNumbers() {
     out[a.name] = {
       total_downloads: Math.max(Number(row && row.total_downloads) || 0, was.total_downloads || 0),
       launch_date_iso: (row && row.launch_date_iso) || was.launch_date_iso || null,
-      last_week: Number(row ? row.installs_7_days : was.last_week) || 0
+      last_week: Number(row ? row.installs_7_days : was.last_week) || 0,
+      last_users: Number(row ? row.users_7_days : was.last_users) || 0
     };
   });
   must(Object.values(out).some((r) => r.total_downloads > 0), 'the service answered without numbers, nothing was changed');
@@ -250,7 +271,7 @@ async function refreshNumbers() {
 function build(day = new Date().toISOString().slice(0, 10)) {
   const now = Date.parse(day + 'T12:00:00Z');
   const rows = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
-  const files = { 'index.html': detectorPage, 'assets/family.css': familyCss };
+  const files = { 'index.html': oldAddress, 'assets/family.css': familyCss };
   languages.forEach((l) => { files[l.code + '/index.html'] = page(l, rows, now); });
   return files;
 }

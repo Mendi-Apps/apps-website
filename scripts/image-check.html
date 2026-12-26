@@ -22,8 +22,8 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
   Google Analytics is left out of the pages opened here, so running it adds
   nothing to the reports.
 
-  ?                                   measure both sites, every language, every size
-  ?site=current&lang=pt,he&w=320,360  only that
+  ?                                   measure the three versions, every language, every size
+  ?site=A&lang=pt,he&w=320,360        only that: A is the current site, B and C the other two
   ?view=320,360&lang=pt&slide=2       look at it: highlight 2 at those widths
   ?view=360&drawing=7                 look at a loading drawing (1, 4, 6, 7 or 8)
   ?times=1&lang=pt                    how long each highlight stays, on a real run
@@ -48,7 +48,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
 
   var LANGS = (list('lang') || 'de,en,es,fr,pt,it,ru,nl,pt-pt,pl,cs,sk,sl,hr,hu,el,da,nb,sv,fi,ja,ko,zh-cn,zh-tw,th,he,id,ms'.split(','))
     .filter(function (l) { return /^[a-z]{2}(-[a-z]{2})?$/.test(l); });
-  var SITES = (list('site') || ['current', 'v2']).filter(function (s) { return s === 'current' || s === 'v2'; });
+  var SITES = (list('site') || ['A', 'B', 'C']).map(function (s) { return s.toUpperCase(); }).filter(function (s) { return /^[ABC]$/.test(s); });
 
   /* Widths in CSS pixels. 360 to 430 are the usual phones; the ones below are the
      same phones with a larger display or page zoom, which narrows the page. */
@@ -86,8 +86,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
   /* The page is written into the frame rather than loaded, so that Google's
      script can be left out and a branch's files put in. */
   async function open(site, lang, w, h, first) {
-    var dir = (site === 'v2' ? '/v2/' : '/') + lang + '/';
-    var html = await text(dir + 'index.html');
+    var dir = '/' + lang + '/', html = await text((site === 'A' ? '' : '/v2') + dir + 'index.html');
     html = html.replace(/<script[^>]+googletagmanager[^>]*><\/script>/, '');
     if (REF) {
       var tags = html.match(/<link rel="stylesheet" href="\/[^>]+>|<script[^>]+src="\/[^>]+><\/script>/g) || [];
@@ -99,7 +98,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
       }
     }
     metrics = metrics || fetch(API).then(function (r) { return r.text(); });
-    var start = '<script>history.replaceState(null,"","' + dir + '");window["ga-disable-G-0MHS4QK452"]=true;(' + function () {
+    var start = '<script>history.replaceState(null,"","' + dir + '");' + (site === 'A' ? '' : 'window.mmAb={test:"preview",version:"' + site + '"};') + 'window["ga-disable-G-0MHS4QK452"]=true;(' + function () {
       var real = window.fetch;
       window.fetch = function (u) {
         if (String(u).indexOf('script.google.com') < 0) return real.apply(this, arguments);
@@ -110,7 +109,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
     html = html.replace(/<head>/, function (m) { return m + start + '<style>html{scrollbar-width:none}</style>'; });
 
     var f = document.createElement('iframe');
-    f.width = w; f.height = h; f.title = dir + ' ' + w;
+    f.width = w; f.height = h; f.title = site + ' ' + dir + ' ' + w;
     var hold = /hold/.test(first || '');
     f.numbers = function () { return hold ? new Promise(function () {}) : metrics; };
     frames.appendChild(f);
@@ -121,7 +120,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
   async function ready(f, site) {
     for (var i = 0; i < 200; i++) {
       var d = f.contentDocument;
-      if (d.readyState === 'complete' && (site === 'v2' ? i > 5 : !d.getElementById('preloader') && d.querySelector('.carousel-slide'))) return d;
+      if (d.readyState === 'complete' && (site !== 'A' ? i > 5 : !d.getElementById('preloader') && d.querySelector('.carousel-slide'))) return d;
       await wait(100);
     }
     throw new Error('the page did not get ready: ' + f.title);
@@ -214,6 +213,8 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
     var still = d.createElement('style');
     still.textContent = '*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}';
     d.head.appendChild(still);
+    /* Every app on the page, the ones behind "Show more" too. */
+    d.querySelectorAll('[data-more]').forEach(function (b) { for (var i = 0; i < 9 && !b.hidden; i++) b.click(); });
     await pictures(d);
     var look = function (img, size, how) {
       if (!img.getClientRects().length) return;
@@ -277,7 +278,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
     } catch (e) { bad++; say(false, 'stopped: ' + e.message); }
     Object.keys(found).sort().forEach(function (k) {
       var g = found[k], p = k.split('|');
-      say(false, p[0] + ' site, ' + p[1] + (p[3] ? ' (' + p[3] + ')' : '') + ': ' + p[2] + '. ' +
+      say(false, 'version ' + p[0] + ', ' + p[1] + (p[3] ? ' (' + p[3] + ')' : '') + ': ' + p[2] + '. ' +
         Object.keys(g.sizes).map(function (s) { return s + ': ' + g.sizes[s] + (/%/.test(g.sizes[s]) ? '' : ' px'); }).join(', ') +
         '. Pictures: ' + Object.keys(g.names).join(', ') + '. Languages: ' + (Object.keys(g.langs).length === LANGS.length ? 'all' : Object.keys(g.langs).join(' ')));
     });
@@ -288,7 +289,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
   /* ---------- how long each highlight stays ---------- */
 
   async function times(lang) {
-    var f = await open('current', lang, 390, 800), d = f.contentDocument, gone = 0;
+    var f = await open('A', lang, 390, 800), d = f.contentDocument, gone = 0;
     for (var i = 0; i < 300 && d.getElementById('preloader'); i++) { if (!gone && d.getElementById('preloader').classList.contains('hide')) gone = performance.now(); await wait(20); }
     var track = d.querySelector('.carousel-track'), slides = d.querySelectorAll('.carousel-slide'), last = gone, now = 0;
     track.scrollIntoView({ block: 'center' });
@@ -316,7 +317,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
       list('view').forEach(async function (w) {
         var n = parseInt(q.get('drawing'), 10), site = SITES[0];
         var f = await open(site, l, parseInt(w, 10), parseInt(q.get('h'), 10) || 800, n ? 'Math.random=function(){return ' + ([1, 4, 6, 7, 8].indexOf(n) + .1) / 5 + '};/*hold*/' : '');
-        if (n || site === 'v2') return;
+        if (n || site !== 'A') return;
         var d = await ready(f, site), s = (parseInt(q.get('slide'), 10) || 1) - 1;
         var hold = function () { d.querySelectorAll('.indicator')[s].click(); };
         hold(); setInterval(hold, 2000);

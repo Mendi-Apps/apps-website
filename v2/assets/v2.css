@@ -43,7 +43,8 @@ h1{font-size:28px;line-height:1.2;text-wrap:balance}
 .launch .name{font-size:clamp(19px,10vw - 12.5px,27px);line-height:1.15;hyphens:manual;overflow-wrap:inherit}
 .launch .name.long{font-size:clamp(16px,8.5vw - 11px,22px)}
 .launch .text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;font-size:15px;line-height:21px}
-.launch .cta{margin:0 16px 16px}
+.launch .acts{padding:0 16px 6px}
+.launch>.cta{width:calc(100% - 32px);margin:0 16px 16px}
 
 /* pictures, tags, figures, buttons */
 /* The picture of an app is never cut, dimmed or covered (owner, 2026-12-23): build/pictures-check.html measures it. */
@@ -55,16 +56,22 @@ h1{font-size:28px;line-height:1.2;text-wrap:balance}
 [data-slot]:empty{display:none}
 .proof{display:flex;flex-direction:column;color:var(--muted);font-size:13px;line-height:18px}
 .proof b{color:var(--fg);font:500 13px/18px var(--mono)}
-.waiting .app .proof:not(:empty){min-height:54px}
+.now{display:flex;flex-wrap:wrap;gap:0 10px}
 .soon b{display:inline-block;width:3ch;height:10px;border-radius:3px;background:var(--line)}
-@media (scripting:none){.soon{display:none}}
+@media (scripting:none){.soon,.show-more{display:none}}
 .cta,.ghost{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:10px;font-size:15px;font-weight:600;line-height:18px;text-align:center}
 .cta{background:var(--accent);color:var(--accent-ink)}
+button.cta,.show-more{width:100%}
+.buy{display:flex;align-items:center;justify-content:center;min-height:40px;padding:4px 6px;color:var(--fg);font-size:14px;line-height:18px;text-align:center;text-decoration:underline;text-underline-offset:3px}
 main .ghost,.ghost{border:1px solid var(--line);color:var(--fg)}
 @media (hover:hover){
   .cta:hover{filter:brightness(1.12)}
   .ghost:hover,.app:hover,.more a:hover{border-color:var(--accent)}
+  .buy:hover{color:var(--accent)}
 }
+
+/* the two designs under test, both in the page: `data-ab` is set at the top of it */
+html[data-ab="C"] .only-b,html:not([data-ab="C"]) .only-c{display:none}
 
 /* categories and search, always at hand */
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -91,6 +98,11 @@ main .searching #search-close{display:flex}
 #data-h{padding-block:32px 14px;font-size:26px;line-height:32px}
 .filtering #watch[hidden]+#data #data-h{padding-top:0}
 .grid{display:grid;gap:12px}
+.later{display:none}
+.filtering .later{display:flex}
+@media (scripting:none){.later{display:flex}}
+.show-more{gap:8px;margin-top:14px}
+.filtering .show-more{display:none}
 #watch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #data-grid{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
 .app{display:flex;flex-direction:column;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:18px}
@@ -101,7 +113,9 @@ main .searching #search-close{display:flex}
 .app.watch .pic{width:100%;height:auto;aspect-ratio:1}
 .app.watch [data-slot=tag]:not(:empty){display:flex;justify-content:center;margin-top:8px}
 .app.watch .col{display:flex;flex-direction:column;align-items:center;flex-grow:1;width:100%;padding:8px 2px 12px}
-.app.watch .proof{padding-top:6px}
+.app.watch .text{margin-top:4px;font-size:13px;line-height:18px;text-wrap:pretty}
+.app.watch .proof{padding-top:8px}
+.app.watch .now{justify-content:center}
 .app.data{padding:12px}
 .app.data .open{display:grid;grid-template:auto 1fr/116px minmax(0,1fr);gap:0 14px;margin-bottom:12px}
 .app.data .shot{display:contents}
@@ -133,8 +147,8 @@ main .searching #search-close{display:flex}
 .stats.boxed div{flex:1 1 0;flex-direction:column;align-items:center;gap:0;min-width:0;padding:8px 6px;border-radius:10px;background:var(--bg)}
 .stats.boxed b{font-size:19px}
 .stats.boxed span{font-size:12px;line-height:16px;text-wrap:balance}
-.sheet-acts{display:flex;flex-direction:column;gap:10px}
-.sheet-acts a{min-height:50px;font-size:16px}
+.sheet-acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.sheet-acts a{min-height:50px}
 .sheet .pair{align-self:center;padding:8px;font-size:14px}
 .versions{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;font-size:14px;line-height:44px;color:var(--muted)}
 
@@ -150,7 +164,9 @@ main .searching #search-close{display:flex}
   .launch .name{font-size:clamp(20px,4.6vw - 14px,39px)}
   .launch .name.long{font-size:clamp(17px,3.7vw - 11px,30px)}
   .launch .text{font-size:17px;line-height:25px}
-  .launch .cta{min-height:50px;margin:0 24px 24px;font-size:16px}
+  .launch .acts{padding:0 24px 10px}
+  .launch .cta{min-height:50px;font-size:16px}
+  .launch>.cta{width:calc(100% - 48px);margin:0 24px 24px}
   .tools .wrap{min-height:60px;gap:24px}
   .tabs{gap:28px}
   .tabs a{font-size:16px}
@@ -159,9 +175,11 @@ main .searching #search-close{display:flex}
   main #search-open,main .searching #search-close{display:none}
   #lists{padding-block:24px 40px}
   .grid{gap:20px}
-  #watch-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  #watch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   #data-grid{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
   .app.watch{padding:14px}
+  .app.watch .pic{width:min(100%,220px);margin-inline:auto}
+  .app.watch .text{font-size:15px;line-height:21px}
   .app .name{font-size:20px}
   .app.data{padding:16px}
   .app.data .open{grid-template-columns:148px minmax(0,1fr);gap:0 18px;margin-bottom:14px}
