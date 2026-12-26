@@ -89,11 +89,16 @@ li{overflow-wrap:anywhere}
     });
   }
 
-  /* The visitor is at `k` when made-up figures turn the lists upside down. */
+  /* The visitor is at `k` when made-up figures shuffle the lists: three of the
+     cards on show stay there, in other places, and others come from behind
+     "Show more". */
   async function late(k) {
     var give, f = await open('pt', new Promise(function (ok) { give = ok; })), w = f.contentWindow, d = f.contentDocument;
     var names = [].map.call(d.querySelectorAll('.app'), function (el) { return el.dataset.name; }), rows = {};
-    names.forEach(function (n, i) { rows[n] = { total_downloads: 900 + i, installs_7_days: i * 3, users_7_days: 20, launch_date_iso: '2026-01-01' }; });
+    names.forEach(function (n, i) {
+      var el = d.querySelectorAll('.app')[i], place = [].indexOf.call(el.parentNode.children, el);
+      rows[n] = { total_downloads: 900 + i, installs_7_days: place * 3 + (place > 2 && place < 6 ? 60 : 0), users_7_days: 20, launch_date_iso: '2026-01-01' };
+    });
     var grid = d.getElementById(k + '-grid');
     w.scrollTo(0, grid.getBoundingClientRect().top + w.pageYOffset - 40);
     await wait(800);
