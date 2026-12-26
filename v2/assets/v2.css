@@ -98,15 +98,18 @@ main .searching #search-close{display:flex}
 #data-h{padding-block:32px 14px;font-size:26px;line-height:32px}
 .filtering #watch[hidden]+#data #data-h{padding-top:0}
 .grid{display:grid;gap:12px}
-.later{display:none}
-.filtering .later{display:flex}
-@media (scripting:none){.later{display:flex}}
 .show-more{gap:8px;margin-top:14px}
 .filtering .show-more{display:none}
 #watch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #data-grid{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
 .app{display:flex;flex-direction:column;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:18px}
 .app .open{flex-grow:1;width:100%;border-radius:12px}
+/* The blue buttons of one row stand on one line, with or without a link under them. */
+@supports (grid-template-rows:subgrid){
+  .grid .app{display:grid;grid-row:span 2;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0}
+}
+/* An app waits for "Show more"; a search finds it all the same, and without scripts all show. */
+html[data-ab] body:not(.filtering) .app.later{display:none}
 .app .name{font-size:18px;line-height:1.25}
 .app.watch{padding:8px}
 .app.watch .open{display:flex;flex-direction:column;text-align:center}
@@ -115,7 +118,7 @@ main .searching #search-close{display:flex}
 .app.watch .col{display:flex;flex-direction:column;align-items:center;flex-grow:1;width:100%;padding:8px 2px 12px}
 .app.watch .text{margin-top:4px;font-size:13px;line-height:18px;text-wrap:pretty}
 .app.watch .proof{padding-top:8px}
-.app.watch .now{justify-content:center}
+.app.watch .now{flex-direction:column}
 .app.data{padding:12px}
 .app.data .open{display:grid;grid-template:auto 1fr/116px minmax(0,1fr);gap:0 14px;margin-bottom:12px}
 .app.data .shot{display:contents}
@@ -180,6 +183,7 @@ main .searching #search-close{display:flex}
   .app.watch{padding:14px}
   .app.watch .pic{width:min(100%,220px);margin-inline:auto}
   .app.watch .text{font-size:15px;line-height:21px}
+  .app.watch .now{flex-direction:row;justify-content:center}
   .app .name{font-size:20px}
   .app.data{padding:16px}
   .app.data .open{grid-template-columns:148px minmax(0,1fr);gap:0 18px;margin-bottom:14px}
