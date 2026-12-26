@@ -298,9 +298,11 @@ node faq/build/build.js && NODE_PATH=/tmp/scratch/node_modules node faq/build/te
 
 Then open <https://apps.mmendelson.com/faq/build/check.html> once it is live. It opens every language at 15 widths, from 280 to 1280 px, and lists what is cut, sticks out, does not fit or is too small to read. Then it drags the runner while paused and lists what lost its words or kept moving. With `?view=320,360,412&lang=en&at=pacer-goal` it shows the page at those widths, side by side.
 
-The bar, the footer, the cookie notice, the analytics and the store link are read from `index.html`, `assets/css/visual.css` and `privacy_policy/en/`. After changing one of those there, run `build.js` again; `test.js` says when the FAQ is out of date.
+The bar, the footer, the cookie notice, the analytics and the store links are read from `index.html`, `assets/css/visual.css` and `privacy_policy/en/`, and the hours of the free trial from `v2/config.json`. After changing one of those there, run `build.js` again; `test.js` says when the FAQ is out of date.
 
 **How the drawings move.** Each drawing is one SVG with scenes. `data-scenes` on its `<figure>` has the time of each scene; `data-on` says in which scenes a part shows, `data-move` where it goes, `data-lit` when a name of the path lights up. A drawing only moves while it is on the screen, and each one has a pause button. The page is written in the scene that explains the most (`data-still`), so it is complete without JavaScript and for visitors who asked their phone for less movement.
+
+**Store buttons.** A paid app has two, always together and in this order: "Try it free" goes to the listing with the free trial (`kiezelpay` in `index.html`) and "Buy now" to the one paid through Garmin (`garmin-pay`). The app is the same in both, and the page says that either one will do. No prices. The names are the ones of the home page: for a new language, copy `try` and `gpay` from `v2/build/strings.js`.
 
 **Drawing rules.** Whole watch always, never cut. No Garmin logo or artwork. What the screen shows comes from the source of the data field, not from memory: names from its `strings.xml`, sums from its view.
 

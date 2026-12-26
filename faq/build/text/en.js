@@ -33,8 +33,10 @@ module.exports = {
       title: 'Set it up in 4 steps',
       install: {
         title: 'Install it',
-        text: 'Get Pacer from the Connect IQ store and let your watch sync.',
-        link: 'Open in the store',
+        text: 'Both buttons open the Connect IQ store and give you the same Pacer, so pick whichever you like. Then let your watch sync.',
+        /* {h}: the hours of the free trial, from v2/config.json. The names are the ones of the home page. */
+        trial: ['Try it free', 'For {h} hours. Pay only if you keep it.'],
+        buy: ['Buy now', 'With Garmin’s official checkout.'],
         get: 'Download', done: 'Installed',
         alt: 'The app goes from the phone to the watch.'
       },
