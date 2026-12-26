@@ -14,8 +14,8 @@ li{overflow-wrap:anywhere}
 </head>
 <body>
 <!--
-  Not a page for visitors. It reads the order of /v2/ off the cards, the way a
-  person would, on the published pages:
+  Not a page for visitors. It reads the order of the lists of design B off the
+  cards, the way a person would, on the published pages (?ab=c for the other):
 
     1. with the live figures, in the languages of ?lang= (pt, en and he);
     2. with made-up figures that arrive after the visitor scrolled to a list;
@@ -32,8 +32,8 @@ li{overflow-wrap:anywhere}
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  var langs = (new URLSearchParams(location.search).get('lang') || 'pt,en,he').split(',').filter(function (l) { return /^[a-z-]+$/.test(l); });
-  var bad = false;
+  var q = new URLSearchParams(location.search), langs = (q.get('lang') || 'pt,en,he').split(',').filter(function (l) { return /^[a-z-]+$/.test(l); });
+  var bad = false, DESIGN = q.get('ab') === 'c' ? 'C' : 'B';
   function say(ok, text) {
     var li = document.createElement('li');
     li.textContent = (ok === null ? '' : ok ? 'OK: ' : 'WRONG: ') + text;
@@ -50,7 +50,7 @@ li{overflow-wrap:anywhere}
     f.width = 375; f.height = 720;
     f.figures = figures;
     stage.appendChild(f);
-    var start = '<script>history.replaceState(null,"","/v2/' + lang + '/");window["ga-disable-G-0MHS4QK452"]=true;(' + function () {
+    var start = '<script>history.replaceState(null,"","/' + lang + '/");window.mmAb={test:"preview",version:"' + DESIGN + '"};window["ga-disable-G-0MHS4QK452"]=true;(' + function () {
       var given = window.frameElement.figures, real = window.fetch;
       /* Each page asks for its own figures and keeps none, or the made-up ones
          would show on the real page, opened later in this tab. */
@@ -98,8 +98,8 @@ li{overflow-wrap:anywhere}
     w.scrollTo(0, grid.getBoundingClientRect().top + w.pageYOffset - 40);
     await wait(800);
     var pics = [].slice.call(d.querySelectorAll('.app .pic')), top = grid.getBoundingClientRect().top, first = grid.firstElementChild;
-    var soon = [].map.call(d.querySelectorAll('.app .soon'), function (el) { return el.getClientRects().length; });
-    say(soon.length > 0 && soon.every(Boolean), 'before the figures, ' + soon.length + ' cards say that the weekly one is coming');
+    var soon = [].map.call(d.querySelectorAll('.app:not(.later) .soon'), function (el) { return el.getClientRects().length; });
+    say(soon.length > 0 && soon.every(Boolean), 'before the figures, ' + soon.length + ' places are kept for the ones to come');
     give(rows);
     await figuresIn(f);
     await wait(50);

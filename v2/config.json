@@ -2,5 +2,6 @@
   "blueButton": "trial",
   "trialHours": 24,
   "showFrom": 7,
+  "more": 6,
   "tags": { "newDays": 30, "hotWeek": 10, "hotTotal": 100, "hotShare": 0.15 }
 }

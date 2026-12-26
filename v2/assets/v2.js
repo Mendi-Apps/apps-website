@@ -1,9 +1,10 @@
 /*
  * v2.js: what the baked page cannot do alone. Live numbers, apps added to the
- * site since the last build, search, the details sheet, consent and events.
+ * site since the last build, "Show more", search, the details sheet, consent and
+ * events.
  *
- * Every event of this design has its own name, `v2_*`, and nothing leaves the
- * page before the visitor accepts. List of events: v2/README.md.
+ * Every event says in its own name which design it came from, `v2b_*` or `v2c_*`,
+ * and nothing leaves the page before the visitor accepts. List: v2/README.md.
  */
 (function () {
   'use strict';
@@ -12,6 +13,8 @@
   var D = JSON.parse(document.getElementById('v2-data').textContent);
   var $ = function (id) { return document.getElementById(id); };
   var GA_ID = 'G-0MHS4QK452';
+  /* Which of the two designs the draw at the top of the home page gave (mm_ab). */
+  var DESIGN = (window.mmAb || {}).version === 'C' ? 'C' : 'B', EVENTS = 'v2' + DESIGN.toLowerCase() + '_';
 
   /* ---------- consent: one answer for the whole mmendelson.com family ---------- */
 
@@ -33,7 +36,7 @@
   /* Google's script is only requested here, so without a yes there is nothing
      on the page that could send anything. */
   function startAnalytics() {
-    if (on || consentGet('mm_consent') !== 'granted') return;
+    if (on || !window.mmAb || consentGet('mm_consent') !== 'granted') return;
     on = true;
     /* Only banner version 2 names the demographic signals. */
     var ads = consentGet('mm_consent_v') === '2' ? 'granted' : 'denied';
@@ -42,15 +45,15 @@
     ownEventsOnly(window.dataLayer);
     gtag('js', new Date());
     gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: ads, ad_user_data: ads, ad_personalization: ads });
-    /* send_page_view: page_view belongs to the current site. content_group and
-       the next three ride along on every event, Google's own included. */
-    gtag('config', GA_ID, {
+    /* send_page_view: page_view belongs to the current site. mmAbTag (the design
+       and the test) and the next three ride along on every event, Google's own
+       included. */
+    gtag('config', GA_ID, Object.assign({
       send_page_view: false,
-      content_group: 'v2',
       ui_lang: document.documentElement.lang,
       ui_theme: is('(prefers-color-scheme: dark)') ? 'dark' : 'light',
       display_mode: is('(display-mode: standalone)') ? 'standalone' : 'browser'
-    });
+    }, window.mmAbTag));
     track('page_view');
     var s = document.createElement('script');
     s.async = true;
@@ -58,7 +61,7 @@
     document.head.appendChild(s);
   }
   function track(name, params) {
-    if (on) gtag('event', 'v2_' + name, params || {});
+    if (on) gtag('event', EVENTS + name, params || {});
   }
 
   /* Google's script also counts by itself: scrolling, outbound clicks, address
@@ -92,7 +95,7 @@
     } else if (a.closest('.site-switch, .foot-switch')) {
       track('site_switch_click', { to_site: a.hostname === 'run.mmendelson.com' ? 'run' : 'home', location: a.closest('.foot-switch') ? 'footer' : 'header' });
     } else if (a.classList.contains('lang-option')) {
-      track('language_change', { to_lang: a.pathname.split('/')[2], method: 'globe' });
+      track('language_change', { to_lang: a.pathname.split('/')[1], method: 'globe' });
     } else if ('pair' in d) {
       /* Never what was typed in the search: it may be a pairing code. */
       if (d.app) p.content_id = d.app;
@@ -123,13 +126,14 @@
     ['watch', 'data'].forEach(function (k) {
       $(k + '-grid').innerHTML = model[k].map(V.tile).join('');
     });
+    cut();
     renderNumbers();
     if (input.value) filter();
   }
   /* Only the figures, each in its place: what the visitor sees does not move. */
   function renderNumbers() {
     $('stats').innerHTML = V.stats(model);
-    document.querySelectorAll('[data-open]').forEach(function (el) {
+    document.querySelectorAll('.open').forEach(function (el) {
       var a = findApp(el.dataset.open);
       if (!a) return;
       el.querySelectorAll('[data-slot]').forEach(function (s) { s.innerHTML = V[s.dataset.slot](a); });
@@ -138,6 +142,24 @@
     ['watch', 'data'].forEach(function (k) {
       document.querySelectorAll('[data-count="' + k + '"]').forEach(function (el) { el.textContent = model[k].length; });
     });
+  }
+
+  /* The first cards of each list, and `more` others at each tap on "Show more"
+     (owner, 2026-12-26: the page grew with every new app). A search looks at all. */
+  var shown = { watch: D.config.more, data: D.config.more };
+  function cut() {
+    ['watch', 'data'].forEach(function (k) {
+      var cards = $(k + '-grid').children;
+      for (var i = 0; i < cards.length; i++) cards[i].classList.toggle('later', i >= shown[k]);
+      $(k + '-more').hidden = cards.length <= shown[k];
+    });
+  }
+  function showMore(k) {
+    var first = $(k + '-grid').children[shown[k]];
+    shown[k] += D.config.more;
+    cut();
+    first.querySelector('.open').focus({ preventScroll: true });
+    track('show_more', { content_type: k, results: Math.min(shown[k], model[k].length) });
   }
 
   /* Each list in the order of its figures. The cards move, they are not drawn
@@ -154,8 +176,11 @@
       var glide = !reduced && grid.animate && box.top < window.innerHeight && box.bottom > 0;
       var from = glide && cards.map(function (el) { return el.getBoundingClientRect(); });
       next.forEach(function (el) { grid.appendChild(el); });
+      cut();
       if (glide) cards.forEach(function (el, i) {
-        var to = el.getBoundingClientRect(), x = from[i].left - to.left, y = from[i].top - to.top;
+        var to = el.getBoundingClientRect();
+        if (!from[i].width || !to.width) return; /* behind "Show more", before or now */
+        var x = from[i].left - to.left, y = from[i].top - to.top;
         if (x || y) el.animate([{ transform: 'translate(' + x + 'px,' + y + 'px)' }, { transform: 'none' }], { duration: 400, easing: 'ease-out' });
       });
     });
@@ -188,7 +213,7 @@
     document.body.classList.remove('waiting');
     /* An app the service left out keeps its last known total. */
     rows = {};
-    Object.keys(D.snapshot).forEach(function (k) { rows[k] = Object.assign({}, D.snapshot[k], { last_week: null }); });
+    Object.keys(D.snapshot).forEach(function (k) { rows[k] = Object.assign({}, D.snapshot[k], { last_week: null, last_users: null }); });
     Object.assign(rows, data);
     setModel();
     if (!touched && !sheet.open && !window.pageYOffset) $('launch').innerHTML = V.launch(model.launch);
@@ -261,13 +286,13 @@
 
   /* ---------- details ---------- */
 
-  function openApp(name, place) {
+  function openApp(name, place, by) {
     var a = findApp(name);
     if (!a) return;
     $('sheet-body').innerHTML = V.sheet(a);
     sheet.showModal();
     sheet.scrollTop = 0;
-    track('app_open', { content_id: name, link_id: place });
+    track('app_open', { content_id: name, link_id: place, method: by });
   }
 
   /* ---------- language menu, as on the current site ---------- */
@@ -275,6 +300,18 @@
   function langMenu(open) {
     $('lang').classList.toggle('open', open);
     $('lang').firstElementChild.setAttribute('aria-expanded', String(open));
+  }
+
+  /* ---------- sections ---------- */
+
+  function jump(id, smooth) {
+    var y = id === 'top' ? 0 : $(id).getBoundingClientRect().top + window.pageYOffset - tools.offsetHeight + 1;
+    window.scrollTo({ top: y, behavior: smooth && !reduced ? 'smooth' : 'auto' });
+  }
+  /* The address is the current site's, and so are the names of its sections. */
+  function fromAddress() {
+    var id = { '#watch-faces': 'watch', '#data-fields': 'data' }[location.hash];
+    if (id) jump(id);
   }
 
   /* ---------- wiring ---------- */
@@ -291,15 +328,15 @@
       if (el.hash && el.getAttribute('href').charAt(0) === '#') {
         /* In-page jumps leave the address alone. */
         e.preventDefault();
-        var target = el.hash === '#top' ? 0 : $(el.hash.slice(1)).getBoundingClientRect().top + window.pageYOffset - tools.offsetHeight + 1;
-        window.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
+        jump(el.hash.slice(1), true);
         if (el.dataset.tab) track('tab_click', { content_type: el.dataset.tab });
         return;
       }
       trackLink(el);
       return;
     }
-    if (el.dataset.open) openApp(el.dataset.open, el.dataset.place);
+    if (el.dataset.open) openApp(el.dataset.open, el.dataset.place, el.dataset.by);
+    else if (el.dataset.more) showMore(el.dataset.more);
     else if (el.id === 'sheet-close') sheet.close();
     else if (el.id === 'search-open') searchMode(true);
     else if (el.id === 'search-close' || el.id === 'none-clear') searchMode(false);
@@ -346,7 +383,10 @@
     io.observe($('data'));
   }
 
+  window.addEventListener('hashchange', fromAddress);
+
   setModel();
+  fromAddress();
   renderNumbers(); /* a "new" tag baked weeks ago may be old by now */
   if (consentGet('mm_consent_v') !== '2') $('consent-bar').hidden = false;
   startAnalytics();

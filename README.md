@@ -35,7 +35,7 @@ decisions, and phase checklist live in
 |---|---|
 | `/` | Language detector → redirects to `/{lang}/` |
 | `/{lang}/` (28: `/de/ /en/ /es/ … /pt/ /pt-pt/ /zh-cn/ /zh-tw/ /he/ …`) | The apps showcase. Same page in every language; the crawler-facing head (`<html lang>`, `<title>`, `<meta description>`, self-canonical) is baked per language, the visible text is swapped client-side by `assets/js/i18n.js`. Generated from `index.html` — see below. |
-| `/v2/`, `/v2/{lang}/` | Alternative design of the apps showcase, live side by side with the current one and in an A/B test with it (see "The A/B test"): canonical to the current pages, own analytics events (`v2_*`), not linked from anywhere. Reads the apps from `index.html`. See [`v2/README.md`](v2/README.md). |
+| `/v2/`, `/v2/{lang}/` | Source of versions B and C of the ABC test (see "The ABC test"). Visitors see them at `/{lang}/`; opened directly, these addresses hand over to it. Canonical to the current pages, not linked from anywhere. Reads the apps from `index.html`. See [`v2/README.md`](v2/README.md). |
 | `/tracker/` | Garmin Tracker Data Field companion (reads `?trackId=…`; migrated here from mmendelson.com/tracker, which redirects here preserving the query) |
 | `/live_tracker/` | Real-time Garmin LiveTrack map follower (renamed from `/tracker/`; per-user links `/live_tracker/?user=<user>`) |
 | `/tracker/<user>` (legacy) | Caught by `404.html` → `/live_tracker/?user=<user>` (old Live Track share links) |
@@ -81,7 +81,7 @@ there, not in the generated files. **Do not hand-edit the 28 generated
   Step by step, for a new app or a new text:
   1. Write `appDesc` in the 28 languages and the same English text in the card's `<p>` in `index.html`. If the site is already live with another text, add 1 to `i18n.js?v=` at the end of `index.html`, or returning visitors keep the old one.
   2. Run `node scripts/gen-index-pages.js`. It stops and lists each language where the text is missing, longer than 74 letters or cut short, and the card whose English differs.
-  3. Run `node v2/build/build.js`, so `/v2/` takes the same text.
+  3. Run `node v2/build/build.js`, so versions B and C take the same text.
 - **Time per highlight in the carousel** (owner, 2026-12-23: the time was too long, but must let people read). A highlight stays as long as its text takes to read: 1.3 s for the picture, the label and the name plus 0.05 s a letter, from 3.5 s to 5 s, in each language (`carouselTime` in [`assets/js/i18n.js`](assets/js/i18n.js); a Chinese character counts 3 letters, a kana or a Korean syllable 2). That is where the 74 letters come from: more would not fit in 5 s. After a swipe or a tap it stays 1 s longer (`CAROUSEL_AFTER_TOUCH_MS` in `script.js`), and it does not move while a finger is on it, while the loading screen is up or before the carousel reaches the middle of the screen.
 
 ## Checking the pictures and the carousel
@@ -90,7 +90,7 @@ No picture may be cut, on any phone, in any language (owner, 2026-12-23). The
 check is a page, because only a real browser knows where a picture ends up:
 
 1. Open <https://apps.mmendelson.com/scripts/image-check.html> and press **Run
-   the check**. It opens the current site and `/v2/` in the 28 languages, at 26
+   the check**. It opens the three versions of the site (A, B and C) in the 28 languages, at 26
    screen sizes from 240 px wide, shows every highlight, and repeats everything
    as it looks after a tap and with larger text. Widths under 360 px are ordinary
    phones with a larger display or page zoom, which narrows the page.
@@ -106,62 +106,92 @@ measuring without the button. The other options are at the top of
 [`scripts/image-check.html`](scripts/image-check.html). It leaves Google
 Analytics out of the pages it opens, so running it adds nothing to the reports.
 
-## The A/B test
+## The ABC test
 
-Current site against `/v2/`: which one sends more people to the store? Started for
-the owner on 2026-12-25. The result is on his private page "Métricas do site".
+Which version of the home page sends more people to the store? Asked for by the owner
+on 2026-12-26, in place of the A/B test of the day before (`v2-1`, whose numbers are not
+mixed in). The result is on his private page "Métricas do site".
+
+| Version | What it is |
+|---|---|
+| **A** | The current site, unchanged |
+| **B** | The new design with the store buttons on every card: "Testar grátis" and, under it, the link "Comprar direto". A tap on the picture or the name opens the details |
+| **C** | The new design with a button "Detalhes" on every card. The description, the store buttons, the pairing link and the other versions are in the details it opens |
+
+B and C differ only in what the card carries. Both show 6 apps of each category and 6 more
+at each "Ver mais" (see [`v2/README.md`](v2/README.md)).
 
 **How a visitor gets a version.** The first script of `index.html` (`<script id="ab">`,
-copied to every language page by the generators) draws half and half, once per
-browser, and keeps the answer in `localStorage`, key `mm_ab`. So somebody who
-comes back sees the same site, which is what makes the two comparable. A visitor
-drawn for `/v2/` goes from `/pt/` to `/v2/pt/` before anything is painted; at `/` it is
-the one redirect that was already there. The address keeps its campaign
-(`?utm_...`) and its section, and the page where the visitor came from is handed on,
-so both versions know the origin.
+copied to every language page by the generator) draws one of the three, with equal
+chances, **at every visit**. A visit ends after half an hour away, so a reload, another
+language or a second tab keeps the version, and whoever comes back later gets a new draw.
+It lives in `localStorage`, key `mm_ab`.
+
+**One address for the three.** The visitor is always at `/pt/` (or their language). For A
+the page goes on as it is. For B and C the script turns the rest of the page into a text
+nobody sees, so nothing of it runs or is counted, fetches `/v2/pt/` and writes it in place.
+The language menu, the back button, `#data-fields`, the campaign (`?utm_...`) and the page
+the visitor came from work the same in the three. Somebody who receives a shared link gets
+their own draw.
 
 | Case | What happens |
 |---|---|
 | No JavaScript, storage blocked, page inside a frame | Current site, not in the test |
-| `/v2/...` opened directly | Shown as always; counts only if that browser was drawn for it |
+| B or C does not arrive within 8 seconds | Current site; that visit leaves the test |
+| `/v2/...` opened directly (old links) | Goes to the same language at `/{lang}/`, which draws |
 | `/pair`, `/live_tracker/`, `/tracker/`, `/privacy_policy/` | Not touched |
-| Search engines | `/v2/` points to the current page with `rel="canonical"`, as [Google asks](https://developers.google.com/search/docs/crawling-indexing/website-testing). Not `noindex`: the draw can send a crawler there too, and the current page would leave the results |
+| Search engines | The three have the same address, title, description and structured data; `/v2/` names the current page as `canonical`, as [Google asks](https://developers.google.com/search/docs/crawling-indexing/website-testing) |
 
-**Links for our own browsers.** They work with the test on or off:
+**Links to open one version.** They work with the test on or off, in any language
+(`/en/?ab=b`):
 
 | Address | What it does |
 |---|---|
+| `apps.mmendelson.com/?ab=a`, `?ab=b`, `?ab=c` | Opens that version. The `?ab=` leaves the address at once, and the version stays on in that tab through reloads and languages. Opening the site afresh draws again |
 | `apps.mmendelson.com/?ab=off` | Takes this browser out of the test for good (current site) |
-| `apps.mmendelson.com/?ab=v2`, `?ab=current` | Opens that version as a preview. Its events have the test `preview` and stay out of the result |
-| `apps.mmendelson.com/?ab=on` | Back to the draw |
+| `apps.mmendelson.com/?ab=on` | Forgets all of that: this browser becomes an ordinary visitor |
 
-**Events.** `assets/js/ab.js`, the same file on both versions, only for browsers in the
-test and only after the cookie bar is accepted. The events each site already had
-(`ciq_click`, `v2_ciq_click`...) go on unchanged.
+A browser that opened one of the three is ours: from then on its visits have the test
+`preview` and never enter the result, even when it gets an ordinary draw.
+
+**Events.** Every event of the page, on the three versions, says where it came from:
+`content_group` is the version (`A`, `B` or `C`) and `group_id` the test (`abc-1`, or
+`preview`). On top of that, each version has its own names for its own events: A keeps
+`ciq_click`, `search`..., B sends `v2b_ciq_click`, `v2b_search`..., C sends
+`v2c_ciq_click`, `v2c_search`... (list in `v2/README.md`).
+
+And the three send the same `ab_*` set, from the same file (`assets/js/ab.js`), only after
+the cookie bar is accepted. These are the ones to compare:
 
 | Event | When | Parameters |
 |---|---|---|
-| `ab_view` | page opened | `content_type`: `drawn` (the page of the draw) or `kept` |
-| `ab_store` | **conversion**: opened an app at the store | `content_id` (app), `method`, `link_id` (place), `link_url`, `link_domain`, `level` (seconds on the site until then: `0-10`, `11-30`, `31-60`, `61-180`, `181+`), `percent_scrolled`, `seconds`, `clicks`, `opens` (first, second... of the visit) |
+| `ab_view` | page opened | `content_type`: `drawn` (**once per visit, the unit of the test**) or `kept` (its other pages), `method`: `first` or `return`, `level`: which visit of this browser it is |
+| `ab_convert` | **conversion**: the first app opened at the store in the visit | those of `ab_store` |
+| `ab_store` | every app opened at the store | `content_id` (app), `method`, `link_id` (place), `link_url`, `link_domain`, `level` (seconds on the site until then: `0-10`, `11-30`, `31-60`, `61-180`, `181+`), `percent_scrolled`, `seconds`, `clicks`, `opens` (first, second... of the visit) |
+| `ab_details` | details of an app opened (B and C) | `content_id` (app), `link_id` (place), `method`: `button` ("Detalhes") or `picture`, `seconds`, `clicks` |
+| `ab_details_close` | details closed, or the visitor left from them | the same, `content_type`: what came of it (`kiezelpay`, `garmin_pay`, `free`, `other_version`, `pair` or `nothing`), `seconds` they stayed open |
 | `ab_click` | anything pressed | `content_type` (what it is), `content_id` (which), `link_id` (place), `link_url`, `method`, `seconds`, `clicks` |
 | `ab_app_view` | an app stayed at least half on screen for a whole second, once per visit and place | `content_id` (app), `link_id`, `seconds` |
 | `ab_scroll` | went deeper on the page, once a second at most: 10, 20 ... 100% | `percent_scrolled`, `content_id` (same number) |
 | `ab_time` | reached 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 300, 600 s on the site | `content_id` (seconds), `seconds`, `percent_scrolled` (the deepest mark so far) |
 | `ab_search` | stopped typing for 1.2 s | `search_term`, `content_type` (`found`, `nothing_found`), `seconds` |
 
-- Every one carries `content_group` (the version: `current` or `v2`) and `group_id` (the
-  test: `v2-1`, or `preview`).
-- `method`: `kiezelpay` (the listing with the free trial), `garmin_pay`, `free`,
-  `other_version` (Lite, Mirror, Miles).
-- `link_id`: `highlight` (carousel or launch card), `list`, `details` (the sheet of `/v2/`),
-  `search`, `header`, `footer`, `more`, `cookies`, `page`.
-- `content_type` of a click: `store`, `app_details`, `category`, `search`, `language`,
-  `language_menu`, `site`, `social`, `contact`, `pair`, `other_versions`, `carousel`, `tag`,
-  `privacy`, `cookies`, `close`, `menu`, and `no_action`, a press where nothing answers.
+- `character`, on all of them: the version of the visit before in the same browser
+  (`first`, `after_a`, `after_b`, `after_c`). It tells whether somebody who has already
+  seen another version behaves differently.
+- `method` of a store: `kiezelpay` ("Testar grátis"), `garmin_pay` ("Comprar direto"),
+  `free`, `other_version` (Lite, Mirror, Miles).
+- `link_id`: `highlight` (carousel or launch card), `list` (the card), `details`,
+  `search`, `header`, `footer`, `more`, `cookies`, `page`. So a store opened from the card
+  and one opened from the details are told apart.
+- `content_type` of a click: `store`, `app_details`, `show_more`, `category`, `search`,
+  `language`, `language_menu`, `site`, `social`, `contact`, `pair`, `other_versions`,
+  `carousel`, `tag`, `privacy`, `cookies`, `close`, `menu`, and `no_action`, a press where
+  nothing answers.
 - The clock runs only with the page in sight, after the opening animation, and stops
-  after a minute without a sign of the visitor. A visit goes on through a change of
-  language and ends after half an hour away. Its state is in `sessionStorage`,
-  `mm_ab_visit`.
+  after a minute without a sign of the visitor. What a visit already sent is in
+  `sessionStorage`, `mm_ab_visit`; the `drawn` view and `ab_convert` are kept with the
+  draw, so they go out once in a visit whatever the pages and tabs.
 - **A mark counts for all the smaller ones.** Google's script throws events away when many
   come at once: it takes about 20 together and then a few a second, all the events of the
   page included. A fast scroll on the current site sends some 20 of its own. So `ab_scroll`
@@ -175,19 +205,18 @@ test and only after the cookie bar is accepted. The events each site already had
   `opens` need a custom metric to be read there.
 
 **Changing the test.** The settings are the first line of the script in `index.html`:
-`TEST` (its name), `ON`, `SHARE` (% of `/v2/`). After any change:
+`TEST` (its name), `ON`, `AWAY` (how long away ends a visit). After any change:
 
 ```sh
 node scripts/gen-index-pages.js && node v2/build/build.js
 ```
 
 - *Stop*: `ON=false`. Everybody is back on the current site within ten minutes (the
-  cache of GitHub Pages).
-- *Restart, or change either site in a way that matters*: a new `TEST` name, for
-  example `v2-2`. Everybody is drawn again and the result starts from zero. Put the
-  same name and the start day in the script of the private sheet (`CONFIG.teste`).
-- *Everybody on `/v2/` for a while*: a new `TEST` name and `SHARE=100`. To adopt it for
-  good see `v2/README.md`, "Leaving or adopting".
+  cache of GitHub Pages). The links that open one version go on working.
+- *Restart, or change a version in a way that matters*: a new `TEST` name, for example
+  `abc-2`. The result starts from zero. Put the same name and the start day in the script
+  of the private sheet (`CONFIG.teste`).
+- *Adopt one of them*: see `v2/README.md`, "Leaving or adopting".
 - Changed `ab.js`? Raise its `?v=` in `index.html` before running the two generators.
 
 **Checks.**
@@ -197,12 +226,15 @@ mkdir -p /tmp/v2-test && (cd /tmp/v2-test && npm install jsdom)
 NODE_PATH=/tmp/v2-test/node_modules node scripts/test-ab.js
 ```
 
-It follows the draw from every address in every language and compares the events of
-the two versions. After publishing, open `/scripts/ab-check.html` and press "Run the
-check": in a minute and a half it uses both versions the same way in this browser and
-compares what Google's script would send. Nothing is sent, unless the address has
-`?send=1`; then the events reach the reports with the test `preview`. `?size=1280x800`
-uses a computer's window instead of a phone's, and `?run=1` starts by itself.
+It follows the draw from every address in every language, through reloads, tabs and
+returns, and compares the events of the three versions. After publishing, open
+`/scripts/ab-check.html` and press "Run the check": in about two minutes it uses the three
+versions the same way in this browser and compares what Google's script would send.
+Nothing is sent, unless the address has `?send=1`; then the events reach the reports with
+the test `preview`. `?size=1280x800` uses a computer's window instead of a phone's,
+`?ab=b,c` only those versions, and `?run=1` starts by itself.
+
+To look at B and C side by side: `/v2/build/events-check.html?view=390x844&lang=pt,en,he`.
 
 ## Watch pairing link
 

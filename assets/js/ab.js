@@ -1,16 +1,17 @@
 /*
- * ab.js: the events of the A/B test between the current site and /v2/.
+ * ab.js: the events of the ABC test of the home page.
  *
- * One file for both, so the two versions are measured with the same names, the
+ * One file for the three versions, so they are measured with the same names, the
  * same rules and the same clock. It only runs for a browser in the test (the
- * script at the top of index.html decides) and only while the visitor accepts
- * cookies. The other events of each site go on as they were.
+ * script at the top of index.html decides) and sends only while the visitor
+ * accepts cookies. The other events of each version go on by themselves.
  *
  * Every parameter below is one GA4 can already show in a report:
- *   content_group  the version, `current` or `v2`      group_id   the test
+ *   content_group  the version, A, B or C              group_id   the test
+ *   character      the visit before: `first` (none), `after_a`, `after_b`, `after_c`
  *   content_id     what: an app, a language, seconds   link_id    where on the page
  *   content_type   the kind of thing                   method     the kind of store link
- * The list of events is in README.md, "The A/B test".
+ * The list of events is in README.md, "The ABC test".
  */
 (function () {
   'use strict';
@@ -21,7 +22,7 @@
   var SECONDS = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 300, 600];
   var DEPTHS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
   var IDLE = 60 * 1000;         // no sign of the visitor for this long stops the clock
-  var VISIT = 30 * 60 * 1000;   // and for this long, the next sign is another visit
+  var VISIT = 30 * 60 * 1000;   // away for this long, and the return is another visit
   var KEEP = 'mm_ab_visit';
 
   var body = document.body;
@@ -37,7 +38,9 @@
   }
   function gtag() { window.dataLayer.push(arguments); }
   function send(name, params) {
-    gtag('event', 'ab_' + name, Object.assign({ content_group: T.version, group_id: T.test }, params));
+    gtag('event', 'ab_' + name, Object.assign({
+      content_group: T.version, group_id: T.test, character: T.before ? 'after_' + T.before.toLowerCase() : 'first'
+    }, params));
   }
 
   /* Google's script throws events away when many come at once (it has room for about 20
@@ -66,26 +69,60 @@
     line.unshift([name, params]);
   }
 
+  /* ---------- the draw: one per visit, in localStorage, made at the top of index.html ---------- */
+
+  function draw() {
+    try { return JSON.parse(localStorage.getItem('mm_ab')) || {}; } catch (e) { return {}; }
+  }
+  function isMine(d) { return d.n === T.draw && d.v === T.version; }
+  /* A sign of life keeps the draw. `news` is what was already sent for it, so that it goes
+     out once in a visit, whatever the pages and tabs. A version opened by its link has no draw. */
+  function note(news) {
+    var d = draw();
+    if (T.see || !isMine(d)) return;
+    d.at = Date.now();
+    try { localStorage.setItem('mm_ab', JSON.stringify(Object.assign(d, news))); } catch (e) {}
+  }
+  var noted = 0;
+  function sign() {
+    alive = Date.now();
+    if (alive - noted > 10 * 1000) { noted = alive; note(); }
+  }
+  /* Back to a tab after half an hour, or after another tab got a new draw: another visit. */
+  function back() {
+    if (T.see || document.visibilityState !== 'visible') return;
+    var d = draw();
+    if (!isMine(d) || Date.now() - d.at > VISIT) location.reload();
+  }
+
   /* ---------- the visit: what was already reported, kept through a change of page ---------- */
 
   function begin() {
+    var name = [T.test, T.version, T.draw].join(':');
     visit = null;
     try { visit = JSON.parse(sessionStorage.getItem(KEEP)); } catch (e) {}
-    if (!visit || visit.test !== T.test + ':' + T.version || Date.now() - visit.last > VISIT) {
-      visit = { test: T.test + ':' + T.version, last: Date.now(), secs: 0, depth: 0, apps: {}, clicks: 0, opens: 0 };
+    if (!visit || visit.test !== name || Date.now() - visit.last > VISIT) {
+      visit = { test: name, last: Date.now(), secs: 0, depth: 0, apps: {}, clicks: 0, opens: 0 };
     }
   }
   function keep() {
     if (!on) return;
     try { sessionStorage.setItem(KEEP, JSON.stringify(visit)); } catch (e) {}
   }
+  /* True the first time in this draw. */
+  function once(what) {
+    var d = draw(), done = T.see || !isMine(d) ? visit[what] : d[what], news = {};
+    visit[what] = news[what] = 1;
+    note(news);
+    return !done;
+  }
   function start() {
     if (on || !accepted()) return;
     on = true;
     begin();
-    /* drawn: the page where this browser got its version. kept: any page after it. */
-    send('view', { content_type: T.first ? 'drawn' : 'kept' });
-    T.first = false;
+    /* drawn: one for each visit, which is what the results count. kept: its other pages. */
+    send('view', { content_type: once('seen') ? 'drawn' : 'kept', method: T.draw > 1 ? 'return' : 'first', level: String(T.draw) });
+    keep();
     clock = setInterval(second, 1000);
   }
   function stop() {
@@ -115,7 +152,6 @@
     if (document.visibilityState !== 'visible' || covered()) return;
     var now = Date.now();
     if (now - alive > IDLE) return;
-    if (now - visit.last > VISIT) { release(true); on = false; clearInterval(clock); deepest = 0; watched = {}; return start(); }
     visit.last = now;
 
     /* Only the deepest mark goes out, and the marks of time repeat it. So a mark counts
@@ -177,6 +213,7 @@
   var KINDS = [
     ['a[href*="//apps.garmin.com/"]', 'store'],
     ['[data-open], .featured-thumb, .featured-cta', 'app_details'],
+    ['[data-more]', 'show_more', function (a) { return a.dataset.more; }],
     ['.pair-link, [data-pair]', 'pair'],
     ['.lang-option', 'language', function (a) { return a.lang; }],
     ['.lang-btn', 'language_menu'],
@@ -206,25 +243,53 @@
     return { el: target, type: 'no_action', id: appOf(target) };
   }
 
+  /* The details of an app (B and C): opened from where and how, and what came of it. */
+  var details = null;
+  function opened(app, a) {
+    var sheet = document.getElementById('sheet');
+    if (!on || !sheet || !sheet.open || details) return;
+    details = { app: app, place: placeOf(a), by: a.dataset.by || '', at: Date.now(), clicks: 0, did: '' };
+    send('details', { content_id: app, link_id: details.place, method: details.by, seconds: visit.secs, clicks: visit.clicks });
+  }
+  function closed() {
+    var d = details;
+    details = null;
+    if (on && d) send('details_close', {
+      content_id: d.app, link_id: d.place, method: d.by, content_type: d.did || 'nothing',
+      seconds: Math.round((Date.now() - d.at) / 1000), clicks: d.clicks
+    });
+  }
+
   function onClick(e) {
-    alive = Date.now();
+    sign();
     if (!on || !e.target.closest || (e.type === 'auxclick' && e.button !== 1)) return;
     var hit = read(e.target), a = hit.el, place = placeOf(a), link = a.tagName === 'A' ? a.href : '';
     var p = { content_type: hit.type, content_id: hit.id || '(none)', link_id: place };
     if (link && link.indexOf('mailto:')) p.link_url = link;
     if (hit.type !== 'no_action') visit.clicks++;
     if (hit.type === 'store') p.method = methodOf(a);
+    if (hit.type === 'app_details') {
+      if (a.dataset.by) p.method = a.dataset.by;
+      setTimeout(opened, 0, hit.id, a);
+    }
+    if (details && place === 'details' && /store|pair/.test(hit.type)) {
+      details.clicks++;
+      if (hit.type === 'store' || !details.did) details.did = p.method || hit.type;
+    }
     lookDown();
     p.seconds = visit.secs;
     p.clicks = visit.clicks;
     send('click', p);
     if (hit.type === 'store') {
       visit.opens++;
-      send('store', {
+      var o = {
         content_id: p.content_id, method: p.method, link_id: place, link_url: link, link_domain: a.hostname,
         level: bracket(visit.secs), percent_scrolled: Math.max(visit.depth, deepest),
         seconds: visit.secs, clicks: visit.clicks, opens: visit.opens
-      });
+      };
+      send('store', o);
+      /* The conversion: the first opening of the store in a visit, and only that one. */
+      if (once('store')) send('convert', o);
     }
     keep();
   }
@@ -252,13 +317,15 @@
   document.addEventListener('auxclick', onClick, true);
   document.addEventListener('input', onType, true);
   ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (n) {
-    document.addEventListener(n, function () { alive = Date.now(); }, { passive: true, capture: true });
+    document.addEventListener(n, sign, { passive: true, capture: true });
   });
-  window.addEventListener('scroll', function () { alive = Date.now(); if (on) lookDown(); }, { passive: true });
+  window.addEventListener('scroll', function () { sign(); if (on) lookDown(); }, { passive: true });
+  if (document.getElementById('sheet')) document.getElementById('sheet').addEventListener('close', closed);
   /* Whoever leaves takes nothing along that was still waiting. */
-  function leave() { if (on) { release(true); keep(); } }
-  window.addEventListener('pagehide', leave);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
+  function leave() { note(); if (on) { release(true); keep(); } }
+  window.addEventListener('pagehide', function () { closed(); leave(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) back(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); else back(); });
 
   /* The answer to the cookie bar: read after the page itself has saved it. */
   body.addEventListener('click', function (e) {

@@ -83,9 +83,10 @@
 
   /* One app's numbers, from the live service or from the snapshot in the page.
      The snapshot shows only what stays true with time: the total, which only
-     grows, and the launch date. Its weekly figure is for the order alone. */
+     grows, and the launch date. Its weekly figures are for the order and for
+     keeping the place of the live ones. */
   function numbersOf(row) {
-    if (!row) return { total: 0, week: null, lastWeek: null, users: null, launched: null };
+    if (!row) return { total: 0, week: null, lastWeek: null, users: null, lastUsers: null, launched: null };
     var n = function (v) { v = Number(v); return isFinite(v) && v >= 0 ? v : 0; };
     var iso = /^\d{4}-\d\d-\d\d$/.test(row.launch_date_iso || '') ? row.launch_date_iso : null;
     return {
@@ -93,6 +94,7 @@
       week: row.installs_7_days == null ? null : n(row.installs_7_days),
       lastWeek: row.last_week == null ? null : n(row.last_week),
       users: row.users_7_days == null ? null : n(row.users_7_days),
+      lastUsers: row.last_users == null ? null : n(row.last_users),
       launched: iso
     };
   }
@@ -215,30 +217,54 @@
       var main = buttons(a, C).main;
       return button(a, main, place, 'cta', MAIN[main]);
     }
-    /* The three figures of an app, each with its words, in the open on every card
-       (owner, 2026-12-23): downloads in 7 days, downloads, active users in 7 days.
-       Each one stands by itself, from the same number as on the current site. On a
-       card the week comes first, because it is what puts the list in order. */
-    var ON_CARD = ['week', 'total', 'users'], IN_SHEET = ['total', 'week', 'users'];
-    function figures(a, order) {
-      var all = { total: [S.downloads, T.num], week: [S.week, T.plus], users: [S.active, T.num, S.users] };
-      return order.filter(function (k) { return a.n[k] !== null && a.n[k] >= C.showFrom; })
-        .map(function (k) { var f = all[k]; return { n: f[1](a.n[k]), text: f[0], name: f[2] || T.label(f[0]) }; });
+    /* The way to the other listing: a small link under the blue button, so that one
+       action leads and nobody has to choose between two equal ones (owner, 2026-12-26). */
+    function buy(a, place) {
+      var b = buttons(a, C);
+      return b.other ? button(a, b.other, place, 'buy', MAIN[b.other]) : '';
     }
-    /* Until the live figures come, the cards that lead the list by their last known
-       week say so, with a bar in place of the number: totals alone would make the
-       order look random. */
+    /* The two designs under test differ in this and in the text of the card, nowhere
+       else. Both are in the page; `data-ab` on <html> says which one shows (v2.css).
+         B  the store buttons on the card, under the app's text
+         C  one button to the details, which hold the text and the stores */
+    function acts(a, place) {
+      return '<div class="acts only-b">' + act(a, place) + buy(a, place) + '</div>' +
+        '<button type="button" class="cta only-c" data-open="' + esc(a.name) + '" data-place="' + place + '" data-by="button" aria-label="' +
+        esc(S.details + ': ' + a.name) + '">' + esc(S.details) + '</button>';
+    }
+    function text(a) { return '<span class="text only-b">' + esc(desc(a)) + '</span>'; }
+
+    /* The three figures of an app, each with its words, in the open on every card
+       (owner, 2026-12-23): downloads, downloads in 7 days, active users in 7 days.
+       Each one stands by itself, from the same number as on the current site. */
+    var shows = function (n) { return n !== null && n >= C.showFrom; };
+    function figures(a) {
+      return [
+        { k: 'total', text: S.downloads, card: S.downloads, name: T.label(S.downloads), n: T.num },
+        { k: 'week', text: S.week, card: S.week, name: T.label(S.week), n: T.plus },
+        { k: 'users', text: S.active, card: S.active_short, name: S.users, n: T.num }
+      ].filter(function (f) { return shows(a.n[f.k]); })
+        .map(function (f) { return { k: f.k, n: f.n(a.n[f.k]), text: f.text, card: f.card, name: f.name }; });
+    }
+    /* On a card: the total on one line, the last 7 days on the next. Until the live
+       figures come, a bar keeps the place of each one that was there last time:
+       totals alone would make the order look random, and the page would jump. */
     function proof(a) {
-      var soon = a.n.week === null && a.n.lastWeek >= C.showFrom;
-      return (soon ? '<span class="soon">' + fill(esc(S.week), { n: '<b></b>' }) + '</span>' : '') + figures(a, ON_CARD).map(function (f) { return '<span>' + fill(esc(f.text), { n: '<b>' + ltr(f.n) + '</b>' }) + '</span>'; }).join('');
+      var line = function (cls, t, n) { return '<span' + cls + '>' + fill(esc(t), { n: '<b>' + n + '</b>' }) + '</span>'; };
+      var all = figures(a).map(function (f) { return { k: f.k, html: line('', f.card, ltr(f.n)) }; });
+      var soon = (a.n.week === null && shows(a.n.lastWeek) ? line(' class="soon"', S.week, '') : '') +
+        (a.n.users === null && shows(a.n.lastUsers) ? line(' class="soon"', S.active_short, '') : '');
+      var of = function (total) { return all.filter(function (f) { return (f.k === 'total') === total; }).map(function (f) { return f.html; }).join(''); };
+      var now = soon + of(false);
+      return of(true) + (now ? '<span class="now">' + now + '</span>' : '');
     }
     function label(a) {
       return [S.view.replace('{title}', a.name), a.tag && S['tag_' + a.tag]]
-        .concat(figures(a, ON_CARD).map(function (f) { return fill(f.text, { n: f.n }); })).filter(Boolean).join(', ');
+        .concat(figures(a).map(function (f) { return fill(f.text, { n: f.n }); })).filter(Boolean).join(', ');
     }
     function opener(a, place, cls, inner) {
       return '<button type="button" class="open' + cls + '" data-open="' + esc(a.name) + '" data-place="' + place +
-        '" aria-label="' + esc(label(a)) + '">' + inner + '</button>';
+        '" data-by="picture" aria-label="' + esc(label(a)) + '">' + inner + '</button>';
     }
     function name(a) {
       var longest = Math.max.apply(null, a.name.split(/\s+/).map(function (w) { return w.length; }));
@@ -260,17 +286,18 @@
       launch: function (a) {
         return opener(a, 'launch', '', pic(a, true) + '<span class="col">' +
           (a.age !== null && a.age <= 90 ? '<span class="tag new">' + esc(S.tag_new) + '</span>' : tag(a)) + name(a) +
-          '<span class="text">' + esc(desc(a)) + '</span>' + slot(a) + '</span>') + act(a, 'launch');
+          text(a) + slot(a) + '</span>') + acts(a, 'launch');
       },
-      tile: function (a) {
-        return '<article class="app ' + a.kind + '" data-name="' + esc(a.name) + '">' +
+      /* `i`: the place in its list. From `config.more` on, a card waits for "Show more". */
+      tile: function (a, i) {
+        return '<article class="app ' + a.kind + (i >= C.more ? ' later' : '') + '" data-name="' + esc(a.name) + '">' +
           opener(a, 'list', '', '<span class="shot">' + pic(a) + '<span data-slot="tag">' + tag(a) + '</span></span><span class="col">' + name(a) +
-            (a.kind === 'data' ? '<span class="text">' + esc(desc(a)) + '</span>' : '') + slot(a) + '</span>') +
-          act(a, 'list') + '</article>';
+            text(a) + slot(a) + '</span>') +
+          acts(a, 'list') + '</article>';
       },
       sheet: function (a) {
         var b = buttons(a, C);
-        var cells = figures(a, IN_SHEET).map(function (f) { return cell(ltr(f.n), f.name); }).join('');
+        var cells = figures(a).map(function (f) { return cell(ltr(f.n), f.name); }).join('');
         var LONG = Object.assign({}, MAIN, { trial: fill(S.try_sheet, { h: T.num(C.trialHours) }) });
         return '<div class="shot">' + pic(a, true) + tag(a) + '</div><h2 id="sheet-name" dir="auto">' + esc(a.name) + '</h2>' +
           '<p class="sheet-text">' + esc(desc(a)) + '</p>' +

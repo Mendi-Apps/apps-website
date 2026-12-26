@@ -15,18 +15,19 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
 </head>
 <body>
 <!--
-  Two tools for /v2/, neither of them for visitors.
+  Two tools for designs B and C of the ABC test, neither of them for visitors.
 
-  Events check: opens a real page of /v2/ below, uses it the way a person would
-  and reads what Google's own script tries to send. The hits are read here and
-  go no further, so running it adds nothing to the reports. The cookie answer
-  of this browser is put back at the end.
+  Events check: opens each design below, uses it the way a person would and reads
+  what Google's own script tries to send. The hits are read here and go no
+  further, so running it adds nothing to the reports. The cookie answer and the
+  draw of this browser are put back at the end.
 
-  Preview: ?view=390x844&lang=pt,en,he shows those pages at that size, side by side.
+  Preview: ?view=390x844&lang=pt,en,he&ab=b,c shows those pages at that size, side
+  by side (&y=900 scrolls them, &open=Meridian opens the details of an app).
 -->
 <div id="check">
 <h1>v2: events check</h1>
-<p>Uses a page of /v2/ and lists what would reach Google Analytics. Nothing is sent.</p>
+<p>Uses designs B and C and lists what would reach Google Analytics. Nothing is sent.</p>
 <p><button type="button" id="run">Run the check</button> <strong id="verdict" role="status"></strong></p>
 <ol id="log"></ol>
 <table id="events"></table>
@@ -39,31 +40,46 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var q = new URLSearchParams(location.search);
 
-  function frame(src, w, h) {
+  /* The frame has the one name under which the test works inside a frame. */
+  async function frame(lang, ab, w, h) {
     var f = document.createElement('iframe');
-    f.width = w; f.height = h; f.title = src;
-    return new Promise(function (ok) { f.onload = function () { f.onload = null; ok(f); }; f.src = src; $('stage').appendChild(f); });
+    f.name = 'ab-check'; f.width = w; f.height = h; f.title = lang + ' ' + ab;
+    f.src = '/' + lang + '/?ab=' + ab + '&t=' + Date.now();
+    $('stage').appendChild(f);
+    for (var i = 0; i < 300 && !(f.contentDocument && f.contentDocument.getElementById('v2-data') && f.contentDocument.readyState === 'complete'); i++) await wait(100);
+    return f;
   }
 
+  var DESIGNS = (q.get('ab') || 'b,c').split(',').filter(function (x) { return /^[bc]$/.test(x); });
   if (q.get('view')) {
     var size = q.get('view').split('x');
     $('check').hidden = true;
-    (q.get('lang') || 'pt').split(',').forEach(function (l) { if (/^[a-z-]+$/.test(l)) frame('/v2/' + l + '/', parseInt(size[0], 10), parseInt(size[1], 10) || 844); });
+    (q.get('lang') || 'pt').split(',').forEach(function (l) {
+      if (/^[a-z-]+$/.test(l)) DESIGNS.forEach(async function (ab) {
+        var f = await frame(l, ab, parseInt(size[0], 10), parseInt(size[1], 10) || 844), d = f.contentDocument;
+        d.documentElement.style.scrollbarWidth = 'none';
+        if (d.getElementById('consent-bar') && !q.get('bar')) d.getElementById('consent-bar').hidden = true;
+        await wait(3000);
+        if (q.get('y')) f.contentWindow.scrollTo({ top: parseInt(q.get('y'), 10), behavior: 'instant' });
+        if (q.get('open')) d.querySelectorAll('.app .open').forEach(function (b) { if (b.dataset.open === q.get('open')) b.click(); });
+      });
+    });
     return;
   }
 
-  /* ---------- the cookie answer ---------- */
+  /* ---------- the cookie answer and the draw ---------- */
 
   var KEYS = ['mm_consent', 'mm_consent_v'];
   function cookie(k) { var m = document.cookie.match('(^|; )' + k + '=([^;]*)'); return m ? m[2] : null; }
   function setCookie(k, v) {
     document.cookie = k + '=' + (v || '') + '; domain=.mmendelson.com; path=/; max-age=' + (v ? 15552000 : 0) + '; SameSite=Lax; Secure';
   }
-  function remember() { return KEYS.map(function (k) { return [k, cookie(k), localStorage.getItem(k)]; }); }
+  function remember() { return KEYS.map(function (k) { return [k, cookie(k), localStorage.getItem(k)]; }).concat([['mm_ab', null, localStorage.getItem('mm_ab')]]); }
   function forget() { KEYS.forEach(function (k) { setCookie(k, null); localStorage.removeItem(k); }); }
   function putBack(was) {
     forget();
-    was.forEach(function (x) { if (x[1]) setCookie(x[0], x[1]); if (x[2]) localStorage.setItem(x[0], x[2]); });
+    sessionStorage.removeItem('mm_ab_see'); sessionStorage.removeItem('mm_ab_visit');
+    was.forEach(function (x) { if (x[1]) setCookie(x[0], x[1]); if (x[2]) localStorage.setItem(x[0], x[2]); else localStorage.removeItem(x[0]); });
   }
 
   /* ---------- between Google's script and the network ---------- */
@@ -83,7 +99,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
         new URLSearchParams(line).forEach(function (v, k) { all[k] = v; });
         var params = {};
         Object.keys(all).forEach(function (k) { if (/^epn?\./.test(k)) params[k.replace(/^epn?\./, '')] = all[k]; });
-        hits.push({ name: all.en || '(no name) ' + url.split('?')[0], params: params, page: all.dl, group: all['ep.content_group'] });
+        hits.push({ name: all.en || '(no name) ' + url.split('?')[0], params: params, page: all.dl, group: all['ep.content_group'], test: all['ep.group_id'] });
       });
       return true;
     };
@@ -108,7 +124,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       Object.defineProperty(e, 'returnValue', { value: true });
     }, true);
   }
-  /* What Google's script notices by itself, before /v2/ decides if it counts. */
+  /* What Google's script notices by itself, before the page decides if it counts. */
   function listen(w, noticed) {
     var push = w.dataLayer.push;
     Object.defineProperty(w.dataLayer, 'push', { configurable: true, value: function (m) {
@@ -122,95 +138,100 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
 
   /* ---------- the visit ---------- */
 
-  function say(ok, text) {
+  function report(ok, text) {
     var li = document.createElement('li');
     li.textContent = (ok === null ? '' : ok ? 'OK: ' : 'WRONG: ') + text;
     $('log').appendChild(li);
-    if (ok === false) say.bad = true;
+    if (ok === false) report.bad = true;
   }
 
   async function run() {
     $('run').disabled = true;
-    $('verdict').textContent = 'Running';
-    var was = remember(), hits = [], noticed = {};
-    try {
-      forget();
-      var f = await frame('/v2/pt/', 390, 700), w = f.contentWindow, d = w.document;
-      intercept(w, hits);
-      var click = function (sel) { var el = d.querySelector(sel); if (!el) say(false, 'not on the page: ' + sel); else el.click(); };
-      var type = function (text) { var i = d.getElementById('q'); i.value = text; i.dispatchEvent(new w.Event('input', { bubbles: true })); };
+    var was = remember();
+    for (var ab of DESIGNS) {
+      $('verdict').textContent = 'Running, ' + ab.toUpperCase();
+      try { await visit(ab, ab.toUpperCase()); } catch (e) { report(false, ab + ': the check stopped: ' + e.message); }
+      putBack(was);
+    }
+    report(JSON.stringify(remember()) === JSON.stringify(was), 'the cookie answer and the draw of this browser are back as they were');
+    $('verdict').textContent = report.bad ? 'Something is wrong' : 'All good';
+  }
+  async function visit(ab, AB) {
+    var hits = [], noticed = {}, OWN = 'v2' + ab + '_', say = function (ok, text) { report(ok, AB + ': ' + text); };
+    forget();
+    var f = await frame('pt', ab, 390, 700), w = f.contentWindow, d = w.document;
+    intercept(w, hits);
+    var click = function (sel) { var el = d.querySelector(sel); if (!el) say(false, 'not on the page: ' + sel); else el.click(); };
+    var type = function (text) { var i = d.getElementById('q'); i.value = text; i.dispatchEvent(new w.Event('input', { bubbles: true })); };
 
-      await wait(2500);
-      click('a[data-store="trial"]'); type('volty'); await wait(1500);
-      say(!hits.length && !reached(w).length && !w.dataLayer, 'before an answer to the cookie notice: ' + hits.length + ' hits, ' + reached(w).length + ' requests to Google Analytics');
-      type('');
+    await wait(2500);
+    click('a[data-store="trial"]'); type('volty'); await wait(1500);
+    say(!hits.length && !reached(w).length && !w.dataLayer, 'before an answer to the cookie notice: ' + hits.length + ' hits, ' + reached(w).length + ' requests to Google Analytics');
+    type('');
 
-      click('[data-consent="granted"]');
-      for (var i = 0; i < 40 && !hits.length; i++) await wait(500);
-      say(hits.length > 0, 'after a yes: Google\'s script is running');
-      listen(w, noticed);
+    click('[data-consent="granted"]');
+    for (var i = 0; i < 40 && !hits.length; i++) await wait(500);
+    say(hits.length > 0, 'after a yes: Google\'s script is running');
+    listen(w, noticed);
 
-      click('.launch [data-store="trial"]'); await wait(300);
-      click('.app [data-store="free"]'); await wait(300);
-      click('.app[data-name="Route Silhouette"] [data-open]'); await wait(300);
-      click('#sheet [data-pair]'); await wait(300);
-      click('#sheet-close'); await wait(300);
-      click('.app[data-name="Pacer Data Field"] [data-open]'); await wait(300);
-      click('#sheet [data-store="garmin_pay"]'); await wait(300);
-      click('#sheet [data-store="other_version"]'); await wait(300);
-      click('#sheet-close');
-      click('[data-tab="data"]'); await wait(1500);
-      type('futebol'); await wait(1600);
-      type(''); await wait(300);
-      click('.site-switch a[href*="run."]'); await wait(300);
-      click('.foot-social a'); await wait(300);
-      click('footer a[href^="mailto"]'); await wait(300);
-      w.scrollTo(0, d.documentElement.scrollHeight); await wait(1500);
-      w.dispatchEvent(new w.Event('resize')); await wait(2500);
+    if (ab === 'b') { click('.launch [data-store="trial"]'); await wait(300); click('.app [data-store="free"]'); await wait(300); }
+    click('.app[data-name="Route Silhouette"] ' + (ab === 'b' ? '.open' : '.only-c')); await wait(300);
+    click('#sheet [data-pair]'); await wait(300);
+    click('#sheet-close'); await wait(300);
+    click('.app[data-name="Pacer Data Field"] .open'); await wait(300);
+    click('#sheet [data-store="garmin_pay"]'); await wait(300);
+    click('#sheet [data-store="other_version"]'); await wait(300);
+    click('#sheet-close');
+    click('#watch-more'); await wait(300);
+    click('[data-tab="data"]'); await wait(1500);
+    type('futebol'); await wait(1600);
+    type(''); await wait(300);
+    click('.site-switch a[href*="run."]'); await wait(300);
+    click('.foot-social a'); await wait(300);
+    click('footer a[href^="mailto"]'); await wait(300);
+    w.scrollTo(0, d.documentElement.scrollHeight); await wait(1500);
+    w.dispatchEvent(new w.Event('resize')); await wait(2500);
 
-      /* Someone who only answers the notice at the end of the page. */
-      forget();
-      var end = (await frame('/v2/en/', 390, 700)).contentWindow, had = hits.length;
-      intercept(end, hits);
-      end.scrollTo(0, end.document.documentElement.scrollHeight); await wait(500);
-      end.document.querySelector('[data-consent="granted"]').click();
-      for (i = 0; i < 40 && hits.length === had; i++) await wait(500);
-      await wait(6000);
+    /* Someone who only answers the notice at the end of the page. */
+    forget();
+    var end = (await frame('en', ab, 390, 700)).contentWindow, had = hits.length;
+    intercept(end, hits);
+    end.scrollTo(0, end.document.documentElement.scrollHeight); await wait(500);
+    end.document.querySelector('[data-consent="granted"]').click();
+    for (i = 0; i < 40 && hits.length === had; i++) await wait(500);
+    await wait(6000);
 
-      ['gtm.linkClick', 'gtm.scrollDepth'].forEach(function (n) {
-        say(null, 'Google\'s script noticed ' + n + ' by itself: ' + (noticed[n] ? noticed[n] + ', none may show below' : 'no, so this run does not prove it is held back'));
-      });
+    ['gtm.linkClick', 'gtm.scrollDepth'].forEach(function (n) {
+      say(null, 'Google\'s script noticed ' + n + ' by itself: ' + (noticed[n] ? noticed[n] + ', none may show below' : 'no, so this run does not prove it is held back'));
+    });
 
-      forget(); /* the next page must not start counting for real */
-      click('.lang-btn'); await wait(300);
-      click('.lang-option[href="/v2/he/"]');
-      await wait(4000);
+    forget(); /* the next page must not start counting for real */
+    click('.lang-btn'); await wait(300);
+    click('.lang-option[href="/he/"]');
+    await wait(4000);
 
-      var list = {};
-      hits.forEach(function (h) {
-        var x = list[h.name] = list[h.name] || { n: 0, params: {} };
-        x.n++;
-        Object.keys(h.params).forEach(function (k) { x.params[k] = h.params[k]; });
-        if (h.group !== 'v2') say(false, h.name + ' left without the content group');
-        if (!/\/v2\//.test(h.page || '')) say(false, h.name + ' left with another address: ' + h.page);
-      });
-      var names = Object.keys(list).sort();
-      var foreign = names.filter(function (n) { return n.indexOf('v2_') !== 0; });
-      var rest = foreign.filter(function (n) { return n !== 'user_engagement'; });
-      say(!rest.length, rest.length ? 'names that are not of v2: ' + rest.join(', ') : 'every event name starts with v2_' + (foreign.length ? ' (plus user_engagement, which Google adds alone and does not let anyone rename)' : ''));
-      ['v2_page_view', 'v2_ciq_click', 'v2_version_click', 'v2_app_open', 'v2_tab_click', 'v2_section_view', 'v2_search', 'v2_pair_click', 'v2_language_change', 'v2_site_switch_click', 'v2_link_click', 'v2_contact_click'].forEach(function (n) {
-        if (!list[n]) say(false, n + ' was not seen');
-      });
-      names.forEach(function (n) {
-        var tr = $('events').insertRow();
-        tr.insertCell().textContent = n;
-        tr.insertCell().textContent = list[n].n;
-        tr.insertCell().textContent = Object.keys(list[n].params).sort().map(function (k) { return k + ' = ' + list[n].params[k]; }).join(' | ');
-      });
-    } catch (e) { say(false, 'the check stopped: ' + e.message); }
-    putBack(was);
-    say(JSON.stringify(remember()) === JSON.stringify(was), 'the cookie answer of this browser is back as it was');
-    $('verdict').textContent = say.bad ? 'Something is wrong' : 'All good';
+    var list = {};
+    hits.forEach(function (h) {
+      var x = list[h.name] = list[h.name] || { n: 0, params: {} };
+      x.n++;
+      Object.keys(h.params).forEach(function (k) { x.params[k] = h.params[k]; });
+      if (h.group !== AB || h.test !== 'preview') say(false, h.name + ' left as ' + h.group + ', ' + h.test);
+      if (!/mmendelson\.com\/(pt|en)\//.test(h.page || '')) say(false, h.name + ' left with another address: ' + h.page);
+    });
+    var names = Object.keys(list).sort();
+    var foreign = names.filter(function (n) { return n.indexOf(OWN) !== 0 && !/^ab_/.test(n); });
+    var rest = foreign.filter(function (n) { return n !== 'user_engagement'; });
+    say(!rest.length, rest.length ? 'names that are not its own: ' + rest.join(', ') : 'every event name starts with ' + OWN + ' or ab_' + (foreign.length ? ' (plus user_engagement, which Google adds alone and does not let anyone rename)' : ''));
+    ['page_view', 'ciq_click', 'version_click', 'app_open', 'show_more', 'tab_click', 'section_view', 'search', 'pair_click', 'language_change', 'site_switch_click', 'link_click', 'contact_click'].forEach(function (n) {
+      if (!list[OWN + n]) say(false, OWN + n + ' was not seen');
+    });
+    names.forEach(function (n) {
+      var tr = $('events').insertRow();
+      tr.insertCell().textContent = n;
+      tr.insertCell().textContent = list[n].n;
+      tr.insertCell().textContent = Object.keys(list[n].params).sort().map(function (k) { return k + ' = ' + list[n].params[k]; }).join(' | ');
+    });
+    $('stage').textContent = '';
   }
   $('run').addEventListener('click', run);
 })();

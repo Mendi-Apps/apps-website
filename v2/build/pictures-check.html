@@ -13,12 +13,11 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
 </head>
 <body>
 <!--
-  No picture of an app may be cut (owner, 2026-12-23). Opens /v2/ in every
-  language and measures every picture at every width below: the first screen,
-  the lists, a search and the details of each app. Runs by itself on load,
-  sends nothing to Google Analytics and puts the cookie answer back.
-
-  ?at=/some/path/{lang}.html measures copies of the pages kept elsewhere.
+  No picture of an app may be cut (owner, 2026-12-23). Opens designs B and C of
+  the ABC test in every language and measures every picture at every width below:
+  the first screen, the lists, a search and the details of each app. Runs by
+  itself on load, sends nothing to Google Analytics and leaves this browser as it
+  found it. ?ab=c measures one design, ?lang=pt,he only those languages.
 -->
 <h1>v2: pictures check</h1>
 <p><strong id="verdict" role="status">Running</strong> <span id="where"></span></p>
@@ -29,17 +28,20 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
   'use strict';
   var WIDTHS = [320, 344, 360, 375, 390, 412, 430, 500, 760, 1024, 1280, 1440, 1920];
   var LANGS = ['en', 'pt', 'he', 'cs', 'da', 'de', 'el', 'es', 'fi', 'fr', 'hr', 'hu', 'id', 'it', 'ja', 'ko', 'ms', 'nb', 'nl', 'pl', 'pt-pt', 'ru', 'sk', 'sl', 'sv', 'th', 'zh-cn', 'zh-tw'];
-  var at = new URLSearchParams(location.search).get('at') || '/v2/{lang}/';
+  var q = new URLSearchParams(location.search);
+  var DESIGNS = (q.get('ab') || 'b,c').split(',').filter(function (x) { return /^[bc]$/.test(x); });
+  if (q.get('lang')) LANGS = LANGS.filter(function (l) { return q.get('lang').split(',').indexOf(l) >= 0; });
   var $ = function (id) { return document.getElementById(id); };
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var measured = 0, bad = {}, sizes = {};
 
-  /* Without a stored yes, /v2/ never loads Google's script. */
+  /* Without a stored yes, these pages never load Google's script. */
   var KEYS = ['mm_consent', 'mm_consent_v'];
   function cookie(k) { var m = document.cookie.match('(^|; )' + k + '=([^;]*)'); return m ? m[2] : null; }
   function setCookie(k, v) { document.cookie = k + '=' + (v || '') + '; domain=.mmendelson.com; path=/; max-age=' + (v ? 15552000 : 0) + '; SameSite=Lax; Secure'; }
   var was = KEYS.map(function (k) { return [k, cookie(k), localStorage.getItem(k)]; });
   KEYS.forEach(function (k) { setCookie(k, null); localStorage.removeItem(k); });
+  var draw = localStorage.getItem('mm_ab');
 
   /* Does anything of the card sit on top of the picture? */
   function covers(b, r, round) {
@@ -69,7 +71,7 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     var card = img.closest('.launch, .app, .top-app, .sheet'), round = img.classList.contains('watch');
     var walk = d.createTreeWalker(card, 4), range = d.createRange(), over = [];
     while (walk.nextNode()) if (walk.currentNode.data.trim()) { range.selectNodeContents(walk.currentNode); over.push.apply(over, Array.from(range.getClientRects())); }
-    card.querySelectorAll('.tag, .cta, .round').forEach(function (e) { over.push(e.getBoundingClientRect()); });
+    card.querySelectorAll('.tag, .cta, .buy, .round').forEach(function (e) { over.push(e.getBoundingClientRect()); });
     if (over.some(function (b) { return covers(b, r, round); })) found.push('covered by text or by a button');
     var name = img.closest('.launch') && card.querySelector('.name');
     if (name) name.textContent.replace(/\S+/g, function (word, at) {
@@ -101,12 +103,16 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     });
   }
 
-  async function language(lang) {
-    var f = document.createElement('iframe');
-    f.title = lang;
-    await new Promise(function (ok) { f.onload = ok; f.src = at.replace('{lang}', lang); document.body.appendChild(f); });
+  async function language(lang, ab) {
+    var f = document.createElement('iframe'), here = function (id) { return f.contentDocument && f.contentDocument.getElementById(id); };
+    f.title = lang + ' ' + ab;
+    f.name = 'ab-check'; /* the one name under which the test works inside a frame */
+    f.src = '/' + lang + '/?ab=' + ab;
+    document.body.appendChild(f);
+    for (var i = 0; i < 300 && !(here('v2-data') && f.contentDocument.readyState === 'complete'); i++) await wait(100);
     var w = f.contentWindow, d = w.document;
-    if (d.documentElement.lang.slice(0, 2) !== lang.slice(0, 2)) throw new Error(lang + ' did not open');
+    if (d.documentElement.lang.slice(0, 2) !== lang.slice(0, 2) || d.documentElement.dataset.ab !== ab.toUpperCase()) throw new Error(lang + ' ' + ab + ' did not open');
+    ['watch', 'data'].forEach(function (k) { for (var i = 0; i < 9 && !here(k + '-more').hidden; i++) here(k + '-more').click(); });
     var loaded = function () { return Promise.all(Array.from(d.images).map(function (i) { i.loading = 'eager'; return i.decode().catch(function () {}); })); };
     await loaded();
     await wait(3000); /* the live numbers may change the launch and the order */
@@ -135,7 +141,7 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     q.value = ''; q.dispatchEvent(new w.Event('input', { bubbles: true }));
     await wait(300);
 
-    for (var card of Array.from(d.querySelectorAll('.app [data-open]'))) {
+    for (var card of Array.from(d.querySelectorAll('.app .open'))) {
       card.click();
       var pics = d.querySelectorAll('#sheet img.pic');
       if (!pics.length) throw new Error('no picture in the details of ' + card.dataset.open);
@@ -145,16 +151,20 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     }
     f.remove();
     done++;
-    $('where').textContent = done + ' of ' + LANGS.length + ' languages';
+    $('where').textContent = done + ' of ' + jobs.length + ' pages';
   }
 
-  /* Four languages at a time: most of the work is waiting for the pages. */
-  var stopped = '', done = 0, next = 0;
-  async function worker() { while (next < LANGS.length && !stopped) await language(LANGS[next++]); }
+  /* Four pages at a time: most of the work is waiting for them. */
+  var stopped = '', done = 0, jobs = [];
+  LANGS.forEach(function (l) { DESIGNS.forEach(function (x) { jobs.push([l, x]); }); });
+  var left = jobs.slice();
+  async function worker() { while (left.length && !stopped) await language.apply(null, left.shift()); }
   try { await Promise.all([worker(), worker(), worker(), worker()]); }
   catch (e) { stopped = 'The check stopped: ' + e.message + '. '; }
 
   KEYS.forEach(function (k, i) { if (was[i][1]) setCookie(k, was[i][1]); if (was[i][2]) localStorage.setItem(k, was[i][2]); });
+  sessionStorage.removeItem('mm_ab_see');
+  if (draw) localStorage.setItem('mm_ab', draw); else localStorage.removeItem('mm_ab');
   Object.keys(bad).forEach(function (k) {
     var li = document.createElement('li');
     li.textContent = k + ' (' + bad[k].n + ' times: ' + bad[k].where.join(', ') + ')';
@@ -167,7 +177,7 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     [k].concat(WIDTHS.map(function (x) { return sizes[k][x]; })).forEach(function (x) { tr.insertCell().textContent = x; });
   });
   var n = Object.keys(bad).length;
-  $('where').textContent = measured + ' pictures measured, ' + LANGS.length + ' languages, ' + WIDTHS.length + ' widths';
+  $('where').textContent = measured + ' pictures measured, ' + DESIGNS.length + ' designs, ' + LANGS.length + ' languages, ' + WIDTHS.length + ' widths';
   document.title = $('verdict').textContent = stopped || (n ? 'Something is wrong: ' + n + ' kinds of fault' : 'All good');
 })();
 </script>

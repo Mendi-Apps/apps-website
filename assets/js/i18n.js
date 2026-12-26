@@ -2958,8 +2958,7 @@
   /* Redirect root to detected language */
   var _p = location.pathname;
   if (_p === '/' || _p === '/index.html') {
-    /* Same address as the detector at the top of the page, A/B test included. */
-    location.replace((window.mmAbBase || '') + '/' + lang + '/' + location.search + location.hash);
+    location.replace('/' + lang + '/' + location.search + location.hash);
     return;
   }
 
