@@ -13,7 +13,7 @@ under its figures (`acts` and `text` in `assets/core.js`):
 | | B | C |
 |---|---|---|
 | Card | the selling line, "Testar grátis" and, on paid apps, the link "Comprar direto" | the button "Detalhes" |
-| Launch at the top | the same as its cards | the same as its cards |
+| App at the top | the same as its cards | the same as its cards |
 | Details, opened by the picture, the name or (C) the button | description, both store buttons side by side, pairing link, other versions | the same |
 
 - Same 28 languages and same language detector as `/`.
@@ -22,7 +22,7 @@ under its figures (`acts` and `text` in `assets/core.js`):
   app). The search finds every app, shown or not.
 - It sells, it does not explain, and it names no price.
 - The figures are on every card, without a tap: downloads and, on a second line, the last
-  7 days and the active users (owner, 2026-12-23). The launch at the top and the details
+  7 days and the active users (owner, 2026-12-23). The app at the top and the details
   show the same three.
 
 This folder follows the standard of the mmendelson.com family:
@@ -42,11 +42,11 @@ rebuild.
 | `assets/v2.js` | Runtime: live numbers, search, details, cookies, events |
 | `assets/family.css` | Family blocks and tokens, copied from the current site by the build. **Do not edit by hand** |
 | `assets/v2.css` | What is only of this design, on those tokens. Phone first, computer from 760 px |
-| `build/strings.js` | The 20 texts that exist only here, in 28 languages |
+| `build/strings.js` | The 20 texts that exist only here, in 28 languages. The tags "new" and "pick" use the current site's words |
 | `build/build.js` | Generates `index.html` and `{lang}/index.html`. **Do not edit those by hand** |
 | `build/test.js` | Tests, no browser needed |
 | `build/events-check.html` | Check of the events of B and C against Google's real script, and both side by side on a phone |
-| `build/order-check.html` | Reads the order off the cards of the published pages |
+| `build/order-check.html` | Reads the order and the app at the top off the cards of the published pages |
 | `build/pictures-check.html` | Measures that no picture of an app is cut, on 13 widths and in every language |
 
 ## Rebuild
@@ -90,30 +90,49 @@ in `core.js`).
 - `showFrom`: from which number on a figure shows, 7 as on the current site. Each
   of the three stands by itself: an app with 74 downloads and 2 active users shows
   only the downloads.
-- `tags`: one per app at most, in this order: first of the week (10 or more
-  installs), most downloaded, new (30 days), rising (10 or more installs in the
-  week, 100 or more in total, and the week worth at least 15% of the total).
+- `tags`: from when an app is new (`newDays`), first of the week (`hotWeek`) or rising
+  (`hotWeek`, `hotTotal`, `hotShare`). See the next section.
 
-## Order of the cards
+## Tags and order of the cards
 
-Each list follows the figures printed on its cards, so the order can be checked
-by looking. In three steps, for watch faces and data fields alike:
+The order follows the tags, and the tags follow the figures, so the order can be checked
+by looking (owner, 2026-12-26: a launch at each end of the list and a rising app behind
+less relevant ones read as disorder, and the paid Route Silhouette belongs near the top).
+Nothing is chosen by hand: it is all worked out again, from the figures of that moment,
+each time someone opens the page. A card has one tag at most, the first that fits:
 
-1. the cards with downloads in the last 7 days, the largest figure first;
-2. the launches (tag "new", first 30 days) that do not have that figure yet, newest first;
-3. the others, the most downloaded first.
+| Place in the list | Tag, in Portuguese | Which app |
+|---|---|---|
+| 1 | Nº 1 da semana (`first`) | the most downloaded in the last 7 days, of the whole page, from 10 up |
+| 2 | Destaque (`pick`) | the most downloaded paid app of each category |
+| 3 | O mais baixado (`top`) | the most downloaded of the whole page, when it is not the first of the week |
+| 4 | Em alta (`hot`) | 10 or more in the week, 100 or more in total, and the week worth 15% or more of the total |
+| 5 | Lançamento (`new`) | the first 30 days |
+| 6 | no tag | the others |
 
-Equal figures go by the total. A weekly figure counts from `showFrom` up, as on the
-card, so nothing hidden decides a place.
-Nothing here is chosen by hand, and an app gets no push for being paid or free. The
-current site keeps its own order (`RANK_WEIGHTS` in `script.js`), so the two differ.
+- Inside a step: more downloads in the last 7 days first, then the newest launch, then more
+  in total. A weekly figure counts from `showFrom` up, as on the card, so nothing hidden
+  decides a place.
+- A category without the first of the week opens with "O mais baixado" or, if that is in the
+  other category too, with its own best week. Its paid app keeps the second place.
+- "Destaque" is the current site's own word for it (`featuredReasons.spotlight`).
 
-The page opens in the order of the last known figures (`last_week` in
-`snapshot.json`). They are never shown: the cards that they put first carry the
-second line with grey bars in place of the numbers. When the live figures arrive
-the cards glide to their new places, unless the visitor is reading an app or
-searching at that moment. If they do not arrive, the bars go away and steps 2 and
-3 alone give the order, since totals are all that the cards show then.
+**The top of the page** has one app, always (owner, 2026-12-26: there will not always be a
+launch), and no carousel. It is the first that exists of:
+
+1. the newest launch, for its first 30 days;
+2. the app with the tag "Em alta" that grew the most;
+3. the paid app: of the two with the tag "Destaque", the one with more downloads in the
+   last 7 days.
+
+The current site (A) keeps its own order (`RANK_WEIGHTS` in `script.js`) and its carousel.
+
+**Until the live figures arrive** the page opens in the order of the last known ones
+(`last_week` in `snapshot.json`). They are never shown: grey bars keep the place of the
+numbers and of the two tags that depend on the week, "Nº 1 da semana" and "Em alta". The
+other tags are there from the start. When the figures come the cards glide to their new
+places, unless the visitor is reading an app or searching at that moment. If they do not
+come, the bars go away, those two tags do not show and the totals give the order.
 
 ## Numbers
 
@@ -182,12 +201,13 @@ After publishing:
 3. `/v2/build/pictures-check.html`: runs by itself in a few minutes and says
    "All good" or which picture is cut, covered, dimmed or stretched, and where. It
    opens B and C in every language on 13 widths, from 320 to 1920 px, with every app
-   showing, a search, the details of every app and every app in the launch card, since
-   any may be the next launch. Nothing goes to Google. `?ab=b&lang=pt,he` measures less.
-4. `/v2/build/order-check.html`: runs by itself in under a minute. Reads the order off
-   the cards with the live figures, with made-up ones that arrive after the visitor
-   scrolled, and with none at all. Says "All good" or which card is out of place,
-   and writes today's order too.
+   showing, a search, the details of every app and every app at the top of the page, since
+   any may be the next one there. Nothing goes to Google. `?ab=b&lang=pt,he` measures less.
+4. `/v2/build/order-check.html`: runs by itself in under a minute. Reads the order
+   and the app at the top off the cards with the live figures, with made-up ones (a launch,
+   no launch, nothing rising either, and figures that arrive after the visitor scrolled)
+   and with none at all. Says "All good" or which card is out of place, and writes
+   today's order too.
 
 ## Leaving or adopting
 

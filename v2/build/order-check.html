@@ -14,12 +14,14 @@ li{overflow-wrap:anywhere}
 </head>
 <body>
 <!--
-  Not a page for visitors. It reads the order of the lists of design B off the
-  cards, the way a person would, on the published pages (?ab=c for the other):
+  Not a page for visitors. It reads the order of the lists of design B, and the app
+  at the top, off the cards, the way a person would, on the published pages (?ab=c
+  for the other):
 
     1. with the live figures, in the languages of ?lang= (pt, en and he);
-    2. with made-up figures that arrive after the visitor scrolled to a list;
-    3. with a service that does not answer.
+    2. with made-up figures: a launch, no launch, nothing rising either;
+    3. with made-up figures that arrive after the visitor scrolled to a list;
+    4. with a service that does not answer.
 
   Google Analytics is left out of the pages opened here.
 -->
@@ -68,25 +70,66 @@ li{overflow-wrap:anywhere}
   async function figuresIn(f) { for (var i = 0; i < 200 && f.contentDocument.body.classList.contains('waiting'); i++) await wait(100); }
 
   var digits = function (t) { return +t.replace(/\D/g, ''); };
+  var tagIn = function (el) { var t = el && el.querySelector('.tag'); return t ? t.className.replace('tag ', '') : ''; };
   function read(d, k) {
     return [].map.call(d.querySelectorAll('#' + k + '-grid .app'), function (el) {
       var lines = [].map.call(el.querySelectorAll('.proof b'), function (b) { return b.textContent; });
       var week = lines.filter(function (t) { return t[0] === '+'; })[0], total = lines.filter(function (t) { return t[0] !== '+'; })[0];
-      return { name: el.dataset.name, week: week ? digits(week) : null, total: total ? digits(total) : 0, fresh: !!el.querySelector('.tag.new') };
+      return { name: el.dataset.name, week: week ? digits(week) : 0, total: total ? digits(total) : 0, tag: tagIn(el) };
     });
   }
+  /* The leader of the list, then the tags one after the other, then the cards without
+     one. In each of these steps the weekly figures go down, and after them the totals. */
+  var STEPS = ['pick', 'top', 'hot', 'new', ''];
+  function outOfPlace(list) {
+    var has = function (t) { return list.some(function (c) { return c.tag === t; }); }, lead = list[0], rest = list.slice(1);
+    var less = function (b, c) { return b.week < c.week || (b.week === c.week && c.tag !== 'new' && b.total < c.total); };
+    var led = has('first') ? lead.tag === 'first' : has('top') ? lead.tag === 'top' : !rest.some(function (c) { return less(lead, c); });
+    return (led ? [] : [lead]).concat(rest.slice(1).filter(function (c, i) {
+      var b = rest[i], x = STEPS.indexOf(b.tag), y = STEPS.indexOf(c.tag);
+      return x < 0 || y < 0 || x > y || (x === y && less(b, c));
+    })).map(function (c) { return c.name; });
+  }
   function judge(d, what) {
+    var both = [];
     ['watch', 'data'].forEach(function (k) {
-      var list = read(d, k), step = function (c) { return c.week !== null ? 0 : c.fresh ? 1 : 2; };
-      var wrong = list.slice(1).filter(function (c, i) {
-        var b = list[i], s = step(b);
-        if (s !== step(c)) return s > step(c);
-        return s === 0 ? b.week < c.week || (b.week === c.week && b.total < c.total) : s === 2 && b.total < c.total;
-      });
-      say(!wrong.length, what + ', ' + k + ': ' + (wrong.length ? 'out of place: ' + wrong.map(function (c) { return c.name; }).join(', ') : list.map(function (c) {
-        return c.name + ' (' + (c.week !== null ? '+' + c.week : c.fresh ? 'new' : c.total) + ')';
+      var list = read(d, k), wrong = outOfPlace(list);
+      both = both.concat(list);
+      say(!wrong.length, what + ', ' + k + ': ' + (wrong.length ? 'out of place: ' + wrong.join(', ') : list.map(function (c) {
+        return c.name + ' (' + [c.tag, c.week ? '+' + c.week : '', c.total].filter(Boolean).join(', ') + ')';
       }).join(', ')));
     });
+    var at = top(d), hot = both.filter(function (c) { return c.tag === 'hot'; }).sort(function (x, y) { return y.week / y.total - x.week / x.total; });
+    say(at.tag === 'new' || (!both.some(function (c) { return c.tag === 'new'; }) && (hot.length ? at.name === hot[0].name : /^(pick|first|top)$/.test(at.tag))),
+      what + ', at the top: ' + at.name + ' (' + at.tag + ')');
+  }
+  function top(d) { var el = d.querySelector('#launch .open'); return { name: el ? el.dataset.open : '', tag: tagIn(el) }; }
+
+  /* Made-up figures for the three cases of the top of the page. */
+  async function tops() {
+    var CASES = [['a launch', 1, 1, 'fresh', 'new'], ['no launch', 0, 1, 'rising', 'hot'], ['no launch and nothing rising', 0, 0, 'paid', 'pick']];
+    for (var i = 0; i < CASES.length; i++) {
+      var c = CASES[i], give, f = await open('pt', new Promise(function (ok) { give = ok; })), d = f.contentDocument, rows = {};
+      var cards = [].slice.call(d.querySelectorAll('.app')), who = {};
+      cards.forEach(function (el) {
+        var n = el.dataset.name, watch = el.classList.contains('watch'), paid = !!el.querySelector('[data-store="trial"]');
+        rows[n] = { total_downloads: 400 + n.length, installs_7_days: n.length % 9, users_7_days: 9, launch_date_iso: '2026-01-01' };
+        var role = !watch ? (paid && !who.data ? 'data' : '') : !paid ? (who.first ? '' : 'first') : ['paid', 'rising', 'fresh'].filter(function (r) { return !who[r]; })[0];
+        if (role) who[role] = n;
+      });
+      Object.assign(rows[who.first], { total_downloads: 5000, installs_7_days: 200 });
+      Object.assign(rows[who.paid], { total_downloads: 3000, installs_7_days: 40 });
+      Object.assign(rows[who.data], { total_downloads: 4000, installs_7_days: 8 });
+      if (c[2]) Object.assign(rows[who.rising], { total_downloads: 300, installs_7_days: 90 });
+      if (c[1]) Object.assign(rows[who.fresh], { total_downloads: 3, installs_7_days: 3, launch_date_iso: new Date(Date.now() - 864e5).toISOString().slice(0, 10) });
+      give(rows);
+      await figuresIn(f);
+      await wait(600);
+      judge(d, c[0]);
+      var got = top(d);
+      say(got.name === who[c[3]] && got.tag === c[4], c[0] + ': the top should have ' + who[c[3]] + ' (' + c[4] + ')');
+      f.remove();
+    }
   }
 
   /* The visitor is at `k` when made-up figures shuffle the lists: three of the
@@ -126,18 +169,19 @@ li{overflow-wrap:anywhere}
         await figuresIn(f);
         await wait(600);
         var after = read(f.contentDocument, 'watch').concat(read(f.contentDocument, 'data'));
-        say(after.some(function (c) { return c.week !== null; }), langs[i] + ': the live figures arrived');
+        say(after.some(function (c) { return c.week > 0; }), langs[i] + ': the live figures arrived');
         judge(f.contentDocument, langs[i]);
         say(null, langs[i] + ': the order ' + (before === after.map(function (c) { return c.name; }).join() ? 'was already right when the page opened' : 'changed when the figures arrived'));
         f.remove();
       }
+      await tops();
       await late('watch');
       await late('data');
       var off = await open('pt', Promise.reject(new Error('down')));
       await figuresIn(off);
       await wait(600);
       judge(off.contentDocument, 'service down');
-      say(!off.contentDocument.querySelector('.soon'), 'service down: no card waits for a figure');
+      say(!off.contentDocument.querySelector('.soon'), 'service down: nothing waits for a figure');
       say(JSON.stringify(sessionStorage) === kept, 'none of these figures stayed in the browser');
     } catch (e) { say(false, 'the check stopped: ' + e.message); }
     $('verdict').textContent = bad ? 'Something is wrong' : 'All good';

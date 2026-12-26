@@ -102,67 +102,85 @@
     return app.n.launched ? Math.max(0, (now - Date.parse(app.n.launched + 'T00:00:00Z')) / DAY) : null;
   }
 
-  /* The order of a list, in three steps that anyone can check on the cards
-     (owner, 2026-12-23: "bolar uma lógica dinâmica"):
-       1. the cards with downloads in the last 7 days, the largest figure first;
-       2. the launches (tag "new") without that figure yet, the newest first;
-       3. the others, the most downloaded first.
-     Equal cards go by the total. A figure counts from `showFrom` up, as on the
-     card, so no hidden number decides a place. Until the live figures arrive the
-     last known weekly one stands in, for the order only: it is never shown. */
-  function rank(list, live, from) {
-    var place = function (a) {
-      var week = live ? a.n.week : a.n.lastWeek;
-      return week >= from ? [2, week]
-        : a.tag === 'new' ? [1, Date.parse(a.n.launched)]
-        : [0, 0];
+  /* The order of a list follows the tags on its cards (owner, 2026-12-26), so it can
+     be checked by looking:
+       1. the leader: the first of the week. A category without it opens with the most
+          downloaded of the page or, if that is elsewhere too, its own best week;
+       2. the category's most downloaded paid app, tag "pick";
+       3. the most downloaded of the page, when it is not the leader: no app with a tag
+          stands behind one without;
+       4. rising, 5. launches of the last `newDays`, 6. the others.
+     Inside a step: the largest figure of the week, then the newest launch, then the
+     total. A weekly figure counts from `showFrom` up, as on the card, so no hidden
+     number decides a place. */
+  function rank(list) {
+    if (!list.length) return list;
+    var by = function (x, y) {
+      return y.shows - x.shows || (x.tag === 'new' && y.tag === 'new' ? x.age - y.age : 0) || y.n.total - x.n.total;
     };
-    return list.map(function (a, i) { return { a: a, i: i, p: place(a) }; }).sort(function (x, y) {
-      return y.p[0] - x.p[0] || y.p[1] - x.p[1] || y.a.n.total - x.a.n.total || x.i - y.i;
+    var lead = list.filter(function (a) { return a.tag === 'first'; })[0] || list.filter(function (a) { return a.top; })[0] ||
+      list.slice().sort(by)[0];
+    var step = function (a) { return a === lead ? 6 : a.pick ? 5 : { top: 4, hot: 3, 'new': 2 }[a.tag] || 0; };
+    return list.map(function (a, i) { return { a: a, i: i, s: step(a) }; }).sort(function (x, y) {
+      return y.s - x.s || by(x.a, y.a) || x.i - y.i;
     }).map(function (x) { return x.a; });
   }
 
-  /* Puts everything a render needs in one object. */
+  /* Puts everything a render needs in one object. Until the live figures arrive, the
+     last known weekly ones give the order. What they say is never written: the tags
+     that depend on them are marked `wait`, and show as an empty pill (`view.tag`). */
   function model(apps, rows, config, now) {
-    var live = false;
+    var t = config.tags, live = false;
     var all = apps.map(function (a) {
       var n = numbersOf(rows && rows[a.name]);
       if (n.week !== null) live = true;
       return Object.assign({}, a, { n: n });
     });
-    var best = function (pick) {
-      return all.reduce(function (b, a) { return pick(a) > (b ? pick(b) : 0) ? a : b; }, null);
-    };
-    var topTotal = best(function (a) { return a.n.total; });
-    var topWeek = live ? best(function (a) { return a.n.week || 0; }) : null;
-    if (topWeek && topWeek.n.week < config.tags.hotWeek) topWeek = null;
-    /* First highlight, always the newest launch (owner, 2026-11-18). Same tie
-       rule as the current site: more installs in the week, then more in total. */
-    var newest = all.reduce(function (b, a) {
-      var x = ageDays(a, now), y = b && ageDays(b, now);
-      if (x === null) return b;
-      if (!b || x < y) return a;
-      if (x > y) return b;
-      return ((a.n.week || 0) - (b.n.week || 0) || a.n.total - b.n.total) > 0 ? a : b;
-    }, null);
     all.forEach(function (a) {
-      var age = ageDays(a, now), t = config.tags;
-      a.age = age;
-      a.tag = a === topWeek ? 'first'
-        : a === topTotal ? 'top'
-        : age !== null && age <= t.newDays ? 'new'
-        : live && a.n.week >= t.hotWeek && a.n.total >= t.hotTotal && a.n.week / a.n.total >= t.hotShare ? 'hot'
-        : null;
+      a.age = ageDays(a, now);
+      a.week = (live ? a.n.week : a.n.lastWeek) || 0;
+      a.shows = a.week >= config.showFrom ? a.week : 0;
+      a.growth = a.n.total ? a.week / a.n.total : 0;
     });
+    /* The one with the largest `value`; of equals, the one with more in total. */
+    var best = function (list, value) {
+      return list.reduce(function (b, a) {
+        var x = value(a), y = b ? value(b) : 0;
+        return x > y || (b && x === y && a.n.total > b.n.total) ? a : b;
+      }, null);
+    };
+    var total = function (a) { return a.n.total; }, week = function (a) { return a.shows; };
+    var watch = all.filter(function (a) { return a.kind === 'watch'; }), data = all.filter(function (a) { return a.kind === 'data'; });
+    var topTotal = best(all, total);
+    var topWeek = best(all.filter(function (a) { return a.week >= t.hotWeek; }), function (a) { return a.week; });
+    var picks = [watch, data].map(function (l) { return best(l.filter(function (a) { return !a.links.free; }), total); }).filter(Boolean);
+    all.forEach(function (a) {
+      a.top = a === topTotal;
+      a.pick = picks.indexOf(a) >= 0;
+      a.isNew = a.age !== null && a.age <= t.newDays;
+      a.tag = a === topWeek ? 'first'
+        : a.top ? 'top'
+        : a.pick ? 'pick'
+        : a.week >= t.hotWeek && a.n.total >= t.hotTotal && a.growth >= t.hotShare ? 'hot'
+        : a.isNew ? 'new'
+        : null;
+      a.wait = !live && (a.tag === 'first' || a.tag === 'hot');
+    });
+    /* The top of the page: one app, always (owner, 2026-12-26). The newest launch (of the
+       same day, the one with the better week); without one, the rising app that grew the
+       most; without one, the paid pick with the better week. */
+    var newest = best(all.filter(function (a) { return a.isNew; }), function (a) { return 1e6 * (1 + t.newDays - Math.floor(a.age)) + a.week; });
+    var rising = best(all.filter(function (a) { return a.tag === 'hot'; }), function (a) { return a.growth; });
+    var pick = best(picks, week) || best(picks, total);
     var sum = function (k) { return all.reduce(function (s, a) { return s + (a.n[k] || 0); }, 0); };
     return {
       live: live,
       apps: all,
-      watch: rank(all.filter(function (a) { return a.kind === 'watch'; }), live, config.showFrom),
-      data: rank(all.filter(function (a) { return a.kind === 'data'; }), live, config.showFrom),
+      watch: rank(watch),
+      data: rank(data),
       total: sum('total'),
       week: live ? sum('week') : null,
-      launch: newest || topTotal || all[0]
+      launch: newest || rising || pick || topTotal || all[0]
     };
   }
 
@@ -205,8 +223,12 @@
       return '<img class="pic ' + a.kind + '" src="' + esc(a.img) + '" alt="" width="300" height="300"' +
         (eager ? '' : ' loading="lazy"') + ' decoding="async">';
     }
-    function tag(a) {
-      return a.tag ? '<span class="tag ' + a.tag + '">' + esc(S['tag_' + a.tag]) + '</span>' : '';
+    /* The top of the page says "new" of a launch, whatever else it is. */
+    function tagOf(a, place) { return place === 'launch' && a.isNew ? 'new' : a.tag; }
+    var waits = function (a, key) { return a.wait && key === a.tag; };
+    function tag(a, place) {
+      var key = tagOf(a, place);
+      return !key ? '' : waits(a, key) ? '<span class="tag soon"><b></b></span>' : '<span class="tag ' + key + '">' + esc(S['tag_' + key]) + '</span>';
     }
     function button(a, which, place, cls, label) {
       return '<a class="' + cls + '" href="' + esc(a.links[which]) + '" target="_blank" rel="noopener" data-store="' + which +
@@ -258,13 +280,14 @@
       var now = soon + of(false);
       return of(true) + (now ? '<span class="now">' + now + '</span>' : '');
     }
-    function label(a) {
-      return [S.view.replace('{title}', a.name), a.tag && S['tag_' + a.tag]]
+    function label(a, place) {
+      var key = tagOf(a, place);
+      return [S.view.replace('{title}', a.name), key && !waits(a, key) && S['tag_' + key]]
         .concat(figures(a).map(function (f) { return fill(f.text, { n: f.n }); })).filter(Boolean).join(', ');
     }
     function opener(a, place, cls, inner) {
       return '<button type="button" class="open' + cls + '" data-open="' + esc(a.name) + '" data-place="' + place +
-        '" data-by="picture" aria-label="' + esc(label(a)) + '">' + inner + '</button>';
+        '" data-by="picture" aria-label="' + esc(label(a, place)) + '">' + inner + '</button>';
     }
     function name(a) {
       var longest = Math.max.apply(null, a.name.split(/\s+/).map(function (w) { return w.length; }));
@@ -285,7 +308,7 @@
       },
       launch: function (a) {
         return opener(a, 'launch', '', pic(a, true) + '<span class="col">' +
-          (a.age !== null && a.age <= 90 ? '<span class="tag new">' + esc(S.tag_new) + '</span>' : tag(a)) + name(a) +
+          '<span data-slot="tag">' + tag(a, 'launch') + '</span>' + name(a) +
           text(a) + slot(a) + '</span>') + acts(a, 'launch');
       },
       /* `i`: the place in its list. From `config.more` on, a card waits for "Show more". */
@@ -299,7 +322,7 @@
         var b = buttons(a, C);
         var cells = figures(a).map(function (f) { return cell(ltr(f.n), f.name); }).join('');
         var LONG = Object.assign({}, MAIN, { trial: fill(S.try_sheet, { h: T.num(C.trialHours) }) });
-        return '<div class="shot">' + pic(a, true) + tag(a) + '</div><h2 id="sheet-name" dir="auto">' + esc(a.name) + '</h2>' +
+        return '<div class="shot">' + pic(a, true) + '<span data-slot="tag">' + tag(a) + '</span></div><h2 id="sheet-name" dir="auto">' + esc(a.name) + '</h2>' +
           '<p class="sheet-text">' + esc(desc(a)) + '</p>' +
           (cells ? '<div class="stats boxed">' + cells + '</div>' : '') +
           '<div class="sheet-acts">' + button(a, b.main, 'sheet', 'cta', LONG[b.main]) +
