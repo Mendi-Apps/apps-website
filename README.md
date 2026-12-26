@@ -42,6 +42,8 @@ decisions, and phase checklist live in
 | `/live_tracker/<user>` | Caught by `404.html` → `/live_tracker/?user=<user>` |
 | `/privacy_policy/{lang}/` | Canonical localized privacy policy (generated) |
 | `/privacy_policy/ /policy/ /privacy/` | Language-detecting redirect stubs → `/privacy_policy/<lang>/` (generated) |
+| `/faq/{lang}/` | The FAQ of the apps, one page per language, one address per question (`#pacer`). Under review: hidden from search engines and not linked from anywhere. Generated, see "FAQ" below. |
+| `/faq/` | Redirect stub → `/faq/<lang>/` in the visitor's language, or English while that language has no page (generated) |
 | `/garmin-pricing/` | Redirect stub → KiezelPay checkout (`kiezelpay.com/code/?s=…`). Centralized here so `mmendelson.com/garmin-pricing` and any other site only ever have to hop through this one URL. |
 | `/404.html` | Pretty-URL router (per-user tracker links) + fallback |
 
@@ -268,6 +270,60 @@ download counts, not real star ratings, and prices aren't on the page — so
 Google won't render the app *rich result* (stars/price) yet, but the entities
 are declared correctly. Add rating/price to the generator **only** when real,
 on-page data exists (never invent them — it violates schema policy).
+
+## FAQ
+
+Answers for people who use the apps, with drawings that move. Each question has an address of its own (`https://apps.mmendelson.com/faq/en/#pacer`), to send to a user or to put in a store description; `/faq/#pacer` picks the language by itself.
+
+**Under review.** The first question is "How do I use the Pacer Data Field?", in English only. The other languages come after the owner approves the English one. Until then the page is `noindex`, is not in `sitemap.xml` and nothing links to it.
+
+It does not take part in the ABC test: it loads neither `ab.js` nor the test's settings.
+
+| File | What it is |
+|---|---|
+| `faq/build/text/{lang}.js` | All the words of one language, and nothing else |
+| `faq/build/drawings.js` | The drawings: watch, phone, runner. No words in it |
+| `faq/build/build.js` | Puts the page together and writes `faq/index.html`, `faq/{lang}/index.html` and `faq/assets/family.css`. **Do not edit those by hand** |
+| `faq/assets/pacer.js` | The numbers of the example race, with the same sums as the data field |
+| `faq/assets/faq.js`, `faq.css` | Movement and layout |
+| `faq/build/test.js` | Checks without a browser |
+| `faq/build/check.html` | Checks in a browser, on phone and desktop sizes |
+
+After any change:
+
+```sh
+(mkdir -p /tmp/scratch && cd /tmp/scratch && npm install jsdom)
+node faq/build/build.js && NODE_PATH=/tmp/scratch/node_modules node faq/build/test.js
+```
+
+Then open <https://apps.mmendelson.com/faq/build/check.html> once it is live. It opens every language at 15 widths, from 280 to 1280 px, and lists what is cut, sticks out, does not fit or is too small to read. With `?view=320,360,412&lang=en&at=pacer-goal` it shows the page at those widths, side by side.
+
+The bar, the footer, the cookie notice, the analytics and the store link are read from `index.html`, `assets/css/visual.css` and `privacy_policy/en/`. After changing one of those there, run `build.js` again; `test.js` says when the FAQ is out of date.
+
+**How the drawings move.** Each drawing is one SVG with scenes. `data-scenes` on its `<figure>` has the time of each scene; `data-on` says in which scenes a part shows, `data-move` where it goes, `data-lit` when a name of the path lights up. A drawing only moves while it is on the screen, and each one has a pause button. The page is written in the scene that explains the most (`data-still`), so it is complete without JavaScript and for visitors who asked their phone for less movement.
+
+**Drawing rules.** Whole watch always, never cut. No Garmin logo or artwork. What the screen shows comes from the source of the data field, not from memory: names from its `strings.xml`, sums from its view.
+
+### Adding a question
+
+1. In `faq/build/text/en.js`, add a block next to `pacer` with the title and the texts.
+2. In `faq/build/drawings.js`, draw what is new. The watch, the phone, the menu and the pressed button are ready to use.
+3. In `faq/build/build.js`, add the question to `QUESTIONS`. Its key becomes the address (`#key`).
+4. Add its checks to `faq/build/test.js`.
+5. Do the same block in every other language that already has a page. `build.js` stops when a text is missing.
+
+### Adding a language
+
+1. Copy `faq/build/text/en.js` to `faq/build/text/{code}.js`, with the codes of the privacy policy (`pt`, `pt-pt`, `zh-cn`, `he`...), and translate it.
+2. `app` in that file is what the app itself writes: copy it from the data field's `strings.xml` in that language, and keep the English where the app has no translation.
+3. Run `build.js`. The language menu, `/faq/` and the `hreflang` links take the new page by themselves.
+4. Open `check.html?lang={code}` and look at it with `?view=`. Longer words are what breaks.
+
+### Opening it to everyone
+
+1. Set `REVIEW` to `false` in `faq/build/build.js` and run it.
+2. Add the pages to `sitemap.xml`.
+3. Link the FAQ from the site and from the store descriptions.
 
 ## Privacy policy
 

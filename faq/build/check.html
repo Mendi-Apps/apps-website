@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FAQ: check on phone sizes</title>
+<style>
+body{margin:0;padding:12px;background:#333;color:#eee;font:15px/1.5 system-ui,sans-serif}
+#stage{display:flex;gap:12px;align-items:flex-start}
+iframe{flex:none;border:0;background:#111}
+a{color:#9cc2ff}
+</style>
+</head>
+<body>
+<!--
+  Not a page for visitors. It opens the FAQ at phone sizes and measures it: nothing may
+  be cut, stick out or be too small to read, in any language.
+
+  ?                                 measure every language at every size
+  ?lang=pt,he&w=320,360             only that
+  ?view=320,360,412&lang=pt         look at it, side by side
+  &at=pacer-goal                    from that part of the page on (the id of any element)
+  &h=800                            the height of the phone
+
+  Google Analytics is left out of the pages opened here.
+-->
+<div id="stage"></div>
+<p id="verdict" role="status"></p>
+<ol id="log"></ol>
+<script>
+(async function () {
+  'use strict';
+  const q = new URLSearchParams(location.search);
+  const list = (k, d) => (q.get(k) ? q.get(k).split(',') : d);
+  const stage = document.getElementById('stage'), log = document.getElementById('log'), verdict = document.getElementById('verdict');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  async function open(lang, w, h) {
+    const html = (await (await fetch('/faq/' + lang + '/', { cache: 'no-store' })).text())
+      .replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/, '')
+      .replace('<head>', '<head><script>window.errs=[];addEventListener("error",function(e){errs.push(e.message||"could not load "+(e.target.src||e.target.href))},true)<\/script><style>.measure .off{display:inline!important}#consent-bar{display:none!important}</style>');
+    const f = document.createElement('iframe');
+    f.width = w;
+    f.height = h;
+    const loaded = new Promise((r) => { f.onload = r; });
+    f.srcdoc = html;
+    stage.append(f);
+    await loaded;
+    await f.contentDocument.fonts.ready;
+    return f;
+  }
+
+  function measure(f) {
+    const w = f.contentWindow, d = f.contentDocument, bad = [], say = (x) => { if (!bad.includes(x)) bad.push(x); };
+    const wide = d.documentElement.clientWidth;
+    w.errs.forEach(say);
+    d.body.classList.add('measure');
+    if (d.documentElement.scrollWidth > wide) say('the page is ' + d.documentElement.scrollWidth + ' wide');
+    const within = (a, b, slack) => a.left >= b.left - slack && a.right <= b.right + slack && a.top >= b.top - slack && a.bottom <= b.bottom + slack;
+    d.querySelectorAll('main svg').forEach((s) => {
+      const r = s.getBoundingClientRect(), name = (s.closest('[id]') || s).id + ' ' + (s.getAttribute('class') || '');
+      if (!r.width) return;
+      if (r.left < -0.5 || r.right > wide + 0.5) say('sticks out: ' + name);
+      const box = s.closest('figure');
+      if (box && !within(r, box.getBoundingClientRect(), 0.5)) say('cut: ' + name);
+      s.querySelectorAll('text').forEach((t) => {
+        const size = parseFloat(t.getAttribute('font-size')) * t.getScreenCTM().a;
+        if (size < 10) say('small: "' + t.textContent + '" ' + size.toFixed(1) + ' px in ' + name);
+        if (!within(t.getBoundingClientRect(), r, 1)) say('text out of the drawing: "' + t.textContent + '" in ' + name);
+      });
+    });
+    d.querySelectorAll('.fit').forEach((g) => {
+      const box = g.querySelector('rect').getBoundingClientRect();
+      g.querySelectorAll('text').forEach((t) => { if (!within(t.getBoundingClientRect(), box, 1)) say('does not fit: "' + t.textContent + '"'); });
+    });
+    d.querySelectorAll('main *:not(svg):not(svg *)').forEach((e) => {
+      if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== 'inline') say('too wide: ' + e.tagName + ' ' + (e.id || e.className));
+    });
+    d.body.classList.remove('measure');
+    return bad;
+  }
+
+  const all = [...new Set([...(await (await fetch('/faq/en/')).text()).matchAll(/class="lang-option[^>]*|href="\/faq\/([a-z-]+)\/"/g)].map((m) => m[1]).filter(Boolean))];
+  const langs = list('lang', all.length ? all : ['en']);
+
+  if (q.get('view')) {
+    for (const lang of langs) for (const w of list('view')) {
+      const f = await open(lang, +w, +(q.get('h') || 760));
+      const el = q.get('at') && f.contentDocument.getElementById(q.get('at'));
+      if (el) f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.scrollY - 60);
+    }
+    return;
+  }
+  const widths = list('w', '280,320,344,360,375,390,412,430,540,600,759,760,820,1024,1280'.split(','));
+  let bad = 0;
+  for (const lang of langs) for (const w of widths) {
+    verdict.textContent = 'Measuring ' + lang + ' at ' + w + '...';
+    const f = await open(lang, +w, 760);
+    await wait(150);
+    const found = measure(f);
+    bad += found.length;
+    const li = document.createElement('li');
+    li.textContent = lang + ' ' + w + ': ' + (found.length ? found.join('; ') : 'ok');
+    log.append(li);
+    f.remove();
+  }
+  verdict.textContent = bad ? bad + ' problems' : 'All ok: ' + langs.length * widths.length + ' pages measured';
+})();
+</script>
+</body>
+</html>

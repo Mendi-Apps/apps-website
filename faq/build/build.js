@@ -1,0 +1,237 @@
+#!/usr/bin/env node
+/* Writes the FAQ: /faq/<lang>/index.html, one page for each file in text/, and /faq/,
+   which sends each visitor to the page in their language.
+
+     node faq/build/build.js && node faq/build/test.js
+
+   The bar, the footer, the cookie notice and the analytics are read from index.html and
+   privacy_policy/en/, so they stay the same as on the rest of the site. */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const D = require('./drawings.js');
+
+/* While the owner reviews it, search engines are told to leave the page alone. Turn this
+   off to open it, and then add the pages to sitemap.xml and link them from the site. */
+const REVIEW = true;
+
+const ROOT = path.join(__dirname, '..', '..');
+const FAQ = path.join(ROOT, 'faq');
+const SITE = 'https://apps.mmendelson.com';
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const { esc } = D;
+function must(x, why) { if (!x) throw new Error(why); return x; }
+const block = (html, re, what) => must(re.exec(html), 'could not find ' + what)[0];
+
+/* ---------- the parts shared with the site ---------- */
+
+const indexHtml = read('index.html');
+const brand = block(indexHtml, /<a class="brand-logo"[\s\S]*?<\/a>/, 'the brand mark') + '\n' + block(indexHtml, /<div class="site-switch"[\s\S]*?<\/div>/, 'the site switch');
+const social = block(indexHtml, /<div class="foot-social"[\s\S]*?<\/div>/, 'the social links');
+const footSwitch = block(indexHtml, /<div class="foot-switch"[\s\S]*?<\/div>/, 'the footer switch');
+const copyright = block(indexHtml, /<div class="foot-copy"[\s\S]*?<\/div>/, 'the copyright').replace(/ data-i18n="[^"]*"/, '');
+const consentBar = block(indexHtml, /<div id="consent-bar"[\s\S]*?<\/div>\s*<\/div>/, 'the cookie notice');
+const consentJs = block(indexHtml, /<script src="\/assets\/js\/consent\.js\?v=\d+"><\/script>/, 'consent.js');
+const analytics = block(read('privacy_policy/en/index.html'), /<!-- Google Analytics[\s\S]*?<script async src="https:\/\/www\.googletagmanager\.com[^>]*><\/script>/, 'the analytics of the privacy policy');
+const store = must(/data-name="Pacer Data Field"[\s\S]*?href="(https:\/\/apps\.garmin\.com\/apps\/[0-9a-f-]+)"/.exec(indexHtml), 'no store link of Pacer')[1];
+
+const FAMILY = ['DESIGN TOKENS', 'LANGUAGE SELECTOR', 'FAMILY CHROME', 'CONSENT BAR'];
+const familyCss = (() => {
+  const parts = read('assets/css/visual.css').split(/(?=^\/\* =+\n)/m);
+  return '/* Made by faq/build/build.js from assets/css/visual.css. Do not edit. */\n\n' + FAMILY.map((title) => {
+    const found = parts.filter((x) => x.split('\n')[1].trim().startsWith(title));
+    must(found.length === 1, 'the part "' + title + '" of visual.css could not be read');
+    return found[0].trim();
+  }).join('\n\n') + '\n';
+})();
+const asset = (f) => '/faq/assets/' + f + '?v=' + crypto.createHash('sha256').update(f === 'family.css' ? familyCss : fs.readFileSync(path.join(FAQ, 'assets', f))).digest('hex').slice(0, 8);
+
+/* ---------- languages ---------- */
+
+const ALL = [...read('privacy_policy/en/index.html').matchAll(/<a href="\/privacy_policy\/([a-z-]+)\/" class="lang-option[^"]*" lang="([^"]+)">([^<]+)<\/a>/g)]
+  .map(([, code, tag, name]) => ({ code, tag, name }));
+must(ALL.length >= 28, 'the languages of the privacy policy could not be read');
+const languages = ALL.filter((l) => fs.existsSync(path.join(__dirname, 'text', l.code + '.js')));
+
+/* Every language has the same texts as the English one. */
+function shape(x) {
+  if (Array.isArray(x)) return x.map(shape);
+  if (x && typeof x === 'object') return Object.fromEntries(Object.keys(x).sort().map((k) => [k, shape(x[k])]));
+  return String(x || '').trim() ? 'text' : 'nothing';
+}
+const text = Object.fromEntries(languages.map((l) => [l.code, require('./text/' + l.code + '.js')]));
+const model = JSON.stringify(shape(text.en));
+must(!model.includes('"nothing"'), 'text/en.js has an empty text');
+languages.forEach(({ code }) => must(JSON.stringify(shape(text[code])) === model, 'text/' + code + '.js does not have the same texts as text/en.js'));
+
+/* ---------- pieces ---------- */
+
+const ICON = {
+  pause: '<path d="M8 5v14M16 5v14"/>',
+  play: '<path d="M8 5l11 7-11 7z"/>',
+  again: '<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/>'
+};
+const icon = (k) => `<svg class="i i-${k}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+/* The button says what a press does. It starts hidden: without JavaScript nothing moves. */
+const toggle = (T, cls) => `<button type="button" class="${cls}" data-toggle hidden aria-label="${esc(T.controls.play)}">${icon('pause')}${icon('play')}</button>`;
+
+function pacer(T) {
+  const S = T.pacer, W = S.steps;
+  const step = (k, more = '') => {
+    const d = D.step(k, S);
+    return `<li class="step" id="pacer-${k}">
+<figure data-scenes="${d.times.join(',')}" data-still="${d.still}">
+${d.svg}
+${toggle(T, 'mini')}
+</figure>
+<div class="words">
+<h4>${esc(W[k].title)}</h4>
+<p>${W[k].text}</p>
+${more}</div>
+</li>`;
+  };
+  const path = `<ol class="path">${W.add.path.map((name, i) => `<li data-lit="${i}">${esc(name)}</li>`).join('')}</ol>
+<p class="note">${esc(W.add.note)}</p>
+`;
+  const link = `<p><a class="get ciq-badge" href="${store}" target="_blank" rel="noopener" data-app="Pacer Data Field">${esc(W.install.link)}</a></p>
+`;
+  return `<article id="pacer">
+<div class="lead">
+<h2>${esc(S.title)}</h2>
+<p>${esc(S.intro)}</p>
+</div>
+
+<section class="race" id="race" data-avg="${esc(S.app.avg)}" data-now="${esc(S.app.now)}">
+${D.raceWatch(S)}
+<div class="side">
+<h3>${esc(S.race.label)}</h3>
+<div class="says">${S.race.says.map((line, i) => `<p${i === 1 ? '' : ' class="off"'}>${esc(line)}</p>`).join('')}</div>
+<div class="track" style="--p:.5"><div class="lane"><i></i></div>${D.arch}<div class="pin">${D.runner}</div><input type="range" min="0" max="10" step="0.05" value="5" aria-label="${esc(T.controls.distance)}" aria-valuetext="5.00 km" disabled></div>
+<div class="marks" aria-hidden="true"><span>0</span><span>5</span><span>10 km</span></div>
+<div class="buttons">${toggle(T, 'big')}<button type="button" class="big" data-again hidden aria-label="${esc(T.controls.again)}">${icon('again')}</button></div>
+</div>
+</section>
+
+<section>
+<h3>${esc(W.title)}</h3>
+<ol class="steps">
+${step('install', link)}
+${step('goal')}
+${step('add', path)}
+${step('go')}
+</ol>
+</section>
+
+<section class="parts" id="parts">
+<h3>${esc(S.parts.title)}</h3>
+<div class="cols">
+<div class="stay">${D.partsWatch(S)}</div>
+<ol>
+${D.CELLS.map((k) => `<li><button type="button" data-part="${k}">${D.map(k)}<span><b>${esc(S.parts[k][0])}</b><span>${esc(S.parts[k][1])}</span></span></button></li>`).join('\n')}
+</ol>
+</div>
+</section>
+</article>`;
+}
+
+/* A new question: a function like pacer() above, its texts in text/, and its name here. */
+const QUESTIONS = { pacer };
+
+/* ---------- pages ---------- */
+
+const icons = `<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">`;
+const robots = REVIEW ? '<meta name="robots" content="noindex">\n' : '';
+
+function page(lang) {
+  const T = text[lang.code];
+  const alternates = languages.length < 2 ? '' : languages.map((l) => `<link rel="alternate" hreflang="${l.tag}" href="${SITE}/faq/${l.code}/">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}/faq/">\n`;
+  const menu = languages.length < 2 ? '' : `<div class="lang-selector"><button type="button" class="lang-btn" aria-label="Language" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu">${
+    [lang, ...languages.filter((l) => l !== lang)].map((l) => `<a href="/faq/${l.code}/" class="lang-option${l === lang ? ' active' : ''}" lang="${l.tag}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('')}</div></div>`;
+  const names = Object.keys(QUESTIONS);
+  const list = names.length < 2 ? '' : `<ul class="list">${names.map((k) => `<li><a href="#${k}">${esc(T[k].title)}</a></li>`).join('')}</ul>\n`;
+  return `<!DOCTYPE html>
+<html lang="${lang.tag}"${lang.code === 'he' ? ' dir="rtl"' : ''}>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(T.page.title)}</title>
+<meta name="description" content="${esc(T.page.description)}">
+${robots}<link rel="canonical" href="${SITE}/faq/${lang.code}/">
+${alternates}<meta name="theme-color" content="#111111">
+${icons}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Roboto+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="${asset('family.css')}">
+<link rel="stylesheet" href="${asset('faq.css')}">
+${analytics}
+</head>
+<body>
+<header class="bar">
+${brand}
+${menu}
+</header>
+<main>
+<h1>${esc(T.page.h1)}</h1>
+${list}${names.map((k) => QUESTIONS[k](T)).join('\n\n')}
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+${social}
+${footSwitch}
+</div>
+${copyright}
+</footer>
+${consentBar}
+<script type="application/json" id="words">${JSON.stringify(T.controls).replace(/</g, '\\u003c')}</script>
+${consentJs}
+<script src="${asset('pacer.js')}"></script>
+<script src="${asset('faq.js')}"></script>
+</body>
+</html>
+`;
+}
+
+/* The language detector of /privacy_policy/, with the languages the FAQ has. It keeps the
+   question of the address, so /faq/#pacer can be sent to anyone. */
+function door() {
+  let js = block(read('privacy_policy/index.html'), /<script>[\s\S]*?<\/script>/, 'the language detector');
+  const swap = (from, to) => { must(js.split(from).length === 2, 'the language detector changed: ' + from); js = js.replace(from, () => to); };
+  swap(/var s=\[[^\]]*\]/.exec(js)[0], 'var s=' + JSON.stringify(languages.map((l) => l.code)).replace(/"/g, "'"));
+  swap('l=t(n[i]);', 'l=t(n[i]);if(s.indexOf(l)<0)l=null;');
+  swap("location.replace('/privacy_policy/'+(l||'en')+'/')", "location.replace('/faq/'+(l||'en')+'/'+location.search+location.hash)");
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(text.en.page.title)}</title>
+${robots}<link rel="canonical" href="${SITE}/faq/en/">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+${js}
+<noscript><meta http-equiv="refresh" content="0; url=/faq/en/"></noscript>
+</head>
+<body style="font-family:system-ui,sans-serif;background:#111;color:#eee;padding:24px">
+<p><a href="/faq/en/" style="color:#3b82f6">FAQ</a></p>
+</body>
+</html>
+`;
+}
+
+/* Everything this script writes, by the name of the file inside /faq/. */
+function build() {
+  return Object.fromEntries([['assets/family.css', familyCss], ['index.html', door()], ...languages.map((l) => [l.code + '/index.html', page(l)])]);
+}
+
+if (require.main === module) {
+  Object.entries(build()).forEach(([file, body]) => {
+    fs.mkdirSync(path.dirname(path.join(FAQ, file)), { recursive: true });
+    fs.writeFileSync(path.join(FAQ, file), body);
+  });
+  console.log('FAQ written: ' + languages.map((l) => l.code).join(', ') + (REVIEW ? ' (hidden from search engines)' : ''));
+}
+module.exports = { build, languages, REVIEW, QUESTIONS };

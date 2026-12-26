@@ -1,0 +1,203 @@
+/* What moves on the FAQ. The drawings are in the page already; this file changes the
+   scene, the numbers and what is lit. Nothing moves out of sight, and nothing starts by
+   itself for who asked their device for less movement: they press play. */
+(function () {
+  'use strict';
+  var P = window.Pacer;
+  var words = JSON.parse(document.getElementById('words').textContent);
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var each = function (list, f) { Array.prototype.forEach.call(list, f); };
+
+  /* ---------- play, pause and only while on the screen ---------- */
+
+  var players = [], before = 0, asked = false;
+  function loop(now) {
+    asked = false;
+    var step = Math.min(100, now - before);
+    before = now;
+    players.forEach(function (p) { if (p.plays && p.seen) p.tick(step); });
+    wake();
+  }
+  function wake() {
+    if (asked || !players.some(function (p) { return p.plays && p.seen; })) return;
+    asked = true;
+    requestAnimationFrame(loop);
+  }
+  var watcher = 'IntersectionObserver' in window && new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      players.forEach(function (p) { if (p.el === e.target) { p.seen = e.isIntersecting; show(p); } });
+    });
+    wake();
+  }, { threshold: 0.35 });
+  function show(p) {
+    p.el.classList.toggle('playing', p.plays && p.seen);
+    if (!p.button) return;
+    p.button.classList.toggle('stops', p.plays);
+    p.button.setAttribute('aria-label', p.plays ? words.pause : words.play);
+  }
+  function player(el, tick) {
+    var p = { el: el, tick: tick, plays: !calm, seen: !watcher, button: el.querySelector('[data-toggle]') };
+    if (p.button) {
+      p.button.hidden = false;
+      p.button.addEventListener('click', function () { p.set(!p.plays); });
+    }
+    p.set = function (on) { p.plays = on; show(p); wake(); };
+    players.push(p);
+    if (watcher) watcher.observe(el);
+    show(p);
+    wake();
+    return p;
+  }
+
+  /* ---------- drawings made of scenes ---------- */
+
+  function inside(list, n) {
+    return list.split(',').some(function (part) {
+      var r = part.split('-').map(Number);
+      return n >= r[0] && n <= (r.length > 1 ? r[1] : r[0]);
+    });
+  }
+  each(document.querySelectorAll('[data-scenes]'), function (figure) {
+    var times = figure.dataset.scenes.split(',').map(Number);
+    var all = figure.closest('.step') || figure;
+    var there = all.querySelectorAll('[data-on]'), lit = all.querySelectorAll('[data-lit]'), moves = all.querySelectorAll('[data-move]');
+    var scene = -1, spent = 0;
+    function go(n) {
+      scene = n;
+      each(there, function (g) { g.classList.toggle('off', !inside(g.dataset.on, n)); });
+      each(lit, function (g) { g.classList.toggle('lit', inside(g.dataset.lit, n)); });
+      each(moves, function (g) {
+        var to = g.dataset.move.split(';').map(function (m) { return m.split(':'); }).filter(function (m) { return +m[0] <= n; }).pop()[1].split(' ');
+        g.style.transform = 'translate(' + to[0] + 'px,' + to[1] + 'px)';
+      });
+    }
+    player(figure, function (ms) {
+      if (scene < 0) return go(0);
+      spent += ms;
+      if (spent < times[scene]) return;
+      spent -= times[scene];
+      go((scene + 1) % times.length);
+    });
+  });
+
+  /* ---------- the race ---------- */
+
+  each(document.querySelectorAll('.race'), function (race) {
+    /* From km, to km, how long it takes here, and the number it is about. */
+    var PARTS = [[0, 5, 10000, 'own'], [5, 5, 5500, 'need'], [5, 8, 7500, 'gap'], [8, 8, 3500, 'gap'], [8, 10, 5500, 'left'], [10, 10, 7000, '']];
+    var svg = race.querySelector('.watch'), slider = race.querySelector('input'), track = race.querySelector('.track');
+    var lines = race.querySelectorAll('.says p'), part = 1, spent = 0, clock = 0, last = {};
+    var k = {};
+    each(svg.querySelectorAll('[data-k]'), function (el) { k[el.dataset.k] = el; });
+    function put(name, text) { if (last[name] !== text) { last[name] = text; k[name].textContent = text; } }
+
+    function draw(km) {
+      var v = P.screen(km), h = P.heart(km), instant = Math.floor(clock / 2000) % 2 === 1;
+      put('dist', v.dist);
+      put('who', instant ? race.dataset.now : race.dataset.avg);
+      put('own', instant ? v.now : v.avg);
+      put('left', v.left);
+      put('eta', v.eta);
+      put('need', v.need);
+      put('gap', v.gap);
+      put('time', v.time);
+      put('bpm', String(h.bpm));
+      k.box.setAttribute('fill', v.ahead ? '#00FF00' : '#FF0000');
+      var a = h.angle * Math.PI / 180;
+      k.bubble.setAttribute('transform', 'translate(' + (94.5 * Math.cos(a)).toFixed(2) + ' ' + (-94.5 * Math.sin(a)).toFixed(2) + ')');
+      k.bubble.firstElementChild.setAttribute('fill', P.BRIGHT[h.zone]);
+      each(svg.querySelectorAll('[data-zone]'), function (z, i) { z.setAttribute('stroke', i === h.zone ? P.BRIGHT[i] : P.DIM[i]); });
+      if (last.part !== part) {
+        last.part = part;
+        each(lines, function (line, i) { line.classList.toggle('off', i !== part); });
+        each(svg.querySelectorAll('[data-cell]'), function (c) { c.classList.toggle('on', c.dataset.cell === PARTS[part][3]); });
+        race.classList.toggle('stopped', PARTS[part][0] === PARTS[part][1]);
+        race.classList.toggle('fast', part > 1);
+        race.classList.toggle('done', part === PARTS.length - 1);
+      }
+      track.style.setProperty('--p', km / P.RACE.distance);
+      slider.value = km;
+      slider.setAttribute('aria-valuetext', v.dist);
+    }
+    function here() {
+      var p = PARTS[part];
+      return p[0] + (p[1] - p[0]) * Math.min(1, spent / p[2]);
+    }
+    var started = false;
+    var p = player(race, function (ms) {
+      if (!started) { started = true; part = 0; spent = 0; clock = 0; }
+      else { spent += ms; clock += ms; }
+      if (spent >= PARTS[part][2]) { spent = 0; part = (part + 1) % PARTS.length; }
+      draw(here());
+    });
+
+    slider.disabled = false;
+    slider.addEventListener('input', function () {
+      var km = +slider.value;
+      started = true;
+      PARTS.some(function (x, i) {
+        if (!(km < x[1] || (km === x[0] && x[0] === x[1]))) return false;
+        part = i;
+        spent = x[1] > x[0] ? (km - x[0]) / (x[1] - x[0]) * x[2] : 0;
+        return true;
+      });
+      p.set(false);
+      draw(km);
+    });
+    var again = race.querySelector('[data-again]');
+    again.hidden = false;
+    again.addEventListener('click', function () { started = false; p.set(true); });
+    draw(5);
+  });
+
+  /* ---------- what each number tells ---------- */
+
+  each(document.querySelectorAll('.parts'), function (box) {
+    var svg = box.querySelector('.watch'), stay = box.querySelector('.stay');
+    var buttons = box.querySelectorAll('[data-part]'), list = box.querySelector('ol');
+    var narrow = matchMedia('(max-width: 759px)'), chosen = -1, spent = 0;
+    function pick(n) {
+      if (n === chosen) return;
+      chosen = n;
+      svg.classList.add('picked');
+      each(buttons, function (b, i) { b.setAttribute('aria-pressed', i === n); });
+      each(svg.querySelectorAll('[data-cell]'), function (c) { c.classList.toggle('on', c.dataset.cell === buttons[n].dataset.part); });
+    }
+    /* Side by side, it goes through the numbers by itself until someone picks one. */
+    var p = player(box, function (ms) {
+      if (narrow.matches) return;
+      spent += ms;
+      if (chosen < 0 || spent > 3200) { spent = 0; pick((chosen + 1) % buttons.length); }
+    });
+    each(buttons, function (b, i) {
+      b.addEventListener('click', function () { p.set(false); pick(i); });
+    });
+    /* On a phone the watch stays on top, and the number being read lights up. */
+    var waiting = false;
+    function follow() {
+      waiting = false;
+      if (!narrow.matches) return;
+      var top = stay.getBoundingClientRect().bottom, r = list.getBoundingClientRect();
+      if (r.top > innerHeight || r.bottom < top) return;
+      var line = top + (innerHeight - top) * 0.3, n = 0;
+      each(buttons, function (b, i) { if (b.getBoundingClientRect().top <= line) n = i; });
+      pick(n);
+    }
+    addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(follow); } }, { passive: true });
+  });
+
+  /* ---------- store and languages ---------- */
+
+  each(document.querySelectorAll('.get'), function (a) {
+    a.addEventListener('click', function () {
+      if (typeof gtag === 'function') gtag('event', 'ciq_click', { app_name: a.dataset.app, ciq_url: a.href });
+    });
+  });
+  var menu = document.querySelector('.lang-selector');
+  if (menu) {
+    var open = function (on) { menu.classList.toggle('open', on); menu.firstElementChild.setAttribute('aria-expanded', on); };
+    menu.firstElementChild.addEventListener('click', function (e) { e.stopPropagation(); open(!menu.classList.contains('open')); });
+    document.addEventListener('click', function () { open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+  }
+})();
