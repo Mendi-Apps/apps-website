@@ -90,7 +90,8 @@ li{overflow-wrap:anywhere}
       return x < 0 || y < 0 || x > y || (x === y && less(b, c));
     })).map(function (c) { return c.name; });
   }
-  function judge(d, what) {
+  /* `kept`: the app a visitor who already scrolled was shown at the top. It stays there. */
+  function judge(d, what, kept) {
     var both = [];
     ['watch', 'data'].forEach(function (k) {
       var list = read(d, k), wrong = outOfPlace(list);
@@ -100,8 +101,8 @@ li{overflow-wrap:anywhere}
       }).join(', ')));
     });
     var at = top(d), hot = both.filter(function (c) { return c.tag === 'hot'; }).sort(function (x, y) { return y.week / y.total - x.week / x.total; });
-    say(at.tag === 'new' || (!both.some(function (c) { return c.tag === 'new'; }) && (hot.length ? at.name === hot[0].name : /^(pick|first|top)$/.test(at.tag))),
-      what + ', at the top: ' + at.name + ' (' + at.tag + ')');
+    say(kept ? at.name === kept : at.tag === 'new' || (!both.some(function (c) { return c.tag === 'new'; }) && (hot.length ? at.name === hot[0].name : /^(pick|first|top)$/.test(at.tag))),
+      what + ', at the top: ' + at.name + (kept ? ', as before' : ' (' + at.tag + ')'));
   }
   function top(d) { var el = d.querySelector('#launch .open'); return { name: el ? el.dataset.open : '', tag: tagIn(el) }; }
 
@@ -145,7 +146,8 @@ li{overflow-wrap:anywhere}
     var grid = d.getElementById(k + '-grid');
     w.scrollTo(0, grid.getBoundingClientRect().top + w.pageYOffset - 40);
     await wait(800);
-    var pics = [].slice.call(d.querySelectorAll('.app .pic')), top = grid.getBoundingClientRect().top, first = grid.firstElementChild;
+    var shown = top(d).name;
+    var pics = [].slice.call(d.querySelectorAll('.app .pic')), was = grid.getBoundingClientRect().top, first = grid.firstElementChild;
     var soon = [].map.call(d.querySelectorAll('.app:not(.later) .soon'), function (el) { return el.getClientRects().length; });
     say(soon.length > 0 && soon.every(Boolean), 'before the figures, ' + soon.length + ' places are kept for the ones to come');
     give(rows);
@@ -153,8 +155,8 @@ li{overflow-wrap:anywhere}
     await wait(50);
     var gliding = d.getAnimations().filter(function (a) { return a.effect.target.classList.contains('app'); }).length;
     await wait(900);
-    var moved = Math.round(Math.abs(grid.getBoundingClientRect().top - top));
-    judge(d, 'figures that came late, at ' + k);
+    var moved = Math.round(Math.abs(grid.getBoundingClientRect().top - was));
+    judge(d, 'figures that came late, at ' + k, shown);
     say(gliding > 0 && grid.firstElementChild !== first, gliding + ' cards glided to their places');
     say(moved <= 1, 'the page moved ' + moved + ' px under the visitor');
     say(!d.getAnimations().some(function (a) { return a.effect.target.classList.contains('app'); }) && pics.every(function (p) { return p.isConnected; }), 'the cards came to rest, with the same pictures');
