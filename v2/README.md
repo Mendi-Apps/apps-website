@@ -125,6 +125,9 @@ launch), and no carousel. It is the first that exists of:
 3. the paid app: of the two with the tag "Destaque", the one with more downloads in the
    last 7 days.
 
+It is chosen again when the live figures arrive, unless the visitor already scrolled or
+opened something: then the app they were shown stays there.
+
 The current site (A) keeps its own order (`RANK_WEIGHTS` in `script.js`) and its carousel.
 
 **Until the live figures arrive** the page opens in the order of the last known ones
