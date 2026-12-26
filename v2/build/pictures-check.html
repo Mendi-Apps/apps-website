@@ -105,6 +105,7 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
 
   async function language(lang, ab) {
     var f = document.createElement('iframe'), here = function (id) { return f.contentDocument && f.contentDocument.getElementById(id); };
+    f.setAttribute('aria-hidden', 'true'); // the frames would fill the text an assistant reads of this page
     f.title = lang + ' ' + ab;
     f.name = 'ab-check'; /* the one name under which the test works inside a frame */
     f.src = '/' + lang + '/?ab=' + ab;

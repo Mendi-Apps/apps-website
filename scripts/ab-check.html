@@ -105,6 +105,7 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     forget();
     sessionStorage.setItem('mm_ab_go', JSON.stringify({ r: FROM }));
     var f = document.createElement('iframe');
+    f.setAttribute('aria-hidden', 'true'); // the frames would fill the text an assistant reads of this page
     f.name = 'ab-check'; f.width = size[0]; f.height = size[1]; f.title = version;
     /* The browser keeps a page for ten minutes; a new address brings the one that is live now. */
     f.src = '/pt/?utm_source=ab-check&ab=' + version.toLowerCase() + '&t=' + Date.now();

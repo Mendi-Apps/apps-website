@@ -43,6 +43,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
   /* The frame has the one name under which the test works inside a frame. */
   async function frame(lang, ab, w, h) {
     var f = document.createElement('iframe');
+    f.setAttribute('aria-hidden', 'true'); // the frames would fill the text an assistant reads of this page
     f.name = 'ab-check'; f.width = w; f.height = h; f.title = lang + ' ' + ab;
     f.src = '/' + lang + '/?ab=' + ab + '&t=' + Date.now();
     $('stage').appendChild(f);
