@@ -93,7 +93,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       url = String(url && url.url || url);
       if (!GOOGLE.test(url)) return false;
       var common = new URLSearchParams(url.split('?')[1] || '');
-      var lines = typeof body === 'string' && body ? body.split('\n').filter(Boolean) : [''];
+      var lines = typeof body === 'string' && body ? body.split(/\r?\n/).filter(Boolean) : [''];
       if (!/\/collect/.test(url)) { hits.push({ name: '(not an event) ' + url.split('?')[0], params: {} }); return true; }
       lines.forEach(function (line) {
         var all = {};
@@ -134,8 +134,11 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       return push.apply(w.dataLayer, arguments);
     } });
   }
+  /* What says something about the visitor. The library alone (gtag/js) does not: the
+     current page asks for it before any answer, and the browser may fetch it from there
+     before the design takes its place. Nothing runs it until the yes. */
   var reached = function (w) {
-    return w.performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (u) { return GOOGLE.test(u) || /googletagmanager/.test(u); });
+    return w.performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (u) { return GOOGLE.test(u); });
   };
 
   /* ---------- the visit ---------- */

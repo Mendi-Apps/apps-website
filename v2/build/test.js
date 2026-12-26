@@ -279,6 +279,19 @@ test('figures that arrive while someone is using the page go in their place, the
   assert.deepStrictEqual(p.errors, []);
 });
 
+test('details opened before the live figures show them as soon as they come', async () => {
+  let answer;
+  const p = await open('pt', { cookies: NO, metrics: () => new Promise((ok) => { answer = ok; }) });
+  p.click('.app[data-name="Route Silhouette"] [data-open]');
+  const cta = p.d.querySelector('#sheet-body .cta');
+  assert.strictEqual(p.d.querySelector('#sheet-body .stats').children.length, 1, 'only the total is known at first');
+  answer({ json: async () => LIVE });
+  await wait(30);
+  assert.strictEqual(p.d.querySelector('#sheet-body .stats').children.length, 3);
+  assert.strictEqual(p.d.querySelector('#sheet-body .cta'), cta, 'the buttons are not redrawn under a finger');
+  assert.deepStrictEqual(p.errors, []);
+});
+
 test('without the numbers the page stays whole', async () => {
   for (const metrics of ['down', 'odd']) {
     const p = await open('pt', { cookies: NO, metrics });

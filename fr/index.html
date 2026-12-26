@@ -9,7 +9,7 @@
      stop, restart or open one version: README.md, "The ABC test". -->
 <script id="ab">
 (function(){
-  var TEST='abc-1',ON=false,AWAY=30*60e3,NAMES=['A','B','C'];
+  var TEST='abc-1',ON=true,AWAY=30*60e3,NAMES=['A','B','C'];
   if(self!==top&&self.name!=='ab-check')return;
   var w=window,d=document,L=location,p=L.pathname,search=L.search,now=Date.now(),ref=d.referrer,own=L.origin+'/';
   var root=p==='/'||p==='/index.html',q=/[?&]ab=([abc]|on|off)(?=&|$)/i.exec(search);
