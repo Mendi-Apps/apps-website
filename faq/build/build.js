@@ -34,7 +34,13 @@ const copyright = block(indexHtml, /<div class="foot-copy"[\s\S]*?<\/div>/, 'the
 const consentBar = block(indexHtml, /<div id="consent-bar"[\s\S]*?<\/div>\s*<\/div>/, 'the cookie notice');
 const consentJs = block(indexHtml, /<script src="\/assets\/js\/consent\.js\?v=\d+"><\/script>/, 'consent.js');
 const analytics = block(read('privacy_policy/en/index.html'), /<!-- Google Analytics[\s\S]*?<script async src="https:\/\/www\.googletagmanager\.com[^>]*><\/script>/, 'the analytics of the privacy policy');
-const store = must(/data-name="Pacer Data Field"[\s\S]*?href="(https:\/\/apps\.garmin\.com\/apps\/[0-9a-f-]+)"/.exec(indexHtml), 'no store link of Pacer')[1];
+/* Paid apps are twice in the store: one with a free trial (KiezelPay), one paid through Garmin. */
+const store = (app, method) => {
+  const card = indexHtml.split('<div class="card" data-name="').find((c) => c.startsWith(app + '"'));
+  const link = new RegExp(`data-method="${method}" href="(https://apps\\.garmin\\.com/apps/[0-9a-f-]+)"`).exec(card || '');
+  return must(link, `no ${method} link of ${app} in index.html`)[1];
+};
+const { trialHours } = JSON.parse(read('v2/config.json'));
 
 const FAMILY = ['DESIGN TOKENS', 'LANGUAGE SELECTOR', 'FAMILY CHROME', 'CONSENT BAR'];
 const familyCss = (() => {
@@ -94,7 +100,14 @@ ${more}</div>
   const path = `<ol class="path">${W.add.path.map((name, i) => `<li data-lit="${i}">${esc(name)}</li>`).join('')}</ol>
 <p class="note">${esc(W.add.note)}</p>
 `;
-  const link = `<p><a class="get ciq-badge" href="${store}" target="_blank" rel="noopener" data-app="Pacer Data Field">${esc(W.install.link)}</a></p>
+  const get = (k, method) => {
+    const [name, about] = W.install[k];
+    return `<a class="get ciq-badge" href="${store('Pacer Data Field', method)}" target="_blank" rel="noopener" data-app="Pacer Data Field"><b>${esc(name)}</b> <span>${esc(about.replace('{h}', trialHours))}</span></a>`;
+  };
+  const gets = `<div class="gets">
+${get('trial', 'kiezelpay')}
+${get('buy', 'garmin-pay')}
+</div>
 `;
   return `<article id="pacer">
 <div class="lead">
@@ -116,7 +129,7 @@ ${D.raceWatch(S)}
 <section>
 <h3>${esc(W.title)}</h3>
 <ol class="steps">
-${step('install', link)}
+${step('install', gets)}
 ${step('goal')}
 ${step('add', path)}
 ${step('go')}

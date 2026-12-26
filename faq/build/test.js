@@ -163,10 +163,15 @@ test('nothing starts by itself for who asked for less movement', () => {
   assert.notStrictEqual(field(p).dist, '5.00 km');
 });
 
-test('the store button is counted like the ones of the home page', () => {
-  const p = open('en');
-  p.$('.get').dispatchEvent(new p.w.Event('click'));
-  assert.deepStrictEqual(JSON.parse(JSON.stringify(p.w.sent)), [['event', 'ciq_click', { app_name: 'Pacer Data Field', ciq_url: p.$('.get').href }]]);
+test('the two store buttons go where the ones of the home page go, and are counted like them', () => {
+  const card = new JSDOM(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')).window.document.querySelector('.card[data-name="Pacer Data Field"]');
+  const home = (method) => card.querySelector(`[data-method="${method}"]`).href;
+  const p = open('en'), gets = [...p.d.querySelectorAll('.get')];
+  assert.deepStrictEqual(gets.map((a) => a.href), [home('kiezelpay'), home('garmin-pay')]);
+  const { trialHours } = JSON.parse(fs.readFileSync(path.join(ROOT, 'v2/config.json'), 'utf8'));
+  assert(gets[0].textContent.includes(trialHours) && !p.$('.gets').textContent.includes('{'));
+  gets.forEach((a) => a.dispatchEvent(new p.w.Event('click')));
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(p.w.sent)), gets.map((a) => ['event', 'ciq_click', { app_name: 'Pacer Data Field', ciq_url: a.href }]));
 });
 
 test('/faq/ sends each visitor to a language the FAQ has, and keeps the question', () => {

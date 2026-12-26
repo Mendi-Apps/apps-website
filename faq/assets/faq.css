@@ -98,7 +98,11 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 .words p { color: #cfcfcf; }
 .words b { color: var(--fg); font-weight: 600; }
 .words .note { font-size: 15px; color: var(--muted); }
-.get { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+.gets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px; margin: 0 0 14px; }
+.get { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 10px; color: var(--fg); line-height: 1.35; text-decoration: none; }
+.get b { color: inherit; }
+.get span { font-size: 14px; }
+.get:first-child { background: var(--accent); color: var(--accent-ink); }
 .get:hover { filter: brightness(1.1); }
 .path { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 15px; }
 .path li { position: relative; padding: 3px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); transition: background .2s, border-color .2s; }
