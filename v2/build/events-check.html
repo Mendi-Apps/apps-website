@@ -48,6 +48,8 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
     f.name = 'ab-check'; f.width = w; f.height = h; f.title = lang + ' ' + ab;
     f.src = '/' + lang + '/?ab=' + ab + '&t=' + Date.now();
     stage.appendChild(f);
+    /* The page inside takes this window for its screen when it asks which list is in view. */
+    f.scrollIntoView({ block: 'center', behavior: 'instant' });
     for (var i = 0; i < 300 && !(f.contentDocument && f.contentDocument.getElementById('v2-data') && f.contentDocument.readyState === 'complete'); i++) await wait(100);
     return f;
   }
