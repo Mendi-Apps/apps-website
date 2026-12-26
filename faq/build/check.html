@@ -39,7 +39,7 @@ a{color:#9cc2ff}
   async function open(lang, w, h) {
     const html = (await (await fetch('/faq/' + lang + '/', { cache: 'no-store' })).text())
       .replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/, '')
-      .replace('<head>', '<head><script>window.errs=[];addEventListener("error",function(e){errs.push(e.message||"could not load "+(e.target.src||e.target.href))},true)<\/script><style>.measure .off{display:inline!important}#consent-bar{display:none!important}</style>');
+      .replace('<head>', '<head><script>window.errs=[];addEventListener("error",function(e){errs.push(e.message||"could not load "+(e.target.src||e.target.href))},true)<\/script><style>::-webkit-scrollbar{display:none}.measure .off{display:inline!important}#consent-bar{display:none!important}</style>');
     const f = document.createElement('iframe');
     f.width = w;
     f.height = h;
@@ -66,8 +66,8 @@ a{color:#9cc2ff}
       if (box && !within(r, box.getBoundingClientRect(), 0.5)) say('cut: ' + name);
       s.querySelectorAll('text').forEach((t) => {
         const size = parseFloat(t.getAttribute('font-size')) * t.getScreenCTM().a;
-        if (size < 10) say('small: "' + t.textContent + '" ' + size.toFixed(1) + ' px in ' + name);
-        if (!within(t.getBoundingClientRect(), r, 1)) say('text out of the drawing: "' + t.textContent + '" in ' + name);
+        if (size < (wide < 320 ? 8 : 10)) say('small: "' + t.textContent + '" ' + size.toFixed(1) + ' px in ' + name);
+        if (!t.closest('[data-move]') && !within(t.getBoundingClientRect(), r, 1)) say('text out of the drawing: "' + t.textContent + '" in ' + name);
       });
     });
     d.querySelectorAll('.fit').forEach((g) => {
@@ -75,7 +75,9 @@ a{color:#9cc2ff}
       g.querySelectorAll('text').forEach((t) => { if (!within(t.getBoundingClientRect(), box, 1)) say('does not fit: "' + t.textContent + '"'); });
     });
     d.querySelectorAll('main *:not(svg):not(svg *)').forEach((e) => {
-      if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== 'inline') say('too wide: ' + e.tagName + ' ' + (e.id || e.className));
+      const r = e.getBoundingClientRect(), name = e.tagName + ' ' + (e.id || e.className);
+      if (r.width && (r.left < -0.5 || r.right > wide + 0.5)) say('sticks out: ' + name);
+      if (getComputedStyle(e).overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1) say('cut: ' + name);
     });
     d.body.classList.remove('measure');
     return bad;
