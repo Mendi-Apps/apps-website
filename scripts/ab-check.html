@@ -218,7 +218,8 @@ td, th { border: 1px solid #8888; padding: 3px 8px; text-align: start; vertical-
     say(got.every(function (h) { return !h.denied; }), version + ': every one goes with the visitor\'s yes');
     say(got[0].from === FROM && /utm_source=ab-check/.test(got[0].page), version + ': the visit keeps where it came from (' + got[0].from + ', ' + got[0].page + ')');
     var own = function (v) { return hits.filter(function (h) { return h.name === NAMES[v]; }).length; };
-    say(own(version) === 3 && VERSIONS.every(function (v) { return v === version || !own(v); }), version + ': its own store event is ' + NAMES[version] + ' (' + own(version) + '), and no other version\'s shows');
+    /* The current site keeps the store it opened before the answer and reports it after the yes; B and C forget it. The events of the test leave it out on the three. */
+    say(own(version) === (version === 'A' ? 4 : 3) && VERSIONS.every(function (v) { return v === version || !own(v); }), version + ': its own store event is ' + NAMES[version] + ' (' + own(version) + '), and no other version\'s shows');
     say(got.filter(function (h) { return h.name === 'ab_convert'; }).length === 1, version + ': the visit counts as one conversion, however many times it opens the store');
     if (version !== 'A') say(got.filter(function (h) { return h.name === 'ab_details'; }).length === 3 && got.filter(function (h) { return h.name === 'ab_details_close'; }).length === 3, version + ': the details opened three times, and what came of each');
     say(got.some(function (h) { return h.params.content_type === 'language'; }), version + ': the click that leaves the page arrives too');
