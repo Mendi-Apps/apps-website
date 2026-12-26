@@ -137,8 +137,8 @@
     document.querySelectorAll('.open').forEach(function (el) {
       var a = findApp(el.dataset.open);
       if (!a) return;
-      el.querySelectorAll('[data-slot]').forEach(function (s) { s.innerHTML = V[s.dataset.slot](a); });
-      el.setAttribute('aria-label', V.label(a));
+      el.querySelectorAll('[data-slot]').forEach(function (s) { s.innerHTML = V[s.dataset.slot](a, el.dataset.place); });
+      el.setAttribute('aria-label', V.label(a, el.dataset.place));
     });
     ['watch', 'data'].forEach(function (k) {
       document.querySelectorAll('[data-count="' + k + '"]').forEach(function (el) { el.textContent = model[k].length; });
@@ -219,12 +219,14 @@
     setModel();
     if (!touched && !sheet.open && !window.pageYOffset) $('launch').innerHTML = V.launch(model.launch);
     renderNumbers();
-    /* Details opened before the live figures came show them now, in the same row. */
-    var old = sheet.open && opened && document.querySelector('#sheet-body .stats');
-    if (old) {
+    /* Details opened before the live figures came show them now, in the same places. */
+    if (sheet.open && opened) {
       var fresh = document.createElement('div');
       fresh.innerHTML = V.sheet(findApp(opened));
-      if (fresh.querySelector('.stats')) old.replaceWith(fresh.querySelector('.stats'));
+      ['.stats', '[data-slot="tag"]'].forEach(function (k) {
+        var was = $('sheet-body').querySelector(k), now = fresh.querySelector(k);
+        if (was && now) was.replaceWith(now);
+      });
     }
     arrange();
   }

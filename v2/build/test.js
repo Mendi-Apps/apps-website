@@ -285,9 +285,11 @@ test('details opened before the live figures show them as soon as they come', as
   p.click('.app[data-name="Route Silhouette"] [data-open]');
   const cta = p.d.querySelector('#sheet-body .cta');
   assert.strictEqual(p.d.querySelector('#sheet-body .stats').children.length, 1, 'only the total is known at first');
+  assert.strictEqual(p.d.querySelector('#sheet-body .tag').className, 'tag soon');
   answer({ json: async () => LIVE });
   await wait(30);
   assert.strictEqual(p.d.querySelector('#sheet-body .stats').children.length, 3);
+  assert.strictEqual(p.d.querySelector('#sheet-body .tag').textContent, 'Nº 1 da semana');
   assert.strictEqual(p.d.querySelector('#sheet-body .cta'), cta, 'the buttons are not redrawn under a finger');
   assert.deepStrictEqual(p.errors, []);
 });
@@ -301,64 +303,115 @@ test('without the numbers the page stays whole', async () => {
     assert(!/7 dias|Em alta|Nº 1/.test(p.d.querySelector('main').textContent.replace(/\s+/g, ' ')));
     assert.match(p.d.querySelector('.app[data-name="Route Silhouette"] .proof').textContent, /^[\d.]+ downloads$/);
     assert(p.d.querySelectorAll('.app a.cta').length === 20 && p.d.querySelectorAll('.app .only-c').length === 20);
-    assert.strictEqual(readOrder(p)[3], 'Route Silhouette', 'the launches first, then by total');
+    assert.deepStrictEqual(readOrder(p).slice(0, 2), ['Route Silhouette', 'Premium Route Silhouette'], 'the totals give the order');
+    assert.deepStrictEqual(['Route Silhouette', 'Premium Route Silhouette', 'Pacer Data Field'].map((n) => p.d.querySelector(`.app[data-name="${n}"] .tag`).textContent), ['O mais baixado', 'Destaque', 'Destaque']);
+    assert(!p.d.querySelector('.soon'), 'something still waits for a figure that will not come');
     assert.deepStrictEqual(p.errors, []);
   }
 });
 
-test('the first highlight is the newest launch', () => {
-  const m = Core.model(apps, LIVE, config, NOW);
-  assert.strictEqual(m.launch.name, 'Backsweep');
-  assert.strictEqual(m.watch.length + m.data.length, apps.length);
-  const alone = Core.model(apps, { Sunwell: { total_downloads: 1, launch_date_iso: '2026-12-23' } }, config, NOW);
-  assert.strictEqual(alone.launch.name, 'Sunwell');
-});
+/* The rule of the tags and of the top, written a second time from the words of the
+   owner's approval (2026-12-26), so that a slip in core.js does not pass as right. */
+const rowsAt = (live) => (live ? 'installs_7_days' : 'last_week');
+function expected(rows, now, live = true) {
+  const list = apps.map((a) => {
+    const r = rows[a.name] || {}, week = +r[rowsAt(live)] || 0, total = +r.total_downloads || 0;
+    return { name: a.name, kind: a.kind, paid: !a.links.free, week, total, days: r.launch_date_iso ? (now - Date.parse(r.launch_date_iso)) / 864e5 : null };
+  });
+  const top = (l, ...by) => l.slice().sort((x, y) => by.reduce((d, f) => d || f(y) - f(x), 0))[0];
+  const week = (a) => a.week, total = (a) => a.total, fresh = (a) => a.days !== null && a.days <= 30, seen = (a) => (a.week >= 7 ? a.week : 0);
+  const first = top(list.filter((a) => a.week >= 10), week, total), most = top(list.filter((a) => a.total), total);
+  const paid = ['watch', 'data'].map((k) => top(list.filter((a) => a.kind === k && a.paid && a.total), total)).filter(Boolean);
+  const grew = (a) => a.week >= 10 && a.total >= 100 && a.week / a.total >= 0.15;
+  list.forEach((a) => { a.tag = a === first ? 'first' : a === most ? 'top' : paid.includes(a) ? 'pick' : grew(a) ? 'hot' : fresh(a) ? 'new' : ''; });
+  const launch = top(list.filter(fresh), (a) => -Math.floor(a.days), week, total) || top(list.filter((a) => a.tag === 'hot'), (a) => a.week / a.total, total) || top(paid, seen, total);
+  return { tags: Object.fromEntries(list.map((a) => [a.name, a.tag])), launch };
+}
 
-/* The order read off the cards themselves, the way a person would: the weekly
-   figures go down, then the "new" ones without a figure, then the totals go down. */
+/* The order read off the cards themselves, the way a person would: first of all the
+   leader of the list, then the tags one after the other, then the cards without one. In
+   each of these steps the weekly figures go down, and after them the totals. */
 function readOrder(p) {
-  const num = (t) => +t.replace(/\D/g, '');
+  const num = (t) => +t.replace(/\D/g, ''), STEPS = ['pick', 'top', 'hot', 'new', ''];
   ['watch', 'data'].forEach((k) => {
     const cards = [...p.d.querySelectorAll('#' + k + '-grid .app')].map((el) => {
-      const lines = [...el.querySelectorAll('.proof b')].map((b) => b.textContent);
-      const week = lines.find((t) => t[0] === '+');
-      return { name: el.dataset.name, week: week ? num(week) : null, isNew: !!el.querySelector('.tag.new'), total: num(lines.find((t) => t[0] !== '+') || '0') };
+      const lines = [...el.querySelectorAll('.proof b')].map((b) => b.textContent), week = lines.find((t) => t[0] === '+'), tag = el.querySelector('.tag');
+      return { name: el.dataset.name, week: week ? num(week) : 0, total: num(lines.find((t) => t[0] !== '+') || '0'), tag: tag ? tag.className.replace('tag ', '') : '' };
     });
-    const step = (c) => (c.week !== null ? 0 : c.isNew ? 1 : 2);
-    cards.slice(1).forEach((c, i) => {
-      const b = cards[i], at = b.name + ' before ' + c.name;
-      assert(step(b) <= step(c), at);
-      if (step(b) !== step(c)) return;
-      if (step(c) === 0) assert(b.week > c.week || (b.week === c.week && b.total >= c.total), at);
-      if (step(c) === 2) assert(b.total >= c.total, at);
+    const [lead, ...rest] = cards;
+    if (cards.some((c) => c.tag === 'first')) assert.strictEqual(lead.tag, 'first', lead.name + ' leads in place of the first of the week');
+    else if (cards.some((c) => c.tag === 'top')) assert.strictEqual(lead.tag, 'top', lead.name + ' leads in place of the most downloaded');
+    else rest.forEach((c) => assert(lead.week > c.week || (lead.week === c.week && lead.total >= c.total), lead.name + ' leads with less than ' + c.name));
+    rest.slice(1).forEach((c, i) => {
+      const b = rest[i], at = b.name + ' before ' + c.name, x = STEPS.indexOf(b.tag), y = STEPS.indexOf(c.tag);
+      assert(x >= 0 && y >= 0 && x <= y, at);
+      if (x === y) assert(b.week > c.week || (b.week === c.week && (c.tag === 'new' || b.total >= c.total)), at);
     });
   });
   return p.shown();
 }
+const tagsOf = (p) => Object.fromEntries([...p.d.querySelectorAll('.app')].map((el) => { const t = el.querySelector('.tag'); return [el.dataset.name, t ? t.className.replace('tag ', '') : '']; }));
+const aged = (rows, days) => Object.fromEntries(Object.entries(rows).map(([k, r]) => [k, { ...r, launch_date_iso: new Date(Date.parse(r.launch_date_iso) - days * 864e5).toISOString().slice(0, 10) }]));
+const service = (rows) => () => Promise.resolve({ json: async () => rows });
 
-test('the order can be read off the cards, whatever the figures are', async () => {
+test('the order can be read off the cards, and each tag is the right one, whatever the figures are', async () => {
   const p = await open('pt', { cookies: NO });
-  assert.deepStrictEqual(readOrder(p), ['Route Silhouette', 'Meridian', 'Demotivation', 'Premium Route Silhouette', 'Discomfort', 'Cutout', 'Nightfield',
-    'Backsweep', 'Sunwell', 'Time Across The Galaxy', 'Solve for X', 'Dynamic Hours', 'Volty', 'Football Matches',
+  assert.deepStrictEqual(readOrder(p), ['Route Silhouette', 'Premium Route Silhouette', 'Meridian', 'Nightfield', 'Backsweep', 'Sunwell',
+    'Demotivation', 'Discomfort', 'Cutout', 'Time Across The Galaxy', 'Solve for X', 'Dynamic Hours', 'Volty', 'Football Matches',
     'Live Time Predictor', 'Pacer Data Field', 'Tracker Data Field', 'Live Predictor Premium', 'Live Pace Speed Calculator', 'Split Pacer Pro']);
+  assert.deepStrictEqual(tagsOf(p), expected(LIVE, NOW).tags);
   /* Other weeks, drawn at random but the same on every run. */
   let seed = 7;
-  const draw = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
-  for (let run = 0; run < 25; run++) {
+  const draw = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; }, tops = new Set(), leads = new Set();
+  for (let run = 0; run < 40; run++) {
+    const old = run % 4 === 0 ? 31 : 0, slow = run % 8 === 0;
     const other = Object.fromEntries(Object.entries(LIVE).map(([k, r]) => {
       const total = draw(3) ? draw(2000) : draw(30);
-      return [k, { ...r, total_downloads: total, installs_7_days: Math.min(total, draw(3) ? draw(12) : draw(200)), users_7_days: Math.min(total, draw(90)), launch_date_iso: new Date(NOW - draw(120) * 864e5).toISOString().slice(0, 10) }];
+      return [k, { ...r, total_downloads: total, installs_7_days: Math.min(total, slow || draw(3) ? draw(12) : draw(200)), users_7_days: Math.min(total, draw(90)), launch_date_iso: new Date(NOW - (old + draw(120)) * 864e5).toISOString().slice(0, 10) }];
     }));
-    readOrder(await open(languages[run % languages.length].code, { cookies: NO, metrics: () => Promise.resolve({ json: async () => other }) }));
+    const q = await open(languages[run % languages.length].code, { cookies: NO, metrics: service(other) }), want = expected(other, NOW);
+    readOrder(q);
+    assert.deepStrictEqual(tagsOf(q), want.tags, 'run ' + run);
+    assert.strictEqual(q.d.querySelector('#launch [data-open]').dataset.open, want.launch.name, 'run ' + run);
+    tops.add(q.d.querySelector('#launch .tag').className); q.d.querySelectorAll('.app:first-child .tag').forEach((t) => leads.add(t.className));
   }
+  assert(tops.has('tag new') && tops.has('tag hot') && tops.size > 2 && leads.size > 2, 'the figures drawn do not cover the cases: ' + [...tops, ...leads]);
 });
 
-test('a launch climbs by itself, and leaves the middle of the list after its first month', () => {
+test('the top of the page always has an app: a launch, a rising one or the paid one people download', async () => {
+  const at = async (rows) => { const p = await open('pt', { cookies: NO, metrics: service(rows) }); readOrder(p); assert.deepStrictEqual(p.errors, []); return ['.name', '.tag'].map((k) => p.d.querySelector('#launch ' + k).textContent).join(', '); };
+  const calm = (rows) => ({ ...rows, Meridian: { ...rows.Meridian, installs_7_days: 12 } });
+  assert.strictEqual(await at(LIVE), 'Backsweep, Lançamento');
+  assert.strictEqual(await at(calm(LIVE)), 'Backsweep, Lançamento', 'a launch needs no rising app');
+  /* A month later, with nothing new. */
+  assert.strictEqual(await at(aged(LIVE, 31)), 'Meridian, Em alta');
+  assert.strictEqual(await at({ ...aged(LIVE, 31), Cutout: { ...LIVE.Cutout, installs_7_days: 60 } }), 'Cutout, Em alta', 'the one that grew the most');
+  assert.strictEqual(await at(aged(calm(LIVE), 31)), 'Premium Route Silhouette, Destaque');
+  /* The launch tag ends with the first month, at the top as on the card. */
+  const only = (days) => aged({ ...calm(LIVE), ...Object.fromEntries(['Backsweep', 'Sunwell'].map((n) => [n, { ...LIVE[n], launch_date_iso: '2026-10-01' }])), Nightfield: { ...LIVE.Nightfield, launch_date_iso: '2026-12-23' } }, days);
+  assert.strictEqual(await at(only(29)), 'Nightfield, Lançamento');
+  assert.strictEqual(await at(only(31)), 'Premium Route Silhouette, Destaque');
+  /* A launch at the top is a launch there, even when it is first of the week in the list. */
+  const p = await open('pt', { cookies: NO, metrics: service({ ...LIVE, Sunwell: { ...LIVE.Sunwell, launch_date_iso: '2026-12-23', total_downloads: 300, installs_7_days: 300 } }) });
+  assert.deepStrictEqual(['#launch .tag', '.app[data-name="Sunwell"] .tag'].map((k) => p.d.querySelector(k).textContent), ['Lançamento', 'Nº 1 da semana']);
+  assert.match(p.d.querySelector('#launch .open').getAttribute('aria-label'), /^Ver Sunwell, Lançamento, /);
+  /* And with next to nothing known, the page still opens with one. */
+  assert.strictEqual(Core.model(apps, { Sunwell: { total_downloads: 1, launch_date_iso: '2026-12-23' } }, config, NOW).launch.name, 'Sunwell');
+  assert(Core.model(apps, {}, config, NOW).launch.name);
+});
+
+test('an app moves by itself as its figures change, and no tag stands behind a card without one', () => {
   const place = (row, now) => Core.model(apps, { ...LIVE, Sunwell: { launch_date_iso: '2026-12-22', users_7_days: 0, ...row } }, config, now).watch.findIndex((a) => a.name === 'Sunwell') + 1;
-  assert.strictEqual(place({ total_downloads: 3, installs_7_days: 3 }, NOW), 9);
-  assert.strictEqual(place({ total_downloads: 27, installs_7_days: 27 }, NOW), 3);
-  assert.strictEqual(place({ total_downloads: 400, installs_7_days: 300 }, NOW), 1);
-  assert.strictEqual(place({ total_downloads: 30, installs_7_days: 2 }, NOW + 40 * 864e5), 13);
+  assert.strictEqual(place({ total_downloads: 3, installs_7_days: 3 }, NOW), 6);
+  assert.strictEqual(place({ total_downloads: 27, installs_7_days: 27 }, NOW), 4, 'first of the launches');
+  assert.strictEqual(place({ total_downloads: 110, installs_7_days: 110 }, NOW), 3, 'rising');
+  assert.strictEqual(place({ total_downloads: 400, installs_7_days: 300 }, NOW), 1, 'first of the week');
+  assert.strictEqual(place({ total_downloads: 800, installs_7_days: 3 }, NOW), 2, 'the most downloaded paid one');
+  assert.strictEqual(place({ total_downloads: 30, installs_7_days: 2 }, NOW + 40 * 864e5), 13, 'one of the others after a month');
+  /* "Most downloaded" that is not first of the week comes third, right after the paid one. */
+  const two = Core.model(apps, { ...LIVE, 'Route Silhouette': { ...LIVE['Route Silhouette'], total_downloads: 3120, installs_7_days: 5 } }, config, NOW);
+  assert.deepStrictEqual(two.watch.slice(0, 4).map((a) => a.name + ' ' + a.tag), ['Meridian first', 'Premium Route Silhouette pick', 'Route Silhouette top', 'Nightfield new']);
+  assert.deepStrictEqual(two.data.slice(0, 2).map((a) => a.name + ' ' + a.tag), ['Live Time Predictor null', 'Pacer Data Field pick']);
 });
 
 test('the page opens in the last known order, says nothing of it, and settles when the figures come', async () => {
@@ -366,8 +419,17 @@ test('the page opens in the last known order, says nothing of it, and settles wh
   const names = (d) => [...d.querySelectorAll('#watch-grid .app')].map((e) => e.dataset.name);
   const last = JSON.parse(fs.readFileSync(path.join(V2, 'snapshot.json'), 'utf8'));
   const shows = (n) => last[n].last_week >= config.showFrom;
-  assert.deepStrictEqual(names(baked).filter(shows), Object.keys(last).filter((n) => shows(n) && names(baked).includes(n))
-    .sort((x, y) => last[y].last_week - last[x].last_week || last[y].total_downloads - last[x].total_downloads));
+  /* The same order that those figures would give if they were today's. */
+  const asLive = Object.fromEntries(Object.entries(last).map(([k, r]) => [k, { ...r, installs_7_days: r.last_week, users_7_days: r.last_users }]));
+  const then = Date.parse('2026-12-23'), sure = expected(last, then, false).tags;
+  assert.deepStrictEqual(names(baked), Core.model(apps, asLive, config, then).watch.map((a) => a.name));
+  /* A tag that no week can change is there from the start. One that hangs on the old week only has its place kept. */
+  baked.querySelectorAll('#lists .app').forEach((el) => {
+    const tag = el.querySelector('.tag'), key = sure[el.dataset.name];
+    assert.strictEqual(tag ? tag.className : '', !key ? '' : key === 'first' || key === 'hot' ? 'tag soon' : 'tag ' + key, el.dataset.name);
+    if (key === 'first' || key === 'hot') assert(tag.textContent === '' && !/Nº 1|Em alta/.test(el.querySelector('.open').getAttribute('aria-label')), el.dataset.name);
+  });
+  assert.strictEqual(Object.values(sure).filter((k) => k === 'first' || k === 'hot').length, baked.querySelectorAll('.tag.soon').length);
   /* The old figures stay off the page. The cards that had them say what is coming, on the line where it will be. */
   baked.querySelectorAll('#lists .app').forEach((el) => {
     const n = el.dataset.name, soon = [...el.querySelectorAll('.now > .soon')].map((x) => x.textContent.trim());
@@ -385,7 +447,7 @@ test('the page opens in the last known order, says nothing of it, and settles wh
   Object.defineProperty(p.w, 'pageYOffset', { value: 700, configurable: true });
   answer(); await wait(30);
   readOrder(p);
-  assert.strictEqual(p.shown()[1], 'Meridian');
+  assert.deepStrictEqual(p.shown().slice(0, 3), ['Route Silhouette', 'Premium Route Silhouette', 'Meridian']);
   p.d.querySelectorAll('.app').forEach((el) => assert.strictEqual(el, cards.get(el.dataset.name)));
 
   /* With an app open or a search under way the list keeps still, with the figures in place. */
@@ -449,7 +511,7 @@ test('what each design puts on a card, and nothing said twice', async () => {
       assert(el.querySelectorAll('.tag').length <= 1);
       const baked = at + ' has a weekly figure baked in, which would grow old';
       assert(el.querySelectorAll('.proof > span:not(.now)').length <= 1 && !el.querySelector('.now > :not(.soon)'), baked);
-      el.querySelectorAll('.soon').forEach((w) => assert([S.week, S.active_short].some((t) => w.innerHTML === t.replace('{n}', '<b></b>')), baked));
+      el.querySelectorAll('.proof .soon').forEach((w) => assert([S.week, S.active_short].some((t) => w.innerHTML === t.replace('{n}', '<b></b>')), baked));
     });
     assert(!d.querySelector('main').textContent.includes(S.opens), code + ' shows "' + S.opens + '" on a card');
   }

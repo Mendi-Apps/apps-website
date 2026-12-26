@@ -123,14 +123,14 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     var all = function (d) { return Array.from(d.querySelectorAll('main img.pic')); };
     measure(f, lang, 'page', all);
 
-    /* Any app may be the next launch or the most downloaded: each one takes both
-       places, with a launch date so the card is as full as it gets. */
+    /* Any app may be the next one at the top of the page: each one takes that place,
+       with the longest tag of this language. */
     var D = JSON.parse(d.getElementById('v2-data').textContent), core = w.V2Core;
     var view = core.view({ S: D.S, tag: D.tag, config: D.config, desc: D.desc, versionNames: D.versionNames });
+    var longest = ['first', 'top', 'pick', 'hot', 'new'].sort(function (x, y) { return D.S['tag_' + y].length - D.S['tag_' + x].length; })[0];
     for (var app of core.model(D.apps, D.snapshot, D.config, Date.now()).apps) {
-      app.n.launched = new Date().toISOString().slice(0, 10); app.age = 0;
+      app.isNew = app.wait = false; app.tag = longest;
       d.getElementById('launch').innerHTML = view.launch(app);
-      if (view.top) d.getElementById('top-app').innerHTML = view.top(app);
       await loaded();
       measure(f, lang, 'any app', function (d) { return Array.from(d.querySelectorAll('.launch img.pic, .top-app img.pic')); });
     }

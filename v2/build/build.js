@@ -113,6 +113,7 @@ function stringsFor(lang) {
   Object.assign(S, {
     watch: site.navWatchFaces, data: site.navDataFields,
     users: clean(site.metrics.activeUsers), active: activeUsers(lang, site.metrics.activeUsers), tag_new: site.featuredReasons.new.badge.word,
+    tag_pick: site.featuredReasons.spotlight.badge.word,
     view: site.viewApp, versions: clean(site.moreVersions), search: site.searchPlaceholder,
     pair: site.pairLink, pair_hint: site.pairHint
   }, SECTIONS[lang]);
