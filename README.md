@@ -296,7 +296,7 @@ After any change:
 node faq/build/build.js && NODE_PATH=/tmp/scratch/node_modules node faq/build/test.js
 ```
 
-Then open <https://apps.mmendelson.com/faq/build/check.html> once it is live. It opens every language at 15 widths, from 280 to 1280 px, and lists what is cut, sticks out, does not fit or is too small to read. With `?view=320,360,412&lang=en&at=pacer-goal` it shows the page at those widths, side by side.
+Then open <https://apps.mmendelson.com/faq/build/check.html> once it is live. It opens every language at 15 widths, from 280 to 1280 px, and lists what is cut, sticks out, does not fit or is too small to read. Then it drags the runner while paused and lists what lost its words or kept moving. With `?view=320,360,412&lang=en&at=pacer-goal` it shows the page at those widths, side by side.
 
 The bar, the footer, the cookie notice, the analytics and the store link are read from `index.html`, `assets/css/visual.css` and `privacy_policy/en/`. After changing one of those there, run `build.js` again; `test.js` says when the FAQ is out of date.
 

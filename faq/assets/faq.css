@@ -107,14 +107,14 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 .path .lit { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
 .slide { transition: transform .55s cubic-bezier(.3, .8, .3, 1); }
-figure *, .says p { animation-play-state: paused; }
-.playing *, .playing .says p { animation-play-state: running; }
 .menu { animation: menu .25s ease-out; }
 .tap { transform-box: fill-box; transform-origin: center; animation: tap .7s ease-out infinite alternate; }
 .caret { animation: caret 1s steps(1) infinite; }
 .fillup { transform-box: fill-box; transform-origin: left; animation: fill 1.7s linear both; }
 .spin { animation: spin 1s linear infinite; }
 .fly { animation: fly .9s linear infinite both; }
+/* Pause stops what repeats. What comes in (.menu, .says p) always ends, or it would stay unseen. */
+figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-state: paused; }
 @keyframes menu { from { opacity: 0; transform: translateY(26px); } }
 @keyframes tap { from { transform: scale(.7); } to { transform: scale(1.1); } }
 @keyframes caret { 50% { opacity: 0; } }

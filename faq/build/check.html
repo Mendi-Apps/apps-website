@@ -15,7 +15,7 @@ a{color:#9cc2ff}
 <body>
 <!--
   Not a page for visitors. It opens the FAQ at phone sizes and measures it: nothing may
-  be cut, stick out or be too small to read, in any language.
+  be cut, stick out or be too small to read, in any language. Then it pauses the race.
 
   ?                                 measure every language at every size
   ?lang=pt,he&w=320,360             only that
@@ -83,6 +83,23 @@ a{color:#9cc2ff}
     return bad;
   }
 
+  /* Paused, the race still shows the words of the place it was dragged to, and nothing
+     goes on moving in a drawing that is not playing. */
+  async function pause(f) {
+    const d = f.contentDocument, bad = [], slider = d.querySelector('.race input');
+    for (const km of [2, 5, 6, 8, 9, 10]) {
+      slider.value = km;
+      slider.dispatchEvent(new f.contentWindow.Event('input'));
+      await wait(450);
+      const p = d.querySelector('.says p:not(.off)');
+      if (!p || getComputedStyle(p).opacity !== '1') bad.push('no words at ' + km + ' km while paused');
+    }
+    d.querySelectorAll('figure:not(.playing)').forEach((g) => {
+      if (g.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) bad.push('still moving: ' + g.closest('[id]').id);
+    });
+    return bad;
+  }
+
   const all = [...new Set([...(await (await fetch('/faq/en/')).text()).matchAll(/class="lang-option[^>]*|href="\/faq\/([a-z-]+)\/"/g)].map((m) => m[1]).filter(Boolean))];
   const langs = list('lang', all.length ? all : ['en']);
 
@@ -96,17 +113,23 @@ a{color:#9cc2ff}
   }
   const widths = list('w', '280,320,344,360,375,390,412,430,540,600,759,760,820,1024,1280'.split(','));
   let bad = 0;
+  const write = (what, found) => {
+    bad += found.length;
+    const li = document.createElement('li');
+    li.textContent = what + ': ' + (found.length ? found.join('; ') : 'ok');
+    log.append(li);
+  };
   for (const lang of langs) for (const w of widths) {
     verdict.textContent = 'Measuring ' + lang + ' at ' + w + '...';
     const f = await open(lang, +w, 760);
     await wait(150);
-    const found = measure(f);
-    bad += found.length;
-    const li = document.createElement('li');
-    li.textContent = lang + ' ' + w + ': ' + (found.length ? found.join('; ') : 'ok');
-    log.append(li);
+    write(lang + ' ' + w, measure(f));
     f.remove();
   }
+  verdict.textContent = 'Pausing...';
+  const f = await open(langs[0], 390, 760);
+  write('paused', await pause(f));
+  f.remove();
   verdict.textContent = bad ? bad + ' problems' : 'All ok: ' + langs.length * widths.length + ' pages measured';
 })();
 </script>
