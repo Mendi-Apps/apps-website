@@ -74,7 +74,7 @@
   d.documentElement.style.background='#111';
   d.write('<plaintext style="display:none">');
   d.addEventListener('DOMContentLoaded',ready);
-  fetch('/v2/'+lang[1]+'/?v='+TEST).then(function(r){return r.ok?r.text():'';}).then(function(x){
+  fetch('/v2/'+lang[1]+'/?v='+TEST,see?{cache:'no-cache'}:{}).then(function(r){return r.ok?r.text():'';}).then(function(x){
     if(x.indexOf('id="v2-data"')<0)return fail();
     html=x;ready();
   },fail);

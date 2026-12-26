@@ -109,6 +109,7 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
     html = html.replace(/<head>/, function (m) { return m + start + '<style>html{scrollbar-width:none}</style>'; });
 
     var f = document.createElement('iframe');
+    f.setAttribute('aria-hidden', 'true'); // the frames would fill the text an assistant reads of this page
     f.width = w; f.height = h; f.title = site + ' ' + dir + ' ' + w;
     var hold = /hold/.test(first || '');
     f.numbers = function () { return hold ? new Promise(function () {}) : metrics; };
