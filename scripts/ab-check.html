@@ -9,7 +9,6 @@
 body { font: 15px/1.5 system-ui, sans-serif; margin: 16px; }
 table { border-collapse: collapse; margin: 16px 0; }
 td, th { border: 1px solid #8888; padding: 3px 8px; text-align: start; vertical-align: top; }
-iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
 </style>
 </head>
 <body>
@@ -26,11 +25,14 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
 <ol id="log"></ol>
 <details><summary>The events, side by side</summary><table id="events"></table></details>
 <details><summary>In the order they happened</summary><pre id="order"></pre></details>
-<div id="stage"></div>
+<div id="stage" aria-hidden="true"></div>
 <script>
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  /* Closed, so that the frames do not fill the text an assistant reads of this page. */
+  var stage = $('stage').attachShadow({ mode: 'closed' });
+  stage.innerHTML = '<style>iframe{border:1px solid #888;margin:0 8px 8px 0}</style>';
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var q = new URLSearchParams(location.search), SEND = q.get('send') === '1';
   var size = (q.get('size') || '390x700').split('x').map(function (n) { return parseInt(n, 10); });
@@ -105,11 +107,10 @@ iframe { border: 1px solid #888; margin: 0 8px 8px 0; }
     forget();
     sessionStorage.setItem('mm_ab_go', JSON.stringify({ r: FROM }));
     var f = document.createElement('iframe');
-    f.setAttribute('aria-hidden', 'true'); // the frames would fill the text an assistant reads of this page
     f.name = 'ab-check'; f.width = size[0]; f.height = size[1]; f.title = version;
     /* The browser keeps a page for ten minutes; a new address brings the one that is live now. */
     f.src = '/pt/?utm_source=ab-check&ab=' + version.toLowerCase() + '&t=' + Date.now();
-    $('stage').appendChild(f);
+    stage.appendChild(f);
     return new Promise(function (ok, no) {
       /* Before Google's script arrives, on this page and on the next one it opens. */
       var early = setInterval(function () {

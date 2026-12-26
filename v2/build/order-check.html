@@ -47,7 +47,6 @@ li{overflow-wrap:anywhere}
   async function open(lang, figures) {
     var html = await (await fetch('/v2/' + lang + '/?check=' + Date.now(), { cache: 'no-store' })).text();
     var f = document.createElement('iframe');
-    f.setAttribute('aria-hidden', 'true'); // the frames would fill the text an assistant reads of this page
     f.width = 375; f.height = 720;
     f.figures = figures;
     stage.appendChild(f);
