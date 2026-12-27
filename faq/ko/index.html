@@ -45,7 +45,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Roboto+Condensed:wght@700&display=swap">
 <link rel="stylesheet" href="/faq/assets/family.css?v=2f84451a">
-<link rel="stylesheet" href="/faq/assets/faq.css?v=47735162">
+<link rel="stylesheet" href="/faq/assets/faq.css?v=f344644d">
 <!-- Google Analytics (GA4), Consent Mode v2. ONE measurement ID for the whole
      mmendelson.com family, so a hub -> apps -> run journey is one session:
      the _ga cookies land on .mmendelson.com and every site reads the same
@@ -86,7 +86,7 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0MHS4QK452"></script>
 </head>
-<body class="old">
+<body>
 <header class="bar">
 <a class="brand-logo" href="/" aria-label="apps.mmendelson.com — home">
     <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -104,14 +104,18 @@
 <div class="lang-selector"><button type="button" class="lang-btn" aria-label="Language" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu"><a href="/faq/ko/" class="lang-option active" lang="ko" aria-current="true">한국어</a><a href="/faq/de/" class="lang-option" lang="de">Deutsch</a><a href="/faq/en/" class="lang-option" lang="en">English</a><a href="/faq/es/" class="lang-option" lang="es">Español</a><a href="/faq/fr/" class="lang-option" lang="fr">Français</a><a href="/faq/it/" class="lang-option" lang="it">Italiano</a><a href="/faq/pt/" class="lang-option" lang="pt">Português (Brasil)</a><a href="/faq/ru/" class="lang-option" lang="ru">Русский</a><a href="/faq/nl/" class="lang-option" lang="nl">Nederlands</a><a href="/faq/pt-pt/" class="lang-option" lang="pt-PT">Português (Portugal)</a><a href="/faq/pl/" class="lang-option" lang="pl">Polski</a><a href="/faq/cs/" class="lang-option" lang="cs">Čeština</a><a href="/faq/sk/" class="lang-option" lang="sk">Slovenčina</a><a href="/faq/sl/" class="lang-option" lang="sl">Slovenščina</a><a href="/faq/hr/" class="lang-option" lang="hr">Hrvatski</a><a href="/faq/hu/" class="lang-option" lang="hu">Magyar</a><a href="/faq/el/" class="lang-option" lang="el">Ελληνικά</a><a href="/faq/da/" class="lang-option" lang="da">Dansk</a><a href="/faq/nb/" class="lang-option" lang="nb">Norsk bokmål</a><a href="/faq/sv/" class="lang-option" lang="sv">Svenska</a><a href="/faq/fi/" class="lang-option" lang="fi">Suomi</a><a href="/faq/ja/" class="lang-option" lang="ja">日本語</a><a href="/faq/zh-cn/" class="lang-option" lang="zh-CN">简体中文</a><a href="/faq/zh-tw/" class="lang-option" lang="zh-TW">繁體中文</a><a href="/faq/th/" class="lang-option" lang="th">ไทย</a><a href="/faq/he/" class="lang-option" lang="he">עברית</a><a href="/faq/id/" class="lang-option" lang="id">Bahasa Indonesia</a><a href="/faq/ms/" class="lang-option" lang="ms">Bahasa Melayu</a></div></div>
 </header>
 <main>
+<div class="top">
 <h1>자주 묻는 질문</h1>
-<ul class="list"><li><a href="#pacer">Pacer Data Field는 어떻게 사용하나요?</a></li><li><a href="#split-pacer-pro">Split Pacer Pro는 어떻게 사용하나요?</a></li></ul>
+<p>질문을 선택하면 바로 아래에 답변이 열립니다.</p>
+</div>
+<details class="q" name="faq">
+<summary><img src="/img/pacer.jpeg" alt="" width="84" height="84"><h2>Pacer Data Field는 어떻게 사용하나요?</h2><span class="has">4단계로 설정하기 · 숫자 읽는 법</span><svg class="i i-more" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg></summary>
 <article id="pacer">
 <div class="lead">
-<h2>Pacer Data Field는 어떻게 사용하나요?</h2>
 <p>거리와 목표 시간을 입력하면 Pacer가 목표를 이루는 데 필요한 페이스를 보여줍니다. 출발이 느렸나요? 필요한 페이스를 바로 다시 계산합니다.</p>
 <p>달리기 전용이 아닙니다. 자전거, 걷기, 하이킹처럼 거리를 측정하는 활동이라면 모두 쓸 수 있고, 화면에는 페이스나 속도를 표시할 수 있습니다.</p>
 </div>
+<nav class="jump"><a href="#pacer-steps">4단계로 설정하기<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a><a href="#pacer-parts">숫자 읽는 법<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a></nav>
 
 <section class="race" id="pacer-race" data-sums="Pacer" data-avg="Avg" data-now="Instant">
 <svg viewBox="-150 -174 300 348" class="watch" role="img" aria-label="5km 지점, 26:00이 지난 Pacer 화면. 예상 기록은 52:00이고, 빨간색으로 +2:00이 표시되며, 필요한 페이스는 1km당 4:48입니다." xmlns="http://www.w3.org/2000/svg"><defs>
@@ -341,13 +345,16 @@
 </div>
 </section>
 </article>
+</details>
 
+<details class="q" name="faq">
+<summary><img src="/img/split-pacer-pro.png" alt="" width="84" height="84"><h2>Split Pacer Pro는 어떻게 사용하나요?</h2><span class="has">5단계로 설정하기 · 숫자 읽는 법</span><svg class="i i-more" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg></summary>
 <article id="split-pacer-pro">
 <div class="lead">
-<h2>Split Pacer Pro는 어떻게 사용하나요?</h2>
 <p>완주 목표 시간과 함께 중간 목표를 4개까지 정할 수 있습니다. 화면에는 다음 중간 목표까지 필요한 페이스와 예상 완주 시간이 나옵니다. 오르막에서 시간을 잃었나요? 모든 것을 바로 다시 계산합니다.</p>
 <p>달리기 전용이 아닙니다. 자전거, 걷기, 하이킹처럼 거리를 측정하는 활동이라면 모두 쓸 수 있고, 화면에는 페이스나 속도를 표시할 수 있습니다.</p>
 </div>
+<nav class="jump"><a href="#split-pacer-pro-steps">5단계로 설정하기<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a><a href="#split-pacer-pro-parts">숫자 읽는 법<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a></nav>
 
 <section class="race" id="split-pacer-pro-race" data-sums="Split">
 <svg viewBox="-150 -174 300 348" class="watch" role="img" aria-label="4.5km 지점의 Split Pacer Pro 화면. 3km와 6km 중간 목표 사이입니다. 6km 예상 시간은 30:30이고, 빨간색으로 +0:30이 표시되며, 필요한 페이스는 1km당 4:45입니다. 아래에는 완주 예상 50:50, 50초 뒤처짐이 나옵니다." xmlns="http://www.w3.org/2000/svg"><defs>
@@ -638,6 +645,7 @@
 <p class="note">컬러 화면이 아닌 시계처럼 숫자가 더 적게 나오는 시계도 있습니다. 그럴 때는 부호만 보세요. −는 앞섬, +는 뒤처짐입니다.</p>
 </section>
 </article>
+</details>
 </main>
 <footer class="site-footer">
 <div class="footer-inner">

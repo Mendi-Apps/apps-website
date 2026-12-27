@@ -5,6 +5,7 @@ module.exports = {
     h1: 'Preguntas frecuentes',
     description: 'Cómo usar las apps de Garmin de M. Mendelson, paso a paso y con imágenes.'
   },
+  top: { pick: 'Elige una pregunta y la respuesta se abrirá justo debajo.' },
   controls: { play: 'Reproducir', pause: 'Pausar', again: 'Volver a empezar', distance: 'Distancia recorrida' },
   pacer: {
     title: '¿Cómo se usa Pacer Data Field?',

@@ -5,6 +5,7 @@ module.exports = {
     h1: 'Usein kysyttyä',
     description: 'Näin käytät M. Mendelsonin Garmin-sovelluksia, vaihe vaiheelta ja kuvien kera.'
   },
+  top: { pick: 'Valitse kysymys, niin vastaus avautuu heti sen alle.' },
   controls: { play: 'Toista', pause: 'Tauko', again: 'Aloita alusta', distance: 'Kuljettu matka' },
   pacer: {
     title: 'Miten Pacer Data Fieldiä käytetään?',

@@ -154,12 +154,17 @@ ${more[k] || ''}${W[k].note ? `<p class="note">${esc(W[k].note)}</p>\n` : ''}</d
 </li>`;
   };
   const start = X.view(X.STILL, 0, {}), end = X.RACE.distance;
-  const answer = `<article id="${key}">
+  /* One card for each question. The browser itself opens it and closes the others (they
+     share a name), with a finger, a mouse or the keyboard, and with no JavaScript. */
+  return `<details class="q" name="faq">
+<summary><img src="${A.icon}" alt="" width="84" height="84"><h2>${esc(S.title)}</h2><span class="has">${esc(W.title)} · ${esc(S.parts.title)}</span>${icon('more')}</summary>
+<article id="${key}">
 <div class="lead">
-${T.top ? '' : `<h2>${esc(S.title)}</h2>\n`}<p>${esc(S.intro)}</p>
+<p>${esc(S.intro)}</p>
 <p>${esc(S.sports)}</p>
 </div>
-${T.top ? `<nav class="jump"><a href="#${key}-steps">${esc(W.title)}${icon('down')}</a><a href="#${key}-parts">${esc(S.parts.title)}${icon('down')}</a></nav>\n` : ''}
+<nav class="jump"><a href="#${key}-steps">${esc(W.title)}${icon('down')}</a><a href="#${key}-parts">${esc(S.parts.title)}${icon('down')}</a></nav>
+
 <section class="race" id="${key}-race" data-sums="${Q.sums}"${S.names.avg ? ` data-avg="${esc(S.names.avg)}" data-now="${esc(S.names.now)}"` : ''}>
 ${D.raceWatch(S)}
 <div class="side">
@@ -187,13 +192,8 @@ ${[...Object.keys(A.cells), 'hr'].map((k) => { const [name, about] = S.parts[k] 
 </ol>
 </div>
 ${S.parts.note ? `<p class="note">${esc(S.parts.note)}</p>\n` : ''}</section>
-</article>`;
-  /* One card for each question. The browser itself opens it and closes the others (they
-     share a name), with a finger, a mouse or the keyboard, and with no JavaScript. */
-  return T.top ? `<details class="q" name="faq">
-<summary><img src="${A.icon}" alt="" width="84" height="84"><h2>${esc(S.title)}</h2><span class="has">${esc(W.title)} · ${esc(S.parts.title)}</span>${icon('more')}</summary>
-${answer}
-</details>` : answer;
+</article>
+</details>`;
 }
 
 /* ---------- pages ---------- */
@@ -211,8 +211,6 @@ function page(lang) {
   const menu = languages.length < 2 ? '' : `<div class="lang-selector"><button type="button" class="lang-btn" aria-label="Language" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu">${
     [lang, ...languages.filter((l) => l !== lang)].map((l) => `<a href="/faq/${l.code}/" class="lang-option${l === lang ? ' active' : ''}" lang="${l.tag}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('')}</div></div>`;
   const names = Object.keys(QUESTIONS).filter((k) => T[k]);
-  const top = T.top ? `<div class="top">\n<h1>${esc(T.page.h1)}</h1>\n<p>${esc(T.top.pick)}</p>\n</div>` : `<h1>${esc(T.page.h1)}</h1>`;
-  const list = T.top || names.length < 2 ? '' : `<ul class="list">${names.map((k) => `<li><a href="#${k}">${esc(T[k].title)}</a></li>`).join('')}</ul>\n`;
   return `<!DOCTYPE html>
 <html lang="${lang.tag}"${lang.code === 'he' ? ' dir="rtl"' : ''}>
 <head>
@@ -230,14 +228,17 @@ ${icons}
 <link rel="stylesheet" href="${asset('faq.css')}">
 ${analytics}
 </head>
-<body${T.top ? '' : ' class="old"'}>
+<body>
 <header class="bar">
 ${brand}
 ${menu}
 </header>
 <main>
-${top}
-${list}${names.map((k) => question(k, T, lang.code)).join('\n\n')}
+<div class="top">
+<h1>${esc(T.page.h1)}</h1>
+<p>${esc(T.top.pick)}</p>
+</div>
+${names.map((k) => question(k, T, lang.code)).join('\n\n')}
 </main>
 <footer class="site-footer">
 <div class="footer-inner">

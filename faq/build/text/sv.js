@@ -5,6 +5,7 @@ module.exports = {
     h1: 'Vanliga frågor',
     description: 'Så använder du Garmin-apparna från M. Mendelson, steg för steg och med bilder.'
   },
+  top: { pick: 'Välj en fråga, så öppnas svaret direkt under den.' },
   controls: { play: 'Spela upp', pause: 'Pausa', again: 'Börja om', distance: 'Tillryggalagd distans' },
   pacer: {
     title: 'Hur använder jag Pacer Data Field?',

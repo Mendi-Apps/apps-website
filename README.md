@@ -281,8 +281,6 @@ It does not take part in the ABC test: it loads neither `ab.js` nor the test's s
 
 **The questions open and close.** The page starts as a short list of questions, one card each, all closed. Pressing one opens its answer right there and closes the other. The question stays on top while its answer is read, so one press closes it from anywhere. `/faq/en/#pacer` opens with that question open, and so does the address of any part of it (`#pacer-goal`). It is the browser's own `<details name="faq">`, so it works with the keyboard, with a screen reader and without JavaScript; `faq.js` only keeps the pressed question in its place and writes its address in the bar.
 
-**Two looks at once, for now.** Only English has that look, until the owner validates it. The other languages keep the old one (`<body class="old">`), a list of links with all the answers below it. A language changes looks when its text file has `top`. After the last one has it, delete the end of `faq.css` (the rules that start with `.old`) and what `build.js` does for a language without `top`.
-
 | File | What it is |
 |---|---|
 | `faq/build/text/{lang}.js` | All the words of one language, and nothing else |
