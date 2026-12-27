@@ -28,6 +28,8 @@ const SIGNS = {
 const large = (screens, over = '') => small(160, 135, 0.96, watch(screens, { strap: 16, over }));
 const clock = `<g ${FACE} fill="#fff">${word(0, 0, 62, '10:09')}</g>`;
 const item = (body) => `<g class="menu fit"><rect x="-104" y="-27" width="208" height="54" rx="8" fill="${BLUE}"/><path d="M-46-62H46M-32-88H32M-46 62H46M-32 88H32" stroke="#5a626b" stroke-width="9" stroke-linecap="round"/><g ${FACE} fill="#fff">${body}</g></g>`;
+/* The button with the options of a face, where no manual says what the watch calls it. */
+const SLIDERS = '<path d="M-26-9H4M20-9H26M-26 9H-14M2 9H26" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#fff" stroke-width="4"><circle cx="12" cy="-9" r="6"/><circle cx="-6" cy="9" r="6"/></g>';
 const preview = (screen) => `<g transform="scale(.7)">${screen}</g><circle r="77" fill="none" stroke="#5a626b" stroke-width="3"/>`;
 const free = (color) => ROUTE.free(ROUTE.done, false, color);
 const WHITE = '#fff';
@@ -68,7 +70,7 @@ const PICTURES = {
     const option = (value) => item(word(0, -11, 21, A.route) + word(0, 13, 19, value));
     return {
       still, times: [1500, 1300, 1500, 1200, 1300, 1600, 1500, 3000],
-      body: large(on('0', still, free()) + on('1', still, item(lines(menu[0]))) + on('2', still, preview(free())) + on('3', still, item(lines(menu[1]))) + on('4', still, item(lines(menu[2]))) +
+      body: large(on('0', still, free()) + on('1', still, item(lines(menu[0]))) + on('2', still, preview(free())) + on('3', still, item(lines(menu[1]))) + on('4', still, item(menu[2] ? lines(menu[2]) : SLIDERS)) +
         on('5', still, option(A['is:red'])) + on('6', still, option(A['is:white'])) + on('7', still, free(WHITE)),
       press('menu', '0', still) + press('down', '3', still) + press('start', '1-2,4-5', still))
     };
@@ -119,7 +121,7 @@ ${Object.entries(entries).map(([k, [ask, tell]]) => `<li><h4>${say(ask)}</h4><di
 ${rows(W.list)}`,
     'look-and-options': (W) => `${cards([
       shown('look-and-options', 'phone', (alt) => scene('phone', alt)),
-      shown('look-and-options', 'watch', (alt) => scene('watch', alt), [hold, menu[0], W.start, menu[2]])
+      shown('look-and-options', 'watch', (alt) => scene('watch', alt), [hold, menu[0], W.start, W.customize])
     ])}
 ${rows(W.list, { each: jumps(kit.settings) })}`,
     'trial-or-not': (W) => `<div class="heads" aria-hidden="true"><span></span><b>${heads[0]}</b><b>${heads[1]}</b></div>

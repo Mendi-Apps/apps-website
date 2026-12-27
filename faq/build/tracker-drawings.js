@@ -50,7 +50,7 @@ function card(S, x, y, w, text, live, end = Infinity) {
       const lines = wrap(S.page[name], label / SIZE), tall = ROW + (Math.max(lines.length, keys.length) - 1) * STEP;
       if (at + tall > end) { end = 0; return; }
       if (at > y + 6) body += `<path d="M${x + 10} ${at}H${x + w - 10}" stroke="${LINE}"/>`;
-      inside += `<g class="fit">${box(left, at, label, tall)}${lines.map((l, i) => side(S, left, label, (at + 15 + i * STEP).toFixed(1), l, ` fill="${GREY}"`)).join('')}</g>
+      inside += `<g class="fit">${box(left, at, label, tall)}<g class="label">${lines.map((l, i) => side(S, left, label, (at + 15 + i * STEP).toFixed(1), l, ` fill="${GREY}"`)).join('')}</g></g>
 <g class="fit">${box(right, at, value, tall)}${keys.map((key, i) => put(key, right, (at + 15 + i * STEP).toFixed(1))).join('')}</g>`;
       at += tall;
     });

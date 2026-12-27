@@ -98,7 +98,7 @@ const PAGE = '#0f0f11', CARD = '#17171a', INK = '#ededed', MUTED = '#a5a29a', LI
 function teams(S) {
   const still = 11, x = 14, w = 232, inner = w - 28, P = S.pairing, n = CODE.length, mid = w / 2;
   const button = (y, text) => `<g class="fit"><rect x="${x}" y="${y}" width="${inner}" height="34" rx="10" fill="${BLUE}"/>${say(mid, y + 22, Math.min(14, (inner - 16) / width(text)).toFixed(1), text, ' text-anchor="middle" font-weight="600" fill="#fff"')}</g>`;
-  const head = (text) => { const list = wrap(text, inner / 15); return list.map((l, i) => say(x, 70 + i * 18 - (list.length - 1) * 6, 15, l, ` font-weight="600" fill="${INK}"`)).join(''); };
+  const head = (text) => { const list = wrap(text, inner / 15); return `<g class="label">${list.map((l, i) => say(x, 70 + i * 18 - (list.length - 1) * 6, 15, l, ` font-weight="600" fill="${INK}"`)).join('')}</g>`; };
   const tap = (list, cx, cy) => on(list, still, `<circle class="tap" cx="${cx}" cy="${cy}" r="15" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="2"/>`);
   const typed = [...CODE].map((_, i) => on(i === n - 1 ? `${n}-6` : String(i + 1), still, say(mid, 125, 25, CODE.slice(0, i + 1), ` text-anchor="middle" font-weight="600" letter-spacing="3" fill="${INK}"`))).join('');
   const row = (i, name, list) => {

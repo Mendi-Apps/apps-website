@@ -564,11 +564,12 @@ test('the drawings only show words that the app and the watch really show', () =
       return [...Object.values(names.pairing(code)), 'Harbor', 'Lakeside', 'Northgate', 'Oakvale', 'HARBOR', 'OAKVALE', 'RIVERTON', 'CITY LEAGUE', 'HARBOR PARK', 'apps.mmendelson.com/fm-pair', ...[1, 2, 3, 4, 5].map((n) => 'ZA8MG'.slice(0, n)), '•', "86'", '2–1', '50%',
         join(w['see:saturday'], '14 ' + w['see:month']), join('CITY LEAGUE', '14 ' + w['see:month']), join(w['see:today'], '16:00'), join(w['see:tomorrow'], '20:30'), join('CITY LEAGUE', w['see:second']), w['see:goal'] + " Costa 81'"];
     },
-    /* The free app writes in English in every language, and so does its page. */
-    'route-silhouette': () => [...ROUTE_WORDS, ...[1, 2, 3, 4].map((n) => 'K7P2'.slice(0, n))]
+    /* The free app writes in English in every language, and so does its page. Premium cuts its lines itself. */
+    'route-silhouette': (code) => [...ROUTE_WORDS, ...names.app('premium-route-silhouette', code)['see:visit'].split('\\n'), ...[1, 2, 3, 4].map((n) => 'K7P2'.slice(0, n))]
   };
   const ROUTE_WORDS = ['Sat - 26 Dec 2026', 'Pace', 'Time', 'Wait for pair code...', '(up to 5 minutes)', 'Please visit', 'mmendelson.com/pair', 'and enter the code below', 'to pair your device.',
     'strava.com', 'mmendelson.com', 'Pair Watch', 'Watch code:', 'Next', 'Strava', 'Authorize', 'Paired Successfully', 'No data'];
+  const bare = (t) => t.replace(/\s/g, '');
   const check = (code, q, real) => {
     const p = open(code), words = [...p.d.querySelectorAll('#' + q + ' svg[role="img"]')].flatMap((svg) => {
       /* A long name takes more than one line: the lines of one label count as one. */
@@ -576,7 +577,8 @@ test('the drawings only show words that the app and the watch really show', () =
       return [...menus.map((g) => [...g.querySelectorAll('text')].map((t) => t.textContent).join(' ')), ...[...svg.querySelectorAll('text')].filter((t) => !t.closest('.menu, .label')).map((t) => t.textContent)];
     });
     assert(words.length > 40, code + ' ' + q + ' has only ' + words.length + ' words');
-    words.filter(Boolean).forEach((w) => assert(NUMBER.test(w) || real.includes(w), code + ' ' + q + ' shows "' + w + '", and neither the app nor the watch does'));
+    /* Only the page of the Tracker writes the decimals of each language. */
+    words.filter(Boolean).forEach((w) => assert(NUMBER.test(q === 'tracker' ? w.replace(',', '.') : w) || real.some((r) => r && bare(r) === bare(w)), code + ' ' + q + ' shows "' + w + '", and neither the app nor the watch does'));
     return p;
   };
   languages.forEach(({ code }) => Object.keys(QUESTIONS).filter((q) => text[code][q]).forEach((q) => {

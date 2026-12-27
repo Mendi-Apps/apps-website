@@ -56,8 +56,38 @@ MENUS.ms = MENUS.en;
 const menus = (lang) => MENUS[lang];
 
 /* Choosing a watch face, as Garmin's manuals write it: the menu, the button that puts it on
-   and the one with its options. Only in the languages that have the questions that use them. */
-const FACES = { en: ['Watch Face', 'Apply', 'Customize'] };
+   and the one with its options. Where no manual gives the last one, the watch shows a picture
+   instead, and the text describes it. */
+const FACES = {
+  en: ['Watch Face', 'Apply', 'Customize'],
+  cs: ['Vzhled hodinek', 'Použít', 'Přizpůsobit'],
+  da: ['Urskive', 'Anvend', 'Tilpas'],
+  de: ['Displaydesign', 'Anwenden', 'Anpassen'],
+  el: ['Καντράν ρολογιού', 'Εφαρμογή'],
+  es: ['Pantalla para el reloj', 'Aplicar', 'Personalizar'],
+  fi: ['Kellotaulu', 'Käytä', 'Mukauta'],
+  fr: ['Cadran de montre', 'Appliquer', 'Personnaliser'],
+  he: ['פרצוף שעון', 'החל'],
+  hr: ['Izgled sata', 'Primijeni', 'Prilagodi'],
+  hu: ['Számlap', 'Alkalmazás'],
+  id: ['Tampilan Jam', 'Terapkan'],
+  it: ['Quadrante orologio', 'Applica', 'Personalizza'],
+  ja: ['ウォッチフェイス', '適用'],
+  ko: ['시계 화면', '적용'],
+  nb: ['Urskive', 'Bruk', 'Tilpass'],
+  nl: ['Wijzerplaat', 'Toepassen', 'Aanpassen'],
+  pl: ['Tarcza zegarka', 'Zastosuj', 'Dostosuj'],
+  pt: ['Visor do relógio', 'Aplicar', 'Personalizar'],
+  'pt-pt': ['Mostrador de relógio', 'Aplicar', 'Personalizar'],
+  ru: ['Циферблат', 'Применить', 'Настроить'],
+  sk: ['Obrázok pozadia', 'Použiť'],
+  sl: ['Videz ure', 'Uporabi', 'Prilagodi'],
+  sv: ['Urtavla', 'Verkställ', 'Anpassa'],
+  th: ['หน้าปัดนาฬิกา', 'ใช้'],
+  'zh-cn': ['表盘', '应用'],
+  'zh-tw': ['錶面', '套用']
+};
+FACES.ms = FACES.en;
 const faces = (lang) => FACES[lang];
 
 /* The texts of /tracker/ and of /fm-pair/ are an object inside the page itself. */

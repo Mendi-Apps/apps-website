@@ -56,6 +56,7 @@ module.exports = {
       has: 'On your phone, or right on your watch',
       intro: 'It always works on your phone. With watch faces, on most watches, you can do it right on the watch too.',
       start: 'START',
+      customize: 'Customize',
       cards: {
         phone: {
           title: 'On your phone',
