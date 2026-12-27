@@ -45,7 +45,7 @@ ${opts.heart ? arcOf(Split.heart(km)) : ''}${opts.rings ? ringsOf(CELLS) : ''}</
 const LABEL = 12, LINE = 14.5;
 function wrap(text, most) {
   const out = [''];
-  text.split(' ').forEach((w) => {
+  text.split(/ (?![:;?!])/).forEach((w) => {  /* French: the colon stays with its word */
     const now = out[out.length - 1], next = now ? now + ' ' + w : w;
     if (now && width(next) > most) out.push(w); else out[out.length - 1] = next;
   });
@@ -59,7 +59,7 @@ function settings(S, rows, script, still) {
   let y = 4;
   const place = {};
   rows.forEach(([k, label, , kind]) => {
-    const lines = wrap(label, (kind === 'switch' ? 120 : 164) / LABEL);
+    const lines = wrap(label, (kind === 'switch' ? 120 : 160) / LABEL);
     place[k] = { y, lines, h: lines.length * LINE + (kind === 'switch' ? 14 : 44) };
     y += place[k].h;
   });
