@@ -25,8 +25,8 @@ const SHOTS = {
   lap: (from, to) => () => shot(lcd(from)) + NEXT + shot(lcd(to)),
   invert: (text) => ({ T }) => shot(lcd(text), T.off) + shot(lcd(text, ' inv'), T.on),
   heart: () => shot(small(arcOf(Pacer.heart(5)))),
-  count: () => shot(grid(LIVE.PREMIUM, 31, [[48, -27, '5km'], [-48, 27, '10km'], [48, 27, '15km']]), '3') +
-    shot(grid(LIVE.TIME, 23, [[0, -27, '5km'], [68, -27, '10km'], [-68, 27, '15km'], [0, 27, '21.1km'], [68, 27, '42.2km']]), '5'),
+  count: () => shot(grid(LIVE.PREMIUM, 29, [[48, -27, '5km'], [-48, 27, '10km'], [48, 27, '15km']]), '3') +
+    shot(grid(LIVE.TIME, 19, [[0, -27, '5km'], [68, -27, '10km'], [-68, 27, '15km'], [0, 27, '21.1km'], [68, 27, '42.2km']]), '5'),
   rotate: () => shot(`${lcd('5km', ' done')}${lcd('10km', ' done')}`) + NEXT + shot(`${lcd('10km', ' done')}${lcd('15km')}`),
   message: ({ S, T }) => shot(lcd([S.names.time + ' | ' + T.drink, '45:00']))
 };
