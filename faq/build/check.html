@@ -55,6 +55,7 @@ a{color:#9cc2ff}
     const w = f.contentWindow, d = f.contentDocument, bad = [], say = (x) => { if (!bad.includes(x)) bad.push(x); };
     const wide = d.documentElement.clientWidth;
     w.errs.forEach(say);
+    d.querySelectorAll('.ring').forEach((e) => { if (w.getComputedStyle(e).fill !== 'none') say('an outline hides what is under it in ' + e.closest('[id]').id); });
     d.body.classList.add('measure');
     if (d.documentElement.scrollWidth > wide) say('the page is ' + d.documentElement.scrollWidth + ' wide');
     const within = (a, b, slack) => a.left >= b.left - slack && a.right <= b.right + slack && a.top >= b.top - slack && a.bottom <= b.bottom + slack;
