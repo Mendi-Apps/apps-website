@@ -51,7 +51,7 @@ function settings(S, rows, script, still) {
       focus ? on(focus, still, `<rect x="14" y="${top + 3}" width="168" height="27" rx="6" fill="none" stroke="${BLUE}" stroke-width="2.5"/>`) : ''}${values}${carets}</g>`;
   }).join('\n');
   const moves = scenes.map((s, i) => [i, 0, -s.up]).filter((m, i, list) => !i || m[2] !== list[i - 1][2]);
-  const id = S.key + '-list';
+  const id = S.key + '-' + rows[0][0] + '-list';  /* an app can have two of these lists */
   return phone(12, 6, 196, 258, `
 ${say(14, 37, Math.min(14, 165 / width(S.names.name)).toFixed(1), S.names.name, ' font-weight="600" fill="#15171a"')}
 <clipPath id="${id}"><path d="M6 47H190V237q0 15-15 15H21q-15 0-15-15Z"/></clipPath><path d="M6 46.5H190" stroke="#d9dde2"/>

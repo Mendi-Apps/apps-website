@@ -301,7 +301,7 @@ on-page data exists (never invent them — it violates schema policy).
 
 Answers for people who use the apps, with drawings that move. Each question has an address of its own (`https://apps.mmendelson.com/faq/en/#pacer`), to send to a user or to put in a store description; `/faq/#pacer` picks the language by itself.
 
-Two questions so far, both in the 28 languages of the site: "How do I use the Pacer Data Field?" (`#pacer`) and "How do I use Split Pacer Pro?" (`#split-pacer-pro`). A new question starts in English only, and goes to the other languages after the owner validates it. Open since 2026-12-26: search engines may list it, the 28 pages are in `sitemap.xml`, and the site links to it ("Links to the FAQ" above).
+One question for each data field ("How do I use Split Pacer Pro?"). The address of each one is its key in `QUESTIONS`, in `build.js`: `#live-time-predictor`, `#pacer`, `#tracker`, `#live-predictor-premium`, `#split-pacer-pro`, `#live-pace-speed-calculator`. A new question starts in English only, and goes to the other languages after the owner validates it; `build.js` says which languages still lack one. Open since 2026-12-26: search engines may list it, the 28 pages are in `sitemap.xml`, and the site links to it ("Links to the FAQ" above).
 
 It draws no version of the ABC test and looks the same to everyone. It only counts a store opened here for the version the visitor came from ("The ABC test" above, "The FAQ is part of the visit").
 
@@ -314,8 +314,11 @@ It draws no version of the ABC test and looks the same to everyone. It only coun
 | `faq/build/app-strings.json` | The app's own words, copied from its source by `app-strings.js`. **Do not edit by hand** |
 | `faq/build/drawings.js` | The drawings: watch, phone, runner, and the screen of the Pacer. No words in it |
 | `faq/build/split-drawings.js` | The screen and the settings of Split Pacer Pro |
+| `faq/build/live-drawings.js` | The screens and the settings of the three with a grid of targets: Live Time Predictor, Live Predictor Premium and Live Pace Speed Calculator |
+| `faq/build/tracker-drawings.js` | The page the followers of the Tracker see, and its steps |
+| `faq/build/settings-drawing.js` | The settings on the phone, a long list that scrolls as it is filled in |
 | `faq/build/build.js` | Puts the page together and writes `faq/index.html`, `faq/{lang}/index.html` and `faq/assets/family.css`. **Do not edit those by hand** |
-| `faq/assets/pacer.js`, `split.js` | The numbers of each example, with the same sums as the data field |
+| `faq/assets/pacer.js`, `split.js`, `live.js`, `tracker.js` | The numbers of each example, with the same sums as the data field. A page only loads the ones its questions need |
 | `faq/assets/faq.js`, `faq.css` | Movement and layout |
 | `faq/build/test.js` | Checks without a browser |
 | `faq/build/check.html` | Checks in a browser, on phone and desktop sizes |
@@ -339,14 +342,14 @@ The bar, the footer, the cookie notice, the analytics and the store links are re
 
 **Drawing rules.** Whole watch always, never cut. No Garmin logo or artwork. What the screen shows comes from the source of the data field, not from memory: names from its `strings.xml`, sums from its view.
 
-**Colors of the screen.** Green and red mean what they mean on the watch. In Split Pacer Pro the pace turns red only when it is too slow for the goal, and "--" shows only when the goal is out of reach. The finish is the one of version 107: done in time, it shows the pace of the goal and stays green. (Version 106 shows "--" and red at every finish.) `test.js` checks every 10 meters of the example.
+**Colors of the screen.** Green and red mean what they mean on the watch. In Split Pacer Pro the pace turns red only when it is too slow for the goal, and "--" shows only when the goal is out of reach. In the other data fields: Live Time Predictor and Live Predictor Premium show a distance in green once it is behind, and the pace in green or red when it is faster or slower than the average; Live Pace Speed Calculator shows a goal in white when the pace of the moment is enough, red when it is not, and green once it is reached. The finish of Split Pacer Pro is the one of version 107: done in time, it shows the pace of the goal and stays green. (Version 106 shows "--" and red at every finish.) `test.js` checks every 10 meters of the example.
 
-**Words inside a drawing.** Only what the app and the watch really write in that language. The Pacer and Split Pacer Pro have 5 languages (English, French, German, Portuguese, Russian); in the other 23 they write in English, so the drawing does too. Split Pacer Pro is read from the edition with the free trial: the one paid through Garmin also has Dutch and Spanish, and words some settings in another way. The menus of the watch come from Garmin's manuals. A name that no source confirms is a picture (the runner for Run, the runner and a gear for Run Settings, a circle with a 1 for one field). `test.js` fails when a drawing has any other word.
+**Words inside a drawing.** Only what the app and the watch really write in that language. The data fields have 5 languages (English, French, German, Portuguese, Russian; Live Time Predictor only English and Portuguese, and its word "Pace" is English in both); in the others they write in English, so the drawing does too. The Tracker is the exception: what its followers see is `/tracker/`, a page of this site in the 28 languages, and the drawing takes its words from there. Split Pacer Pro is read from the edition with the free trial: the one paid through Garmin also has Dutch and Spanish, and words some settings in another way. The menus of the watch come from Garmin's manuals. A name that no source confirms is a picture (the runner for Run, the runner and a gear for Run Settings, a circle with a 1 for one field). `test.js` fails when a drawing has any other word.
 
 When the app gets a new language or changes a word:
 
 ```sh
-node faq/build/app-strings.js <pacer or split-pacer-pro> <source of the app> && node faq/build/build.js
+node faq/build/app-strings.js <key of the question> <source of the app> && node faq/build/build.js
 ```
 
 A language that is new in the app also needs its line in `APP`, in `names.js`.
@@ -358,7 +361,7 @@ A language that is new in the app also needs its line in `APP`, in `names.js`.
 English always comes first, and the owner validates it before any other language is written. `build.js` allows that: a language without the new block leaves the question out of its page, and `build.js` says which ones still lack it.
 
 1. In `faq/build/text/en.js`, add a block next to `pacer` with the title and the texts. What is the same for every app (the words of the store buttons, the path on the watch, the colored arc) is read from `pacer`.
-2. Draw what is new. The watch, the phone, the menu and the pressed button of `drawings.js` are ready to use. For another data field, make a file like `split-drawings.js` (its screen, its settings, the shape of each number) and one like `split.js` in `faq/assets/` (its sums, taken from the view of the app, and the moments of its example).
+2. Draw what is new. The watch, the phone, the menu and the pressed button of `drawings.js` are ready to use. For another data field, make a file like `split-drawings.js` (its screen, its settings, the shape of each number; `about` says when one explanation is about several numbers) and one like `split.js` in `faq/assets/` (its sums, taken from the view of the app, and the moments of its example).
 3. Add the app to `IDS` in `faq/build/app-strings.js` and run it, so the drawings use the app's own words.
 4. In `faq/build/build.js`, add the question to `QUESTIONS`. Its key becomes the address (`#key`). Its place on the page comes by itself, from the figures of its app.
 5. Add its checks to `faq/build/test.js`.

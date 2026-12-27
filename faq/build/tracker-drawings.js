@@ -100,7 +100,7 @@ const map = (S, k) => `<svg class="map" viewBox="-116 -116 232 232" aria-hidden=
 /* The ID goes from the watch to a friend, with the address of the page. */
 function share(S) {
   const still = 2;
-  const left = small(88, 135, 0.6, watch(field(), { strap: 30, over: on('0-1', still, `<rect x="-3" y="-20" width="88" height="40" rx="12" fill="none" stroke="${BLUE}" stroke-width="5"/>`) }));
+  const left = small(88, 135, 0.6, watch(field(), { strap: 30, over: on('0-1', still, `<rect x="8" y="-20" width="79" height="40" rx="12" fill="none" stroke="${BLUE}" stroke-width="4"/>`) }));
   const bubble = (y, h, body) => `<g class="fit"><rect x="14" y="${y}" width="120" height="${h}" rx="13" fill="${BLUE}"/>${body}</g>`;
   const right = phone(168, 24, 146, 222, `
 <rect x="14" y="30" width="78" height="26" rx="13" fill="#d9dde2"/><rect x="14" y="62" width="54" height="26" rx="13" fill="#d9dde2"/>

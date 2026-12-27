@@ -354,7 +354,7 @@ module.exports = {
       dist: ['Distance', 'How far you’ve gone.'],
       own: ['Your pace', 'Takes turns between your average ({avg}) and your pace right now ({now}). Red when you’re going slower than your average.'],
       reached: ['A goal you’ve reached', 'It turns green and shows your time.'],
-      enough: ['A goal in white', 'The pace it needs from here on. White means you’re fast enough right now. The top takes turns between its distance and its time.'],
+      enough: ['A goal in white', 'The pace it needs from here on. White means you’re fast enough right now. The line above it takes turns between the goal’s distance and its time.'],
       faster: ['A goal in red', 'You need to go faster than you’re going now. If its time runs out before you get there, it stays red and shows how far you got.'],
       time: ['Time', 'Your time so far.']
     }
