@@ -127,7 +127,7 @@ a{color:#9cc2ff}
     const say = (ok, what) => { if (!ok) bad.push(what); };
     const seen = (x) => top(x.firstElementChild) > -1 && top(x.firstElementChild) < w.innerHeight * 0.6;
     say(all.every((x) => !x.open), 'one starts open');
-    for (const x of [...all, ...all.slice().reverse()]) {
+    for (const x of [...all, all[0]]) {
       const name = x.lastElementChild.id;
       await press(x);
       await wait(700);

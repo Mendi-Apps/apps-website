@@ -279,6 +279,10 @@ Answers for people who use the apps, with drawings that move. Each question has 
 
 It does not take part in the ABC test: it loads neither `ab.js` nor the test's settings.
 
+**The questions open and close.** The page starts as a short list of questions, one card each, all closed. Pressing one opens its answer right there and closes the other. The question stays on top while its answer is read, so one press closes it from anywhere. `/faq/en/#pacer` opens with that question open, and so does the address of any part of it (`#pacer-goal`). It is the browser's own `<details name="faq">`, so it works with the keyboard, with a screen reader and without JavaScript; `faq.js` only keeps the pressed question in its place and writes its address in the bar.
+
+**Two looks at once, for now.** Only English has that look, until the owner validates it. The other languages keep the old one (`<body class="old">`), a list of links with all the answers below it. A language changes looks when its text file has `top`. After the last one has it, delete the end of `faq.css` (the rules that start with `.old`) and what `build.js` does for a language without `top`.
+
 | File | What it is |
 |---|---|
 | `faq/build/text/{lang}.js` | All the words of one language, and nothing else |
@@ -299,7 +303,7 @@ After any change:
 node faq/build/build.js && NODE_PATH=/tmp/scratch/node_modules node faq/build/test.js
 ```
 
-Then open <https://apps.mmendelson.com/faq/build/check.html> once it is live. It opens every language at 15 widths, from 280 to 1280 px, and lists what is cut, sticks out, does not fit or is too small to read. Then it drags the runner while paused and lists what lost its words or kept moving. With `?view=320,360,412&lang=en&at=pacer-goal` it shows the page at those widths, side by side.
+Then open <https://apps.mmendelson.com/faq/build/check.html> once it is live. It opens every language at 15 widths, from 280 to 1280 px, and lists what is cut, sticks out, does not fit or is too small to read, with every question closed and with each one open. Then it opens and closes them one after the other, and drags the runner while paused and lists what lost its words or kept moving. With `?view=320,360,412&lang=en&at=pacer-goal` it shows the page at those widths, side by side. With `&ref=claude/some-branch` it does the same with a branch, before it is live.
 
 The bar, the footer, the cookie notice, the analytics and the store links are read from `index.html`, `assets/css/visual.css` and `privacy_policy/en/`, and the hours of the free trial from `v2/config.json`. After changing one of those there, run `build.js` again; `test.js` says when the FAQ is out of date.
 
@@ -308,6 +312,8 @@ The bar, the footer, the cookie notice, the analytics and the store links are re
 **Store buttons.** A paid app has two, always together and in this order: "Try it free" goes to the listing with the free trial (`kiezelpay` in `index.html`) and "Buy now" to the one paid through Garmin (`garmin-pay`). The app is the same in both, and the page says that either one will do. No prices. The names are the ones of the home page, read from `try` and `gpay` in `v2/build/strings.js`.
 
 **Drawing rules.** Whole watch always, never cut. No Garmin logo or artwork. What the screen shows comes from the source of the data field, not from memory: names from its `strings.xml`, sums from its view.
+
+**Colors of the screen.** Green and red mean what they mean on the watch. In Split Pacer Pro the pace turns red only when it is too slow for the goal, and "--" shows only when the goal is out of reach. The finish is the one of version 107: done in time, it shows the pace of the goal and stays green. (Version 106 shows "--" and red at every finish.) `test.js` checks every 10 meters of the example.
 
 **Words inside a drawing.** Only what the app and the watch really write in that language. The Pacer and Split Pacer Pro have 5 languages (English, French, German, Portuguese, Russian); in the other 23 they write in English, so the drawing does too. Split Pacer Pro is read from the edition with the free trial: the one paid through Garmin also has Dutch and Spanish, and words some settings in another way. The menus of the watch come from Garmin's manuals. A name that no source confirms is a picture (the runner for Run, the runner and a gear for Run Settings, a circle with a 1 for one field). `test.js` fails when a drawing has any other word.
 

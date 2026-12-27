@@ -26,13 +26,15 @@ const test = (name, fn) => tests.push([name, fn]);
 /* Opens a page with a clock of its own: run(ms) lets that much time go by. */
 function open(lang, o = {}) {
   const html = files[lang + '/index.html'].replace(/<script(?![^>]*json)[\s\S]*?<\/script>/g, '');
-  const w = new JSDOM(html, { runScripts: 'outside-only', url: 'https://apps.mmendelson.com/faq/' + lang + '/' }).window;
+  const w = new JSDOM(html, { runScripts: 'outside-only', url: 'https://apps.mmendelson.com/faq/' + lang + '/' + (o.hash || '') }).window;
   let queue = [], now = 0, seen;
   w.matchMedia = (q) => ({ matches: /reduced-motion/.test(q) ? !!o.calm : !!o.narrow });
   w.IntersectionObserver = function (f) { seen = f; this.observe = () => {}; };
   w.requestAnimationFrame = (f) => queue.push(f);
   w.sent = [];
   w.gtag = (...a) => w.sent.push(a);
+  w.scrollBy = () => {};
+  w.HTMLElement.prototype.scrollIntoView = function () { w.at = this.id; };
   w.eval(asset('pacer.js'));
   w.eval(asset('split.js'));
   w.eval(asset('faq.js'));
@@ -68,13 +70,29 @@ test('the sums of Split Pacer Pro are the ones of the app', () => {
   assert.strictEqual(Split.screen(6).finish, null, 'after the last split the finish is the one on top');
   assert.deepStrictEqual([Split.screen(8.9).ahead, Split.screen(9).gap, Split.screen(9).ahead], [false, '+0:00', true]);
   assert.strictEqual(Split.screen(5.9).need, '--', 'no pace gets to 6 km in 30:00 once it is past 30:00');
-  assert.deepStrictEqual(at(10), ['6km -> 10km', '6km | 31:00 | +1:00', '-0:20', true, '--', false, '49:40', '49:40']);
+  assert.deepStrictEqual(at(10), ['6km -> 10km', '6km | 31:00 | +1:00', '-0:20', true, '5:00/km', true, '49:40', '49:40']);
   for (let km = 0; km <= 10; km += 0.01) {
     const v = Split.view(km);
     Object.values(v.text).forEach((x) => assert(!/NaN|Infinity|undefined/.test(x), km + ': ' + x));
     assert(v.set.bar.width >= 0 && v.set.bar.width <= 155.5);
     assert(v.heart.zone === 3 && v.heart.angle < 30, 'the heart rate would cover a number');
   }
+});
+
+/* The owner, 2026-12-26: "--" and red only when the goal is not possible any more. */
+test('Split Pacer Pro is red only when too slow, and shows "--" only when the goal is out of reach', () => {
+  const race = Split.RACE, stops = [...race.splits, { at: race.distance, target: race.target }];
+  for (let m = 0; m <= 10000; m += 10) {
+    const km = m / 1000, v = Split.screen(km), stop = stops.find((x) => km < x.at) || stops[2], rest = stop.target - Math.floor(Pacer.elapsed(km, race) + 1e-6), done = m === 10000;
+    assert.strictEqual(v.need === '--', !done && rest <= 0, 'at ' + km);
+    if (!done) assert.strictEqual(v.fast, rest > 0 && race.legs.find((leg) => km <= leg.to).pace <= (m ? Math.floor(rest / (stop.at - km) + 1e-6) : stop.target / stop.at), 'at ' + km);
+  }
+  /* The same run with a harder goal: it finishes late. */
+  const late = Split.screen(10, { ...race, target: 2970 });
+  assert.deepStrictEqual([late.need, late.fast, late.gap, late.ahead], ['--', false, '+0:10', false]);
+  /* A slow last stretch does not matter once it is done in time. */
+  const tired = Split.screen(10, { ...race, legs: [{ to: 9, pace: 280 }, { to: 10, pace: 330 }] });
+  assert.deepStrictEqual([tired.need, tired.fast, tired.ahead], ['5:00/km', true, true]);
 });
 
 /* What the texts say about the example has to be what the example does. */
@@ -97,10 +115,11 @@ languages.forEach(({ code, tag }) => test(code + ': the page is complete and sta
   assert(!/undefined|NaN|\[object/.test(html));
   assert(!/ab\.js|id="ab"|mmAb/.test(html), 'the FAQ must not take part in the test');
   assert.strictEqual(html.match(/G-0MHS4QK452/g).length, 2);
-  const here = Object.keys(QUESTIONS).filter((q) => text[code][q]);
+  const here = Object.keys(QUESTIONS).filter((q) => text[code][q]), ids = [...d.querySelectorAll('[id]')].map((e) => e.id);
   here.forEach((q) => assert(d.getElementById(q), 'no address for ' + q));
-  assert.deepStrictEqual([...d.querySelectorAll('.list a')].map((a) => a.getAttribute('href')), here.length > 1 ? here.map((q) => '#' + q) : []);
-  const ids = [...d.querySelectorAll('[id]')].map((e) => e.id);
+  assert.deepStrictEqual([...d.querySelectorAll('.list a')].map((a) => a.getAttribute('href')), !text[code].top && here.length > 1 ? here.map((q) => '#' + q) : []);
+  assert.deepStrictEqual([...d.querySelectorAll('.q > article')].map((a) => a.id), text[code].top ? here : []);
+  d.querySelectorAll('a[href^="#"]').forEach((a) => assert(a.getAttribute('href') === '#' || ids.includes(a.getAttribute('href').slice(1)) || a.closest('footer, #consent-bar, .bar'), 'nothing at ' + a.getAttribute('href')));
   assert.strictEqual(new Set(ids).size, ids.length, 'the same id twice');
   [...html.matchAll(/url\(#([^)]+)\)/g)].forEach(([, id]) => assert(ids.includes(id), 'no ' + id));
   d.querySelectorAll('main svg:not([aria-hidden])').forEach((s) => assert(s.getAttribute('aria-label')));
@@ -108,6 +127,23 @@ languages.forEach(({ code, tag }) => test(code + ': the page is complete and sta
   d.querySelectorAll('a').forEach((a) => assert(a.getAttribute('href')));
   html.match(/(?:src|href)="\/[^"/][^"]*"/g).map((x) => /"\/([^"?#]*)/.exec(x)[1]).filter((f) => /\.\w+$/.test(f)).forEach((f) => assert(fs.existsSync(path.join(ROOT, f)), 'no file ' + f));
 }));
+
+test('one question opens at a time, and its address opens it', () => {
+  const now = (p) => [...p.d.querySelectorAll('.q')].filter((q) => q.open).map((q) => q.lastElementChild.id).join();
+  const p = open('en'), press = (id) => p.d.getElementById(id).parentElement.firstElementChild.click();
+  assert.deepStrictEqual([now(p), p.w.location.hash], ['', '']);
+  press('pacer');
+  assert.deepStrictEqual([now(p), p.w.location.hash], ['pacer', '#pacer']);
+  press('split-pacer-pro');
+  assert.deepStrictEqual([now(p), p.w.location.hash], ['split-pacer-pro', '#split-pacer-pro']);
+  press('split-pacer-pro');
+  assert.deepStrictEqual([now(p), p.w.location.hash], ['', '']);
+  assert.strictEqual(new Set([...p.d.querySelectorAll('.q')].map((q) => q.getAttribute('name'))).size, 1, 'the browser itself closes the others');
+  assert.strictEqual(now(open('en', { hash: '#split-pacer-pro' })), 'split-pacer-pro');
+  const deep = open('en', { hash: '#pacer-goal' });
+  assert.deepStrictEqual([now(deep), deep.w.at], ['pacer', 'pacer-goal']);
+  assert.strictEqual(now(open('en', { hash: '#nothing' })), '');
+});
 
 test('the race goes slow, on goal, ahead and done, and starts again', () => {
   const p = open('en'), race = p.$('#pacer-race'), says = [...race.querySelectorAll('.says p')];
@@ -138,7 +174,7 @@ test('Split Pacer Pro goes through its splits, and the finish takes the place of
     assert.strictEqual(shown(finish), parseFloat(f.dist) < 6);
     assert.strictEqual(race.classList.contains('done'), n === 6);
     if (n === 1) assert.strictEqual(f.last, '3km | 14:45 | -0:15');
-    if (n === 6) assert.deepStrictEqual([f.gap, f.time, race.querySelector('[data-k=gap]').getAttribute('fill')], ['-0:20', '49:40', Split.GREEN]);
+    if (n === 6) assert.deepStrictEqual([f.gap, f.time, f.need, ...['gap', 'now'].map((k) => race.querySelector(`[data-k=${k}]`).getAttribute('fill'))], ['-0:20', '49:40', '5:00/km', Split.GREEN, Split.GREEN]);
   }
   assert.deepStrictEqual(seen, [0, 1, 2, 3, 4, 5, 6, 0]);
   const slider = race.querySelector('input'), track = race.querySelector('.track');
