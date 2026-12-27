@@ -130,7 +130,7 @@ ${D.raceWatch(S)}
 <h3>${esc(S.race.label)}</h3>
 <div class="says">${S.race.says.map((line, i) => `<p${i === 1 ? '' : ' class="off"'}>${esc(line)}</p>`).join('')}</div>
 <div class="track" style="--p:.5"><div class="lane"><i></i></div>${D.arch}<div class="pin">${D.runner}</div><input type="range" min="0" max="10" step="0.05" value="5" aria-label="${esc(T.controls.distance)}" aria-valuetext="5.00 km" disabled></div>
-<div class="marks" aria-hidden="true"><span>0</span><span>5</span><span>10 km</span></div>
+<div class="marks" aria-hidden="true"><span>0</span><span>5</span><span dir="ltr">10 km</span></div>
 <div class="buttons">${toggle(T, 'big')}<button type="button" class="big" data-again hidden aria-label="${esc(T.controls.again)}">${icon('again')}</button></div>
 </div>
 </section>
