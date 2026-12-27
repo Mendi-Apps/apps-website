@@ -36,7 +36,10 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 .race h3 { margin: 0 0 8px; font: 500 14px/1.4 'IBM Plex Mono', monospace; color: var(--muted); }
 .side { min-width: 0; }
 .says { display: grid; min-height: 4.1em; font: 500 21px/1.35 'IBM Plex Serif', Georgia, serif; }
-.says p { margin: 0; animation: rise .35s ease-out; }
+/* All the lines share one place, so the tallest keeps the road and the buttons still while they take turns. */
+.says p { grid-area: 1 / 1; margin: 0; }
+.says .off { display: block !important; visibility: hidden; }
+.says p:not(.off) { animation: rise .35s ease-out; }
 
 .track { --tall: 74px; position: relative; height: var(--tall); margin-top: 14px; }
 .lane { position: absolute; inset: auto 0 0; height: 6px; border-radius: 3px; background: var(--bg3); overflow: hidden; }
@@ -177,5 +180,5 @@ figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-st
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .says p, .menu, .slide, .done .runner .won { animation: none; transition: none; }
+  .says p:not(.off), .menu, .slide, .done .runner .won { animation: none; transition: none; }
 }
