@@ -49,7 +49,7 @@ module.exports = {
       has: 'V telefóne alebo priamo na hodinkách',
       intro: 'V telefóne to ide vždy. Pri väčšine hodiniek sa ciferníky dajú meniť aj priamo na hodinkách.',
       start: 'START',
-      customize: 'Prispôsobiť',
+      customize: 'Ikona s posuvníkmi',
       cards: {
         phone: {
           title: 'V telefóne',
