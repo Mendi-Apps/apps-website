@@ -84,7 +84,7 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     while (walk.nextNode()) if (walk.currentNode.data.trim()) { range.selectNodeContents(walk.currentNode); over.push.apply(over, Array.from(range.getClientRects())); }
     card.querySelectorAll('.tag, .cta, .buy, .round').forEach(function (e) { over.push(e.getBoundingClientRect()); });
     if (over.some(function (b) { return covers(b, r, round); })) found.push('covered by text or by a button');
-    var name = img.closest('.launch') && card.querySelector('.name');
+    var name = img.closest('.launch') && card.querySelector('.name .opens');
     if (name) name.textContent.replace(/\S+/g, function (word, at) {
       range.setStart(name.firstChild, at); range.setEnd(name.firstChild, at + word.length);
       if (range.getClientRects().length > 1) found.push('its name breaks in the middle of a word');
