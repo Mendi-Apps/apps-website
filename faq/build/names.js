@@ -55,6 +55,11 @@ MENUS.ms = MENUS.en;
 
 const menus = (lang) => MENUS[lang];
 
+/* Choosing a watch face, as Garmin's manuals write it: the menu, the button that puts it on
+   and the one with its options. Only in the languages that have the questions that use them. */
+const FACES = { en: ['Watch Face', 'Apply', 'Customize'] };
+const faces = (lang) => FACES[lang];
+
 /* The texts of /tracker/ and of /fm-pair/ are an object inside the page itself. */
 const wordsOf = (page) => {
   const html = fs.readFileSync(path.join(__dirname, '..', '..', page, 'index.html'), 'utf8');
@@ -68,4 +73,4 @@ const wordsOf = (page) => {
 };
 const follower = wordsOf('tracker'), pairing = wordsOf('fm-pair');
 
-module.exports = { app, follower, pairing, menus, strings };
+module.exports = { app, follower, pairing, menus, faces, strings };

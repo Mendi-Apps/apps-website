@@ -14,8 +14,12 @@ const D = require('./drawings.js');
 const SPLIT = require('./split-drawings.js');
 const LIVE = require('./live-drawings.js');
 const TRACKER = require('./tracker-drawings.js');
+const FOOTBALL = require('./football-drawings.js');
+const ROUTE = require('./route-drawings.js');
 const { settings } = require('./settings.js');
 const WHICH = require('./compare.js');
+const PARTS = require('./route-sections.js');
+const GENERAL = require('./general.js');
 const names = require('./names.js');
 const site = require('../../v2/build/strings.js');
 const Core = require('../../v2/assets/core.js');
@@ -115,11 +119,14 @@ const ICON = {
   more: '<path d="M6 9l6 6l6-6"/>',
   down: '<path d="M12 5v14M6 13l6 6l6-6"/>'
 };
+const out = (url, words) => `<a href="${url}" target="_blank" rel="noopener">${words}</a>`;
+/* A text may have links, as [words](#part of the page) or [words](https://…). */
+const links = (html) => html.replace(/\[([^\]]+)\]\((#[\w-]+|https:\/\/[^)\s]+)\)/g, (_, words, to) => (to[0] === '#' ? `<a href="${to}">${words}</a>` : out(to, words)));
 const icon = (k) => `<svg class="i i-${k}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 /* The button says what a press does. It starts hidden: without JavaScript nothing moves. */
 const toggle = (T, cls) => `<button type="button" class="${cls}" data-toggle hidden aria-label="${esc(T.controls.play)}">${icon('pause')}${icon('play')}</button>`;
 
-/* The runner's road under the example. In the Pacer it is flat, with the distances below it. */
+/* What moves under the example. In the Pacer, a runner on a flat road, with the distances below it. */
 const km = (n) => `<bdi dir="ltr">${n} km</bdi>`;
 const flat = {
   road: '<div class="lane"><i></i></div>',
@@ -138,9 +145,20 @@ const hilly = (() => {
   };
 })();
 
-/* Which app each question is about: its name in the store, its drawings, where the runner
-   goes, and its steps, in order. The numbers of the example come from the script sums.
-   A free app has one button for the store, and no trial to explain.
+/* In Football Matches, the ball rolls along the hours of the day of the match. */
+const { KICK, END, RACE: DAY, clock } = FOOTBALL.sums;
+const pitch = {
+  cls: 'match', road: flat.road,
+  pin: '<div class="pin"><svg class="ball" viewBox="-16 -16 32 32" aria-hidden="true"><circle r="14.500" fill="#f4f5f7" stroke="#0e1013"/><path d="M0-6.500L6.200-2L3.800 5.300H-3.800L-6.200-2Z" fill="#17191d"/><path d="M0-6.500V-14M6.200-2L13.500-4.500M3.800 5.300L8.400 11.700M-3.800 5.300L-8.400 11.700M-6.200-2L-13.500-4.500" stroke="#17191d" stroke-width="1.800"/></svg></div>',
+  marks: (S) => `<div class="marks goals" aria-hidden="true">${[[KICK, 'kickoff'], [END, 'end']].map(([t, k]) => `<span style="--at:${(t / DAY.distance).toFixed(4)}">${clock(t)}<b>${esc(S.names['see:' + k])}</b></span>`).join('')}</div>`
+};
+/* In Route Silhouette, the route is drawn on a map. */
+const street = { cls: 'street', road: ROUTE.way, pin: '', marks: () => '' };
+
+/* Which app each question is about: its name in the store, its drawings, what moves under
+   its example, and its steps, in order. The numbers of the example come from the script sums.
+   A free app has one button for the store, and no trial to explain. A watch face is chosen on
+   the watch, not added to an activity. Route Silhouette is two apps, and one question.
    The order of the questions is not the one written here: it is the order of their apps
    on the site, worked out from the same figures (`order` here, then faq.js in the page). */
 const QUESTIONS = {
@@ -149,95 +167,97 @@ const QUESTIONS = {
   'live-time-predictor': { store: 'Live Time Predictor', app: LIVE.TIME, sums: 'LiveTime', ground: flat, free: true, steps: ['install', 'distances', 'add', 'go'] },
   tracker: { store: 'Tracker Data Field', app: TRACKER, sums: 'Tracker', ground: flat, steps: ['install', 'add', 'share', 'follow', 'go'] },
   'live-predictor-premium': { store: 'Live Predictor Premium', app: LIVE.PREMIUM, sums: 'LivePremium', ground: flat, steps: ['install', 'targets', 'add', 'go'] },
-  'live-pace-speed-calculator': { store: 'Live Pace Speed Calculator', app: LIVE.GOALS, sums: 'LiveGoals', ground: flat, steps: ['install', 'goals', 'add', 'go'] }
+  'live-pace-speed-calculator': { store: 'Live Pace Speed Calculator', app: LIVE.GOALS, sums: 'LiveGoals', ground: flat, steps: ['install', 'goals', 'add', 'go'] },
+  'football-matches': { store: 'Football Matches', app: FOOTBALL, sums: 'Match', ground: pitch, page: 'https://apps.mmendelson.com/fm-pair/', steps: ['install', 'code', 'teams', 'go'] },
+  'route-silhouette': { store: 'Route Silhouette', premium: 'Premium Route Silhouette', app: ROUTE, sums: 'Route', ground: street, page: 'https://mmendelson.com/pair', steps: ['install', 'code', 'strava', 'go'] }
 };
+/* The apps of a question, by their names in the store. */
+const storesOf = (key) => [QUESTIONS[key].store, QUESTIONS[key].premium].filter(Boolean);
+const isFace = (key) => kindOf(QUESTIONS[key].store) === 'watch';
 /* The file in assets/ with the numbers of each example. pacer.js is always there: the others use it. */
-const SUMS = { Pacer: 'pacer.js', Split: 'split.js', LiveTime: 'live.js', LivePremium: 'live.js', LiveGoals: 'live.js', Tracker: 'tracker.js' };
+const SUMS = { Pacer: 'pacer.js', Split: 'split.js', LiveTime: 'live.js', LivePremium: 'live.js', LiveGoals: 'live.js', Tracker: 'tracker.js', Match: 'match.js', Route: 'route.js' };
 
-const order = Object.keys(QUESTIONS).sort((a, b) => ranked.indexOf(QUESTIONS[a].store) - ranked.indexOf(QUESTIONS[b].store));
-Object.values(QUESTIONS).forEach((q) => must(ranked.includes(q.store), q.store + ' is not in index.html'));
+Object.keys(QUESTIONS).forEach((k) => storesOf(k).forEach((name) => must(ranked.includes(name), name + ' is not in index.html')));
+const place = (k) => Math.min(...storesOf(k).map((name) => ranked.indexOf(name)));
+const order = Object.keys(QUESTIONS).sort((a, b) => place(a) - place(b));
 /* What faq.js needs to do the same with the figures of the moment. A place depends on the
    other apps of the category (which is the most downloaded, for one), so they all go. */
-const figures = (() => {
-  const kinds = new Set(site2.apps.filter((a) => order.some((k) => QUESTIONS[k].store === a.name)).map((a) => a.kind));
+const figures = (shown) => {
+  const kinds = new Set(shown.map((k) => kindOf(QUESTIONS[k].store)));
   const list = site2.apps.filter((a) => kinds.has(a.kind)), { showFrom, tags } = site2.config;
   return {
     api: site2.api, config: { showFrom, tags },
     apps: list.map((a) => ({ name: a.name, kind: a.kind, links: a.links.free ? { free: 1 } : {} })),
     snapshot: Object.fromEntries(list.filter((a) => site2.snapshot[a.name]).map((a) => [a.name, site2.snapshot[a.name]]))
   };
-})();
+};
 
 /* The words of an app's screen in one language: those of the page and those of the app itself. */
-const wordsOf = (key, T, { code, tag }) => ({ ...T[key], key, app: QUESTIONS[key].app, lang: tag, rtl: code === 'he', page: names.follower(code), names: { ...names.app(key, code), menus: names.menus(code) } });
-const called = (key) => QUESTIONS[key].store.replace(' Data Field', '');
+const wordsOf = (key, T, { code, tag }) => ({
+  ...T[key], key, app: QUESTIONS[key].app, lang: tag, rtl: code === 'he', page: names.follower(code), pairing: names.pairing(code),
+  names: { ...names.app(key, code), menus: names.menus(code) }, ...(QUESTIONS[key].premium ? { premium: names.app('premium-' + key, code) } : {})
+});
+const short = (store) => store.replace(' Data Field', '');
+const called = (key) => short(QUESTIONS[key].store);
 
-function question(key, T, lang) {
-  const Q = QUESTIONS[key], A = Q.app, X = A.sums, both = T.pacer, { code } = lang;
-  const S = wordsOf(key, T, lang), W = S.steps;
-  /* What the script needs to write the numbers: the words of the screen that change. */
-  const words = A.data ? A.data(S) : S.names.avg ? { avg: S.names.avg, now: S.names.now } : {};
-  /* {avg}, {now}, {time} and {track} are what the screen says, so the words beside it say the same. */
-  const fill = (s) => s.replace(/\{(avg|now|time|track)\}/g, (_, k) => (k === 'track' ? S.page.trackBtn : S.names[k]));
-  /* What is explained: every number on the screen, unless the app puts some together. */
-  const about = [...Object.entries(A.about || Object.fromEntries(Object.keys(A.cells).map((k) => [k, k]))), ...(A.arc ? [['hr', 'hr']] : [])];
-  const { hold, run, settings: options, one, iq } = both.steps.add.path, [activities, screens, add] = S.names.menus;
-  const way = [hold, activities, run, options, screens, add, one, iq, S.names.name];
-  /* {h} is the hours of the free trial. */
-  const get = (name, says, method) => `<a class="get ciq-badge" href="${store(Q.store, method)}" target="_blank" rel="noopener" data-app="${Q.store}" data-method="${method}"><b>${esc(name)}</b>${says ? ` <span>${esc(says.replace('{h}', trialHours))}</span>` : ''}</a>`;
-  const more = {
-    install: `<div class="gets">
-${Q.free ? get(button(code, 'install'), '', 'free') : `${get(button(code, 'try'), both.steps.install.trial, 'kiezelpay')}
-${get(button(code, 'gpay'), both.steps.install.buy, 'garmin-pay')}`}
-</div>
-`,
-    add: `<ol class="path">${way.map((name, i) => `<li data-lit="${i}">${esc(name)}</li>`).join('')}</ol>
-`
-  };
-  const step = (k) => {
-    const d = D.step(k, S);
-    return `<li class="step" id="${key}-${k}">
+/* {avg}, {live}, {latest}… are what the screen or the settings of the app say, so the words
+   beside them say the same. {track} is the button of the page of Tracker, and {page} the
+   page where a watch is paired. */
+const filler = (words, S, Q = {}) => (s) => s.replace(/\{(\w+)\}/g, (_, k) => {
+  if (k === 'track') return S.page.trackBtn;
+  if (k === 'page' && Q.page) return out(Q.page, Q.page.replace(/^https:\/\/|\/$/g, ''));
+  return must(words[k] || words['see:' + k] || words['is:' + k], 'no word for {' + k + '} in ' + S.key);
+});
+
+/* One card of a list: a picture that moves, and the words about it, already as HTML. */
+const card = (id, d, words, T) => `<li class="step" id="${id}">
 <figure data-scenes="${d.times.join(',')}" data-still="${d.still}">
 ${d.svg}
 ${toggle(T, 'mini')}
 </figure>
 <div class="words">
-<h4>${esc(W[k].title)}</h4>
-<p>${keep(fill(W[k].text))}</p>
-${more[k] || ''}${W[k].note ? `<p class="note">${esc(W[k].note)}</p>\n` : ''}</div>
+${words}</div>
 </li>`;
+const list = (way, lit) => `<ol class="path">${way.map((name, i) => `<li${lit ? ` data-lit="${i}"` : ''}>${esc(name)}</li>`).join('')}</ol>
+`;
+/* {h} is the hours of the free trial. */
+const get = (app, method, name, says) => `<a class="get ciq-badge" href="${store(app, method)}" target="_blank" rel="noopener" data-app="${app}" data-method="${method}"><b>${esc(name)}</b>${says ? ` <span>${esc(says.replace('{h}', trialHours))}</span>` : ''}</a>`;
+
+function question(key, T, lang) {
+  const Q = QUESTIONS[key], A = Q.app, X = A.sums, G = Q.ground, both = T.pacer, { code } = lang;
+  const S = wordsOf(key, T, lang), W = S.steps;
+  /* What the script needs to write the numbers: the words of the screen that change. */
+  const words = A.data ? A.data(S) : S.names.avg ? { avg: S.names.avg, now: S.names.now } : {};
+  const fill = filler(S.names, S, Q), example = A.race ? A.race(S) : D.raceWatch(S);
+  /* What is explained: every number on the screen, unless the app puts some together. */
+  const about = [...Object.entries(A.about || Object.fromEntries(Object.keys(A.cells).map((k) => [k, k]))), ...(A.arc ? [['hr', 'hr']] : [])];
+  const { hold, run, settings: options, one, iq } = both.steps.add.path, [activities, screens, add] = S.names.menus;
+  const face = isFace(key) && must(names.faces(code), 'names.js has no menu of the watch faces in ' + code);
+  const way = face ? [hold, face[0], called(key), face[1]] : [hold, activities, run, options, screens, add, one, iq, S.names.name];
+  const buttons = Q.premium ? [get(Q.store, 'free', button(code, 'install'), W.install.free), get(Q.premium, 'kiezelpay', button(code, 'try'), W.install.trial), get(Q.premium, 'garmin-pay', button(code, 'gpay'), W.install.buy)]
+    : Q.free ? [get(Q.store, 'free', button(code, 'install'))]
+      : [get(Q.store, 'kiezelpay', button(code, 'try'), both.steps.install.trial), get(Q.store, 'garmin-pay', button(code, 'gpay'), both.steps.install.buy)];
+  const more = {
+    install: `<div class="gets">
+${buttons.join('\n')}
+</div>
+${W.install.then ? `<p>${esc(W.install.then)}</p>\n${list(way)}` : ''}`,
+    add: list(way, true)
   };
-  const start = X.view(X.STILL, 0, words), end = X.RACE.distance;
-  /* One card for each question. The browser itself opens it and closes the others (they
-     share a name), with a finger, a mouse or the keyboard, and with no JavaScript. */
-  return `<details class="q" name="faq" data-about="${esc(Q.store)}">
-<summary><img src="${A.icon}" alt="" width="84" height="84"><h2>${esc(S.title)}</h2><span class="has">${esc(W.title)} · ${esc(S.parts.title)}${T.settings ? `<span> · ${esc(T.settings.title)}</span>` : ''}</span>${icon('more')}</summary>
-<article id="${key}">
-<div class="lead">
-<p>${esc(S.intro)}</p>
-<p>${esc(S.sports)}</p>
-</div>
-<nav class="jump"><a href="#${key}-steps">${esc(W.title)}${icon('down')}</a><a href="#${key}-parts">${esc(S.parts.title)}${icon('down')}</a>${T.settings ? `<a href="#${key}-settings">${esc(T.settings.title)}${icon('down')}</a>` : ''}</nav>
-
-<section class="race" id="${key}-race" data-sums="${Q.sums}"${Object.entries(words).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>
-${A.race ? A.race(S) : D.raceWatch(S)}
-<div class="side">
-<h3>${esc(S.race.label)}</h3>
-<div class="says">${S.race.says.map((line, i) => `<p${i === X.START ? '' : ' class="off"'}>${esc(line)}</p>`).join('')}</div>
-<div class="track${X.road ? ' hill' : ''}" style="--p:${X.STILL / end}${X.road ? ';--h:' + X.road(X.STILL).toFixed(3) : ''}">${Q.ground.road}${D.arch}<div class="pin">${D.runner}</div><input type="range" min="0" max="${end}" step="0.05" value="${X.STILL}" aria-label="${esc(T.controls.distance)}" aria-valuetext="${start.km}" disabled></div>
-${Q.ground.marks}
-<div class="buttons">${toggle(T, 'big')}<button type="button" class="big" data-again hidden aria-label="${esc(T.controls.again)}">${icon('again')}</button></div>
-</div>
-</section>
-
-<section id="${key}-steps">
+  const step = (k) => card(key + '-' + k, D.step(k, S), `<h4>${esc(W[k].title)}</h4>
+<p>${keep(fill(W[k].text))}</p>
+${more[k] || ''}${W[k].note ? `<p class="note">${esc(W[k].note)}</p>\n` : ''}`, T);
+  /* The parts of the answer: each has a link at the top of it. */
+  const optionsOf = (which, S2) => settings(which, short(which === key ? Q.store : Q.premium), S2, T.settings, { keep, fill: filler(S2.names, S2, Q), face });
+  const parts = [
+    S.versions && ['versions', S.versions.title, PARTS.versions(S)],
+    ['steps', W.title, `<section id="${key}-steps">
 <h3>${esc(W.title)}</h3>
 <ol class="steps">
 ${Q.steps.map(step).join('\n')}
 </ol>
-</section>
-
-<section class="parts" id="${key}-parts">
+</section>`],
+    ['parts', S.parts.title, `<section class="parts" id="${key}-parts">
 <h3>${esc(S.parts.title)}</h3>
 <div class="cols">
 <div class="stay">${A.parts ? A.parts(S) : D.partsWatch(S)}</div>
@@ -245,21 +265,66 @@ ${Q.steps.map(step).join('\n')}
 ${about.map(([k, cells]) => { const [name, says] = S.parts[k] || both.parts[k]; return `<li><button type="button" data-part="${cells}">${(A.map || D.map)(S, cells)}<span><b>${esc(name)}</b><span>${esc(fill(says))}</span></span></button></li>`; }).join('\n')}
 </ol>
 </div>
-${S.parts.note ? `<p class="note">${esc(S.parts.note)}</p>\n` : ''}</section>
-${T.settings ? '\n' + settings(key, called(key), S, T.settings, { keep, fill }) + '\n' : ''}</article>
+${S.parts.note ? `<p class="note">${esc(S.parts.note)}</p>\n` : ''}</section>`],
+    S.trouble && ['trouble', S.trouble.title, PARTS.trouble(S, (s) => links(keep(filler({ ...S.names, ...S.premium }, S, Q)(s))))],
+    T.settings && ['settings', { title: T.settings.title, ...T.settings[key] }.title, optionsOf(key, S)],
+    T.settings && Q.premium && ['settings', T.settings['premium-' + key].title, optionsOf('premium-' + key, { ...S, names: S.premium }), 'premium-' + key]
+  ].filter(Boolean);
+  /* On the card of the question, only the ones that say what is in it. */
+  const has = parts.filter(([k]) => (S.trouble ? ['steps', 'trouble'] : ['steps', 'parts']).includes(k)).map((p) => esc(p[1])).join(' · ') + (T.settings ? `<span> · ${esc(T.settings.title)}</span>` : '');
+  const start = X.view(X.STILL, 0, words), end = X.RACE.distance;
+  /* One card for each question. The browser itself opens it and closes the others (they
+     share a name), with a finger, a mouse or the keyboard, and with no JavaScript. */
+  return `<details class="q" name="faq" data-about="${esc(storesOf(key).join('|'))}">
+<summary><img src="${A.icon}" alt="" width="84" height="84"><h2>${esc(S.title)}</h2><span class="has">${has}</span>${icon('more')}</summary>
+<article id="${key}">
+<div class="lead">
+<p>${esc(S.intro)}</p>
+<p>${esc(S.sports || S.also)}</p>
+</div>
+<nav class="jump">${parts.map(([k, title, , of]) => `<a href="#${of || key}-${k}">${esc(title)}${icon('down')}</a>`).join('')}</nav>
+
+<section class="race" id="${key}-race" data-sums="${Q.sums}"${Object.entries(words).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>
+${example}
+<div class="side">
+<h3>${esc(S.race.label)}</h3>
+<div class="says">${S.race.says.map((line, i) => `<p${i === X.START ? '' : ' class="off"'}>${esc(line)}</p>`).join('')}</div>
+<div class="track${X.road ? ' hill' : G.cls ? ' ' + G.cls : ''}" style="--p:${X.STILL / end}${X.road ? ';--h:' + X.road(X.STILL).toFixed(3) : ''}">${G.road}${G.pin === undefined ? `${D.arch}<div class="pin">${D.runner}</div>` : G.pin}<input type="range" min="0" max="${end}" step="0.05" value="${X.STILL}" aria-label="${esc(S.race.slider || T.controls.distance)}" aria-valuetext="${start.km}" disabled></div>
+${typeof G.marks === 'function' ? G.marks(S) : G.marks}
+<div class="buttons">${toggle(T, 'big')}<button type="button" class="big" data-again hidden aria-label="${esc(T.controls.again)}">${icon('again')}</button></div>
+</div>
+</section>
+
+${parts.map((p) => p[2]).join('\n\n')}
+</article>
 </details>`;
 }
 
 /* The question that compares the data fields comes right before the first of them (faq.js
    does the same), once the language has it. */
-function questions(T, lang) {
-  const shown = order.filter((k) => T[k]), all = shown.map((k) => question(k, T, lang));
+function data(T, lang, shown) {
+  const all = shown.filter((k) => !isFace(k)).map((k) => question(k, T, lang));
   if (!T[WHICH.KEY]) return all;
   WHICH.APPS.forEach((k) => must(shown.includes(k), WHICH.KEY + ': ' + k + ' has no answer in ' + lang.code));
   const apps = Object.fromEntries(WHICH.APPS.map((k) => [k, { name: called(k), A: QUESTIONS[k].app, S: wordsOf(k, T, lang), free: QUESTIONS[k].free }]));
-  const data = shown.findIndex((k) => kindOf(QUESTIONS[k].store) === 'data');
-  all.splice(data, 0, WHICH.compare(T[WHICH.KEY], apps, { icon, keep }));
-  return all;
+  return [WHICH.compare(T[WHICH.KEY], apps, { icon, keep }), ...all];
+}
+/* What is for every app comes first, then the watch faces, then the data fields, as on the
+   site. A language that has only questions about data fields has no titles between them. */
+function questions(T, lang) {
+  const shown = order.filter((k) => T[k]);
+  if (!T.groups) return data(T, lang, shown).join('\n\n');
+  const kit = { T, lang, icon, esc, keep, out, links, card, list, toggle, words: (k) => wordsOf(k, T, lang), button: (k) => button(lang.code, k), trialHours, short, apps: site2.apps, menu: names.faces(lang.code), settings: shown.flatMap((k) => [[called(k), k + '-settings'], ...(QUESTIONS[k].premium ? [[QUESTIONS[k].premium, 'premium-' + k + '-settings']] : [])]) };
+  const groups = {
+    apps: GENERAL.questions(kit),
+    'watch-faces': shown.filter(isFace).map((k) => question(k, T, lang)),
+    'data-fields': data(T, lang, shown)
+  };
+  return `<nav class="jump groups">${Object.keys(groups).map((g) => `<a href="#${g}">${esc(T.groups[g])}${icon('down')}</a>`).join('')}</nav>
+${Object.entries(groups).map(([g, cards]) => `<section class="group" id="${g}">
+<h2 class="kind">${esc(T.groups[g])}</h2>
+${cards.join('\n\n')}
+</section>`).join('\n\n')}`;
 }
 
 /* ---------- pages ---------- */
@@ -304,7 +369,7 @@ ${menu}
 <h1>${esc(T.page.h1)}</h1>
 <p>${esc(T.top.pick)}</p>
 </div>
-${questions(T, lang).join('\n\n')}
+${questions(T, lang)}
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -315,7 +380,7 @@ ${copyright}
 </footer>
 ${consentBar}
 <script type="application/json" id="words">${JSON.stringify(T.controls).replace(/</g, '\\u003c')}</script>
-<script type="application/json" id="figures">${JSON.stringify(figures).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="figures">${JSON.stringify(figures(shown)).replace(/</g, '\\u003c')}</script>
 ${consentJs}
 ${coreJs}
 ${[...new Set(['pacer.js', ...shown.map((k) => SUMS[QUESTIONS[k].sums]), 'faq.js'])].map((f) => `<script src="${asset(f)}"></script>`).join('\n')}

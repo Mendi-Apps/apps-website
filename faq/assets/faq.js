@@ -236,12 +236,21 @@
     for (k in F.snapshot) all[k] = Object.assign({}, F.snapshot[k], { last_week: null, last_users: null });
     var m = window.V2Core.model(F.apps, Object.assign(all, rows), F.config, Date.now());
     var names = m.watch.concat(m.data).map(function (a) { return a.name; });
-    /* The question about a whole kind of app comes right before the first app of that kind. */
-    var place = function (q) { return q.dataset.kind ? names.indexOf(m[q.dataset.kind][0].name) - 0.5 : names.indexOf(q.dataset.about); };
-    var now = Array.prototype.slice.call(document.querySelectorAll('.q'));
+    /* The question about a whole kind of app comes right before the first app of that kind. One
+       about two apps goes where the first of them is, and one about every app stays put. */
+    var place = function (q) {
+      if (q.dataset.kind) return names.indexOf(m[q.dataset.kind][0].name) - 0.5;
+      return Math.min.apply(null, q.dataset.about.split('|').map(function (name) { return names.indexOf(name); }));
+    };
+    var now = Array.prototype.slice.call(document.querySelectorAll('.q[data-about], .q[data-kind]'));
     var next = now.slice().sort(function (a, b) { return place(a) - place(b); });
-    if (next.every(function (q, i) { return q === now[i]; })) return;
+    /* Each one stays in its group: the watch faces, the data fields. */
+    var groups = now.map(function (q) { return q.parentNode; }).filter(function (g, i, all) { return all.indexOf(g) === i; });
     var move = function () { next.forEach(function (q) { q.parentNode.appendChild(q); }); };
+    if (groups.every(function (g) {
+      var inside = function (q) { return q.parentNode === g; }, was = now.filter(inside);
+      return next.filter(inside).every(function (q, i) { return q === was[i]; });
+    })) return;
     if (document.startViewTransition && !calm && document.readyState === 'complete') document.startViewTransition(move); else move();
   }
   function figures() {

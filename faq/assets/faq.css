@@ -91,6 +91,18 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 .track input::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: var(--tall); }
 .track input::-moz-range-thumb { width: 48px; height: var(--tall); border: 0; }
 .track:has(input:focus-visible) .pin { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+/* A ball that rolls along the hours of a match. */
+.match { --tall: 52px; }
+.match .ball { width: 32px; height: 32px; margin: 0 auto; overflow: visible; rotate: calc(var(--p) * 2880deg); }
+/* A route on a map: --p goes on after the activity is over, and the route is whole at .6. */
+.track.street { height: auto; aspect-ratio: 320 / 132; border-radius: 12px; overflow: hidden; background: #1a1d21; }
+.way { width: 100%; height: 100%; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.way .streets { stroke: #2b3037; stroke-width: 5; }
+.way .water { fill: #16273d; }
+.way .whole { stroke: #3a4149; stroke-width: 2.2; }
+.way .gone { stroke: var(--accent); stroke-width: 2.6; stroke-dasharray: 1; stroke-dashoffset: calc(1 - min(1, var(--p) / .6)); }
+.way .here { stroke: #fff; stroke-width: 6; stroke-dasharray: 0 1; stroke-dashoffset: calc(-1 * min(1, var(--p) / .6)); }
+.street:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* A road that goes up and down: --h is how high the runner is, --up a flag, --at how far. */
 .hill { --tall: 112px; --high: 38px; }
 .hill .pin { bottom: calc(5px + var(--h) * var(--high)); }
@@ -228,6 +240,8 @@ figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-st
 .lcd.inv { background: #fff; color: #000; }
 .lcd.done { color: #0f0; }
 .face { width: 104px; height: 104px; }
+.face.big { width: 132px; height: 132px; }
+.shot:has(.big) { flex-direction: column; }
 
 /* ---------- which one to use ---------- */
 
@@ -246,6 +260,47 @@ article.which > section { margin-top: 44px; }
 .when .i { width: 16px; height: 16px; }
 [dir=rtl] .when .i { transform: scaleX(-1); }
 .free { display: inline-block; margin-inline-start: 4px; padding: 1px 9px; border: 1px solid var(--accent); border-radius: 99px; font-size: 14px; line-height: 1.5; vertical-align: 2px; }
+
+/* ---------- the groups of questions, and the questions about every app ---------- */
+
+.groups { margin: 0 0 8px; }
+.group { scroll-margin-top: 16px; }
+.kind { margin: 44px 0 4px; font-size: 26px; }
+.groups + .group .kind { margin-top: 28px; }
+summary .sign { grid-row: 1 / 3; width: 60px; height: 60px; padding: 13px; border-radius: 14px; background: var(--bg); fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+[open] > summary .sign { width: 44px; height: 44px; padding: 9px; border-radius: 11px; }
+/* Cards that are not one after the other have no number. */
+.plain h4::before { content: none; }
+.general > .steps { margin-top: 28px; }
+/* What someone sees or asks on one side, the answer on the other. */
+.qa, .versus, .versions ul { margin: 0; padding: 0; list-style: none; }
+.lead + .qa, .lead + .versus { margin-top: 26px; }
+.steps + .qa { margin-top: 44px; }
+.fixes > p { max-width: 42em; color: #cfcfcf; }
+.fixes .qa { margin-top: 26px; }
+.qa > li, .versus li { display: grid; gap: 8px 40px; padding: 18px 0; border-top: 1px solid var(--line); }
+.qa h4, .versus h4 { margin: 0; font-size: 18px; }
+.qa p, .versus p { margin: 0; color: #cfcfcf; }
+.qa p b { color: var(--fg); font-weight: 600; }
+ol.qa { counter-reset: line; }
+ol.qa h4 { counter-increment: line; }
+ol.qa h4::before { content: counter(line) '. '; color: var(--accent); }
+.heads { display: none; }
+.versus b { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+.general > .note { max-width: 42em; margin: 18px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.qa .chips { margin-top: 12px; }
+.chips a, .read { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--fg); font-size: 15px; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.read { margin-top: 10px; border-color: var(--accent); }
+.read .i { width: 16px; height: 16px; }
+[dir=rtl] .read .i { transform: scaleX(-1); }
+/* The two versions of an app. */
+.versions > ul > li { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 18px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
+.versions .watch { width: 100%; }
+.versions li li { position: relative; padding-inline-start: 18px; color: #cfcfcf; }
+.versions li li + li { margin-top: 8px; }
+.versions li li::before { content: ''; position: absolute; top: .62em; inset-inline-start: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.versions .note { margin: 14px 0 0; }
 
 @media (min-width: 760px) {
   main { padding-top: 44px; }
@@ -275,6 +330,18 @@ article.which > section { margin-top: 44px; }
   article.which > section { margin-top: 60px; }
   .which li { grid-template-columns: 132px minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 22px 0; }
   .which .when { grid-column: 3; }
+  .kind { margin: 72px 0 8px; font-size: 34px; }
+  .groups + .group .kind { margin-top: 44px; }
+  summary .sign { width: 84px; height: 84px; padding: 19px; }
+  .general > .steps { margin-top: 40px; }
+  .steps + .qa { margin-top: 60px; }
+  .qa > li { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); padding: 22px 0; }
+  .versus li, .heads { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 22px 0; }
+  .versus li p b { display: none; }
+  .heads { margin-top: 34px; padding: 0 0 12px; font-weight: 600; }
+  .lead + .heads + .versus { margin-top: 0; }
+  .versions > ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  .versions > ul > li { grid-template-columns: 150px minmax(0, 1fr); gap: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

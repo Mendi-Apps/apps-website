@@ -4,6 +4,7 @@
 'use strict';
 const D = require('./drawings.js');
 const LIVE = require('./live-drawings.js');
+const ROUTE = require('./route-drawings.js');
 const { arcOf, FACE, word } = D.parts;
 const Pacer = require('../assets/pacer.js');
 
@@ -13,7 +14,7 @@ const lcd = (lines, cls = '') => `<bdi class="lcd${cls}" dir="ltr">${[].concat(l
 const shot = (what, name) => `<span class="shot">${what}${name ? `<small>${D.esc(name)}</small>` : ''}</span>`;
 /* One and then the other: a press of the Lap button, a target that makes room for the next. */
 const NEXT = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6l-6 6"/></svg>';
-const small = (body) => `<svg class="face" viewBox="-116 -116 232 232" aria-hidden="true"><circle r="114" fill="#000" stroke="#4a525b" stroke-width="3"/>${body}</svg>`;
+const small = (body, cls = '') => `<svg class="face${cls}" viewBox="-116 -116 232 232" aria-hidden="true"><circle r="114" fill="#000" stroke="#4a525b" stroke-width="3"/>${body}</svg>`;
 /* The screen of the predictors with 3 and with 5 targets: the numbers get smaller. */
 const grid = (app, size, goals) => small(`<path d="${app.lines}" stroke="#fff" stroke-width="1.4" fill="none"/><g ${FACE} fill="#fff">${goals.map(([x, y, text]) => word(x, y, size, text)).join('')}</g>`);
 
@@ -28,7 +29,11 @@ const SHOTS = {
   count: () => shot(grid(LIVE.PREMIUM, 29, [[48, -27, '5km'], [-48, 27, '10km'], [48, 27, '15km']]), '3') +
     shot(grid(LIVE.TIME, 19, [[0, -27, '5km'], [68, -27, '10km'], [-68, 27, '15km'], [0, 27, '21.1km'], [68, 27, '42.2km']]), '5'),
   rotate: () => shot(`${lcd('5km', ' done')}${lcd('10km', ' done')}`) + NEXT + shot(`${lcd('10km', ' done')}${lcd('15km')}`),
-  message: ({ S, T }) => shot(lcd([S.names.time + ' | ' + T.drink, '45:00']))
+  message: ({ S, T }) => shot(lcd([S.names.time + ' | ' + T.drink, '45:00'])),
+  /* Two of the choices, called as the app calls them. */
+  choices: (...list) => ({ S }) => list.map(([k, text]) => shot(lcd(text), S.names['is:' + k])).join(''),
+  color: (...list) => ({ S }) => list.map(([k, back, line]) => shot(small(`<circle r="105" fill="${back}"/><path d="${ROUTE.PATH}" transform="translate(-79 -69) scale(2.2)" fill="none" stroke="${line}" stroke-width="4" stroke-linejoin="round"/>`), S.names['is:' + k])).join(''),
+  faces: (...list) => ({ S }) => list.map(([k, layout, back]) => shot(small(ROUTE.premium(S, layout, back), ' big'), S.names['is:' + k])).join('')
 };
 
 /* ---------- the settings of each app ---------- */
@@ -117,6 +122,43 @@ const SETTINGS = {
     row('window', { window: '3' }),
     row('swap', { swap: '3' }, SHOTS.turns('5:12/km', '5:06/km')),
     row('invert', { invert: 'off' }, SHOTS.invert('4:48/km'))
+  ],
+  'football-matches': [
+    row('code', { code: '' }),
+    row('competition', { competition: 'on' }),
+    row('venue', { venue: 'on' }),
+    row('kickoff', { kickoff: 'on' }),
+    row('teams', { teams: 'on' }, SHOTS.onOff('HAR 1–0 OAK', 'HARBOR 1–0 OAKVALE')),
+    row('seconds', { seconds: 'off' }, SHOTS.onOff('10:13', '10:13.15')),
+    row('format', { format: '@is:auto' }, ({ S }) => SHOTS.choices(['24', '17:40'], ['12', '5:40 ' + S.names['see:pm']])({ S })),
+    row('previous', { previous: 'on' }),
+    row('sides', { left: '@is:heart', right: '@is:battery' })
+  ],
+  'route-silhouette': [
+    row('premium', { premium: '' }),
+    row('seconds', { seconds: 'on' }, SHOTS.onOff('10:13', '10:13.15')),
+    row('background', { background: '@is:black' }, SHOTS.color(['black', '#000', '#f00'], ['white', '#fff', '#f00'])),
+    row('numbers', { numbers: '@is:white' }),
+    row('route', { route: '@is:red' }, SHOTS.color(['red', '#000', '#f00'], ['white', '#000', '#fff'])),
+    row('units', { units: '@is:km' }, SHOTS.choices(['km', '8.20 km'], ['mi', '5.10 mi'])),
+    row('show', { show: '@is:pace' }, SHOTS.choices(['pace', '5:30'], ['speed', '10.91']))
+  ],
+  'premium-route-silhouette': [
+    row('layout', { layout: '@is:vertical' }, SHOTS.faces(['vertical', 'vertical'], ['sport', 'sport'], ['classic', 'classic'])),
+    row('activity', { activity: '@is:latest' }),
+    row('link', { link: '' }),
+    row('fields', { field1: '@is:distance', field2: '@is:paceSpeed', field3: '@is:time' }),
+    row('bottom', { left: '@is:heart', center: '@is:battery', right: '@is:body' }),
+    row('separators', { vertical: 'on', horizontal: 'on' }),
+    row('show', { show: '@is:pace' }, SHOTS.choices(['pace', '5:30 /km'], ['speed', '10.9 km/h'])),
+    row('seconds', { seconds: 'off' }, SHOTS.onOff('10:13', '10:13.15')),
+    row('always', { aodDate: 'on', aodRoute: 'on', aodFields: 'off', aodBottom: 'off' }),
+    row('route', { route: '@is:amber' }, SHOTS.color(['amber', '#000', '#F6A54A'], ['white', '#000', '#fff'])),
+    row('numbers', { numbers: '@is:white' }),
+    row('labels', { labels: '@is:light' }),
+    row('accent', { accent: '@is:amber' }),
+    row('low', { low: '@is:full' }),
+    row('background', { background: '@is:copper' }, SHOTS.faces(['copper', 'vertical', 'copper'], ['ocean', 'vertical', 'ocean'], ['alpine', 'vertical', 'alpine'], ['obsidian', 'vertical', 'obsidian']))
   ]
 };
 
@@ -125,8 +167,11 @@ const SETTINGS = {
 const called = (s) => s.replace(/^[=\s]+|[=\s]+$/g, '').split(/[.!] /)[0].replace(/\s*[:.!]$/, '');
 
 /* `name` is what people call the app, and T is `settings` of text/<lang>.js; keep() lets <b>
-   through and fill() writes the words of the app. */
-function settings(key, name, S, T, { keep, fill }) {
+   through and fill() writes the words of the app. The options of a watch face can also be
+   changed on the watch, so its introduction is another one. */
+function settings(key, name, S, T, { keep, fill, face }) {
+  const { title, note } = { title: T.title, ...T[key] };
+  const intro = (face ? T.faceIntro : T.intro).replace(/\{(\w+)\}/g, (_, k) => D.esc({ name, face: face && face[0], customize: face && face[2] }[k]));
   const says = (k) => {
     const text = (T[key] || {})[k] || T.same[k];
     if (!text) throw new Error('settings: no text for "' + k + '" of ' + key);
@@ -143,15 +188,15 @@ function settings(key, name, S, T, { keep, fill }) {
     if (!x.group) groups[groups.length - 1].rows.push(x);
   });
   return `<section class="settings" id="${key}-settings">
-<h3>${D.esc(T.title)}</h3>
-<p>${keep(T.intro.replace('{name}', D.esc(name)))}</p>
+<h3>${D.esc(title)}</h3>
+<p>${keep(intro)}</p>
 ${groups.map((g) => `${g.title ? `<h4>${D.esc(called(S.names[g.title]))}</h4>\n` : ''}<ul>
 ${g.rows.map((x) => `<li>
 <div class="named">${x.names.map(named).join('')}${x.upTo ? `<p class="more">${D.esc(T.upTo[x.upTo])}</p>` : ''}</div>
 <div class="does"><p>${keep(fill(says(x.k)))}</p>${x.show ? `<div class="shots">${x.show({ S, T })}</div>` : ''}</div>
 </li>`).join('\n')}
 </ul>`).join('\n')}
-${(T[key] || {}).note ? `<p class="note">${D.esc(T[key].note)}</p>\n` : ''}</section>`;
+${note ? `<p class="note">${D.esc(note)}</p>\n` : ''}</section>`;
 }
 
-module.exports = { settings, SETTINGS, called };
+module.exports = { settings, SETTINGS, called, lcd, shot, small, NEXT };

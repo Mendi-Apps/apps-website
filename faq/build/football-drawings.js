@@ -122,5 +122,6 @@ function go(S) {
 
 module.exports = {
   sums: Match, km: Match.STILL, icon: '/img/football-matches.png', race, parts, map, data, card, idle, ground, pair, top,
+  about: Object.fromEntries(Object.keys(ROWS).map((k) => [k, k])),
   steps: { install: STEPS.install, code, teams, go }
 };
