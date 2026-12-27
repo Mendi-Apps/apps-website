@@ -5,6 +5,7 @@
                     language the app does not have, it writes in English, and so do the drawings.
    follower(lang)   the words of the page the followers of the Tracker open, /tracker/, which
                     is on this site and in all its languages.
+   pairing(lang)    the same for /fm-pair/, where the teams of Football Matches are picked.
    menus(lang)      the menus of a Garmin watch, as Garmin's own manuals write them, short forms
                 included. The other names of the path (Run, Run Settings, 1 field, Connect IQ
                 Fields) are in no manual, so the watch shows a picture instead. */
@@ -13,7 +14,10 @@ const fs = require('fs');
 const path = require('path');
 const strings = require('./app-strings.json');
 
-const APP = { pt: 'por', 'pt-pt': 'por', fr: 'fre', de: 'deu', ru: 'rus' };
+const APP = {
+  pt: 'por', 'pt-pt': 'por', fr: 'fre', de: 'deu', ru: 'rus',
+  es: 'spa', nl: 'dut', it: 'ita', ja: 'jpn', ko: 'kor', 'zh-cn': 'zhs'
+};
 const app = (name, lang) => strings[name][APP[lang]] || strings[name].eng;
 
 /* Settings > this > the activity > its settings > this > this */
@@ -51,16 +55,17 @@ MENUS.ms = MENUS.en;
 
 const menus = (lang) => MENUS[lang];
 
-/* The texts of /tracker/ are an object inside the page itself. */
-const PAGE = (() => {
-  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'tracker', 'index.html'), 'utf8');
+/* The texts of /tracker/ and of /fm-pair/ are an object inside the page itself. */
+const wordsOf = (page) => {
+  const html = fs.readFileSync(path.join(__dirname, '..', '..', page, 'index.html'), 'utf8');
   const found = /\n  var I18N = (\{[\s\S]*?\n  \});/.exec(html);
-  if (!found) throw new Error('the texts of /tracker/ could not be read');
-  return require('vm').runInNewContext('(' + found[1] + ')');
-})();
-const follower = (lang) => {
-  if (!PAGE[lang]) throw new Error('/tracker/ is not in ' + lang);
-  return PAGE[lang];
+  if (!found) throw new Error('the texts of /' + page + '/ could not be read');
+  const all = require('vm').runInNewContext('(' + found[1] + ')');
+  return (lang) => {
+    if (!all[lang]) throw new Error('/' + page + '/ is not in ' + lang);
+    return all[lang];
+  };
 };
+const follower = wordsOf('tracker'), pairing = wordsOf('fm-pair');
 
-module.exports = { app, follower, menus, strings };
+module.exports = { app, follower, pairing, menus, strings };

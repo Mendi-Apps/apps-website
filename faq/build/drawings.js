@@ -90,8 +90,10 @@ ${heart}${rings}</g>`;
 const BUTTONS = { light: 213, menu: 180, down: 147, start: -33, back: 33 };
 let count = 0;
 const newPage = () => { count = 0; };
+/* A name for what a drawing refers to, never the same twice on a page. */
+const fresh = () => 'w' + (++count);
 function watch(screen, opts = {}) {
-  const id = 'w' + (++count), strap = opts.strap || 46, end = 126 + strap;
+  const id = fresh(), strap = opts.strap || 46, end = 126 + strap;
   const band = (s) => `<path d="M-60 ${s * 92}L-53 ${s * (end - 12)}Q-52 ${s * end}-40 ${s * end}H40Q52 ${s * end} 53 ${s * (end - 12)}L60 ${s * 92}Z" fill="url(#${id}s)"/>
 <path d="M-46 ${s * 120}L-42 ${s * (end - 9)}M46 ${s * 120}L42 ${s * (end - 9)}" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>`;
   const holes = (strap < 40 ? [0.5] : [0.35, 0.68]).map((f) => `<rect x="-6" y="${(130 + (strap - 8) * f).toFixed(1)}" width="12" height="5" rx="2.5" fill="#0d1a2e"/>`).join('');
@@ -277,5 +279,5 @@ function step(k, S) {
 module.exports = {
   PACER, raceWatch, partsWatch, map, runner, arch, step, inside, esc, newPage, time: Pacer.time,
   /* for the drawings of the other apps */
-  parts: { R, BLUE, FACE, on, moved, width, word, cell, ringsOf, arcOf, watch, press, small, say, phone, other, STEPS }
+  parts: { R, BLUE, FACE, on, moved, width, word, cell, ringsOf, arcOf, watch, press, small, say, phone, other, STEPS, svg, tick, halves, lines, arcPath, fresh }
 };
