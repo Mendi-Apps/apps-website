@@ -206,7 +206,7 @@
     var question = q.firstElementChild, answer = q.lastElementChild;
     question.addEventListener('click', function (e) {
       e.preventDefault();
-      var was = question.getBoundingClientRect().top;
+      var was = Math.max(0, question.getBoundingClientRect().top);  /* 0: pressed from outside the screen, as a screen reader can */
       only(q.open ? null : q);
       move(start(q) - was);
       if (q.open && start(q) > innerHeight * 0.45) move(start(q), calm ? 'instant' : 'smooth');
