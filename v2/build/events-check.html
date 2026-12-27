@@ -42,12 +42,22 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
   var ROW = '<style>:host{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}iframe{border:1px solid #444;background:#111}</style>';
   stage.innerHTML = ROW;
 
-  /* The frame has the one name under which the test works inside a frame. */
-  async function frame(lang, ab, w, h) {
+  /* The frame has the one name under which the test works inside a frame. The page counts
+     from its first moment, so `first` runs before Google's script is there; any page
+     opened after it, and all of them without `first`, send nothing. */
+  async function frame(lang, ab, w, h, first) {
     var f = document.createElement('iframe');
     f.name = 'ab-check'; f.width = w; f.height = h; f.title = lang + ' ' + ab;
     f.src = '/' + lang + '/?ab=' + ab + '&t=' + Date.now();
     stage.appendChild(f);
+    var early = setInterval(function () {
+      var x = f.contentWindow;
+      if (!x) return clearInterval(early);
+      if (x.location.href === 'about:blank' || x.__checked || !x.document.head) return;
+      x.__checked = true;
+      if (first) first(x); else x['ga-disable-G-0MHS4QK452'] = true;
+      first = null;
+    }, 2);
     /* The page inside takes this window for its screen when it asks which list is in view. */
     f.scrollIntoView({ block: 'center', behavior: 'instant' });
     for (var i = 0; i < 300 && !(f.contentDocument && f.contentDocument.getElementById('v2-data') && f.contentDocument.readyState === 'complete'); i++) await wait(100);
@@ -103,7 +113,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
         new URLSearchParams(line).forEach(function (v, k) { all[k] = v; });
         var params = {};
         Object.keys(all).forEach(function (k) { if (/^epn?\./.test(k)) params[k.replace(/^epn?\./, '')] = all[k]; });
-        hits.push({ name: all.en || '(no name) ' + url.split('?')[0], params: params, page: all.dl, group: all['ep.content_group'], test: all['ep.group_id'] });
+        hits.push({ name: all.en || '(no name) ' + url.split('?')[0], params: params, page: all.dl, group: all['ep.content_group'], test: all['ep.group_id'], denied: all.gcs === 'G100' });
       });
       return true;
     };
@@ -117,9 +127,12 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       var d = Object.getOwnPropertyDescriptor(T.prototype, 'src');
       Object.defineProperty(T.prototype, 'src', { configurable: true, get: d.get, set: function (u) { if (!take(u)) d.set.call(this, u); } });
     });
-    /* No tab opens and the page stays put, while Google's script still sees an
-       ordinary click: it ignores the cancelled ones. Only the language opens for
-       real, so that the check sees whether its event outlives the page. */
+  }
+  /* The design is written over the first page, which takes the listeners of the window
+     with it, so this one comes after. No tab opens and the page stays put, while Google's script still sees an
+     ordinary click: it ignores the cancelled ones. Only the language opens for real, so
+     that the check sees whether its event outlives the page. */
+  function stay(w) {
     w.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a');
       if (!a || a.classList.contains('lang-option')) return;
@@ -136,9 +149,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
       return push.apply(w.dataLayer, arguments);
     } });
   }
-  /* What says something about the visitor. The library alone (gtag/js) does not: the
-     current page asks for it before any answer, and the browser may fetch it from there
-     before the design takes its place. Nothing runs it until the yes. */
+  /* Whatever went out by a way that is not read above. */
   var reached = function (w) {
     return w.performance.getEntriesByType('resource').map(function (r) { return r.name; }).filter(function (u) { return GOOGLE.test(u); });
   };
@@ -166,20 +177,23 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
   async function visit(ab, AB) {
     var hits = [], noticed = {}, OWN = 'v2' + ab + '_', say = function (ok, text) { report(ok, AB + ': ' + text); };
     forget();
-    var f = await frame('pt', ab, 390, 700), w = f.contentWindow, d = w.document;
-    intercept(w, hits);
+    var read = function (x) { intercept(x, hits); };
+    var f = await frame('pt', ab, 390, 700, read), w = f.contentWindow, d = w.document;
+    stay(w); listen(w, noticed);
     var click = function (sel) { var el = d.querySelector(sel); if (!el) say(false, 'not on the page: ' + sel); else el.click(); };
     var type = function (text) { var i = d.getElementById('q'); i.value = text; i.dispatchEvent(new w.Event('input', { bubbles: true })); };
 
     await wait(2500);
     click('a[data-store="trial"]'); type('volty'); await wait(1500);
-    say(!hits.length && !reached(w).length && !w.dataLayer, 'before an answer to the cookie notice: ' + hits.length + ' hits, ' + reached(w).length + ' requests to Google Analytics');
+    for (var i = 0; i < 40 && !hits.length; i++) await wait(500);
+    await wait(6000);
+    var early = hits.length;
+    say(early > 0 && hits.every(function (h) { return h.denied && !/^ab_/.test(h.name); }) && !reached(w).length,
+      'before an answer to the cookie notice, only anonymous counts, as on the current site: ' + hits.map(function (h) { return h.name; }).join(', '));
     type('');
 
     click('[data-consent="granted"]');
-    for (var i = 0; i < 40 && !hits.length; i++) await wait(500);
-    say(hits.length > 0, 'after a yes: Google\'s script is running');
-    listen(w, noticed);
+    for (i = 0; i < 40 && hits.length === early; i++) await wait(500);
 
     if (ab === 'b') { click('.launch [data-store="trial"]'); await wait(300); click('.app [data-store="free"]'); await wait(300); }
     click('.app[data-name="Route Silhouette"] ' + (ab === 'b' ? '.open' : '.only-c')); await wait(300);
@@ -201,20 +215,25 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
     w.scrollTo(0, d.documentElement.scrollHeight); await wait(1500);
     w.dispatchEvent(new w.Event('resize')); await wait(2500);
 
-    /* Someone who only answers the notice at the end of the page. */
+    await wait(4000);
+    var after = hits.slice(early).filter(function (h) { return h.name.indexOf(OWN) === 0; });
+    say(after.length > 10 && after.every(function (h) { return !h.denied; }), 'after a yes: ' + after.length + ' events of its own, all with it');
+
+    /* Someone who takes the yes back: from there on, only the anonymous counts again. */
+    var back = (await frame('en', ab, 390, 700, read)).contentWindow;
+    stay(back); await wait(6000);
+    var press = function (sel) { back.document.querySelector(sel).click(); };
+    press('[data-consent="reset"]'); press('[data-consent="denied"]');
+    var had = hits.length;
+    press('.foot-social a'); await wait(8000);
+    var last = hits.slice(had).filter(function (h) { return h.name === OWN + 'link_click'; });
+    say(last.length === 1 && last[0].denied, 'after a no that follows a yes: anonymous again');
     forget();
-    var end = (await frame('en', ab, 390, 700)).contentWindow, had = hits.length;
-    intercept(end, hits);
-    end.scrollTo(0, end.document.documentElement.scrollHeight); await wait(500);
-    end.document.querySelector('[data-consent="granted"]').click();
-    for (i = 0; i < 40 && hits.length === had; i++) await wait(500);
-    await wait(6000);
 
     ['gtm.linkClick', 'gtm.scrollDepth'].forEach(function (n) {
       say(null, 'Google\'s script noticed ' + n + ' by itself: ' + (noticed[n] ? noticed[n] + ', none may show below' : 'no, so this run does not prove it is held back'));
     });
 
-    forget(); /* the next page must not start counting for real */
     click('.lang-btn'); await wait(300);
     click('.lang-option[href="/he/"]');
     await wait(4000);

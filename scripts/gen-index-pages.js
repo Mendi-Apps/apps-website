@@ -8,16 +8,20 @@
  * that is a set of duplicate English pages: English titles/descriptions in
  * every locale's search results, and no per-URL language signal.
  *
- * This generator stamps the few head fields that must be correct *before*
- * JavaScript runs — the language, the title, the meta description and a
- * self-canonical — into each copy. Everything else (layout, GA, the shared
- * hreflang cluster, the runtime i18n) is preserved verbatim from index.html,
- * so there is still exactly one file to edit for structural changes.
+ * This generator stamps into each copy what must be correct *before*
+ * JavaScript runs: the language, the title, the meta description, what a
+ * shared link shows, a self-canonical, and the text of the page itself.
+ * Everything else (layout, GA, the shared hreflang cluster, the runtime i18n)
+ * is preserved verbatim from index.html, so there is still exactly one file to
+ * edit for structural changes.
  *
- * The visible page text keeps being translated at runtime by i18n.js (which
- * derives the language from the URL path, matching the <html lang> stamped
- * here). document.title is NOT touched by i18n.js, so the baked <title> is
- * also what the browser tab shows.
+ * The text comes from i18n.js, run here once per language, the same strings it
+ * writes again in the browser (it derives the language from the URL path,
+ * matching the <html lang> stamped here): the visitor sees no difference, and a
+ * search engine reads each language before running anything. document.title is
+ * NOT touched by i18n.js, so the baked <title> is also what the browser tab
+ * shows. The hidden <h1> is the title of the versions B and C of the ABC test
+ * (v2/build/strings.js): the three say the same to a search engine.
  *
  * Run after editing index.html (or the strings below):
  *   node scripts/gen-index-pages.js
@@ -27,9 +31,9 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://apps.mmendelson.com";
+const V2 = require("../v2/build/strings.js");
 
-// Per-language <title> + <meta name="description">. The rest of the page is
-// translated at runtime; only these crawler-facing head strings are baked in.
+// Per-language <title> + <meta name="description">, also in what a shared link shows.
 const T = {
   de: {
     title: "Garmin-Apps – M. Mendelson",
@@ -233,6 +237,7 @@ let template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 // carousel (any app can become a highlight), and the English one in the card is the
 // same sentence. i18n.js itself is run once per language, so the text, the way it is
 // counted and the limit are the page's.
+const strings = {}; // what i18n.js writes on the page, per language
 {
   const src = fs.readFileSync(path.join(ROOT, "assets/js/i18n.js"), "utf8");
   const cards = Object.fromEntries(
@@ -248,6 +253,7 @@ let template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
       { pathname: `/${lang}/`, replace() {} },
       { languages: [lang], language: lang }
     );
+    strings[lang] = win._T;
     for (const name of names) {
       const text = win.carouselText(name);
       const length = win.textLength(text);
@@ -264,6 +270,24 @@ let template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   }
   console.log(`checked the descriptions of ${names.length} apps in ${Object.keys(T).length} languages`);
 }
+
+// Every picture says what it is: the app's name on its own, and on the two images of a
+// store button (one per color scheme, one shows) the name of the link. Written into the
+// source too, so a new app needs nothing by hand.
+template = template.replace(/<div class="card" data-name="([^"]+)">[\s\S]*?(?=<div class="card"|<\/section>)/g, (card, name) =>
+  card
+    .replace(/<img class="thumb"[^>]*>/, (img) => withAlt(img, name))
+    .replace(/<a class="ciq-badge"[^>]*>[\s\S]*?<\/a>/g, (link) =>
+      link.replace(/<img [^>]*>/g, (img) =>
+        withAlt(img, `${name}${/data-method="garmin-pay"/.test(link) ? " (Garmin Pay)" : ""}, Connect IQ Store`)
+      )
+    )
+);
+function withAlt(img, text) {
+  return img.replace(/ alt="[^"]*"/, "").replace(/\s*\/?>$/, ` alt="${text}"/>`);
+}
+
+template = stampHead(template, T.en, `${SITE}/`);
 
 // Refresh the JSON-LD region in the source, then persist it back to index.html
 // so the root page carries current structured data too. The language
@@ -302,21 +326,58 @@ for (const re of anchors) {
 }
 
 function esc(s) {
-  return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
+// Title, description and address, for the results of a search and for a shared link.
+function stampHead(html, t, url) {
+  const set = (re, to) => {
+    if (!re.test(html)) throw new Error(`${re} not found in index.html`);
+    html = html.replace(re, () => to);
+  };
+  set(/<title>[^<]*<\/title>/, `<title>${esc(t.title)}</title>`);
+  set(/<meta name="description" content="[^"]*"\s*\/?>/, `<meta name="description" content="${esc(t.desc)}" />`);
+  set(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url}" />`);
+  set(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(t.title)}">`);
+  set(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(t.desc)}">`);
+  set(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}">`);
+  return html;
+}
+
+// The text of the page in one language, as applyTranslations() of i18n.js writes it. A
+// text it would not find stays in English there, and stops the run here.
+function translate(html, lang) {
+  const tr = strings[lang];
+  const find = (key) => {
+    const v = key.split(".").reduce((o, k) => o && o[k], tr);
+    if (typeof v !== "string") throw new Error(`no text "${key}" for ${lang} in assets/js/i18n.js`);
+    return v;
+  };
+  let done = 0;
+  const out = html
+    .replace(/<input\b[^>]*\bdata-i18n="([^"]+)"[^>]*>/g, (tag, key) => {
+      done++;
+      return tag.replace(/placeholder="[^"]*"/, () => `placeholder="${esc(find(key))}"`);
+    })
+    .replace(/(<(\w+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)[^<]*(<\/\2>)/g, (all, open, tag, key, close) => {
+      done++;
+      return open + esc(find(key)) + close;
+    })
+    .replace(/<[^>]*\bdata-i18n-aria="([^"]+)"[^>]*>/g, (tag, key) => tag.replace(/aria-label="[^"]*"/, () => `aria-label="${esc(find(key))}"`))
+    .replace(/(<div class="card" data-name="([^"]+)">[\s\S]*?<p>)[^<]*(<\/p>)/g, (all, open, name, close) => open + esc(tr.appDesc[name]) + close);
+  const all = (html.match(/\bdata-i18n="/g) || []).length;
+  if (done !== all) throw new Error(`${lang}: ${done} of ${all} texts translated; a data-i18n element may hold only text`);
+  return out;
+}
+
+const title = V2.KEYS.indexOf("h1");
+const H1 = /(<h1 class="visually-hidden">)[^<]*(<\/h1>)/;
+if (!H1.test(template)) throw new Error("the hidden <h1> was not found in index.html");
+
 for (const [lang, t] of Object.entries(T)) {
-  const html = template
+  const html = translate(stampHead(template, t, `${SITE}/${lang}/`), lang)
     .replace(/<html lang="en"/, `<html lang="${HTML_LANG[lang] || lang}"${RTL.has(lang) ? ' dir="rtl"' : ""}`)
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(t.title)}</title>`)
-    .replace(
-      /<meta name="description" content="[^"]*"\s*\/?>/,
-      `<meta name="description" content="${esc(t.desc)}" />`
-    )
-    .replace(
-      /<link rel="canonical" href="[^"]*"\s*\/?>/,
-      `<link rel="canonical" href="${SITE}/${lang}/" />`
-    )
+    .replace(H1, (all, open, close) => open + esc(V2.T[lang][title]) + close)
     // The links to the FAQ open it in the language of the page.
     .replace(/href="\/faq\/en\//g, `href="/faq/${lang}/`);
 
@@ -324,4 +385,20 @@ for (const [lang, t] of Object.entries(T)) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), html);
   console.log(`wrote ${lang}/index.html  (lang=${HTML_LANG[lang] || lang}, canonical=${SITE}/${lang}/)`);
+}
+
+// The 28 pages in the sitemap, right after the root. The rest of the file is by hand.
+{
+  const file = path.join(ROOT, "sitemap.xml");
+  const xml = fs.readFileSync(file, "utf8");
+  const START = "  <!-- languages:start, written by scripts/gen-index-pages.js -->\n";
+  const END = "  <!-- languages:end -->\n";
+  const s = xml.indexOf(START);
+  const e = xml.indexOf(END);
+  if (s < 0 || e < 0) throw new Error("the languages markers were not found in sitemap.xml");
+  const urls = Object.keys(T).map(
+    (lang) => `\n  <url>\n    <loc>${SITE}/${lang}/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n`
+  );
+  fs.writeFileSync(file, xml.slice(0, s) + START + urls.join("") + "\n" + xml.slice(e));
+  console.log(`wrote the ${urls.length} languages in sitemap.xml`);
 }

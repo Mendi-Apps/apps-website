@@ -12,7 +12,7 @@ const path = require('path');
 const assert = require('assert');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const Core = require('../assets/core.js');
-const { build, apps, languages, stringsFor, api, config, indexHtml, i18nSrc } = require('./build.js');
+const { build, apps, languages, stringsFor, api, config, indexHtml, i18nSrc, familyCss } = require('./build.js');
 const { KEYS, T } = require('./strings.js');
 
 const V2 = path.join(__dirname, '..');
@@ -67,7 +67,7 @@ async function open(lang, o = {}) {
     click: (sel) => (typeof sel === 'string' ? d.querySelector(sel) : sel).dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true })),
     type: (q) => { const i = d.getElementById('q'); i.value = q; i.dispatchEvent(new w.Event('input', { bubbles: true })); },
     /* What a visitor of this design can see and press: v2.css hides the other one's. */
-    mine: (sel) => [...d.querySelectorAll(sel)].filter((e) => !e.closest(ab === 'C' ? '.only-b' : '.only-c')),
+    mine: (sel) => [...d.querySelectorAll(sel)].filter((e) => !e.closest((ab === 'C' ? '.only-b' : '.only-c') + ', [hidden]')),
     /* `true`: only what shows without a tap on "Show more". */
     shown: (now) => [...d.querySelectorAll('.app')].filter((e) => !now || !e.classList.contains('later') || d.body.classList.contains('filtering')).filter((e) => !e.hidden && !e.closest('section').hidden).map((e) => e.dataset.name)
   };
@@ -90,6 +90,7 @@ test('every card of the current site is there, with the same links', () => {
     assert(a.links.free ? !a.links.trial && !a.links.garmin_pay : a.links.trial && a.links.garmin_pay, a.name + ' has an odd set of links');
     assert(fs.existsSync(path.join(V2, '..', a.img)), a.img);
     assert(a.en, a.name + ' has no description');
+    assert(fs.statSync(path.join(V2, '..', a.img)).size <= 1e5, a.img + ' is too heavy for a phone: README.md, "Adding an app"');
   });
   languages.forEach((l) => apps.forEach((a) => assert(files[l.code + '/index.html'].includes(`data-name="${Core.esc(a.name)}"`), l.code + ' misses ' + a.name)));
 });
@@ -129,19 +130,33 @@ test('opened by itself, the page hands over to the home page, same language, sec
   assert.strictEqual(go('index.html', '/v2/?ab=b'), '/?ab=b');
 });
 
-test('nothing goes to Google before a yes, nor after a no', async () => {
+test('before a yes, and after a no, only the anonymous counts of the current site', async () => {
+  const site = /gtag\('consent', 'default', (\{[\s\S]*?\})\);/.exec(indexHtml);
+  assert(site, 'the consent of the current site was not found in index.html');
+  const theirs = new Function('return ' + site[1])();
   for (const cookies of [{}, NO]) {
     const p = await open('pt', { cookies });
     assert.strictEqual(p.d.getElementById('consent-bar').hidden, cookies === NO);
-    p.click('a[data-store]'); p.click('[data-open]'); p.type('volty'); await wait(1300);
-    assert.strictEqual(p.google(), 0);
-    assert.strictEqual(p.w.dataLayer, undefined);
-    assert(!p.asked.some((u) => /google-analytics|googletagmanager|doubleclick/.test(u)));
+    p.click('a[data-store]');
+    const calls = p.calls();
+    assert.strictEqual(p.google(), 1);
+    /* Everything denied, and said before anything else: nothing is stored on the device. */
+    assert.deepStrictEqual([calls[0][0], ...calls[1].slice(0, 2), { ...calls[1][2] }], ['js', 'consent', 'default', theirs]);
+    assert(Object.entries(theirs).every(([k, v]) => v === 'denied' || k === 'wait_for_update'));
+    assert(!calls.some((c) => c[0] === 'consent' && c[1] === 'update'));
+    assert.deepStrictEqual(p.events().map((e) => e[0]), ['v2b_page_view', 'v2b_ciq_click']);
     assert.deepStrictEqual(p.errors, []);
   }
 });
 
-test('a yes starts it, for the whole family, without a page_view', async () => {
+test('a no after a yes counts from that moment on', async () => {
+  const p = await open('pt', { cookies: YES });
+  p.click('[data-consent="reset"]'); p.click('[data-consent="denied"]');
+  assert.deepStrictEqual(p.calls().filter((c) => c[0] === 'consent').map((c) => [c[1], c[2].analytics_storage, c[2].ad_storage]), [['default', 'denied', 'denied'], ['update', 'granted', 'granted'], ['update', 'denied', 'denied']]);
+  assert.strictEqual(p.events().length, 1, 'the page is not counted twice');
+});
+
+test('a yes is for the whole family, and the page is not counted twice', async () => {
   const p = await open('en');
   p.click('[data-consent="granted"]');
   assert.strictEqual(p.google(), 1);
@@ -158,7 +173,7 @@ test('a yes starts it, for the whole family, without a page_view', async () => {
   /* Accepted the older banner: analytics only, and asked again. */
   const old = await open('en', { cookies: { mm_consent: 'granted' } });
   assert(!old.d.getElementById('consent-bar').hidden);
-  assert.strictEqual(old.calls().find((c) => c[0] === 'consent')[2].ad_storage, 'denied');
+  assert.deepStrictEqual(old.calls().filter((c) => c[1] === 'update').map((c) => [c[2].analytics_storage, c[2].ad_storage]), [['granted', 'denied']]);
 });
 
 test('every event has a name of its own, and says which design it came from', async () => {
@@ -230,7 +245,7 @@ test('live numbers show, with the rules of the design', async () => {
   const p = await open('pt', { cookies: NO });
   const t = (sel) => p.d.querySelector(sel).textContent.replace(/\s+/g, ' ').trim();
   assert.match(t('#stats'), /^[\d.]+downloads\+\d+em 7 dias$/);
-  const label = (n) => p.d.querySelector(`.app[data-name="${n}"] .open`).getAttribute('aria-label');
+  const label = (n) => p.d.querySelector(`.app[data-name="${n}"] .opens`).getAttribute('aria-label');
   /* The total on one line, the last 7 days and the active users on the next. */
   const lines = (n) => [...p.d.querySelectorAll(`.app[data-name="${n}"] .proof > span`)].map((e) => (e.children[0].tagName === 'SPAN' ? [...e.children] : [e]).map((x) => x.textContent.replace(/\s+/g, ' ')).join(' | '));
   assert.deepStrictEqual(lines('Route Silhouette'), ['1.026 downloads', '+135 em 7 dias | 174 ativos']);
@@ -275,7 +290,7 @@ test('figures that arrive while someone is using the page go in their place, the
   assert.strictEqual(p.d.querySelector('#launch [data-open]'), launch);
   assert.strictEqual(p.d.querySelector('.app'), first);
   assert.strictEqual(launch.querySelector('.proof').textContent, '40 downloads+12 em 7 dias');
-  assert.match(launch.getAttribute('aria-label'), /40 downloads, \+12 em 7 dias$/);
+  assert.match(launch.querySelector('.opens').getAttribute('aria-label'), /40 downloads, \+12 em 7 dias$/);
   assert.match(p.d.querySelector('.app[data-name="Route Silhouette"] .proof').textContent, /^1\.026 downloads\+135 em 7 dias174 ativos$/);
   assert.deepStrictEqual(p.errors, []);
 });
@@ -403,7 +418,7 @@ test('the top of the page always has an app: a launch, a rising one or the paid 
   /* A launch at the top is a launch there, even when it is first of the week in the list. */
   const p = await open('pt', { cookies: NO, metrics: service({ ...LIVE, Sunwell: { ...LIVE.Sunwell, launch_date_iso: '2026-12-23', total_downloads: 300, installs_7_days: 300 } }) });
   assert.deepStrictEqual(['#launch .tag', '.app[data-name="Sunwell"] .tag'].map((k) => p.d.querySelector(k).textContent), ['Lançamento', 'Nº 1 da semana']);
-  assert.match(p.d.querySelector('#launch .open').getAttribute('aria-label'), /^Ver Sunwell, Lançamento, /);
+  assert.match(p.d.querySelector('#launch .opens').getAttribute('aria-label'), /^Ver Sunwell, Lançamento, /);
   /* And with next to nothing known, the page still opens with one. */
   assert.strictEqual(Core.model(apps, { Sunwell: { total_downloads: 1, launch_date_iso: '2026-12-23' } }, config, NOW).launch.name, 'Sunwell');
   assert(Core.model(apps, {}, config, NOW).launch.name);
@@ -445,7 +460,7 @@ test('the page opens in the last known order, says nothing of it, and settles wh
   baked.querySelectorAll('#lists .app').forEach((el) => {
     const tag = el.querySelector('.tag'), key = sure[el.dataset.name];
     assert.strictEqual(tag ? tag.className : '', !key ? '' : key === 'first' || key === 'hot' ? 'tag soon' : 'tag ' + key, el.dataset.name);
-    if (key === 'first' || key === 'hot') assert(tag.textContent === '' && !/Nº 1|Em alta/.test(el.querySelector('.open').getAttribute('aria-label')), el.dataset.name);
+    if (key === 'first' || key === 'hot') assert(tag.textContent === '' && !/Nº 1|Em alta/.test(el.querySelector('.opens').getAttribute('aria-label')), el.dataset.name);
   });
   assert.strictEqual(Object.values(sure).filter((k) => k === 'first' || k === 'hot').length, baked.querySelectorAll('.tag.soon').length);
   /* The old figures stay off the page. The cards that had them say what is coming, on the line where it will be. */
@@ -469,7 +484,7 @@ test('the page opens in the last known order, says nothing of it, and settles wh
   p.d.querySelectorAll('.app').forEach((el) => assert.strictEqual(el, cards.get(el.dataset.name)));
 
   /* With an app open or a search under way the list keeps still, with the figures in place. */
-  for (const use of [(q) => q.click('.app [data-open]'), (q) => q.type('e'), (q) => q.d.querySelector('.app [data-open]').focus()]) {
+  for (const use of [(q) => q.click('.app [data-open]'), (q) => q.type('e'), (q) => q.d.querySelector('.app .opens').focus()]) {
     const q = await open('pt', { cookies: NO, metrics: later }), before = names(q.d);
     use(q); answer(); await wait(30);
     assert.deepStrictEqual(names(q.d), before);
@@ -524,7 +539,10 @@ test('what each design puts on a card, and nothing said twice', async () => {
       /* B: the store, one blue button and, on paid apps, the other listing as a link. C: one button to the details. */
       assert.deepStrictEqual(read('.only-b.acts a'), a.links.free ? [[S.install, a.links.free]] : [[S.try, a.links.trial], [S.gpay, a.links.garmin_pay]], at);
       assert.deepStrictEqual(read('.only-c'), [[S.details, null]], at);
-      assert.strictEqual(el.querySelectorAll('a, button').length, el.querySelectorAll('.only-b.acts a').length + 2, at);
+      /* Besides them, the name opens the details (a tap anywhere on the card too), and it says so. */
+      const mine = [...el.querySelectorAll('a, button')].filter((e) => !e.closest('[hidden]'));
+      assert.strictEqual(mine.length, el.querySelectorAll('.only-b.acts a').length + 2, at);
+      assert.deepStrictEqual([...el.querySelectorAll('h3 .opens')].map((e) => [e.textContent, e.getAttribute('aria-label').includes(a.name)]), [[a.name, true]], at);
       assert.strictEqual(el.querySelector('.only-c').dataset.open, a.name);
       assert(el.querySelectorAll('.tag').length <= 1);
       const baked = at + ' has a weekly figure baked in, which would grow old';
@@ -544,7 +562,7 @@ test('"Show more": six of each list, six more a tap, on the same page; a search 
     assert.deepStrictEqual(p.shown(true), p.shown().filter((x) => p.d.querySelector(`#watch-grid [data-name="${x}"]`)).slice(0, 6).concat(p.shown().slice(14)), 'the first of each list');
     p.click('#watch-more');
     assert.deepStrictEqual(n(), [18, false, true]);
-    assert.strictEqual(p.d.activeElement.dataset.open, p.shown()[6], 'the keyboard goes on from the first new one');
+    assert.strictEqual(p.d.activeElement.closest('[data-open]').dataset.open, p.shown()[6], 'the keyboard goes on from the first new one');
     p.type('volty'); assert.deepStrictEqual(p.shown(true), ['Volty']); p.type('');
     assert.strictEqual(p.shown(true).length, 18, 'a search does not undo it');
     p.click('#watch-more');
@@ -597,7 +615,8 @@ test('the pairing link: in the details of two apps, and in a search that finds n
   assert.deepStrictEqual(apps.filter((a) => a.pair).map((a) => a.name).sort(), ['Premium Route Silhouette', 'Route Silhouette']);
   for (const { code } of languages) {
     const { S } = stringsFor(code), links = [...new JSDOM(files[code + '/index.html']).window.document.querySelectorAll('[data-pair]')];
-    assert.deepStrictEqual(links.map((a) => [a.href, a.textContent, a.closest('#none').id]), [[PAIR, S.pair, 'none']], code);
+    assert.deepStrictEqual(links.filter((a) => a.closest('#none')).map((a) => [a.href, a.textContent]), [[PAIR, S.pair]], code);
+    assert.deepStrictEqual(links.filter((a) => !a.closest('#none')).map((a) => [a.href, a.textContent, !!a.closest('.links[hidden]'), a.closest('.app').dataset.name]).sort((x, y) => (x[3] < y[3] ? -1 : 1)), ['Premium Route Silhouette', 'Route Silhouette'].map((n) => [PAIR, S.pair, true, n]), code);
     if (code !== 'en') assert(S.pair !== stringsFor('en').S.pair && S.pair_hint !== stringsFor('en').S.pair_hint, code);
   }
   const p = await open('pt', { cookies: YES });
@@ -641,7 +660,7 @@ test('"How to use it": in the details of the apps the FAQ answers for, in the la
 });
 
 test('the family look: the current site\'s own header, footer and colors', () => {
-  const visual = fs.readFileSync(path.join(V2, '..', 'assets/css/visual.css'), 'utf8'), family = files['assets/family.css'];
+  const visual = fs.readFileSync(path.join(V2, '..', 'assets/css/visual.css'), 'utf8'), family = familyCss;
   family.split(/(?=^\/\* =+\n)/m).slice(1).forEach((part) => assert(visual.includes(part.trim()), part.slice(0, 80)));
   const tokens = new Set(family.match(/--[\w-]+(?=:)/g)), own = asset('v2.css').replace(/\/\*[\s\S]*?\*\//g, '');
   assert.deepStrictEqual(own.match(/#[0-9a-f]{3,8}\b(?![^{}]*\{)/gi), null, 'a color outside the tokens');
@@ -677,6 +696,44 @@ test('the language menu opens, closes and says so', async () => {
 });
 
 /* build/pictures-check.html measures this in a browser; here, only what the styles say. */
+/* What a search engine reads in the three versions of the ABC test, from the files
+   themselves: a page that writes its text only after running looks poorer to it. */
+test('the three versions tell a search engine the same', () => {
+  languages.forEach(({ code }) => {
+    const root = path.join(V2, '..', code, 'index.html');
+    const site = new JSDOM(fs.readFileSync(root, 'utf8')).window.document, mine = new JSDOM(files[code + '/index.html']).window.document;
+    const both = (what, read) => assert.deepStrictEqual(read(mine), read(site), code + ': ' + what);
+    both('head', (d) => [...d.querySelectorAll('head title, head meta[name="description"], head meta[property], head meta[name^="twitter"], head link[rel="canonical"], head link[hreflang]')].map((e) => [e.tagName, e.getAttribute('name') || e.getAttribute('property') || e.getAttribute('hreflang') || '', e.getAttribute('content') || e.getAttribute('href') || e.textContent].join(' ')).sort());
+    both('list of apps', (d) => JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent));
+    both('title of the page', (d) => [...d.querySelectorAll('h1')].map((e) => e.textContent));
+    assert(!site.querySelector('meta[name="robots"]') && !mine.querySelector('meta[name="robots"]'), code);
+    const cards = (d) => [...d.querySelectorAll('.card[data-name], .app')];
+    assert.strictEqual(cards(site).length, cards(mine).length);
+    cards(site).forEach((a) => {
+      const name = a.dataset.name, b = cards(mine).find((e) => e.dataset.name === name), at = code + ' ' + name;
+      const same = (what, x, y) => assert.deepStrictEqual(y, x, at + ': ' + what);
+      same('name, in a heading', a.querySelector('h3').textContent.trim(), b.querySelector('h3').textContent.trim());
+      same('description', a.querySelector('h3 ~ p, h3 + p, p').textContent, b.querySelector('.text').textContent);
+      same('name of the picture', a.querySelector('img.thumb').alt, b.querySelector('img').alt);
+      same('where the links lead', ...[a, b].map((e) => [...new Set([...e.querySelectorAll('a[href]')].map((l) => l.getAttribute('href')))].sort()));
+    });
+    [site, mine].forEach((d, i) => {
+      d.querySelectorAll('img').forEach((e) => assert(e.hasAttribute('alt'), code + ' ' + 'ab'[i] + ': a picture says nothing, ' + e.outerHTML));
+      d.querySelectorAll('a').forEach((e) => assert(e.hasAttribute('href') && (e.textContent.trim() || e.getAttribute('aria-label') || [...e.querySelectorAll('img')].some((x) => x.alt)), code + ' ' + 'ab'[i] + ': a link says nothing, ' + e.outerHTML));
+    });
+  });
+});
+
+test('no page arrives bare: the styles are inside it, and the letters are the ones the browser already asked for', () => {
+  const fonts = /<link href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"/.exec(indexHtml)[1];
+  languages.forEach(({ code }) => {
+    const d = new JSDOM(files[code + '/index.html']).window.document, own = d.querySelector('head style').textContent;
+    assert.deepStrictEqual([...d.querySelectorAll('link[rel="stylesheet"]')].map((e) => e.getAttribute('href')), [fonts], code);
+    ['--accent', '.launch', '.lang-btn', '.consent-bar'].forEach((x) => assert(own.includes(x), code + ' misses ' + x));
+    assert(!/<\/?style|\/\*/.test(own), code);
+  });
+});
+
 test('no style cuts, dims or trims the picture of an app', () => {
   const css = asset('v2.css').replace(/\/\*[\s\S]*?\*\//g, '');
   const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /\.pic\b/.test(m[1]));

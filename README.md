@@ -34,7 +34,7 @@ decisions, and phase checklist live in
 | Path | What it is |
 |---|---|
 | `/` | Language detector → redirects to `/{lang}/` |
-| `/{lang}/` (28: `/de/ /en/ /es/ … /pt/ /pt-pt/ /zh-cn/ /zh-tw/ /he/ …`) | The apps showcase. Same page in every language; the crawler-facing head (`<html lang>`, `<title>`, `<meta description>`, self-canonical) is baked per language, the visible text is swapped client-side by `assets/js/i18n.js`. Generated from `index.html` — see below. |
+| `/{lang}/` (28: `/de/ /en/ /es/ … /pt/ /pt-pt/ /zh-cn/ /zh-tw/ /he/ …`) | The apps showcase. Same page in every language; what a search engine reads (language, title, description, self-canonical, what a shared link shows, and the text of the page) is baked per language; `assets/js/i18n.js` writes the same texts again in the browser. Generated from `index.html` — see below. |
 | `/v2/`, `/v2/{lang}/` | Source of versions B and C of the ABC test (see "The ABC test"). Visitors see them at `/{lang}/`; opened directly, these addresses hand over to it. Canonical to the current pages, not linked from anywhere. Reads the apps from `index.html`. See [`v2/README.md`](v2/README.md). |
 | `/tracker/` | Garmin Tracker Data Field companion (reads `?trackId=…`; migrated here from mmendelson.com/tracker, which redirects here preserving the query) |
 | `/live_tracker/` | Real-time Garmin LiveTrack map follower (renamed from `/tracker/`; per-user links `/live_tracker/?user=<user>`) |
@@ -56,12 +56,17 @@ node scripts/gen-index-pages.js
 ```
 
 The generator ([`scripts/gen-index-pages.js`](scripts/gen-index-pages.js))
-copies `index.html` verbatim into the 28 `{lang}/index.html`, stamping only
-four head fields per language: `<html lang>` (plus `dir="rtl"` for `he`), `<title>`, the meta description,
-and a self-`canonical` (`https://apps.mmendelson.com/{lang}/`). This gives each
-URL a real per-language identity for search engines and social previews while
-the runtime i18n (`assets/js/i18n.js`, which reads the language from the URL
-path) keeps translating the visible content. The shared `hreflang` cluster is
+copies `index.html` into the 28 `{lang}/index.html` and puts in each one, in its
+language: `<html lang>` (plus `dir="rtl"` for `he`), `<title>`, the meta description,
+a self-`canonical` (`https://apps.mmendelson.com/{lang}/`), the `og:` tags a shared link
+shows, the hidden `<h1>` (the title of versions B and C of the ABC test, from
+`v2/build/strings.js`) and every text marked `data-i18n`, plus the descriptions of the
+apps. The texts are the ones of `assets/js/i18n.js`, which the generator runs once per
+language and the page runs again in the browser (it reads the language from the URL
+path). A `data-i18n` element may hold only text; the generator stops otherwise, or
+when a text is missing. It also writes back into `index.html` the names of the pictures
+(`alt`, from `data-name`) and the structured data, and lists the 28 pages in
+`sitemap.xml`, between the `languages` markers. The shared `hreflang` cluster is
 identical across all copies (reciprocal, as required); the root `/` keeps its
 canonical to `https://apps.mmendelson.com/` as the `x-default`. Per-language
 `<title>`/description strings live in the generator's `T` table — bump them
@@ -71,7 +76,7 @@ there, not in the generated files. **Do not hand-edit the 28 generated
 ## Adding an app
 
 - **Card** in `index.html`: set `data-name` exactly as the row key in the metrics API (Google Apps Script), e.g. `Split Pacer Pro`. The card goes in the section of what the app IS — `#watch-faces` or `#data-fields` — because that section is also its JSON-LD `applicationSubCategory` and its category in the carousel (Demotivation, a watch face, sat in Data Fields from 2026-10-25 to 2026-11-06). The `badge-slot` says what it costs: `<span class="trial" data-i18n="freeTrial">FREE TRIAL</span>` on a paid app, `<span class="free" data-i18n="freeBadge">FREE</span>` on a free one (`isPaid` in `script.js` keys on `.trial`, never on `.free`). Its description goes into `appDesc` in `assets/js/i18n.js` for all 28 languages, keyed by `data-name`, and the English one, word for word, into the card's `<p>` (see **The description**). After editing the cards, run `node scripts/gen-index-pages.js` — it refreshes the `SoftwareApplication` structured data (see "Structured data" below) and the 28 language copies.
-- **Thumbnail** in `img/`; for Split Pacer Pro the icon is exported from `../SplitPacerPro/resources/drawables/launcher_icon.svg` (512px PNG as `img/split-pacer-pro.png` — regenerate with the `SplitPacerPro` script `npm run export-launcher-icons` or a one-off `node` + `@resvg/resvg-js` resize if the SVG changes).
+- **Thumbnail** in `img/`, 100 KB at most: a heavy picture is what makes the page slow on a phone (Sunwell, at 180 KB and at the top of versions B and C, took 6 s to show on 2026-12-27). Save a watch face as a PNG with a palette (466 px) and a data field as a JPEG up to 800 px. The generator writes its `alt`. For Split Pacer Pro the icon is exported from `../SplitPacerPro/resources/drawables/launcher_icon.svg` (512px PNG as `img/split-pacer-pro.png` — regenerate with the `SplitPacerPro` script `npm run export-launcher-icons` or a one-off `node` + `@resvg/resvg-js` resize if the SVG changes).
 - **Featured carousel**: first slide uses API field **`app_age_approx_days`** (computed in Apps Script, same rules as the sheet text) or falls back to parsing `app_age` in the browser. **Not** `launch_date`. Ties → higher 7‑day installs, then total downloads. Alongside the all‑time favorite (top app by `total_downloads`), the carousel also features the top app of the **other** category — top data field if the favorite is a watch face, and vice‑versa (`topDataField` / `topWatchFace` reasons, category read from the `#data-fields` / `#watch-faces` section) — so both categories are always represented. Config: [`assets/js/script.js`](assets/js/script.js) (`buildFeaturedCarousel`); reason copy in [`assets/js/i18n.js`](assets/js/i18n.js) (`featuredReasons`). The web app must be **redeployed** after editing [`scripts/garmin-metrics-cache-sync.gs`](scripts/garmin-metrics-cache-sync.gs); run `updateCache()` so the cache sheet matches the source.
 - **The description** (owner, 2026-12-25 and 2026-12-26: it sells, it does not describe; short, clear, and the same on both sites). Each app has one short text per language, `appDesc` in [`assets/js/i18n.js`](assets/js/i18n.js): the card, the carousel and [`/v2/`](v2/README.md) all show it, so there is nothing else to keep in step.
   - **Tone.** Speak to the person about a moment they know, with the app's own attitude: a question, a tease, a joke (Football Matches: "Stuck in a meeting? Your team’s score is on your wrist."). A sentence that only lists what the app shows or how it works is too dry. Take the idea from the store listing (`Connect IQ details/` in its repo) and promise only what the app really does.
@@ -142,7 +147,7 @@ their own draw.
 | B or C does not arrive within 8 seconds | Current site; that visit leaves the test |
 | `/v2/...` opened directly (old links) | Goes to the same language at `/{lang}/`, which draws |
 | `/pair`, `/live_tracker/`, `/tracker/`, `/privacy_policy/` | Not touched |
-| Search engines | The three have the same address, title, description and structured data; `/v2/` names the current page as `canonical`, as [Google asks](https://developers.google.com/search/docs/crawling-indexing/website-testing) |
+| Search engines | They are drawn like anyone else, as [Google asks](https://developers.google.com/search/docs/crawling-indexing/website-testing), and read the same in the three. See "The same for Google" below |
 
 **Links to open one version.** They work with the test on or off, in any language
 (`/en/?ab=b`):
@@ -211,6 +216,27 @@ the cookie bar is accepted. These are the ones to compare:
   visitor. Whoever came straight to the FAQ has no version and does not count.
 - Names were picked among those GA4 already shows in reports. `seconds`, `clicks` and
   `opens` need a custom metric to be read there.
+
+**The same for Google** (owner, 2026-12-27: the three equally good for SEO, for Google and
+for the tracking). `v2/build/test.js` compares the pages of A with the ones of B and C in
+the 28 languages and fails when one of these differs:
+
+| What | How it is kept the same |
+|---|---|
+| Address, title, description, languages, shared link, structured data | B and C copy the head of A (`describe` in `v2/build/build.js`); `/v2/` names the current page as `canonical` |
+| Title of the page, name of each app as a heading, its description, the name of its picture | In the HTML of the three, in the language of the page, before anything runs |
+| Links | Each app leads to the same places in the three. What B and C only show in the details is also in the card, hidden (`links` in `v2/assets/core.js`): the details exist only after a tap, and a search engine does not tap |
+| Counting | The same rules for cookies: before a yes, and after a no, only Google's anonymous signals; a yes or a no holds from that moment on. `ab_*` only after a yes, on the three |
+| Speed | The styles of B and C are inside their pages. As files they came after the first drawing, and the page jumped. A keeps the place of the highlights while its loading screen is up |
+
+What stays different on purpose: the names of the events, one set per version, and the
+events Google makes by itself (`scroll`, `click`), held back on B and C because they would
+mix with A's. `ab_*` measures the same things on the three.
+
+After a change that could touch any of this, open the three (`/pt/?ab=a`, `?ab=b`,
+`?ab=c`) in [PageSpeed Insights](https://pagespeed.web.dev/) and in the
+[Rich Results Test](https://search.google.com/test/rich-results). On a phone, until
+2026-12-27, PageSpeed gave A 79, B 75 and C 52.
 
 **Changing the test.** The settings are the first line of the script in `index.html`:
 `TEST` (its name), `ON`, `AWAY` (how long away ends a visit). After any change:

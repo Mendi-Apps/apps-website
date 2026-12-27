@@ -38,7 +38,15 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var measured = 0, bad = {}, sizes = {};
 
-  /* Without a stored yes, these pages never load Google's script. */
+  /* The cookie bar is part of what is measured. Google's script is told to send nothing
+     (`quiet`), so running this adds nothing to the reports. */
+  function quiet(f) {
+    var look = setInterval(function () {
+      var w = f.contentWindow;
+      if (!w) return clearInterval(look);
+      if (w.location.href !== 'about:blank') w['ga-disable-G-0MHS4QK452'] = true;
+    }, 2);
+  }
   var KEYS = ['mm_consent', 'mm_consent_v'];
   function cookie(k) { var m = document.cookie.match('(^|; )' + k + '=([^;]*)'); return m ? m[2] : null; }
   function setCookie(k, v) { document.cookie = k + '=' + (v || '') + '; domain=.mmendelson.com; path=/; max-age=' + (v ? 15552000 : 0) + '; SameSite=Lax; Secure'; }
@@ -112,6 +120,7 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     f.name = 'ab-check'; /* the one name under which the test works inside a frame */
     f.src = '/' + lang + '/?ab=' + ab;
     stage.appendChild(f);
+    quiet(f);
     for (var i = 0; i < 300 && !(here('v2-data') && f.contentDocument.readyState === 'complete'); i++) await wait(100);
     var w = f.contentWindow, d = w.document;
     if (d.documentElement.lang.slice(0, 2) !== lang.slice(0, 2) || d.documentElement.dataset.ab !== ab.toUpperCase()) throw new Error(lang + ' ' + ab + ' did not open');

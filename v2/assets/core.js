@@ -236,8 +236,8 @@
     var MAIN = { trial: S.try, free: S.install, garmin_pay: S.gpay };
 
     function pic(a, eager) {
-      return '<img class="pic ' + a.kind + '" src="' + esc(a.img) + '" alt="" width="300" height="300"' +
-        (eager ? '' : ' loading="lazy"') + ' decoding="async">';
+      return '<img class="pic ' + a.kind + '" src="' + esc(a.img) + '" alt="' + esc(a.name) + '" width="300" height="300"' +
+        (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
     }
     /* The top of the page says "new" of a launch, whatever else it is, and of another
        app only what is true of the whole page. */
@@ -271,7 +271,7 @@
         '<button type="button" class="cta only-c" data-open="' + esc(a.name) + '" data-place="' + place + '" data-by="button" aria-label="' +
         esc(S.details + ': ' + a.name) + '">' + esc(S.details) + '</button>';
     }
-    function text(a) { return '<span class="text only-b">' + esc(desc(a)) + '</span>'; }
+    function text(a) { return '<p class="text only-b">' + esc(desc(a)) + '</p>'; }
 
     /* The three figures of an app, each with its words, in the open on every card
        (owner, 2026-12-23): downloads, downloads in 7 days, active users in 7 days.
@@ -302,13 +302,32 @@
       return [S.view.replace('{title}', a.name), key && !waits(a, key) && S['tag_' + key]]
         .concat(figures(a).map(function (f) { return fill(f.text, { n: f.n }); })).filter(Boolean).join(', ');
     }
-    function opener(a, place, cls, inner) {
-      return '<button type="button" class="open' + cls + '" data-open="' + esc(a.name) + '" data-place="' + place +
-        '" data-by="picture" aria-label="' + esc(label(a, place)) + '">' + inner + '</button>';
+    /* The whole block opens the details at a tap. For a search engine, a screen reader
+       and the keyboard it is what it looks like: a picture with a name, a heading with
+       the app's name (the button is in it) and a text, as on the current site. */
+    function opener(a, place, inner) {
+      return '<div class="open" data-open="' + esc(a.name) + '" data-place="' + place + '" data-by="picture">' + inner + '</div>';
     }
-    function name(a) {
+    function name(a, place) {
       var longest = Math.max.apply(null, a.name.split(/\s+/).map(function (w) { return w.length; }));
-      return '<span class="name' + (longest > 9 ? ' long' : '') + '" dir="auto">' + esc(a.name) + '</span>';
+      return '<h3 class="name' + (longest > 9 ? ' long' : '') + '" dir="auto"><button type="button" class="opens" aria-label="' +
+        esc(label(a, place)) + '">' + esc(a.name) + '</button></h3>';
+    }
+    /* What only the details show: the pairing page, the question about the app in the FAQ
+       and its other versions. The cards carry the same links, hidden (`links`): the
+       details exist only after a tap, and a search engine does not tap. */
+    function linksOf(a, place) {
+      return (a.pair ? '<a class="pair" href="' + esc(a.pair) + '" data-pair data-app="' + esc(a.name) + '" data-place="' + place + '">' + esc(S.pair) + '</a>' : '') +
+        (a.faq ? '<a class="help" href="/faq/' + ctx.lang + '/#' + a.faq + '" data-app="' + esc(a.name) + '" data-place="' + place + '">' + esc(S.how_to) + '</a>' : '') +
+        (a.versions.length ? '<p class="versions"><span>' + esc(S.versions) + '</span>' + a.versions.map(function (v) {
+          var text = (ctx.versionNames && ctx.versionNames[v.key]) || v.label;
+          return '<a href="' + esc(v.url) + '" target="_blank" rel="noopener" data-store="other_version" data-app="' + esc(a.name) +
+            '" data-place="' + place + '">' + esc(text) + '</a>';
+        }).join('') + '</p>' : '');
+    }
+    function links(a, place) {
+      var all = linksOf(a, place);
+      return all && '<div class="links" hidden>' + all + '</div>';
     }
     /* The site's own description: one text per app, the same in both designs. */
     function desc(a) { return (ctx.desc && ctx.desc[a.name]) || a.en; }
@@ -324,16 +343,16 @@
           (m.week !== null && m.week >= C.showFrom ? cell(ltr(T.plus(m.week)), T.label(S.week)) : '');
       },
       launch: function (a) {
-        return opener(a, 'launch', '', pic(a, true) + '<span class="col">' +
-          '<span data-slot="tag">' + tag(a, 'launch') + '</span>' + name(a) +
-          text(a) + slot(a) + '</span>') + acts(a, 'launch');
+        return opener(a, 'launch', pic(a, true) + '<div class="col">' +
+          '<span data-slot="tag">' + tag(a, 'launch') + '</span>' + name(a, 'launch') +
+          text(a) + slot(a) + '</div>') + acts(a, 'launch');
       },
       /* `i`: the place in its list. From `config.more` on, a card waits for "Show more". */
       tile: function (a, i) {
         return '<article class="app ' + a.kind + (i >= C.more ? ' later' : '') + '" data-name="' + esc(a.name) + '">' +
-          opener(a, 'list', '', '<span class="shot">' + pic(a) + '<span data-slot="tag">' + tag(a) + '</span></span><span class="col">' + name(a) +
-            text(a) + slot(a) + '</span>') +
-          acts(a, 'list') + '</article>';
+          opener(a, 'list', '<div class="shot">' + pic(a) + '<span data-slot="tag">' + tag(a) + '</span></div><div class="col">' + name(a, 'list') +
+            text(a) + slot(a) + '</div>') +
+          acts(a, 'list') + links(a, 'list') + '</article>';
       },
       sheet: function (a) {
         var b = buttons(a, C);
@@ -344,13 +363,7 @@
           (cells ? '<div class="stats boxed">' + cells + '</div>' : '') +
           '<div class="sheet-acts">' + button(a, b.main, 'sheet', 'cta', LONG[b.main]) +
           (b.other ? button(a, b.other, 'sheet', 'ghost', LONG[b.other]) : '') + '</div>' +
-          (a.pair ? '<a class="pair" href="' + esc(a.pair) + '" data-pair data-app="' + esc(a.name) + '" data-place="sheet">' + esc(S.pair) + '</a>' : '') +
-          (a.faq ? '<a class="help" href="/faq/' + ctx.lang + '/#' + a.faq + '" data-app="' + esc(a.name) + '" data-place="sheet">' + esc(S.how_to) + '</a>' : '') +
-          (a.versions.length ? '<p class="versions"><span>' + esc(S.versions) + '</span>' + a.versions.map(function (v) {
-            var text = (ctx.versionNames && ctx.versionNames[v.key]) || v.label;
-            return '<a href="' + esc(v.url) + '" target="_blank" rel="noopener" data-store="other_version" data-app="' + esc(a.name) +
-              '" data-place="sheet">' + esc(text) + '</a>';
-          }).join('') + '</p>' : '');
+          linksOf(a, 'sheet');
       }
     };
   }

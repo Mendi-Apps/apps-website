@@ -85,14 +85,12 @@
         var put = window.mmConsentSet || function (k, x) { try { localStorage.setItem(k, x); } catch (e) {} };
         put('mm_consent', v);
         put('mm_consent_v', '2');
-        if (v === 'granted') {
-          try {
-            gtag('consent', 'update', {
-              analytics_storage: 'granted', ad_storage: 'granted',
-              ad_user_data: 'granted', ad_personalization: 'granted'
-            });
-          } catch (e) {}
-        }
+        // A no counts from this moment on, also when it takes back an earlier yes.
+        try {
+          gtag('consent', 'update', {
+            analytics_storage: v, ad_storage: v, ad_user_data: v, ad_personalization: v
+          });
+        } catch (e) {}
         bar.hidden = true;
       }
       if (ac) ac.addEventListener('click', function () { set('granted'); });
@@ -115,7 +113,7 @@
     // Language selector (URL-fork links to /{lang}/)
     document.querySelectorAll('.lang-option[href]').forEach(function (a) {
       a.addEventListener('click', function () {
-        var m = (a.getAttribute('href') || '').match(/\/(de|en|es|fr|it|pt|ru)(\/|$)/);
+        var m = (a.getAttribute('href') || '').match(/\/([a-z]{2}(?:-[a-z]{2})?)(\/|$)/);
         track('language_change', { to_lang: m ? m[1] : '', method: 'globe' });
       });
     });

@@ -40,8 +40,7 @@ rebuild.
 | `snapshot.json` | Last known total and launch date of each app, for when the live service is down |
 | `assets/core.js` | Rules and markup, the same code in the builder and in the browser |
 | `assets/v2.js` | Runtime: live numbers, search, details, cookies, events |
-| `assets/family.css` | Family blocks and tokens, copied from the current site by the build. **Do not edit by hand** |
-| `assets/v2.css` | What is only of this design, on those tokens. Phone first, computer from 760 px |
+| `assets/v2.css` | What is only of this design. Phone first, computer from 760 px. The build puts it inside each page, after the family blocks and tokens it copies from `assets/css/visual.css`: as files, the styles came after the first drawing and the page jumped |
 | `build/strings.js` | The 20 texts that exist only here, in 28 languages. The tags "new" and "pick" use the current site's words |
 | `build/build.js` | Generates `index.html` and `{lang}/index.html`. **Do not edit those by hand** |
 | `build/test.js` | Tests, no browser needed |
@@ -160,8 +159,11 @@ that depend on them. `node v2/build/build.js --numbers` refreshes that file.
 ## Events
 
 Same Google Analytics property (`G-0MHS4QK452`), names of their own for each version: B
-sends `v2b_...` and C sends `v2c_...`. Nothing is loaded or sent before the visitor accepts
-the cookie notice. The answer is shared with the whole mmendelson.com family (`mm_consent`,
+sends `v2b_...` and C sends `v2c_...`. Cookies follow the family's rule, the same as on the
+current site (Consent Mode v2, `ANALYTICS_TRACKING.md`): before a yes, and after a no,
+only anonymous signals with no cookie, which is what the notice says; a yes or a no holds
+from that moment on. Until 2026-12-27 nothing at all was sent here without a yes, so the
+current site counted visits that this design did not. The answer is shared with the whole mmendelson.com family (`mm_consent`,
 `mm_consent_v`), so whoever already answered is not asked again. Outside the test (this
 page opened in some other way) nothing is counted.
 

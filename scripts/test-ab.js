@@ -580,7 +580,7 @@ test('the links to the FAQ are the same on the three versions, in the language o
   LANGS.forEach((l) => {
     const links = [...new Set(read(l + '/index.html').match(/href="\/faq\/[^"]*"/g))];
     assert.deepStrictEqual(links.sort(), ['', '#pacer', '#split-pacer-pro'].map((h) => `href="/faq/${l}/${h}"`), l);
-    assert.deepStrictEqual(read('v2/' + l + '/index.html').match(/href="\/faq\/[^"]*"/g), [`href="/faq/${l}/"`], l);
+    assert.deepStrictEqual([...new Set(read('v2/' + l + '/index.html').match(/href="\/faq\/[^"]*"/g))].sort(), links, l);
   });
   const seen = {};
   await each({ cookies: YES }, (p, v) => {

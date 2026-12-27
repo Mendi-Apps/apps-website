@@ -368,6 +368,17 @@ nav a:hover {
   width: 100%;
 }
 
+/* The highlights come with the live numbers, under the loading screen. Their place is
+   kept from the start, or the page below jumps when they arrive. Only while that screen
+   is up: without numbers there are no highlights, and no empty space either. */
+html:has(#preloader:not(.hide)) .carousel-track:empty {
+  min-height: 487px;
+}
+html:has(#preloader:not(.hide)) .carousel-indicators:empty {
+  box-sizing: border-box;
+  min-height: 56px;
+}
+
 .carousel-nav {
   display: none;
   position: absolute;
