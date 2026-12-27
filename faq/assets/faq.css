@@ -62,7 +62,8 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 
 .big, .mini { display: grid; place-items: center; border: 1px solid var(--line); background: var(--bg3); color: var(--fg); cursor: pointer; padding: 0; }
 .big { width: 52px; height: 44px; border-radius: 10px; }
-.mini { position: absolute; bottom: 8px; inset-inline-end: 8px; width: 44px; height: 44px; border-radius: 50%; background: rgba(17, 17, 17, .75); color: var(--muted); }
+/* Always on the right: the drawings do not turn over in Hebrew. */
+.mini { position: absolute; bottom: 8px; right: 8px; width: 44px; height: 44px; border-radius: 50%; background: rgba(17, 17, 17, .75); color: var(--muted); }
 .mini .i { width: 18px; height: 18px; }
 .big:hover, .mini:hover { background: var(--bg3-hover); color: var(--fg); }
 [data-toggle] .i-pause, [data-toggle].stops .i-play { display: none; }
@@ -104,7 +105,7 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 .gets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px; margin: 0 0 14px; }
 .get { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 10px; color: var(--fg); line-height: 1.35; text-decoration: none; }
 .get b { color: inherit; }
-.get span { font-size: 14px; }
+.get span { font-size: 14px; text-wrap: balance; }
 .get:first-child { background: var(--accent); color: var(--accent-ink); }
 .get:hover { filter: brightness(1.1); }
 .path { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 15px; }
