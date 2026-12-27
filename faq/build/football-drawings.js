@@ -63,18 +63,19 @@ const waiting = (S) => ground(`${say2(0, -40, 17, S.names['see:pair'], BLUES)}${
 /* ---------- the example and the numbers ---------- */
 
 const ring = (k, x, y, w, h) => `<rect class="ring" data-cell="${k}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6" style="stroke-width:3"/>`;
-const RINGS = ring('tag', -101, -10, 48, 20) + ring('minute', 58, -10, 42, 20) + ring('state', -92, 9, 184, 20) + ring('score', -92, 27, 184, 29) + ring('goal', -64, 55, 128, 20);
+/* The first one is as long as the longer of the two words that show up in it. */
+const rings = (S) => ring('tag', -101, -10, Math.round(23 + SIZE * Math.max(width(S.names['see:live']), width(S.names['see:soon']))), 20) + ring('minute', 58, -10, 42, 20) + ring('state', -92, 9, 184, 20) + ring('score', -92, 27, 184, 29) + ring('goal', -64, 55, 128, 20);
 
 function race(S) {
   const v = Match.view(Match.STILL, 0, data(S));
   const group = (name, body) => `<g data-k="${name}"${off(v.off[name])}>${body}</g>`;
   return svg('-150 -174 300 348', S.race.alt, watch(ground(
     group('first', idle(S, v.text.clock1, false, 'clock1') + ring('next', -92, -19, 184, 106)) +
-    group('card', card(S, Match.STILL, true) + RINGS) +
+    group('card', card(S, Match.STILL, true) + rings(S)) +
     group('after', idle(S, v.text.clock3, true, 'clock3') + ring('previous', -90, -35, 180, 38))
   )), 'watch');
 }
-const parts = (S) => svg('-150 -152 300 304', S.parts.alt, watch(ground(card(S, Match.STILL) + ring('date', -72, -94, 144, 19) + ring('data', -56, -78, 114, 19) + ring('clock', -56, -58, 112, 32) + RINGS), { strap: 24 }), 'watch');
+const parts = (S) => svg('-150 -152 300 304', S.parts.alt, watch(ground(card(S, Match.STILL) + ring('date', -72, -94, 144, 19) + ring('data', -56, -78, 114, 19) + ring('clock', -56, -58, 112, 32) + rings(S)), { strap: 24 }), 'watch');
 const ROWS = { date: -84, data: -64, clock: -36, tag: 2, minute: 2, state: 24, score: 46, goal: 70 };
 const map = (S, k) => `<svg class="map" viewBox="-116 -116 232 232" aria-hidden="true"><circle r="${R}"/>${
   Object.keys(ROWS).map((name) => {

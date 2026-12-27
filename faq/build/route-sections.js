@@ -8,7 +8,7 @@ const kiezel = require('./kiezel.js');
 
 /* What the watch shows in the lines of `trouble` that are about something on its screen. */
 const SEEN = {
-  code: (S) => shot(small(ROUTE.visit(S), ' big')),
+  code: (S) => shot(small(ROUTE.visit(S), ' large')),
   kzl: () => shot(kiezel())
 };
 

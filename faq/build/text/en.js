@@ -96,8 +96,8 @@ module.exports = {
       has: 'Codes, payments, receipts and refunds',
       intro: 'Find what’s happening to you. Some answers depend on the button you used in the store: “{try}” is with Kiezel Pay, and “{gpay}” is with Garmin.',
       list: {
-        over: ['My watch shows a code from kzl.io', 'Your {h} free hours are over. To keep the app, open [kzl.io/code](https://kzl.io/code), type the code on your watch and pay there. Keep the watch connected to your phone, and it unlocks by itself within 5 minutes. Don’t want it? Just remove the app. You’re never charged by itself.'],
-        expired: ['The code doesn’t work', 'Each one lasts an hour. Restart your watch to get a new one, and check that you typed the one that’s on the screen now.'],
+        over: ['My watch shows a code from kzl.io', 'Your {h} free hours are over. To keep the app, open [kzl.io/code](https://kzl.io/code), type the code on your watch and pay there. Keep the watch connected to your phone, and it unlocks by itself within 5 minutes. Don’t want it? Just remove the app. You’re never charged automatically.'],
+        expired: ['The code doesn’t work', 'Each code lasts an hour. Restart your watch to get a new one, and check that you typed the one that’s on the screen now.'],
         other: ['I’d rather pay the other way', 'Install the app again with the other button of the store, and remove the first one. Here’s [how the two compare](#trial-or-not).'],
         paid: ['I’ve already paid, and it still asks', 'Open [kzl.io/unlock](https://kzl.io/unlock) and type the code on your watch and the email you used to pay. It has to be the same email.'],
         none: ['I paid in the store and got no code', 'You don’t need one. With “{gpay}”, the app comes unlocked. If it’s Route Silhouette or Football Matches that shows a code, it isn’t about paying: it’s to [connect Strava](#route-silhouette-strava) or to [pick your teams](#football-matches-teams).'],
@@ -109,18 +109,18 @@ module.exports = {
     internet: {
       title: 'Why does an app ask for permission to use the internet?',
       has: 'What it’s for, and which ones don’t need it',
-      intro: 'Because it needs something that isn’t on your watch. It always goes through your phone, and there are only three reasons.',
+      intro: 'Because it needs something that isn’t on your watch. It goes through your phone, and there are only three reasons.',
       list: {
         license: ['To look after your license', 'Every app installed with “{try}” needs it, to count the free trial and to unlock when you pay.'],
         data: ['To bring you something from outside', 'Your route from Strava, the score of a match, or the next tide on a watch face. Tracker uses it to show your activity to the people who follow you.'],
-        usage: ['To send a small record of use', 'Things like which watch the app is on. See [what we collect](#usage-data).'],
+        usage: ['To send a small record of use', 'Things like which watch the app is on. See [what’s collected](#usage-data).'],
         offline: ['Some don’t ask for it at all', 'With “{gpay}”, that’s {offline}.']
       }
     },
     'usage-data': {
       title: 'Do the apps collect data about how I use them?',
-      has: 'What we collect, and what we never do',
-      intro: 'Yes, a little: things like your watch model, its language, and the year of birth and gender in your Garmin profile. Never your name, your email or your Garmin account. We don’t sell it or use it for ads. The privacy policy has it all, and how to ask us to delete it.',
+      has: 'What’s collected, and what never is',
+      intro: 'Yes, a little: things like your watch model, its language, and the year of birth and gender in your Garmin profile. Never your name, your email or your Garmin account. It’s never sold or used for ads. The privacy policy explains it all, and how to ask for it to be deleted.',
       read: 'Read the privacy policy'
     }
   },
@@ -700,7 +700,7 @@ module.exports = {
       distance: 'The target, when it’s a distance. It goes in meters, so 10 km is 10000.',
       time: 'The target, when it’s a time. For half an hour, it’s 0, 30 and 0.',
       window: 'Your pace right now is the average of your last seconds, and this is how many. It’s what turns your pace green or red. More seconds make it steadier, fewer make it react faster.',
-      after: 'How many seconds go by before the graphs in Garmin Connect start. It comes set to 10 or 60, depending on where you got it.',
+      after: 'How many seconds go by before the graphs in Garmin Connect start. It comes set to 10 or 60, depending on the button you used in the store.',
       mode: 'What you see as your pace: your average ({avg}), your pace right now ({now}), or both taking turns.',
       swap: 'When both take turns, how many seconds each one stays.',
       noTotal: 'Garmin Connect also gets a graph of your time and distance together. Turn this on to leave it out.',
@@ -749,7 +749,7 @@ module.exports = {
       note: 'Some watches have fewer settings. The pictures, for example, need a watch with more memory.'
     },
     'live-pace-speed-calculator': {
-      count: 'How many goals you see at the same time. With fewer, the numbers are bigger. It comes set to 3 or 5, depending on where you got it.',
+      count: 'How many goals you see at the same time. With fewer, the numbers are bigger. It comes set to 3 or 5, depending on the button you used in the store.',
       goal: 'A goal is a distance, in meters, and the time you want to do it in.',
       rotate: 'For when you have more goals than fit on the screen. Once you’re done with all the ones you see, the first one makes room for the next on your list.',
       window: 'Your pace right now is the average of your last seconds, and this is how many. It’s what turns a goal white or red. More seconds make it steadier, fewer make it react faster.',

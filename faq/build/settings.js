@@ -33,7 +33,7 @@ const SHOTS = {
   /* Two of the choices, called as the app calls them. */
   choices: (...list) => ({ S }) => list.map(([k, text]) => shot(lcd(text), S.names['is:' + k])).join(''),
   color: (...list) => ({ S }) => list.map(([k, back, line]) => shot(small(`<circle r="105" fill="${back}"/><path d="${ROUTE.PATH}" transform="translate(-79 -69) scale(2.2)" fill="none" stroke="${line}" stroke-width="4" stroke-linejoin="round"/>`), S.names['is:' + k])).join(''),
-  faces: (...list) => ({ S }) => list.map(([k, layout, back]) => shot(small(ROUTE.premium(S, layout, back), ' big'), S.names['is:' + k])).join('')
+  faces: (...list) => ({ S }) => list.map(([k, layout, back]) => shot(small(ROUTE.premium(S, layout, back), ' large'), S.names['is:' + k])).join('')
 };
 
 /* ---------- the settings of each app ---------- */
