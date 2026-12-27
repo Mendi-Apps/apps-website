@@ -215,8 +215,8 @@ figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-st
   article > .race { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 40px; padding: 32px 48px; }
   .says { font-size: 27px; min-height: 4.2em; }
   .steps { grid-template-columns: 1fr 1fr; }
-  .cols { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 56px; align-items: center; }
-  .stay { position: static; margin: 0; padding: 0; box-shadow: none; }
+  .cols { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .stay { top: calc(var(--head, 84px) + 14px); margin: 0; padding: 0; background: none; box-shadow: none; }
   .stay .watch { width: 100%; }
 }
 
@@ -236,3 +236,7 @@ figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-st
 .old .race h3 { font-size: 14px; }
 .old .list { display: grid; gap: 8px; margin: 0 0 40px; padding: 0; list-style: none; font-size: 18px; }
 .old article + article { margin-top: 96px; padding-top: 64px; border-top: 1px solid var(--line); }
+@media (min-width: 760px) {
+  .old .cols { align-items: center; }
+  .old .stay { position: static; }
+}
