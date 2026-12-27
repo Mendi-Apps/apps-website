@@ -93,6 +93,6 @@ function go(S) {
 }
 
 module.exports = {
-  sums: Split, field, km: Split.STILL, cells: CELLS, lines: LINES, icon: '/img/split-pacer-pro.png', size: 0.88, strap: 24,
+  sums: Split, field, km: Split.STILL, cells: CELLS, lines: LINES, arc: true, icon: '/img/split-pacer-pro.png', size: 0.88, strap: 24,
   steps: { install: STEPS.install, goal, splits, add: STEPS.add, go }
 };

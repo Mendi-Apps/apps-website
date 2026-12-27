@@ -172,5 +172,228 @@
       "paceMinutes2": "Темп цели 2 (минуты)",
       "paceSeconds2": "Темп цели 2 (секунды)"
     }
+  },
+  "live-time-predictor": {
+    "eng": {
+      "name": "Live time predictor",
+      "time": "Time",
+      "count": "Distances on screen:",
+      "distance1": "Distance 1 (meters):",
+      "distance2": "Distance 2 (meters):",
+      "distance3": "Distance 3 (meters):",
+      "distance4": "Distance 4 (meters):",
+      "distance5": "Distance 5 (meters):"
+    },
+    "por": {
+      "name": "Predição de tempo ao vivo",
+      "time": "Tempo",
+      "count": "Distâncias na tela:",
+      "distance1": "Distância 1 (em metros):",
+      "distance2": "Distância 2 (em metros):",
+      "distance3": "Distância 3 (em metros):",
+      "distance4": "Distância 4 (em metros):",
+      "distance5": "Distância 5 (em metros):"
+    }
+  },
+  "tracker": {
+    "eng": {
+      "name": "Tracker Data Field",
+      "newId": "Generate new Track ID on next activity"
+    },
+    "por": {
+      "name": "Campo de dados Tracker",
+      "newId": "Gerar novo Track ID na próxima atividade"
+    },
+    "fre": {
+      "name": "Champ de données Tracker",
+      "newId": "Générer un nouveau Track ID lors de la prochaine activité"
+    },
+    "deu": {
+      "name": "Tracker Datenfeld",
+      "newId": "Neue Track ID bei der nächsten Aktivität generieren"
+    },
+    "rus": {
+      "name": "Поле данных Tracker",
+      "newId": "Создать новый Track ID при следующей активности"
+    }
+  },
+  "live-predictor-premium": {
+    "eng": {
+      "name": "Live predictor premium",
+      "avg": "Avg",
+      "now": "Instant",
+      "time": "Time",
+      "count": "Targets on screen:",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds",
+      "useTime1": "Use Time 1 instead of Distance 1",
+      "distance1": "Distance 1 (meters):",
+      "useTime2": "Use Time 2 instead of Distance 2",
+      "distance2": "Distance 2 (meters):",
+      "useTime3": "Use Time 3 instead of Distance 3",
+      "distance3": "Distance 3 (meters):"
+    },
+    "por": {
+      "name": "Predição ao vivo premium",
+      "avg": "Médio",
+      "now": "Atual",
+      "time": "Tempo",
+      "count": "Objetivos na tela:",
+      "hours": "Horas",
+      "minutes": "Minutos",
+      "seconds": "Segundos",
+      "useTime1": "Usar Tempo 1 em vez de Distância 1",
+      "distance1": "Distância 1 (em metros):",
+      "useTime2": "Usar Tempo 2 em vez de Distância 2",
+      "distance2": "Distância 2 (em metros):",
+      "useTime3": "Usar Tempo 3 em vez de Distância 3",
+      "distance3": "Distância 3 (em metros):"
+    },
+    "fre": {
+      "name": "Prédicteur en direct premium",
+      "avg": "Moy",
+      "now": "Actuel",
+      "time": "Temps",
+      "count": "Cibles à l'écran :",
+      "hours": "Heures",
+      "minutes": "Minutes",
+      "seconds": "Secondes",
+      "useTime1": "Utiliser le temps 1 au lieu de la distance 1",
+      "distance1": "Distance 1 (mètres) :",
+      "useTime2": "Utiliser le temps 2 au lieu de la distance 2",
+      "distance2": "Distance 2 (mètres) :",
+      "useTime3": "Utiliser le temps 3 au lieu de la distance 3",
+      "distance3": "Distance 3 (mètres) :"
+    },
+    "deu": {
+      "name": "Live-Prognose Premium",
+      "avg": "Ø",
+      "now": "Aktuell",
+      "time": "Zeit",
+      "count": "Ziele auf dem Bildschirm:",
+      "hours": "Stunden",
+      "minutes": "Minuten",
+      "seconds": "Sekunden",
+      "useTime1": "Zeit 1 statt Distanz 1 verwenden",
+      "distance1": "Distanz 1 (Meter):",
+      "useTime2": "Zeit 2 statt Distanz 2 verwenden",
+      "distance2": "Distanz 2 (Meter):",
+      "useTime3": "Zeit 3 statt Distanz 3 verwenden",
+      "distance3": "Distanz 3 (Meter):"
+    },
+    "rus": {
+      "name": "Премиум-прогноз в режиме реального времени",
+      "avg": "Сред.",
+      "now": "Текущ.",
+      "time": "Время",
+      "count": "Цели на экране:",
+      "hours": "Часы",
+      "minutes": "Минуты",
+      "seconds": "Секунды",
+      "useTime1": "Использовать время 1 вместо расстояния 1",
+      "distance1": "Расстояние 1 (метры):",
+      "useTime2": "Использовать время 2 вместо расстояния 2",
+      "distance2": "Расстояние 2 (метры):",
+      "useTime3": "Использовать время 3 вместо расстояния 3",
+      "distance3": "Расстояние 3 (метры):"
+    }
+  },
+  "live-pace-speed-calculator": {
+    "eng": {
+      "name": "Live pace speed calculator",
+      "avg": "Avg",
+      "now": "Instant",
+      "time": "Time",
+      "count": "Targets on screen:",
+      "distance1": "Target distance 1 (meters):",
+      "hours1": "Hours for target 1:",
+      "minutes1": "Minutes for target 1:",
+      "seconds1": "Seconds for target 1:",
+      "distance2": "Target distance 2 (meters):",
+      "hours2": "Hours for target 2:",
+      "minutes2": "Minutes for target 2:",
+      "seconds2": "Seconds for target 2:",
+      "distance3": "Target distance 3 (meters):",
+      "hours3": "Hours for target 3:",
+      "minutes3": "Minutes for target 3:",
+      "seconds3": "Seconds for target 3:"
+    },
+    "por": {
+      "name": "Calculadora de pace e velocidade ao vivo",
+      "avg": "Médio",
+      "now": "Atual",
+      "time": "Tempo",
+      "count": "Objetivos na tela:",
+      "distance1": "Distância do objetivo 1 (em metros):",
+      "hours1": "Horas do objetivo 1:",
+      "minutes1": "Minutos do objetivo 1:",
+      "seconds1": "Segundos do objetivo 1:",
+      "distance2": "Distância do objetivo 2 (em metros):",
+      "hours2": "Horas do objetivo 2:",
+      "minutes2": "Minutos do objetivo 2:",
+      "seconds2": "Segundos do objetivo 2:",
+      "distance3": "Distância do objetivo 3 (em metros):",
+      "hours3": "Horas do objetivo 3:",
+      "minutes3": "Minutos do objetivo 3:",
+      "seconds3": "Segundos do objetivo 3:"
+    },
+    "fre": {
+      "name": "Calculateur allure-vitesse en direct",
+      "avg": "Moy",
+      "now": "Actuel",
+      "time": "Temps",
+      "count": "Cibles à l'écran :",
+      "distance1": "Distance cible 1 (mètres) :",
+      "hours1": "Heures pour la cible 1 :",
+      "minutes1": "Minutes pour la cible 1 :",
+      "seconds1": "Secondes pour la cible 1 :",
+      "distance2": "Distance cible 2 (mètres) :",
+      "hours2": "Heures pour la cible 2 :",
+      "minutes2": "Minutes pour la cible 2 :",
+      "seconds2": "Secondes pour la cible 2 :",
+      "distance3": "Distance cible 3 (mètres) :",
+      "hours3": "Heures pour la cible 3 :",
+      "minutes3": "Minutes pour la cible 3 :",
+      "seconds3": "Secondes pour la cible 3 :"
+    },
+    "deu": {
+      "name": "Live-Tempo-Geschwindigkeitsrechner",
+      "avg": "Ø",
+      "now": "Aktuell",
+      "time": "Zeit",
+      "count": "Ziele auf dem Bildschirm:",
+      "distance1": "Zieldistanz 1 (Meter):",
+      "hours1": "Stunden für Ziel 1:",
+      "minutes1": "Minuten für Ziel 1:",
+      "seconds1": "Sekunden für Ziel 1:",
+      "distance2": "Zieldistanz 2 (Meter):",
+      "hours2": "Stunden für Ziel 2:",
+      "minutes2": "Minuten für Ziel 2:",
+      "seconds2": "Sekunden für Ziel 2:",
+      "distance3": "Zieldistanz 3 (Meter):",
+      "hours3": "Stunden für Ziel 3:",
+      "minutes3": "Minuten für Ziel 3:",
+      "seconds3": "Sekunden für Ziel 3:"
+    },
+    "rus": {
+      "name": "Калькулятор темпа и скорости в реальном времени",
+      "avg": "Сред.",
+      "now": "Текущ.",
+      "time": "Время",
+      "count": "Цели на экране:",
+      "distance1": "Целевая дистанция 1 (метры):",
+      "hours1": "Часы для цели 1:",
+      "minutes1": "Минуты для цели 1:",
+      "seconds1": "Секунды для цели 1:",
+      "distance2": "Целевая дистанция 2 (метры):",
+      "hours2": "Часы для цели 2:",
+      "minutes2": "Минуты для цели 2:",
+      "seconds2": "Секунды для цели 2:",
+      "distance3": "Целевая дистанция 3 (метры):",
+      "hours3": "Часы для цели 3:",
+      "minutes3": "Минуты для цели 3:",
+      "seconds3": "Секунды для цели 3:"
+    }
   }
 }

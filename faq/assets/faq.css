@@ -64,6 +64,8 @@ article, article [id] { scroll-margin-top: calc(var(--head, 84px) + 14px); }
 
 article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px; background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; }
 .race .watch { width: 100%; max-width: 330px; margin: 0 auto; }
+/* The page of who follows the Tracker is on a phone, taller than a watch. */
+.race .follower { max-width: 290px; }
 .race h3 { margin: 0 0 8px; font: 500 14px/1.4 'IBM Plex Mono', monospace; color: var(--muted); }
 .side { min-width: 0; }
 .says { display: grid; min-height: 4.1em; font: 500 21px/1.35 'IBM Plex Serif', Georgia, serif; }

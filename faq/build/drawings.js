@@ -119,10 +119,10 @@ const svg = (box, label, body, cls = '') => `<svg viewBox="${box}"${cls ? ` clas
 
 /* What changes from one app to the other: the screen, the moment of the example that the
    still drawings show, the shape of each number on the screen and the lines between them,
-   the icon, and how large the watch is in the steps. */
+   whether it has the arc of the heart rate, the icon, and how large the watch is in the steps. */
 const PACER = {
   sums: Pacer, field, km: Pacer.STILL, cells: CELLS, lines: `M-${X}-54H${X}M-${R} 0H${R}M-${X} 54H${X}M0-54V54`,
-  icon: '/img/pacer.jpeg', size: 0.74, strap: 50
+  arc: true, icon: '/img/pacer.jpeg', size: 0.74, strap: 50
 };
 
 function raceWatch(S) {
@@ -132,10 +132,10 @@ function partsWatch(S) {
   return svg('-150 -152 300 304', S.parts.alt, watch(S.app.field(S, S.app.km, { heart: true, rings: true }), { strap: 24 }), 'watch');
 }
 
-/* The small map beside each explanation: where on the screen that number is. */
+/* The small map beside each explanation: where on the screen that number is, or those. */
 function map(S, k) {
   const arc = `<path class="here-arc" d="${arcPath(240, -60, 100)}"/>`;
-  return `<svg class="map" viewBox="-116 -116 232 232" aria-hidden="true">${k === 'hr' ? '' : `<path class="here" d="${S.app.cells[k]}"/>`}<circle r="${R}"/><path d="${S.app.lines}"/>${k === 'hr' ? arc : ''}</svg>`;
+  return `<svg class="map" viewBox="-116 -116 232 232" aria-hidden="true">${k === 'hr' ? '' : k.split(' ').map((c) => `<path class="here" d="${S.app.cells[c]}"/>`).join('')}<circle r="${R}"/><path d="${S.app.lines}"/>${k === 'hr' ? arc : ''}</svg>`;
 }
 
 /* ---------- the runner: the stick man of the app's own icon ---------- */
@@ -165,7 +165,7 @@ const BOX = '0 0 320 270';
 const small = (x, y, k, body) => `<g transform="translate(${x} ${y}) scale(${k})">${body}</g>`;
 const say = (x, y, size, text, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" ${SANS}${extra}>${esc(text)}</text>`;
 const tick = (x, y, k, color) => `<path d="M${x - 9 * k} ${y}l${6.5 * k} ${6.5 * k}L${x + 10 * k} ${y - 7 * k}" fill="none" stroke="${color}" stroke-width="${3.6 * k}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const phone = (x, y, w, h, body) => `<g class="fit" transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="20" fill="#2b2f34" stroke="#6b737c" stroke-width="1.5"/><rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="15" fill="#f4f5f7"/><rect x="${w / 2 - 16}" y="11" width="32" height="6" rx="3" fill="#2b2f34"/>${body}</g>`;
+const phone = (x, y, w, h, body, page = '#f4f5f7') => `<g class="fit" transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="20" fill="#2b2f34" stroke="#6b737c" stroke-width="1.5"/><rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="15" fill="${page}"/><rect x="${w / 2 - 16}" y="11" width="32" height="6" rx="3" fill="#2b2f34"/>${body}</g>`;
 
 /* 1. The app goes from the phone to the watch. */
 function install(S) {
@@ -253,7 +253,7 @@ const other = `<g ${FACE} fill="#fff"><path d="M-${X}-36H${X}M-${X} 36H${X}" str
 <path d="M-40-81c-6-9-20-2-13 8l13 13l13-13c7-10-7-17-13-8Z" fill="#E53935"/>${word(16, -70, 38, '152')}${word(0, 0, 50, '3:07')}${word(0, 68, 32, '0.60 km')}</g>`;
 function go(S) {
   const still = 2;
-  const screens = moved([[0, 0, 0], [2, 0, -216]], still, other + `<g transform="translate(0 216)">${field(S, 0.62)}</g>`);
+  const screens = moved([[0, 0, 0], [2, 0, -216]], still, other + `<g transform="translate(0 216)">${S.app.field(S, 0.62)}</g>`);
   return {
     still, times: [1500, 800, 3000],
     body: small(160, 135, S.app.size, watch(screens, { strap: S.app.strap, over: press('down', '1', still) }))

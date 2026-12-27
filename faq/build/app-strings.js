@@ -17,11 +17,24 @@ const split = (n) => ({
   ['hours' + n]: `split${n}TargetHours`, ['minutes' + n]: `split${n}TargetMinutes`, ['seconds' + n]: `split${n}TargetSeconds`,
   ['paceMinutes' + n]: `split${n}PaceMinutes`, ['paceSeconds' + n]: `split${n}PaceSeconds`
 });
+const numbered = (n, words) => Object.fromEntries(Object.entries(words).map(([k, id]) => [k + n, id + n]));
 const IDS = {
   pacer: { name: 'AppName', avg: 'avg', now: 'instant', time: 'time_text', distance: 'distance', hours: 'hours', minutes: 'minutes', seconds: 'seconds' },
   'split-pacer-pro': {
     name: 'AppName', distance: 'finalDistance', usePace: 'finalTargetUsePaceTitle', hours: 'finalHours', minutes: 'finalMinutes', seconds: 'finalSeconds',
     paceMinutes: 'finalPaceMinutes', count: 'nSplits', ...split(1), ...split(2)
+  },
+  'live-time-predictor': {
+    name: 'AppName', time: 'time_text', count: 'nDistancesToTrack', ...Object.assign({}, ...[1, 2, 3, 4, 5].map((n) => numbered(n, { distance: 'distance' })))
+  },
+  tracker: { name: 'AppName', newId: 'generateNewTrackId' },
+  'live-predictor-premium': {
+    name: 'AppName', avg: 'avg', now: 'instant', time: 'time_text', count: 'nDistancesToTrack', hours: 'hours', minutes: 'minutes', seconds: 'seconds',
+    ...Object.assign({}, ...[1, 2, 3].map((n) => numbered(n, { useTime: 'timeField', distance: 'distance' })))
+  },
+  'live-pace-speed-calculator': {
+    name: 'AppName', avg: 'avg', now: 'instant', time: 'time_text', count: 'nTargetsToTrack',
+    ...Object.assign({}, ...[1, 2, 3].map((n) => numbered(n, { distance: 'distance', hours: 'hours', minutes: 'minutes', seconds: 'seconds' })))
   }
 };
 

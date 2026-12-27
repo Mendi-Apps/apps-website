@@ -40,7 +40,7 @@
       speed: number(sent ? far / sent * 3600 : 0, 1, lang) + ' km/h',
       dist: number(far, 2, lang) + ' km',
       heart: Math.round(158 - 38 * Math.exp(-sent / 420)) + ' bpm',
-      laps: String(1 + Math.floor(far + 1e-6))
+      laps: String(Math.min(RACE.distance, 1 + Math.floor(far + 1e-6)))
     };
   }
   /* The day and the time of the watch, in two lines. */

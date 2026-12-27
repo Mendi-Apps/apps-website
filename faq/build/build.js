@@ -12,6 +12,8 @@ const path = require('path');
 const crypto = require('crypto');
 const D = require('./drawings.js');
 const SPLIT = require('./split-drawings.js');
+const LIVE = require('./live-drawings.js');
+const TRACKER = require('./tracker-drawings.js');
 const names = require('./names.js');
 const site = require('../../v2/build/strings.js');
 const Core = require('../../v2/assets/core.js');
@@ -43,10 +45,11 @@ const copyright = (() => {
 const consentBar = block(indexHtml, /<div id="consent-bar"[\s\S]*?<\/div>\s*<\/div>/, 'the cookie notice');
 const consentJs = block(indexHtml, /<script src="\/assets\/js\/consent\.js\?v=\d+"><\/script>/, 'consent.js');
 const analytics = block(read('privacy_policy/en/index.html'), /<!-- Google Analytics[\s\S]*?<script async src="https:\/\/www\.googletagmanager\.com[^>]*><\/script>/, 'the analytics of the privacy policy');
-/* Paid apps are twice in the store: one with a free trial (KiezelPay), one paid through Garmin. */
+/* Paid apps are twice in the store: one with a free trial (KiezelPay), one paid through Garmin.
+   The link of a free one has no method; the ABC test calls it "free" (methodOf in assets/js/ab.js). */
 const store = (app, method) => {
   const card = indexHtml.split('<div class="card" data-name="').find((c) => c.startsWith(app + '"'));
-  const link = new RegExp(`data-method="${method}" href="(https://apps\\.garmin\\.com/apps/[0-9a-f-]+)"`).exec(card || '');
+  const link = new RegExp(`${method === 'free' ? '<a class="ciq-badge"' : `data-method="${method}"`} href="(https://apps\\.garmin\\.com/apps/[0-9a-f-]+)"`).exec(card || '');
   return must(link, `no ${method} link of ${app} in index.html`)[1];
 };
 const { trialHours } = JSON.parse(read('v2/config.json'));
@@ -133,12 +136,19 @@ const hilly = (() => {
 
 /* Which app each question is about: its name in the store, its drawings, where the runner
    goes, and its steps, in order. The numbers of the example come from the script sums.
+   A free app has one button for the store, and no trial to explain.
    The order of the questions is not the one written here: it is the order of their apps
    on the site, worked out from the same figures (`order` here, then faq.js in the page). */
 const QUESTIONS = {
   pacer: { store: 'Pacer Data Field', app: D.PACER, sums: 'Pacer', ground: flat, steps: ['install', 'goal', 'add', 'go'] },
-  'split-pacer-pro': { store: 'Split Pacer Pro', app: SPLIT, sums: 'Split', ground: hilly, steps: ['install', 'goal', 'splits', 'add', 'go'] }
+  'split-pacer-pro': { store: 'Split Pacer Pro', app: SPLIT, sums: 'Split', ground: hilly, steps: ['install', 'goal', 'splits', 'add', 'go'] },
+  'live-time-predictor': { store: 'Live Time Predictor', app: LIVE.TIME, sums: 'LiveTime', ground: flat, free: true, steps: ['install', 'distances', 'add', 'go'] },
+  tracker: { store: 'Tracker Data Field', app: TRACKER, sums: 'Tracker', ground: flat, steps: ['install', 'add', 'share', 'follow', 'go'] },
+  'live-predictor-premium': { store: 'Live Predictor Premium', app: LIVE.PREMIUM, sums: 'LivePremium', ground: flat, steps: ['install', 'targets', 'add', 'go'] },
+  'live-pace-speed-calculator': { store: 'Live Pace Speed Calculator', app: LIVE.GOALS, sums: 'LiveGoals', ground: flat, steps: ['install', 'goals', 'add', 'go'] }
 };
+/* The file in assets/ with the numbers of each example. pacer.js is always there: the others use it. */
+const SUMS = { Pacer: 'pacer.js', Split: 'split.js', LiveTime: 'live.js', LivePremium: 'live.js', LiveGoals: 'live.js', Tracker: 'tracker.js' };
 
 const order = Object.keys(QUESTIONS).sort((a, b) => ranked.indexOf(QUESTIONS[a].store) - ranked.indexOf(QUESTIONS[b].store));
 Object.values(QUESTIONS).forEach((q) => must(ranked.includes(q.store), q.store + ' is not in index.html'));
@@ -154,18 +164,23 @@ const figures = (() => {
   };
 })();
 
-function question(key, T, code) {
+function question(key, T, { code, tag }) {
   const Q = QUESTIONS[key], A = Q.app, X = A.sums, both = T.pacer;
-  const S = { ...T[key], app: A, names: { ...names.app(key, code), menus: names.menus(code) } }, W = S.steps;
-  /* {avg} and {now} are what the screen says, so the words beside it say the same. */
-  const fill = (s) => s.replace(/\{(avg|now)\}/g, (_, k) => S.names[k]);
+  const S = { ...T[key], app: A, lang: tag, rtl: code === 'he', page: names.follower(code), names: { ...names.app(key, code), menus: names.menus(code) } }, W = S.steps;
+  /* What the script needs to write the numbers: the words of the screen that change. */
+  const words = A.data ? A.data(S) : S.names.avg ? { avg: S.names.avg, now: S.names.now } : {};
+  /* {avg}, {now} and {track} are what the screen says, so the words beside it say the same. */
+  const fill = (s) => s.replace(/\{(avg|now|track)\}/g, (_, k) => (k === 'track' ? S.page.trackBtn : S.names[k]));
+  /* What is explained: every number on the screen, unless the app puts some together. */
+  const about = [...Object.entries(A.about || Object.fromEntries(Object.keys(A.cells).map((k) => [k, k]))), ...(A.arc ? [['hr', 'hr']] : [])];
   const { hold, run, settings, one, iq } = both.steps.add.path, [activities, screens, add] = S.names.menus;
   const way = [hold, activities, run, settings, screens, add, one, iq, S.names.name];
-  const get = (name, about, method) => `<a class="get ciq-badge" href="${store(Q.store, method)}" target="_blank" rel="noopener" data-app="${Q.store}" data-method="${method}"><b>${esc(name)}</b> <span>${esc(about.replace('{h}', trialHours))}</span></a>`;
+  /* {h} is the hours of the free trial. */
+  const get = (name, says, method) => `<a class="get ciq-badge" href="${store(Q.store, method)}" target="_blank" rel="noopener" data-app="${Q.store}" data-method="${method}"><b>${esc(name)}</b>${says ? ` <span>${esc(says.replace('{h}', trialHours))}</span>` : ''}</a>`;
   const more = {
     install: `<div class="gets">
-${get(button(code, 'try'), both.steps.install.trial, 'kiezelpay')}
-${get(button(code, 'gpay'), both.steps.install.buy, 'garmin-pay')}
+${Q.free ? get(button(code, 'install'), '', 'free') : `${get(button(code, 'try'), both.steps.install.trial, 'kiezelpay')}
+${get(button(code, 'gpay'), both.steps.install.buy, 'garmin-pay')}`}
 </div>
 `,
     add: `<ol class="path">${way.map((name, i) => `<li data-lit="${i}">${esc(name)}</li>`).join('')}</ol>
@@ -180,11 +195,11 @@ ${toggle(T, 'mini')}
 </figure>
 <div class="words">
 <h4>${esc(W[k].title)}</h4>
-<p>${keep(W[k].text)}</p>
+<p>${keep(fill(W[k].text))}</p>
 ${more[k] || ''}${W[k].note ? `<p class="note">${esc(W[k].note)}</p>\n` : ''}</div>
 </li>`;
   };
-  const start = X.view(X.STILL, 0, {}), end = X.RACE.distance;
+  const start = X.view(X.STILL, 0, words), end = X.RACE.distance;
   /* One card for each question. The browser itself opens it and closes the others (they
      share a name), with a finger, a mouse or the keyboard, and with no JavaScript. */
   return `<details class="q" name="faq" data-about="${esc(Q.store)}">
@@ -196,8 +211,8 @@ ${more[k] || ''}${W[k].note ? `<p class="note">${esc(W[k].note)}</p>\n` : ''}</d
 </div>
 <nav class="jump"><a href="#${key}-steps">${esc(W.title)}${icon('down')}</a><a href="#${key}-parts">${esc(S.parts.title)}${icon('down')}</a></nav>
 
-<section class="race" id="${key}-race" data-sums="${Q.sums}"${S.names.avg ? ` data-avg="${esc(S.names.avg)}" data-now="${esc(S.names.now)}"` : ''}>
-${D.raceWatch(S)}
+<section class="race" id="${key}-race" data-sums="${Q.sums}"${Object.entries(words).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>
+${A.race ? A.race(S) : D.raceWatch(S)}
 <div class="side">
 <h3>${esc(S.race.label)}</h3>
 <div class="says">${S.race.says.map((line, i) => `<p${i === X.START ? '' : ' class="off"'}>${esc(line)}</p>`).join('')}</div>
@@ -217,9 +232,9 @@ ${Q.steps.map(step).join('\n')}
 <section class="parts" id="${key}-parts">
 <h3>${esc(S.parts.title)}</h3>
 <div class="cols">
-<div class="stay">${D.partsWatch(S)}</div>
+<div class="stay">${A.parts ? A.parts(S) : D.partsWatch(S)}</div>
 <ol>
-${[...Object.keys(A.cells), 'hr'].map((k) => { const [name, about] = S.parts[k] || both.parts[k]; return `<li><button type="button" data-part="${k}">${D.map(S, k)}<span><b>${esc(name)}</b><span>${esc(fill(about))}</span></span></button></li>`; }).join('\n')}
+${about.map(([k, cells]) => { const [name, says] = S.parts[k] || both.parts[k]; return `<li><button type="button" data-part="${cells}">${(A.map || D.map)(S, cells)}<span><b>${esc(name)}</b><span>${esc(fill(says))}</span></span></button></li>`; }).join('\n')}
 </ol>
 </div>
 ${S.parts.note ? `<p class="note">${esc(S.parts.note)}</p>\n` : ''}</section>
@@ -241,7 +256,7 @@ function page(lang) {
   const alternates = languages.length < 2 ? '' : languages.map((l) => `<link rel="alternate" hreflang="${l.tag}" href="${SITE}/faq/${l.code}/">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}/faq/">\n`;
   const menu = languages.length < 2 ? '' : `<div class="lang-selector"><button type="button" class="lang-btn" aria-label="Language" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu">${
     [lang, ...languages.filter((l) => l !== lang)].map((l) => `<a href="/faq/${l.code}/" class="lang-option${l === lang ? ' active' : ''}" lang="${l.tag}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('')}</div></div>`;
-  const names = order.filter((k) => T[k]);
+  const shown = order.filter((k) => T[k]);
   return `<!DOCTYPE html>
 <html lang="${lang.tag}"${lang.code === 'he' ? ' dir="rtl"' : ''}>
 <head>
@@ -269,7 +284,7 @@ ${menu}
 <h1>${esc(T.page.h1)}</h1>
 <p>${esc(T.top.pick)}</p>
 </div>
-${names.map((k) => question(k, T, lang.code)).join('\n\n')}
+${shown.map((k) => question(k, T, lang)).join('\n\n')}
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -283,8 +298,7 @@ ${consentBar}
 <script type="application/json" id="figures">${JSON.stringify(figures).replace(/</g, '\\u003c')}</script>
 ${consentJs}
 ${coreJs}
-<script src="${asset('pacer.js')}"></script>
-${T['split-pacer-pro'] ? `<script src="${asset('split.js')}"></script>\n` : ''}<script src="${asset('faq.js')}"></script>
+${[...new Set(['pacer.js', ...shown.map((k) => SUMS[QUESTIONS[k].sums]), 'faq.js'])].map((f) => `<script src="${asset(f)}"></script>`).join('\n')}
 </body>
 </html>
 `;

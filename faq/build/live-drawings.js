@@ -6,7 +6,7 @@
 const Live = require('../assets/live.js');
 const D = require('./drawings.js');
 const { settings, type, times } = require('./settings-drawing.js');
-const { R, BLUE, FACE, on, moved, width, word, cell, ringsOf, watch, press, small, say, other, STEPS } = D.parts;
+const { R, BLUE, FACE, on, word, cell, ringsOf, say, STEPS } = D.parts;
 
 /* ---------- the screen ---------- */
 
@@ -98,23 +98,14 @@ function goals(S) {
   };
 }
 
-/* From another data screen to the one of the app. */
-function go(S) {
-  const still = 2;
-  const screens = moved([[0, 0, 0], [2, 0, -216]], still, other + `<g transform="translate(0 216)">${S.app.field(S, 0.62)}</g>`);
-  return {
-    still, times: [1500, 800, 3000],
-    body: small(160, 135, S.app.size, watch(screens, { strap: S.app.strap, over: press('down', '1', still) }))
-  };
-}
-
-const app = (sums, columns, icon, own) => ({
-  sums, km: sums.STILL, field: screen(sums, GRID[columns]), cells: cellsOf(GRID[columns]), lines: lines(GRID[columns]),
-  icon, size: 0.88, strap: 24, steps: { install: STEPS.install, ...own, add: STEPS.add, go }
+/* `about` is what the page explains: each text of "parts" and the numbers it is about. */
+const app = (sums, columns, icon, about, own) => ({
+  sums, km: sums.STILL, field: screen(sums, GRID[columns]), cells: cellsOf(GRID[columns]), lines: lines(GRID[columns]), about,
+  icon, size: 0.88, strap: 24, steps: { install: STEPS.install, ...own, add: STEPS.add, go: STEPS.go }
 });
 
 module.exports = {
-  TIME: app(Live.LiveTime, 3, '/img/live-time-predictor.jpeg', { distances }),
-  PREMIUM: app(Live.LivePremium, 2, '/img/live-predictor-premium.jpeg', { targets }),
-  GOALS: app(Live.LiveGoals, 2, '/img/pace-speed-calculator.jpeg', { goals })
+  TIME: app(Live.LiveTime, 3, '/img/live-time-predictor.jpeg', { dist: 'dist', own: 'own', reached: 'g1', next: 'g2 g3 g4 g5', time: 'time' }, { distances }),
+  PREMIUM: app(Live.LivePremium, 2, '/img/live-predictor-premium.jpeg', { dist: 'dist', own: 'own', reached: 'g1', byTime: 'g2', byDistance: 'g3', time: 'time' }, { targets }),
+  GOALS: app(Live.LiveGoals, 2, '/img/pace-speed-calculator.jpeg', { dist: 'dist', own: 'own', reached: 'g1', enough: 'g2', faster: 'g3', time: 'time' }, { goals })
 };
