@@ -17,6 +17,8 @@ const { LiveTime, LivePremium, LiveGoals } = require('../assets/live.js');
 const Tracker = require('../assets/tracker.js');
 const { build, languages, text, REVIEW, QUESTIONS, order } = require('./build.js');
 const names = require('./names.js');
+const { SETTINGS, called } = require('./settings.js');
+const WHICH = require('./compare.js');
 
 const FAQ = path.join(__dirname, '..');
 const ROOT = path.join(FAQ, '..');
@@ -122,6 +124,8 @@ test('the sums of the two predictors are the ones of the apps', () => {
   v = LiveTime.screen(10);
   assert.deepStrictEqual([v.time, ...goals(v).slice(0, 3)], ['51:30', '5km 26:30', '10km 51:30', '15km 1:17:15']);
   assert.strictEqual(colours(v), 'green green white white white');
+  /* As fast as the average, the pace keeps the colour of the rest. */
+  assert.strictEqual(LiveTime.screen(0.5).color, '#fff');
   assert.strictEqual(LiveTime.screen(2.9).color, '#FF0000');
   assert.strictEqual(LiveTime.screen(3.1).color, '#00FF00');
   v = LivePremium.screen(4);
@@ -185,14 +189,15 @@ languages.forEach(({ code, tag }) => test(code + ': the page is complete and dra
   const html = files[code + '/index.html'], { d } = open(code);
   assert.strictEqual(d.documentElement.lang, tag);
   assert.strictEqual(/name="robots" content="noindex"/.test(html), REVIEW);
-  assert(!/undefined|NaN|\[object/.test(html));
+  /* <b>undefined</b> is what the Tracker's app writes while it has no code. */
+  assert(!/undefined|NaN|\[object/.test(html.replace('<b>undefined</b>', '')));
   assert(!/ab\.js|id="ab"|mmAb/.test(html), 'the FAQ must not take part in the test');
   assert.deepStrictEqual([...d.querySelectorAll('.foot-copy a')].map((a) => a.className), ['foot-cookies'], 'the footer links the FAQ from the FAQ');
   assert.strictEqual(fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').includes('<loc>https://apps.mmendelson.com/faq/' + code + '/</loc>'), !REVIEW, 'sitemap.xml');
   assert.strictEqual(html.match(/G-0MHS4QK452/g).length, 2);
   const here = order.filter((q) => text[code][q]), ids = [...d.querySelectorAll('[id]')].map((e) => e.id);
   here.forEach((q) => assert(d.getElementById(q), 'no address for ' + q));
-  assert.deepStrictEqual([...d.querySelectorAll('.q > article')].map((a) => a.id), here);
+  assert.deepStrictEqual([...d.querySelectorAll('.q > article')].map((a) => a.id).filter((id) => id !== WHICH.KEY), here);
   assert(code === 'en' || text[code].top.pick !== text.en.top.pick, 'still in English');
   d.querySelectorAll('a[href^="#"]').forEach((a) => assert(a.getAttribute('href') === '#' || ids.includes(a.getAttribute('href').slice(1)) || a.closest('footer, #consent-bar, .bar'), 'nothing at ' + a.getAttribute('href')));
   assert.strictEqual(new Set(ids).size, ids.length, 'the same id twice');
@@ -221,7 +226,7 @@ test('one question opens at a time, and its address opens it', () => {
 });
 
 test('the questions come in the order of their apps on the site, and follow the figures', async () => {
-  const about = (p) => [...p.d.querySelectorAll('.q')].map((q) => q.dataset.about);
+  const about = (p) => [...p.d.querySelectorAll('.q[data-about]')].map((q) => q.dataset.about);
   /* In the files: the order of the cards of versions B and C. */
   const has = (code) => Object.entries(QUESTIONS).filter(([q]) => text[code][q]).map(([, q]) => q.store);
   languages.forEach(({ code }) => {
@@ -246,7 +251,7 @@ test('the questions come in the order of their apps on the site, and follow the 
     /* The questions still open one at a time after they moved. */
     p.d.querySelectorAll('.q summary')[0].click();
     p.d.querySelectorAll('.q summary')[1].click();
-    assert.deepStrictEqual([...p.d.querySelectorAll('.q')].map((q) => q.open), about(p).map((_, i) => i === 1));
+    assert.deepStrictEqual([...p.d.querySelectorAll('.q')].map((q) => q.open), [...p.d.querySelectorAll('.q')].map((_, i) => i === 1));
   }
   /* Nothing moves under somebody who is already reading or pressing. */
   const reading = open('en', { figures: good, hash: '#pacer' }), scrolled = open('en', { figures: good });
@@ -421,6 +426,55 @@ test('/faq/ sends each visitor to a language the FAQ has, and keeps the question
 
 /* He has nobody to read 28 languages, so this keeps the drawings honest: each word in them is
    a word of the app or of the watch in that language, never a translation of ours. */
+test('the question that compares the data fields comes before them, and leads to each one', async () => {
+  const first = (p) => p.d.querySelector('.q[data-kind=data]').nextElementSibling.dataset.about;
+  const data = Object.values(QUESTIONS).filter((q) => WHICH.APPS.some((k) => QUESTIONS[k] === q)).map((q) => q.store);
+  for (const { code } of languages.filter((l) => text[l.code][WHICH.KEY])) {
+    const p = open(code), items = [...p.d.querySelectorAll('.which li')];
+    assert(data.includes(first(p)) && !p.d.querySelector('.q[data-kind]').previousElementSibling.matches('.q'), code);
+    assert.deepStrictEqual(items.map((li) => li.querySelector('a').getAttribute('href').slice(1)), WHICH.APPS);
+    assert.deepStrictEqual([...WHICH.APPS].sort(), Object.keys(text[code][WHICH.KEY].apps).sort(), code + ' compares other apps');
+    items.forEach((li, i) => {
+      const Q = QUESTIONS[WHICH.APPS[i]];
+      assert(Q.store.startsWith(li.querySelector('h4').firstChild.textContent.trim()), code);
+      assert.strictEqual(!!li.querySelector('.free'), !!Q.free);
+    });
+    /* Its links open the other answers, and it moves with the apps. */
+    p.w.location.hash = '#tracker';
+    await new Promise((r) => setTimeout(r, 5));
+    assert.strictEqual(p.d.querySelector('.q[open] article').id, 'tracker');
+    const moved = open(code, { kept: { at: Date.now(), rows: { 'Tracker Data Field': { total_downloads: 9e4, installs_7_days: 9e3, users_7_days: 9e3, launch_date_iso: '2025-01-16' } } } });
+    assert.strictEqual(first(moved), 'Tracker Data Field');
+  }
+});
+
+test('every setting of an app is explained, by the name the app gives it', () => {
+  /* What is not a setting, and what a setting may be. */
+  const other = /^(name|avg|now|time|pace|speed|eachMinutes)$/;
+  const plain = (x) => x.replace(/\s+/g, ' ').trim();
+  languages.filter((l) => text[l.code].settings).forEach(({ code }) => {
+    const p = open(code), T = text[code].settings;
+    assert.deepStrictEqual(Object.keys(QUESTIONS).filter((q) => text[code][q]), Object.keys(QUESTIONS).filter((q) => p.$('#' + q + '-settings')));
+    Object.keys(QUESTIONS).filter((q) => text[code][q]).forEach((q) => {
+      const box = p.$('#' + q + '-settings'), words = names.app(q, code);
+      const told = [...box.querySelectorAll('.named b, h4')].map((el) => plain(el.textContent));
+      /* The second target and the ones after it are the first one again. */
+      const all = Object.keys(words).filter((k) => !other.test(k) && !/[2-9]$/.test(k)).map((k) => plain(called(words[k])));
+      assert.deepStrictEqual([...told].sort(), all.sort(), code + ' ' + q);
+      told.forEach((t) => assert(t && !/[=:]$|^=/.test(t), t));
+      /* The pieces of the screen: numbers, words of the app and the message someone typed. */
+      box.querySelectorAll('.lcd span').forEach((el) => {
+        const t = el.textContent, real = [words.avg, words.now, words.time + ' | ' + T.drink, 'Track Id: 7K2QX'];
+        assert(/^[\d:.]+( ?km| kph| km\/h|\/km)?$/.test(t) || real.includes(t), code + ' ' + q + ' shows "' + t + '"');
+      });
+      assert.strictEqual(p.$('#' + q + ' .jump a:last-child').getAttribute('href'), '#' + q + '-settings');
+    });
+    /* Every text is used, and no app keeps one of a setting it does not have. */
+    Object.keys(T).filter((k) => SETTINGS[k]).forEach((q) => Object.keys(T[q]).forEach((k) => assert(k === 'note' || SETTINGS[q].some((x) => x.k === k), q + ' has no setting "' + k + '"')));
+    Object.keys(T.same).forEach((k) => assert(Object.keys(SETTINGS).some((q) => SETTINGS[q].some((x) => x.k === k) && !(T[q] || {})[k]), 'nobody uses same.' + k));
+  });
+});
+
 test('the drawings only show words that the app and the watch really show', () => {
   /* Also what the apps write with no words: "3km -> 6km", "3km | 14:45 | -0:15", "--", "21.1km",
      "152 bpm", and what the reader types in the settings, digit by digit. */

@@ -26,8 +26,11 @@
     });
     return km;
   }
-  /* The colour of the pace: faster than the average, or not. */
-  function faster(km, race) { return km > 0 && now(km, race) < elapsed(km, race) / km - 1e-6; }
+  /* The colour of the pace: faster than the average, slower, or the same (as at the start). */
+  function moving(km, race) {
+    var more = km > 0 ? now(km, race) - elapsed(km, race) / km : 0;
+    return Math.abs(more) < 1e-6 ? WHITE : more < 0 ? GREEN : RED;
+  }
 
   /* A target of the two predictors after so many km. A distance shows the time it will take at
      the average pace; a time shows how far that pace goes. Done, both lines stay as they were. */
@@ -46,7 +49,7 @@
       var t = elapsed(km, race), avg = km > 0 ? t / km : now(0, race);
       return {
         dist: km.toFixed(2) + ' km', time: time(t),
-        pace: pace(avg), now: pace(now(km, race)), color: faster(km, race) ? GREEN : RED,
+        pace: pace(avg), now: pace(now(km, race)), color: moving(km, race),
         goals: race.goals.map(function (g) {
           var v = look(g, km, race);
           return { name: v.name, value: v.value, color: v.done ? GREEN : WHITE };

@@ -181,7 +181,7 @@ module.exports = {
       title: 'What each number tells you',
       alt: 'The Live Time Predictor screen at 6 km of the example.',
       dist: ['Distance', 'How far you’ve gone.'],
-      own: ['Your average pace', 'Green when you’re going faster than it right now, red when you’re not.'],
+      own: ['Your average pace', 'Green when you’re going faster than it right now, red when you’re going slower.'],
       reached: ['A distance you’ve reached', 'It turns green, and your time there stays on the screen.'],
       next: ['The distances to come', 'Your time at each one if you keep your average pace.'],
       time: ['Time', 'Your time so far.']
@@ -221,7 +221,7 @@ module.exports = {
       share: {
         title: 'Share your Track ID',
         text: 'Open the activity and scroll to the Tracker screen. The code there is your Track ID. Send it to your fans, with the address <b>apps.mmendelson.com/tracker</b>. It stays the same in every activity, so you only do this once.',
-        note: 'Want a new one? In the Connect IQ app on your phone, open Tracker, tap Settings and turn on the option to generate a new Track ID. Your next activity gets it.',
+        note: 'Want a new one? In the Connect IQ app on your phone, open Tracker, tap Settings and turn on the option to generate a new Track ID. Your next activity gets it. Then turn the option off, so that it stays the same.',
         alt: 'The watch shows Track Id: 7K2QX. The code goes to a friend in a message, with the address of the page.'
       },
       follow: {
@@ -298,7 +298,7 @@ module.exports = {
       title: 'What each number tells you',
       alt: 'The Live Predictor Premium screen at 5.4 km of the example.',
       dist: ['Distance', 'How far you’ve gone.'],
-      own: ['Your pace', 'Your average ({avg}). Green when you’re going faster than it right now, red when you’re not. In the settings, you can have your pace right now ({now}) there instead, or both taking turns.'],
+      own: ['Your pace', 'Your average ({avg}). Green when you’re going faster than it right now, red when you’re going slower. In the settings, you can have your pace right now ({now}) there instead, or both taking turns.'],
       reached: ['A target you’ve reached', 'It turns green, and your result stays on the screen.'],
       byTime: ['A time to come', 'How far you’ll get in it if you keep your average pace.'],
       byDistance: ['A distance to come', 'Your time there if you keep your average pace.'],
@@ -357,6 +357,104 @@ module.exports = {
       enough: ['A goal in white', 'The pace it needs from here on. White means you’re fast enough right now. The line above it takes turns between the goal’s distance and its time.'],
       faster: ['A goal in red', 'You need to go faster than you’re going now. If its time runs out before you get there, it stays red and shows how far you got.'],
       time: ['Time', 'Your time so far.']
+    }
+  },
+  /* The six data fields side by side. Each one says what it does, and when to use it. */
+  'which-data-field': {
+    title: 'Which data field should I use?',
+    has: 'What each one is for, side by side',
+    intro: 'Start from what you want to know during your activity. They all work in anything that measures distance, not just running.',
+    free: 'Free',
+    when: 'Use it when',
+    how: 'How to use it',
+    groups: {
+      finish: 'When will I finish?',
+      pace: 'How fast do I need to go?',
+      fans: 'Can others follow me?'
+    },
+    apps: {
+      'live-time-predictor': ['Your finish time for up to 5 distances at once, if you keep your average pace.', 'you don’t have a goal time, and just want to see where today’s pace takes you.'],
+      'live-predictor-premium': ['The same, and also how far you’ll get in a set time. It can show speed, and your pace right now.', 'your target is a time, like a 12-minute test or a one-hour ride, or you want those extras.'],
+      pacer: ['One distance and one goal time. It shows the pace you need from here, and how far ahead or behind you are.', 'you have one goal: to finish in a certain time.'],
+      'split-pacer-pro': ['A goal for the finish and up to 4 splits on the way, each with its own time or pace.', 'your pace changes along the way, like on a hilly course, or you have a plan for each part.'],
+      'live-pace-speed-calculator': ['Up to 5 goals side by side, with the pace each one needs. You see at a glance which ones you’re fast enough for.', 'you have more than one goal in mind, like a safe time and a dream one.'],
+      tracker: ['A page where anyone with your code sees your distance, time and pace, every 5 minutes.', 'family and friends want to follow your activity from afar.']
+    },
+    notes: { finish: 'Live Predictor Premium does all that Live Time Predictor does, so you only need one of the two.' }
+  },
+  /* What each setting of an app does: the last part of its answer. The names of the settings,
+     what each comes with and how it looks are in settings.js. What two apps or more have in
+     common is in `same`, and an app says it its own way when it has to. {time} is a word of the
+     app, as {avg} and {now} are. */
+  settings: {
+    title: 'What each setting does',
+    intro: 'On your phone, open {name} in the Connect IQ app and tap <b>Settings</b>. They’re here in the same order, with what each one comes set to. A change counts from the next time you open the activity on your watch.',
+    on: 'On',
+    off: 'Off',
+    upTo: { 3: 'The same for 2 and 3.', 4: 'The same for 2, 3 and 4.', 5: 'The same for 2, 3, 4 and 5.' },
+    drink: 'Drink',
+    same: {
+      unit: 'How your watch shows how fast you’re going.',
+      invert: 'Black on white, instead of white on black.',
+      heart: 'A colored arc around the screen, with your heart rate and its zone. Only round color screens have it.',
+      window: 'Your pace right now is the average of your last seconds, and this is how many. More seconds make it steadier, fewer make it react faster.',
+      rotate: 'For when you have more targets than fit on the screen. Once you’ve done all the ones you see, the first one makes room for the next on your list.',
+      count: 'How many you see at the same time. With fewer, the numbers are bigger.',
+      alert: 'Your watch vibrates and shows a message every so often, to remind you to drink, for example. You can have up to 3.',
+      message: 'What the alert says. It shows up next to the word {time}, so keep it short.',
+      each: 'Whether the next number counts minutes or meters.',
+      every: 'How often the alert comes back. In minutes, 15 is every 15 minutes. In meters, 5000 is every 5 km.',
+      lasts: 'How many seconds the message stays on the screen.'
+    },
+    pacer: {
+      distance: 'How far you’re going, in meters. 10 km is 10000.',
+      time: 'Your goal time. For 50 minutes, it’s 0, 50 and 0.',
+      swap: 'Your average and your pace right now take turns on the screen. This is how many seconds each one stays.',
+      summary: 'When you save the activity, Garmin Connect keeps your goal, your final time and your average pace with it.',
+      laps: 'For when your watch and the signs on the course don’t agree. Press the Lap button as you pass a sign, and your distance goes up to the next full lap. Turn off auto laps in the activity, or they do the same.',
+      near: 'With this on too, the Lap button takes you to the closest full lap, up or down. It helps when your watch gets there before the sign does.',
+      lap: 'How far apart the signs are. 1000 is one every kilometer.',
+      countdown: 'Shows the time left until your goal time, instead of the distance left.',
+      note: 'Some watches have fewer settings. The oldest ones only have the distance and the time.'
+    },
+    'split-pacer-pro': {
+      distance: 'How far you’re going, in meters. 10 km is 10000.',
+      usePace: 'How you set your goal for the finish. Off, it’s the time below. On, it’s the pace.',
+      time: 'Your goal time, when you go by time. For 50 minutes, it’s 0, 50 and 0.',
+      pace: 'Your average pace per kilometer from start to finish, when you go by pace.',
+      count: 'How many splits you want on the way to the finish. With 0, there’s only the finish. On some watches, it goes up to 2.',
+      split: 'How far the split is from the start, in meters. Put the closest one first.',
+      splitUsePace: 'How you set the goal of this split. Off, it’s a time. On, it’s a pace.',
+      splitGoal: 'When you want to get there, always counted from the start: a time or an average pace. Only the one you chose above counts.'
+    },
+    'live-time-predictor': {
+      record: 'Garmin Connect gets a graph of each prediction, from start to finish. Turn this on to keep only your final times.',
+      distance: 'Where you want to know your finish time, in meters. 10 km is 10000. Not using all 5? Leave the others as they are.',
+      rotate: 'For when you have more distances than fit on the screen. Once you’ve done all the ones you see, the first one makes room for the next on your list.'
+    },
+    tracker: {
+      id: 'The code you share, the same one you see on your watch. If it says <b>undefined</b>, open an activity with Tracker once and come back.',
+      newId: 'Your next activity gets a new Track ID. Then turn this off, so that it stays the same.'
+    },
+    'live-predictor-premium': {
+      record: 'Garmin Connect gets a graph of each prediction, from start to finish. Turn this on to keep only your final results.',
+      useTime: 'What this target is. Off, it’s a distance, and you see when you’ll get there. On, it’s a time, and you see how far you’ll get.',
+      distance: 'The target, when it’s a distance. It goes in meters, so 10 km is 10000.',
+      time: 'The target, when it’s a time. For half an hour, it’s 0, 30 and 0.',
+      window: 'Your pace right now is the average of your last seconds, and this is how many. It’s what turns your pace green or red. More seconds make it steadier, fewer make it react faster.',
+      after: 'How many seconds go by before the graphs in Garmin Connect start. It comes set to 10 or 60, depending on where you got it.',
+      mode: 'What you see as your pace: your average ({avg}), your pace right now ({now}), or both taking turns.',
+      swap: 'When both take turns, how many seconds each one stays.',
+      noTotal: 'Garmin Connect also gets a graph of your time and distance together. Turn this on to leave it out.',
+      nothing: 'Nothing goes to Garmin Connect. On your watch, everything works the same.',
+      note: 'Some watches have fewer settings: up to 3 targets, and no alerts.'
+    },
+    'live-pace-speed-calculator': {
+      count: 'How many goals you see at the same time. With fewer, the numbers are bigger. It comes set to 3 or 5, depending on where you got it.',
+      goal: 'A goal is a distance, in meters, and the time you want to do it in.',
+      rotate: 'For when you have more goals than fit on the screen. Once you’re done with all the ones you see, the first one makes room for the next on your list.',
+      window: 'Your pace right now is the average of your last seconds, and this is how many. It’s what turns a goal white or red. More seconds make it steadier, fewer make it react faster.',
+      swap: 'How many seconds each one stays when two take turns: your average and your pace right now, or the distance and the time of a goal.'
     }
   }
 };

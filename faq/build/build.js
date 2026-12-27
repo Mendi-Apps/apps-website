@@ -14,6 +14,8 @@ const D = require('./drawings.js');
 const SPLIT = require('./split-drawings.js');
 const LIVE = require('./live-drawings.js');
 const TRACKER = require('./tracker-drawings.js');
+const { settings } = require('./settings.js');
+const WHICH = require('./compare.js');
 const names = require('./names.js');
 const site = require('../../v2/build/strings.js');
 const Core = require('../../v2/assets/core.js');
@@ -74,6 +76,7 @@ const ranked = (() => {
   const m = Core.model(site2.apps, site2.snapshot, site2.config, Date.parse(site2.built + 'T12:00:00Z'));
   return m.watch.concat(m.data).map((a) => a.name);
 })();
+const kindOf = (store) => site2.apps.find((a) => a.name === store).kind;
 
 /* ---------- languages ---------- */
 
@@ -88,10 +91,10 @@ const languages = ALL.filter((l) => fs.existsSync(path.join(__dirname, 'text', l
 function shape(x) {
   if (Array.isArray(x)) return x.map(shape);
   if (x && typeof x === 'object') return Object.fromEntries(Object.keys(x).sort().map((k) => [k, shape(x[k])]));
-  return String(x || '').trim() ? 'text' : 'nothing';
+  return String(x || '').trim() ? 'text' : '(empty)';
 }
 const text = Object.fromEntries(languages.map((l) => [l.code, require('./text/' + l.code + '.js')]));
-must(!JSON.stringify(shape(text.en)).includes('"nothing"'), 'text/en.js has an empty text');
+must(!JSON.stringify(shape(text.en)).includes('"(empty)"'), 'text/en.js has an empty text');
 languages.forEach(({ code }) => {
   Object.keys(text[code]).forEach((k) => must(JSON.stringify(shape(text[code][k])) === JSON.stringify(shape(text.en[k])), 'text/' + code + '.js does not have the same texts as text/en.js in "' + k + '"'));
   ['page', 'controls', 'pacer'].forEach((k) => must(text[code][k], 'text/' + code + '.js has no "' + k + '"'));
@@ -105,6 +108,7 @@ const apps = (code) => must(/<title>[^<]* – ([^<]+)<\/title>/.exec(read('priva
 /* ---------- pieces ---------- */
 
 const ICON = {
+  next: '<path d="M5 12h14M13 6l6 6l-6 6"/>',
   pause: '<path d="M8 5v14M16 5v14"/>',
   play: '<path d="M8 5l11 7-11 7z"/>',
   again: '<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/>',
@@ -164,17 +168,21 @@ const figures = (() => {
   };
 })();
 
-function question(key, T, { code, tag }) {
-  const Q = QUESTIONS[key], A = Q.app, X = A.sums, both = T.pacer;
-  const S = { ...T[key], key, app: A, lang: tag, rtl: code === 'he', page: names.follower(code), names: { ...names.app(key, code), menus: names.menus(code) } }, W = S.steps;
+/* The words of an app's screen in one language: those of the page and those of the app itself. */
+const wordsOf = (key, T, { code, tag }) => ({ ...T[key], key, app: QUESTIONS[key].app, lang: tag, rtl: code === 'he', page: names.follower(code), names: { ...names.app(key, code), menus: names.menus(code) } });
+const called = (key) => QUESTIONS[key].store.replace(' Data Field', '');
+
+function question(key, T, lang) {
+  const Q = QUESTIONS[key], A = Q.app, X = A.sums, both = T.pacer, { code } = lang;
+  const S = wordsOf(key, T, lang), W = S.steps;
   /* What the script needs to write the numbers: the words of the screen that change. */
   const words = A.data ? A.data(S) : S.names.avg ? { avg: S.names.avg, now: S.names.now } : {};
-  /* {avg}, {now} and {track} are what the screen says, so the words beside it say the same. */
-  const fill = (s) => s.replace(/\{(avg|now|track)\}/g, (_, k) => (k === 'track' ? S.page.trackBtn : S.names[k]));
+  /* {avg}, {now}, {time} and {track} are what the screen says, so the words beside it say the same. */
+  const fill = (s) => s.replace(/\{(avg|now|time|track)\}/g, (_, k) => (k === 'track' ? S.page.trackBtn : S.names[k]));
   /* What is explained: every number on the screen, unless the app puts some together. */
   const about = [...Object.entries(A.about || Object.fromEntries(Object.keys(A.cells).map((k) => [k, k]))), ...(A.arc ? [['hr', 'hr']] : [])];
-  const { hold, run, settings, one, iq } = both.steps.add.path, [activities, screens, add] = S.names.menus;
-  const way = [hold, activities, run, settings, screens, add, one, iq, S.names.name];
+  const { hold, run, settings: options, one, iq } = both.steps.add.path, [activities, screens, add] = S.names.menus;
+  const way = [hold, activities, run, options, screens, add, one, iq, S.names.name];
   /* {h} is the hours of the free trial. */
   const get = (name, says, method) => `<a class="get ciq-badge" href="${store(Q.store, method)}" target="_blank" rel="noopener" data-app="${Q.store}" data-method="${method}"><b>${esc(name)}</b>${says ? ` <span>${esc(says.replace('{h}', trialHours))}</span>` : ''}</a>`;
   const more = {
@@ -203,13 +211,13 @@ ${more[k] || ''}${W[k].note ? `<p class="note">${esc(W[k].note)}</p>\n` : ''}</d
   /* One card for each question. The browser itself opens it and closes the others (they
      share a name), with a finger, a mouse or the keyboard, and with no JavaScript. */
   return `<details class="q" name="faq" data-about="${esc(Q.store)}">
-<summary><img src="${A.icon}" alt="" width="84" height="84"><h2>${esc(S.title)}</h2><span class="has">${esc(W.title)} · ${esc(S.parts.title)}</span>${icon('more')}</summary>
+<summary><img src="${A.icon}" alt="" width="84" height="84"><h2>${esc(S.title)}</h2><span class="has">${esc(W.title)} · ${esc(S.parts.title)}${T.settings ? `<span> · ${esc(T.settings.title)}</span>` : ''}</span>${icon('more')}</summary>
 <article id="${key}">
 <div class="lead">
 <p>${esc(S.intro)}</p>
 <p>${esc(S.sports)}</p>
 </div>
-<nav class="jump"><a href="#${key}-steps">${esc(W.title)}${icon('down')}</a><a href="#${key}-parts">${esc(S.parts.title)}${icon('down')}</a></nav>
+<nav class="jump"><a href="#${key}-steps">${esc(W.title)}${icon('down')}</a><a href="#${key}-parts">${esc(S.parts.title)}${icon('down')}</a>${T.settings ? `<a href="#${key}-settings">${esc(T.settings.title)}${icon('down')}</a>` : ''}</nav>
 
 <section class="race" id="${key}-race" data-sums="${Q.sums}"${Object.entries(words).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('')}>
 ${A.race ? A.race(S) : D.raceWatch(S)}
@@ -238,8 +246,20 @@ ${about.map(([k, cells]) => { const [name, says] = S.parts[k] || both.parts[k]; 
 </ol>
 </div>
 ${S.parts.note ? `<p class="note">${esc(S.parts.note)}</p>\n` : ''}</section>
-</article>
+${T.settings ? '\n' + settings(key, called(key), S, T.settings, { keep, fill }) + '\n' : ''}</article>
 </details>`;
+}
+
+/* The question that compares the data fields comes right before the first of them (faq.js
+   does the same), once the language has it. */
+function questions(T, lang) {
+  const shown = order.filter((k) => T[k]), all = shown.map((k) => question(k, T, lang));
+  if (!T[WHICH.KEY]) return all;
+  WHICH.APPS.forEach((k) => must(shown.includes(k), WHICH.KEY + ': ' + k + ' has no answer in ' + lang.code));
+  const apps = Object.fromEntries(WHICH.APPS.map((k) => [k, { name: called(k), A: QUESTIONS[k].app, S: wordsOf(k, T, lang), free: QUESTIONS[k].free }]));
+  const data = shown.findIndex((k) => kindOf(QUESTIONS[k].store) === 'data');
+  all.splice(data, 0, WHICH.compare(T[WHICH.KEY], apps, { icon, keep }));
+  return all;
 }
 
 /* ---------- pages ---------- */
@@ -284,7 +304,7 @@ ${menu}
 <h1>${esc(T.page.h1)}</h1>
 <p>${esc(T.top.pick)}</p>
 </div>
-${shown.map((k) => question(k, T, lang)).join('\n\n')}
+${questions(T, lang).join('\n\n')}
 </main>
 <footer class="site-footer">
 <div class="footer-inner">

@@ -201,6 +201,52 @@ figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-st
 .map .here { fill: var(--accent); stroke: none; }
 .map .here-arc { stroke: var(--accent); stroke-width: 24; }
 
+/* ---------- what each setting does ---------- */
+
+.settings ul, .which ul { margin: 0; padding: 0; list-style: none; }
+.settings > p { max-width: 42em; color: #cfcfcf; }
+.settings > ul:not(h4 + ul) { margin-top: 26px; }
+.settings h4 { margin: 40px 0 14px; }
+.settings li { display: grid; gap: 8px 40px; padding: 18px 0; border-top: 1px solid var(--line); }
+.settings li p { margin: 0; }
+.named { overflow-wrap: anywhere; }
+.named p + p { margin-top: 6px; }
+.named b { font-weight: 600; }
+.named .more { font-size: 15px; color: var(--muted); }
+/* What the setting comes with. */
+.was { display: inline-block; margin-inline-start: 4px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg2); color: #cfcfcf; font: 400 14px/1.45 'IBM Plex Mono', monospace; }
+.does p { color: #cfcfcf; }
+.settings .note { margin: 22px 0 0; }
+/* Pieces of the watch's screen, and what each one is. */
+.shots { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
+.shots > .i { flex: none; width: 20px; height: 20px; color: var(--muted); }
+[dir=rtl] .shots > .i { transform: scaleX(-1); }
+.shot { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
+.shot small { font-size: 14px; color: var(--muted); }
+.lcd { padding: 6px 13px; border: 1px solid #4a525b; border-radius: 10px; background: #000; color: #fff; font: 700 19px/1.2 'Roboto Condensed', sans-serif; text-align: center; white-space: nowrap; }
+.lcd span { display: block; }
+.lcd.inv { background: #fff; color: #000; }
+.lcd.done { color: #0f0; }
+.face { width: 104px; height: 104px; }
+
+/* ---------- which one to use ---------- */
+
+.four { grid-row: 1 / 3; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 60px; height: 60px; }
+summary .four img, [open] > summary .four img { grid-row: auto; width: 100%; height: 100%; border-radius: 8px; }
+[open] > summary .four { width: 44px; height: 44px; gap: 3px; }
+article.which > section { margin-top: 44px; }
+.which h3 { margin-bottom: 14px; }
+.which li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px 16px; padding: 20px 0; border-top: 1px solid var(--line); }
+.which .watch { width: 100%; }
+.which li p { margin: 0; color: #cfcfcf; }
+.which .when { grid-column: 2; }
+.when b { color: var(--fg); font-weight: 600; }
+.when a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; text-decoration: none; }
+.when a:hover { text-decoration: underline; }
+.when .i { width: 16px; height: 16px; }
+[dir=rtl] .when .i { transform: scaleX(-1); }
+.free { display: inline-block; margin-inline-start: 4px; padding: 1px 9px; border: 1px solid var(--accent); border-radius: 99px; font-size: 14px; line-height: 1.5; vertical-align: 2px; }
+
 @media (min-width: 760px) {
   main { padding-top: 44px; }
   article > section { margin-top: 88px; }
@@ -222,6 +268,13 @@ figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-st
   .cols { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 56px; align-items: start; }
   .stay { top: calc(var(--head, 84px) + 14px); margin: 0; padding: 0; background: none; box-shadow: none; }
   .stay .watch { width: 100%; }
+  .settings li { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); padding: 22px 0; }
+  .settings > p { font-size: 18px; }
+  .four { width: 84px; height: 84px; gap: 6px; }
+  summary .four img { border-radius: 11px; }
+  article.which > section { margin-top: 60px; }
+  .which li { grid-template-columns: 132px minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; padding: 22px 0; }
+  .which .when { grid-column: 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -236,8 +236,10 @@
     for (k in F.snapshot) all[k] = Object.assign({}, F.snapshot[k], { last_week: null, last_users: null });
     var m = window.V2Core.model(F.apps, Object.assign(all, rows), F.config, Date.now());
     var names = m.watch.concat(m.data).map(function (a) { return a.name; });
+    /* The question about a whole kind of app comes right before the first app of that kind. */
+    var place = function (q) { return q.dataset.kind ? names.indexOf(m[q.dataset.kind][0].name) - 0.5 : names.indexOf(q.dataset.about); };
     var now = Array.prototype.slice.call(document.querySelectorAll('.q'));
-    var next = now.slice().sort(function (a, b) { return names.indexOf(a.dataset.about) - names.indexOf(b.dataset.about); });
+    var next = now.slice().sort(function (a, b) { return place(a) - place(b); });
     if (next.every(function (q, i) { return q === now[i]; })) return;
     var move = function () { next.forEach(function (q) { q.parentNode.appendChild(q); }); };
     if (document.startViewTransition && !calm && document.readyState === 'complete') document.startViewTransition(move); else move();
