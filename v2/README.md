@@ -14,7 +14,7 @@ under its figures (`acts` and `text` in `assets/core.js`):
 |---|---|---|
 | Card | the selling line, "Testar grátis" and, on paid apps, the link "Comprar direto" | the button "Detalhes" |
 | App at the top | the same as its cards | the same as its cards |
-| Details, opened by the picture, the name or (C) the button | description, both store buttons side by side, pairing link, other versions | the same |
+| Details, opened by the picture, the name or (C) the button | description, both store buttons side by side, pairing link, "How to use it", other versions | the same |
 
 - Same 28 languages and same language detector as `/`.
 - Two lists that never overlap, Watch faces and Data fields, 6 apps at first and 6 more
@@ -162,6 +162,7 @@ page opened in some other way) nothing is counted.
 | `tab_click` | tapped a category | `content_type` (`watch`, `data`) |
 | `section_view` | a list reached the middle of the screen, once per page | `content_type` |
 | `search` | stopped typing for 1.2 s | `search_term`, `results` |
+| `faq_click` | opened the FAQ | `link_url`, `link_domain`, `content_id` (app, only from the details), `link_id` (`sheet`, `footer`) |
 | `pair_click` | opened the page that connects the watch to Strava | `link_url`, `link_domain`, `content_id` (app, only from the details), `link_id` (`sheet`, `search`) |
 | `language_change` | picked a language | `to_lang`, `method` (`globe`) |
 | `site_switch_click` | went to Home or Run | `to_site` (`home`, `run`), `location` (`header`, `footer`) |

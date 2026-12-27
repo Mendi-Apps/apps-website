@@ -559,6 +559,72 @@ test('every other thing that can be pressed has a name, the same on the three ve
   ['home', 'run', 'live_tracker'].forEach((k) => ALL.forEach((v) => assert(names[v].site.has(k), v + ' ' + k)));
 });
 
+test('the links to the FAQ are the same on the three versions, in the language of the page', async () => {
+  LANGS.forEach((l) => {
+    const links = [...new Set(read(l + '/index.html').match(/href="\/faq\/[^"]*"/g))];
+    assert.deepStrictEqual(links.sort(), ['', '#pacer', '#split-pacer-pro'].map((h) => `href="/faq/${l}/${h}"`), l);
+    assert.deepStrictEqual(read('v2/' + l + '/index.html').match(/href="\/faq\/[^"]*"/g), [`href="/faq/${l}/"`], l);
+  });
+  const seen = {};
+  await each({ cookies: YES }, (p, v) => {
+    ['Pacer Data Field', 'Split Pacer Pro'].forEach((app) => {
+      if (v !== 'A') p.click((v === 'B' ? '.open' : '.only-c') + '[data-open="' + app + '"]');
+      p.click(v === 'A' ? `.card[data-name="${app}"] .help-link` : '#sheet .help');
+      if (v !== 'A') p.d.getElementById('sheet').close();
+    });
+    p.click('.foot-faq');
+    const hits = p.ab('click').filter((q) => q.content_type === 'faq');
+    seen[v] = hits.map((q) => [q.content_id, q.link_url]);
+    assert.deepStrictEqual(hits.map((q) => q.link_id), v === 'A' ? ['list', 'list', 'footer'] : ['details', 'details', 'footer']);
+    /* The page's own words stay after the texts of the language are put in. */
+    assert.deepStrictEqual([...p.d.querySelectorAll('.foot-copy a')].map((a) => a.textContent), ['FAQ', 'Cookies'], v);
+  });
+  assert.deepStrictEqual(seen.A.map((x) => x[0]), ['Pacer Data Field', 'Split Pacer Pro', '(none)']);
+  assert.deepStrictEqual([seen.B, seen.C], [seen.A, seen.A]);
+});
+
+test('the store opened from the FAQ counts for the version the visitor came from', async () => {
+  /* The FAQ with what the home page left in the browser. */
+  const faq = (o) => {
+    const dom = new JSDOM(read('faq/en/index.html').replace(/<script(?![^>]*json)[\s\S]*?<\/script>/g, ''), { url: SITE + '/faq/en/#split-pacer-pro', runScripts: 'outside-only' }), w = dom.window, sent = [];
+    w.matchMedia = () => ({ matches: false }); w.IntersectionObserver = class { observe() {} }; w.requestAnimationFrame = () => 0; w.scrollBy = () => {}; w.Element.prototype.scrollIntoView = () => {};
+    w.Date.now = () => o.now; w.gtag = (...a) => sent.push(a);
+    Object.entries(o.local || {}).forEach(([k, x]) => w.localStorage.setItem(k, x));
+    Object.entries(o.session || {}).forEach(([k, x]) => w.sessionStorage.setItem(k, x));
+    if (o.consent) w.document.cookie = 'mm_consent=' + o.consent + '; path=/';
+    ['pacer', 'split', 'faq'].forEach((f) => w.eval(read('faq/assets/' + f + '.js')));
+    const open = (m) => w.document.querySelector(`#split-pacer-pro .get[data-method="${m}"]`).dispatchEvent(new w.Event('click'));
+    return { w, open, ab: (n) => sent.filter((e) => e[1] === 'ab_' + n).map((e) => e[2]), other: () => sent.filter((e) => !/^ab_/.test(e[1])).length, draw: () => JSON.parse(w.localStorage.getItem('mm_ab')) };
+  };
+  await each({ cookies: YES, ab: { draw: 2, before: 'C' } }, async (p, v) => {
+    p.pass(40, true); p.scroll(1500); p.pass(1, true); p.click('.foot-faq');
+    p.w.dispatchEvent(new p.w.Event('pagehide'));
+    const left = { local: { mm_ab: p.w.localStorage.getItem('mm_ab') }, session: { mm_ab_visit: p.w.sessionStorage.getItem('mm_ab_visit') }, consent: 'granted', now: p.draw().at + 5 * MIN };
+    const f = faq(left);
+    assert.strictEqual(f.draw().at, left.now, 'reading an answer keeps the visit');
+    f.open('kiezelpay'); f.open('garmin-pay');
+    const first = { content_group: v, group_id: TEST_ID, character: 'after_c', content_id: 'Split Pacer Pro', method: 'kiezelpay', link_id: 'faq', link_url: 'https://apps.garmin.com/apps/c3be19e9-b06e-482c-96b4-bbbc576288b2', link_domain: 'apps.garmin.com', level: '31-60', percent_scrolled: 50, seconds: 41, clicks: 2, opens: 1 };
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(f.ab('store')[0])), first);
+    assert.deepStrictEqual(f.ab('store').map((q) => [q.method, q.opens]), [['kiezelpay', 1], ['garmin_pay', 2]]);
+    assert.deepStrictEqual(f.ab('convert'), [f.ab('store')[0]]);
+    /* The same names the home page sends. */
+    p.click('a[href*="apps.garmin.com"]');
+    assert.deepStrictEqual(Object.keys(f.ab('store')[0]).sort(), Object.keys(p.ab('store')[0]).sort());
+    /* Back on the home page the visit already converted. */
+    const back = await open(v, { cookies: YES, visit: f.w.sessionStorage.getItem('mm_ab_visit'), ab: { draw: 2, before: 'C' }, record: f.draw() });
+    back.click('a[href*="apps.garmin.com"]');
+    assert.deepStrictEqual([back.ab('convert').length, back.ab('store')[0].opens], [0, 3]);
+    back.close();
+    /* Not counted: no yes, half an hour away, a version opened by its link, out of the test, straight to the FAQ. */
+    const draw = JSON.parse(left.local.mm_ab), not = (o) => { const g = faq({ ...left, ...o }); g.open('kiezelpay'); assert.deepStrictEqual([g.ab('store').length, g.ab('convert').length, g.other()], [0, 0, 1], JSON.stringify(o)); };
+    not({ consent: 'denied' }); not({ consent: null }); not({ now: left.now + 40 * MIN });
+    not({ session: { mm_ab_see: '{"v":"B"}' } }); not({ local: { mm_ab: '{"off":1}' } }); not({ local: { mm_ab: JSON.stringify({ ...draw, out: 1 }) } }); not({ local: {} }); not({ local: { mm_ab: 'v2-1:v2' } });
+    /* The owner's own visits stay apart, as on the home page. */
+    const own = faq({ ...left, local: { mm_ab: JSON.stringify({ ...draw, own: 1 }) } }); own.open('kiezelpay');
+    assert.strictEqual(own.ab('store')[0].group_id, 'preview');
+  });
+});
+
 test('search: once the typing stops, with whether something was found', async () => {
   await each({ cookies: YES }, async (p, v) => {
     const i = p.d.querySelector('#search, #q');

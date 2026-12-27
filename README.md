@@ -42,7 +42,7 @@ decisions, and phase checklist live in
 | `/live_tracker/<user>` | Caught by `404.html` → `/live_tracker/?user=<user>` |
 | `/privacy_policy/{lang}/` | Canonical localized privacy policy (generated) |
 | `/privacy_policy/ /policy/ /privacy/` | Language-detecting redirect stubs → `/privacy_policy/<lang>/` (generated) |
-| `/faq/{lang}/` | The FAQ of the apps, one page per language, one address per question (`#pacer`). Under review: hidden from search engines and not linked from anywhere. Generated, see "FAQ" below. |
+| `/faq/{lang}/` | The FAQ of the apps, one page per language, one address per question (`#pacer`). Linked from the footer and from the apps it answers for. Generated, see "FAQ" below. |
 | `/faq/` | Redirect stub → `/faq/<lang>/` in the visitor's language, or English while that language has no page (generated) |
 | `/garmin-pricing/` | Redirect stub → KiezelPay checkout (`kiezelpay.com/code/?s=…`). Centralized here so `mmendelson.com/garmin-pricing` and any other site only ever have to hop through this one URL. |
 | `/404.html` | Pretty-URL router (per-user tracker links) + fallback |
@@ -171,7 +171,7 @@ the cookie bar is accepted. These are the ones to compare:
 | `ab_convert` | **conversion**: the first app opened at the store in the visit | those of `ab_store` |
 | `ab_store` | every app opened at the store | `content_id` (app), `method`, `link_id` (place), `link_url`, `link_domain`, `level` (seconds on the site until then: `0-10`, `11-30`, `31-60`, `61-180`, `181+`), `percent_scrolled`, `seconds`, `clicks`, `opens` (first, second... of the visit) |
 | `ab_details` | details of an app opened (B and C) | `content_id` (app), `link_id` (place), `method`: `button` ("Detalhes") or `picture`, `seconds`, `clicks` |
-| `ab_details_close` | details closed, or the visitor left from them | the same, `content_type`: what came of it (`kiezelpay`, `garmin_pay`, `free`, `other_version`, `pair` or `nothing`), `seconds` they stayed open |
+| `ab_details_close` | details closed, or the visitor left from them | the same, `content_type`: what came of it (`kiezelpay`, `garmin_pay`, `free`, `other_version`, `pair`, `faq` or `nothing`), `seconds` they stayed open |
 | `ab_click` | anything pressed | `content_type` (what it is), `content_id` (which), `link_id` (place), `link_url`, `method`, `seconds`, `clicks` |
 | `ab_app_view` | an app stayed at least half on screen for a whole second, once per visit and place | `content_id` (app), `link_id`, `seconds` |
 | `ab_scroll` | went deeper on the page, once a second at most: 10, 20 ... 100% | `percent_scrolled`, `content_id` (same number) |
@@ -184,10 +184,11 @@ the cookie bar is accepted. These are the ones to compare:
 - `method` of a store: `kiezelpay` ("Testar grátis"), `garmin_pay` ("Comprar direto"),
   `free`, `other_version` (Lite, Mirror, Miles).
 - `link_id`: `highlight` (carousel or launch card), `list` (the card), `details`,
-  `search`, `header`, `footer`, `more`, `cookies`, `page`. So a store opened from the card
-  and one opened from the details are told apart.
+  `search`, `header`, `footer`, `more`, `cookies`, `page`, and `faq` for a store opened
+  from the FAQ. So a store opened from the card and one opened from the details are told
+  apart.
 - `content_type` of a click: `store`, `app_details`, `show_more`, `category`, `search`,
-  `language`, `language_menu`, `site`, `social`, `contact`, `pair`, `other_versions`,
+  `language`, `language_menu`, `site`, `social`, `contact`, `pair`, `faq`, `other_versions`,
   `carousel`, `tag`, `privacy`, `cookies`, `close`, `menu`, and `no_action`, a press where
   nothing answers.
 - The clock runs only with the page in sight, after the opening animation, and stops
@@ -203,6 +204,11 @@ the cookie bar is accepted. These are the ones to compare:
   `ab_app_view`): `ab.js` counts everything the page sends and lets them out a few a
   second, and all at once when the visitor leaves. A click, the store and a search never
   wait. `seconds` is always the moment it happened, not the moment it left.
+- **The FAQ is part of the visit.** Whoever goes from the home page to the FAQ and opens
+  the store there counts for the version they came from: `faq/assets/faq.js` sends the same
+  `ab_store` and, if it is the first of the visit, `ab_convert`, by the same rules and with
+  the place `faq`. Without this, a link that explains an app would look like a lost
+  visitor. Whoever came straight to the FAQ has no version and does not count.
 - Names were picked among those GA4 already shows in reports. `seconds`, `clicks` and
   `opens` need a custom metric to be read there.
 
@@ -253,6 +259,26 @@ Texts: `pairLink`, `searchNone` and `pairHint` in `assets/js/i18n.js`, 28
 languages. Event: `pair_click`, with `app_name` (`none` from the search) and
 `location` (`card` or `search`). The typed text never goes in it.
 
+## Links to the FAQ
+
+Since 2026-12-26, the same three links in A, B and C, always in the language of the page:
+
+- **"How to use it"** (`.help-link`) on the cards of the Pacer Data Field and Split Pacer
+  Pro, below the store badges, straight to the question of that app. B and C show it in
+  the details, where the pairing link also is: `v2/assets/core.js` reads it from the card,
+  so there is nothing to set there;
+- **"FAQ"** (`.foot-faq`) in the footer, to the whole page.
+
+In `index.html` they point to `/faq/en/`, and `scripts/gen-index-pages.js` puts the
+language in. Texts: `howTo` and `faq` in `assets/js/i18n.js`, 28 languages; `faq` is the
+title of the FAQ in each one, and `v2/build/test.js` fails if they differ. They are quieter
+than the store badges on purpose. Event: `faq_click`, with `app_name` (`none` from the
+footer) and `location` (`card` or `footer`).
+
+For a store description, use the address without a language, which picks it by itself:
+<https://apps.mmendelson.com/faq/#pacer> and
+<https://apps.mmendelson.com/faq/#split-pacer-pro>.
+
 ## Structured data
 
 The home page carries an `ItemList` of `schema.org/SoftwareApplication`
@@ -275,9 +301,9 @@ on-page data exists (never invent them — it violates schema policy).
 
 Answers for people who use the apps, with drawings that move. Each question has an address of its own (`https://apps.mmendelson.com/faq/en/#pacer`), to send to a user or to put in a store description; `/faq/#pacer` picks the language by itself.
 
-**Under review.** Two questions so far, both in the 28 languages of the site: "How do I use the Pacer Data Field?" (`#pacer`) and "How do I use Split Pacer Pro?" (`#split-pacer-pro`). A new question starts in English only, and goes to the other languages after the owner validates it. Until the owner opens it, the page is `noindex`, is not in `sitemap.xml` and nothing links to it.
+Two questions so far, both in the 28 languages of the site: "How do I use the Pacer Data Field?" (`#pacer`) and "How do I use Split Pacer Pro?" (`#split-pacer-pro`). A new question starts in English only, and goes to the other languages after the owner validates it. Open since 2026-12-26: search engines may list it, the 28 pages are in `sitemap.xml`, and the site links to it ("Links to the FAQ" above).
 
-It does not take part in the ABC test: it loads neither `ab.js` nor the test's settings.
+It draws no version of the ABC test and looks the same to everyone. It only counts a store opened here for the version the visitor came from ("The ABC test" above, "The FAQ is part of the visit").
 
 **The questions open and close.** The page starts as a short list of questions, one card each, all closed. Pressing one opens its answer right there and closes the other. The question stays on top while its answer is read, so one press closes it from anywhere. `/faq/en/#pacer` opens with that question open, and so does the address of any part of it (`#pacer-goal`). It is the browser's own `<details name="faq">`, so it works with the keyboard, with a screen reader and without JavaScript; `faq.js` only keeps the pressed question in its place and writes its address in the bar.
 
@@ -334,8 +360,9 @@ English always comes first, and the owner validates it before any other language
 3. Add the app to `IDS` in `faq/build/app-strings.js` and run it, so the drawings use the app's own words.
 4. In `faq/build/build.js`, add the question to `QUESTIONS`. Its key becomes the address (`#key`).
 5. Add its checks to `faq/build/test.js`.
-6. Publish the English, look at it with `check.html?lang=en`, send the owner the link and wait. What he asks to change is changed in English only.
+6. Keep the English on a branch, look at it with `check.html?lang=en&view=400,1280&ref=claude/some-branch`, send the owner that link and wait. The FAQ is open, so what is published is seen by everyone. What he asks to change is changed in English only.
 7. After he validates it, do the same block in every other language that already has a page, and read each one again later without the English beside it.
+8. Once it is in the 28 languages, add the "How to use it" link to the card of the app in `index.html`, copied from the one of the Pacer, and run the three generators: `node scripts/gen-index-pages.js && node v2/build/build.js && node faq/build/build.js`.
 
 ### Adding a language
 
@@ -344,11 +371,9 @@ English always comes first, and the owner validates it before any other language
 3. Run `build.js`. The language menu, `/faq/` and the `hreflang` links take the new page by themselves.
 4. Open `check.html?lang={code}` and look at it with `?view=`. Longer words are what breaks.
 
-### Opening it to everyone
+### Hiding it from search engines
 
-1. Set `REVIEW` to `false` in `faq/build/build.js` and run it.
-2. Add the pages to `sitemap.xml`.
-3. Link the FAQ from the site and from the store descriptions.
+Set `REVIEW` to `true` in `faq/build/build.js`, run it and take the pages out of `sitemap.xml`. `test.js` fails when the two disagree.
 
 ## Privacy policy
 

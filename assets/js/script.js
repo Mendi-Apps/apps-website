@@ -958,6 +958,17 @@ document.querySelectorAll(".pair-link").forEach(link => {
   });
 });
 
+/* ========== 3c. TRACK: Click on "How to use it" and on the FAQ of the footer ========== */
+document.querySelectorAll(".help-link, .foot-faq").forEach(link => {
+  link.addEventListener("click", () => {
+    const card = link.closest(".card");
+    gtag("event", "faq_click", {
+      app_name: card?.dataset.name || "none",
+      location: card ? "card" : "footer"
+    });
+  });
+});
+
 /* ========== 4. TRACK: Click on Version links ========== */
 document.querySelectorAll(".versions .dropdown a").forEach(link => {
   link.addEventListener("click", () => {

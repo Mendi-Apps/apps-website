@@ -200,8 +200,8 @@ footer.site-footer {
 /* ===========================
    CONSENT BAR (GA4 Consent Mode)
 =========================== */
-.foot-cookies { color: var(--muted); text-decoration: none; }
-.foot-cookies:hover { color: var(--accent); }
+.foot-cookies, .foot-faq { color: var(--muted); text-decoration: none; }
+.foot-cookies:hover, .foot-faq:hover { color: var(--accent); }
 .consent-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;

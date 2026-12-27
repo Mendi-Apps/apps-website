@@ -232,9 +232,45 @@
 
   each(document.querySelectorAll('.get'), function (a) {
     a.addEventListener('click', function () {
-      if (typeof gtag === 'function') gtag('event', 'ciq_click', { app_name: a.dataset.app, ciq_url: a.href });
+      if (typeof gtag !== 'function') return;
+      gtag('event', 'ciq_click', { app_name: a.dataset.app, ciq_url: a.href });
+      forTheTest(a);
     });
   });
+
+  /* The ABC test of the home page counts who opens the store. Whoever comes here from a
+     version of it and opens the store here counts for that version, as on the home page:
+     same events, same rules (assets/js/ab.js), with `faq` as the place. Whoever came
+     straight here, or opened a version by its link, has no draw and does not count. */
+  function kept(store, k) { try { return JSON.parse(window[store].getItem(k)); } catch (e) { return null; } }
+  function draw() {
+    var d = kept('localStorage', 'mm_ab');
+    return d && /^[ABC]$/.test(d.v) && !d.off && !d.out && Math.abs(Date.now() - d.at) < 30 * 60e3 && !kept('sessionStorage', 'mm_ab_see') ? d : null;
+  }
+  function keepDraw(d) { d.at = Date.now(); try { localStorage.setItem('mm_ab', JSON.stringify(d)); } catch (e) {} }
+  function forTheTest(a) {
+    var d = draw(), yes = document.cookie.match(/(?:^|; )mm_consent=([^;]*)/);
+    if (!d || (yes ? yes[1] : (function () { try { return localStorage.getItem('mm_consent'); } catch (e) {} })()) !== 'granted') return;
+    var test = d.own ? 'preview' : d.t, visit = kept('sessionStorage', 'mm_ab_visit');
+    if (!visit || visit.test !== [test, d.v, d.n].join(':')) visit = null;
+    var v = visit || { secs: 0, depth: 0, clicks: 0, opens: 0 };
+    v.clicks++;
+    v.opens++;
+    var s = v.secs, o = {
+      content_group: d.v, group_id: test, character: d.p ? 'after_' + d.p.toLowerCase() : 'first',
+      content_id: a.dataset.app, method: a.dataset.method.replace('-', '_'), link_id: 'faq', link_url: a.href, link_domain: a.hostname,
+      level: s <= 10 ? '0-10' : s <= 30 ? '11-30' : s <= 60 ? '31-60' : s <= 180 ? '61-180' : '181+',
+      percent_scrolled: v.depth, seconds: s, clicks: v.clicks, opens: v.opens
+    };
+    gtag('event', 'ab_store', o);
+    if (!d.store) gtag('event', 'ab_convert', o);
+    d.store = 1;
+    keepDraw(d);
+    if (visit) { visit.store = 1; visit.last = Date.now(); try { sessionStorage.setItem('mm_ab_visit', JSON.stringify(visit)); } catch (e) {} }
+  }
+  /* Reading an answer is still the same visit. */
+  if (draw()) keepDraw(draw());
+
   var menu = document.querySelector('.lang-selector');
   if (menu) {
     var open = function (on) { menu.classList.toggle('open', on); menu.firstElementChild.setAttribute('aria-expanded', on); };

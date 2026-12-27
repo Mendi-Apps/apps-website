@@ -316,7 +316,9 @@ for (const [lang, t] of Object.entries(T)) {
     .replace(
       /<link rel="canonical" href="[^"]*"\s*\/?>/,
       `<link rel="canonical" href="${SITE}/${lang}/" />`
-    );
+    )
+    // The links to the FAQ open it in the language of the page.
+    .replace(/href="\/faq\/en\//g, `href="/faq/${lang}/`);
 
   const dir = path.join(ROOT, lang);
   fs.mkdirSync(dir, { recursive: true });

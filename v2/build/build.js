@@ -57,7 +57,8 @@ const here = (html) => html.replace(/href="\/"/g, 'href="#top"');
 const brand = here(block(/<a class="brand-logo"[\s\S]*?<\/a>/, 'brand mark') + '\n' + block(/<div class="site-switch"[\s\S]*?<\/div>/, 'site switch'));
 const social = block(/<div class="foot-social"[\s\S]*?<\/div>/, 'social links');
 const footSwitch = here(block(/<div class="foot-switch"[\s\S]*?<\/div>/, 'footer switch'));
-const copyright = block(/<div class="foot-copy"[\s\S]*?<\/div>/, 'copyright').replace(/ data-i18n="[^"]*"/, '');
+const copyright = block(/<div class="foot-copy"[\s\S]*?<\/div>/, 'copyright').replace(/<span data-i18n="footer">([^<]*)<\/span>/, '$1');
+const faqLink = must(/<a href="\/faq\/en\/" class="foot-faq" data-i18n="faq">[^<]*<\/a>/.exec(copyright), 'no FAQ link in the footer of index.html')[0];
 must(/data-consent="reset"/.test(copyright), 'no cookies link in the footer of index.html');
 
 const FAMILY = ['DESIGN TOKENS', 'LANGUAGE SELECTOR', 'FAMILY CHROME', 'CONSENT BAR'];
@@ -115,7 +116,7 @@ function stringsFor(lang) {
     users: clean(site.metrics.activeUsers), active: activeUsers(lang, site.metrics.activeUsers), tag_new: site.featuredReasons.new.badge.word,
     tag_pick: site.featuredReasons.spotlight.badge.word,
     view: site.viewApp, versions: clean(site.moreVersions), search: site.searchPlaceholder,
-    pair: site.pairLink, pair_hint: site.pairHint
+    pair: site.pairLink, pair_hint: site.pairHint, how_to: must(site.howTo, 'no howTo in ' + lang)
   }, SECTIONS[lang]);
   return { site, S };
 }
@@ -150,7 +151,7 @@ function page(lang, rows, now) {
   const { site, S } = stringsFor(lang.code);
   const versionNames = Object.fromEntries(['liteVersion', 'mirrorB', 'mirrorC', 'milesVersion'].map((k) => [k, site[k]]));
   const desc = Object.fromEntries(apps.map((a) => [a.name, (site.appDesc && site.appDesc[a.name]) || a.en]));
-  const ctx = { S, tag: lang.tag, config, desc, versionNames };
+  const ctx = { S, lang: lang.code, tag: lang.tag, config, desc, versionNames };
   const V = Core.view(ctx);
   const m = Core.model(apps, rows, config, now);
   const c = consentTexts[lang.code] || consentTexts.en;
@@ -221,7 +222,7 @@ ${section('data')}
 ${social}
 ${footSwitch}
 </div>
-${copyright}
+${copyright.replace(faqLink, `<a href="/faq/${lang.code}/" class="foot-faq">${esc(site.faq)}</a>`)}
 </footer>
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-name"><button type="button" class="round" id="sheet-close" aria-label="${esc(S.close)}">${icon('close', 20)}</button><div id="sheet-body"></div></dialog>
 <div class="consent-bar" id="consent-bar" role="dialog" aria-live="polite" aria-label="Cookies" hidden><p class="consent-text">${esc(c.t)} <a href="/privacy_policy/${consentTexts[lang.code] ? lang.code : 'en'}/">${esc(c.p)}</a></p><div class="consent-actions"><button type="button" class="consent-btn consent-btn--ghost" data-consent="denied">${esc(c.d)}</button><button type="button" class="consent-btn" data-consent="granted">${esc(c.a)}</button></div></div>

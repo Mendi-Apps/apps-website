@@ -108,12 +108,14 @@ test('the pages in the repo are the ones build.js writes', () => {
   Object.entries(files).forEach(([f, body]) => assert.strictEqual(fs.readFileSync(path.join(FAQ, f), 'utf8'), body, f + ' is old: run build.js'));
 });
 
-languages.forEach(({ code, tag }) => test(code + ': the page is complete and stays out of the ABC test', () => {
+languages.forEach(({ code, tag }) => test(code + ': the page is complete and draws no version of the ABC test', () => {
   const html = files[code + '/index.html'], { d } = open(code);
   assert.strictEqual(d.documentElement.lang, tag);
   assert.strictEqual(/name="robots" content="noindex"/.test(html), REVIEW);
   assert(!/undefined|NaN|\[object/.test(html));
   assert(!/ab\.js|id="ab"|mmAb/.test(html), 'the FAQ must not take part in the test');
+  assert.deepStrictEqual([...d.querySelectorAll('.foot-copy a')].map((a) => a.className), ['foot-cookies'], 'the footer links the FAQ from the FAQ');
+  assert.strictEqual(fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').includes('<loc>https://apps.mmendelson.com/faq/' + code + '/</loc>'), !REVIEW, 'sitemap.xml');
   assert.strictEqual(html.match(/G-0MHS4QK452/g).length, 2);
   const here = Object.keys(QUESTIONS).filter((q) => text[code][q]), ids = [...d.querySelectorAll('[id]')].map((e) => e.id);
   here.forEach((q) => assert(d.getElementById(q), 'no address for ' + q));

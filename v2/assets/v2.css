@@ -130,8 +130,8 @@ html[data-ab] body:not(.filtering) .app.later{display:none}
 .app.data .col{grid-column:2;display:flex;flex-direction:column;gap:4px}
 .app.data .text{font-size:15px;line-height:20px;text-wrap:pretty}
 .none-found{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-block:24px}
-.pair{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
-.pair:hover{color:var(--accent)}
+.pair,.help{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.pair:hover,.help:hover{color:var(--accent)}
 
 /* the rest of the family */
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
@@ -155,7 +155,7 @@ html[data-ab] body:not(.filtering) .app.later{display:none}
 .stats.boxed span{font-size:12px;line-height:16px;text-wrap:balance}
 .sheet-acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
 .sheet-acts a{min-height:50px}
-.sheet .pair{align-self:center;padding:8px;font-size:14px}
+.sheet .pair,.sheet .help{align-self:center;padding:8px;font-size:14px}
 .versions{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;font-size:14px;line-height:44px;color:var(--muted)}
 
 @media (min-width:760px){

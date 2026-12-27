@@ -215,6 +215,7 @@
     ['[data-open], .featured-thumb, .featured-cta', 'app_details'],
     ['[data-more]', 'show_more', function (a) { return a.dataset.more; }],
     ['.pair-link, [data-pair]', 'pair'],
+    ['a[href^="/faq/"]', 'faq'],
     ['.lang-option', 'language', function (a) { return a.lang; }],
     ['.lang-btn', 'language_menu'],
     ['.brand-logo', 'site', function () { return 'logo'; }],
@@ -272,7 +273,7 @@
       if (a.dataset.by) p.method = a.dataset.by;
       setTimeout(opened, 0, hit.id, a);
     }
-    if (details && place === 'details' && /store|pair/.test(hit.type)) {
+    if (details && place === 'details' && /store|pair|faq/.test(hit.type)) {
       details.clicks++;
       if (hit.type === 'store' || !details.did) details.did = p.method || hit.type;
     }

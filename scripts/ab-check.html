@@ -134,18 +134,18 @@ td, th { border: 1px solid #8888; padding: 3px 8px; text-align: start; vertical-
     A: {
       accept: '[data-consent="accept"]', free: '.card[data-name="Route Silhouette"] .ciq-badge', kp: '.card[data-name="Pacer Data Field"] [data-method="kiezelpay"]',
       gp: '.card[data-name="Pacer Data Field"] [data-method="garmin-pay"]', other: '.card[data-name="Pacer Data Field"] .versions .dropdown a',
-      highlight: '.featured-cta', category: 'nav a[href="#data-fields"]', search: 'search', pair: '.card[data-name="Route Silhouette"] .pair-link', mail: '#emailBtn'
+      highlight: '.featured-cta', category: 'nav a[href="#data-fields"]', search: 'search', pair: '.card[data-name="Route Silhouette"] .pair-link', help: '.card[data-name="Pacer Data Field"] .help-link', mail: '#emailBtn'
     },
     B: {
       accept: '[data-consent="granted"]', free: '.app [data-store="free"][data-app="Route Silhouette"]', kp: '.app [data-store="trial"][data-app="Pacer Data Field"]',
       gp: '.app [data-store="garmin_pay"][data-app="Pacer Data Field"]', details: '.app[data-name="Pacer Data Field"] .open', other: '#sheet [data-store="other_version"]', close: '#sheet-close', more: '#watch-more',
-      highlight: '#launch .open', category: '[data-tab="data"]', search: 'q', pair: '#sheet [data-pair]', mail: 'footer a[href^="mailto"]', withPair: '.app[data-name="Route Silhouette"] .open'
+      highlight: '#launch .open', category: '[data-tab="data"]', search: 'q', pair: '#sheet [data-pair]', help: '#sheet .help', mail: 'footer a[href^="mailto"]', withPair: '.app[data-name="Route Silhouette"] .open'
     },
     /* Here the stores are only in the details, one tap further. */
     C: {
       accept: '[data-consent="granted"]', openFree: '.app[data-name="Route Silhouette"] .only-c', free: '#sheet [data-store="free"]', kp: '#sheet [data-store="trial"]',
       gp: '#sheet [data-store="garmin_pay"]', openPaid: '.app[data-name="Pacer Data Field"] .only-c', other: '#sheet [data-store="other_version"]', close: '#sheet-close', more: '#watch-more',
-      highlight: '#launch .only-c', category: '[data-tab="data"]', search: 'q', pair: '#sheet [data-pair]', mail: 'footer a[href^="mailto"]'
+      highlight: '#launch .only-c', category: '[data-tab="data"]', search: 'q', pair: '#sheet [data-pair]', help: '#sheet .help', mail: 'footer a[href^="mailto"]'
     }
   };
   var NAMES = { A: 'ciq_click', B: 'v2b_ciq_click', C: 'v2c_ciq_click' };
@@ -178,16 +178,16 @@ td, th { border: 1px solid #8888; padding: 3px 8px; text-align: start; vertical-
     await click(go.highlight); await click(go.close); await click(go.category); await wait(1500);
     if (version === 'C') {
       await click(go.openFree); await click(go.free); await click(go.pair); await click(go.close);
-      await click(go.openPaid); await click(go.kp); await click(go.gp); await click(go.other); await click(go.close);
+      await click(go.openPaid); await click(go.kp); await click(go.gp); await click(go.other); await click(go.help); await click(go.close);
     } else {
-      await click(go.free); await click(go.kp); await click(go.gp); await click(go.details); await click(go.other); await click(go.close);
+      await click(go.free); await click(go.kp); await click(go.gp); await click(go.details); await click(go.other); await click(go.help); await click(go.close);
       await click(go.withPair); await click(go.pair); await click(go.withPair && go.close);
     }
     await click(go.more);
     var box = d.getElementById(go.search);
     box.value = 'futebol'; box.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(1400);
     box.value = ''; box.dispatchEvent(new w.Event('input', { bubbles: true })); await wait(200);
-    await click('.foot-social a'); if (version !== 'A') await click(go.mail);
+    await click('.foot-faq'); await click('.foot-social a'); if (version !== 'A') await click(go.mail);
     w.scrollTo(0, d.documentElement.scrollHeight); await wait(12000);   // what the page noticed leaves a few a second
     /* What the page asked Google's script to send, against what it tried to send. */
     var sent = {}, note = function (n, p, x) { var k = JSON.stringify([n, p.content_type || '', p.content_id || p.search_term || '']); sent[k] = (sent[k] || 0) + x; };
