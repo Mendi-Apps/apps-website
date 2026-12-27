@@ -104,7 +104,7 @@ browser loads directly.
   `assets/js/consent.js`), never `localStorage` — that is per-origin and made
   each site ask again. Bump the `consent.js?v=` cache-buster when the helper
   changes (also in `gen-privacy-policy.js`, `404.html`, `tracker/`, `live_tracker/` and `fm-pair/`), and re-run **both** generators (`gen-index-pages.js`,
-  `gen-privacy-policy.js`) after touching `index.html` or the policy strings.
+  `gen-privacy-policy.js`) after touching `index.html` or the policy strings. A change in `assets/css/visual.css` also asks for `gen-index-pages.js`, `v2/build/build.js` and `faq/build/build.js`: the pages carry the styles inside.
 - **The privacy policy is the family's, not this site's.** It covers all three
   domains and is the page every consent banner links to, including the ones on
   the hub and run, which have no policy page of their own. Its text lives in

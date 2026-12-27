@@ -55,6 +55,9 @@ English root that redirects `/` → `/{lang}/`). Edit it, then regenerate the
 node scripts/gen-index-pages.js
 ```
 
+The same after a change in `assets/css/visual.css`: the language pages carry the styles
+inside them (the root keeps the link).
+
 The generator ([`scripts/gen-index-pages.js`](scripts/gen-index-pages.js))
 copies `index.html` into the 28 `{lang}/index.html` and puts in each one, in its
 language: `<html lang>` (plus `dir="rtl"` for `he`), `<title>`, the meta description,
@@ -227,7 +230,7 @@ the 28 languages and fails when one of these differs:
 | Title of the page, name of each app as a heading, its description, the name of its picture | In the HTML of the three, in the language of the page, before anything runs |
 | Links | Each app leads to the same places in the three. What B and C only show in the details is also in the card, hidden (`links` in `v2/assets/core.js`): the details exist only after a tap, and a search engine does not tap |
 | Counting | The same rules for cookies: before a yes, and after a no, only Google's anonymous signals; a yes or a no holds from that moment on. `ab_*` only after a yes, on the three |
-| Speed | The styles of B and C are inside their pages. As files they came after the first drawing, and the page jumped. A keeps the place of the highlights while its loading screen is up |
+| Speed | The styles are inside the pages of the three (`gen-index-pages.js` for A, `v2/build/build.js` for B and C), so a phone draws without waiting for one more file. A keeps the place of the highlights while its loading screen is up |
 
 What stays different on purpose: the names of the events, one set per version, and the
 events Google makes by itself (`scroll`, `click`), held back on B and C because they would
@@ -235,8 +238,9 @@ mix with A's. `ab_*` measures the same things on the three.
 
 After a change that could touch any of this, open the three (`/pt/?ab=a`, `?ab=b`,
 `?ab=c`) in [PageSpeed Insights](https://pagespeed.web.dev/) and in the
-[Rich Results Test](https://search.google.com/test/rich-results). On a phone, until
-2026-12-27, PageSpeed gave A 79, B 75 and C 52.
+[Rich Results Test](https://search.google.com/test/rich-results). PageSpeed on a
+phone, before and after 2026-12-27: A 79 to 85, B 75 to 95, C 52 to 93, and 100 in SEO for
+the three. A stays behind because of its loading screen, which is part of its design.
 
 **Changing the test.** The settings are the first line of the script in `index.html`:
 `TEST` (its name), `ON`, `AWAY` (how long away ends a visit). After any change:

@@ -310,8 +310,9 @@
     }
     function name(a, place) {
       var longest = Math.max.apply(null, a.name.split(/\s+/).map(function (w) { return w.length; }));
-      return '<h3 class="name' + (longest > 9 ? ' long' : '') + '" dir="auto"><button type="button" class="opens" aria-label="' +
-        esc(label(a, place)) + '">' + esc(a.name) + '</button></h3>';
+      var h = place === 'launch' ? 'h2' : 'h3'; // the one at the top comes before the sections
+      return '<' + h + ' class="name' + (longest > 9 ? ' long' : '') + '" dir="auto"><button type="button" class="opens" aria-label="' +
+        esc(label(a, place)) + '">' + esc(a.name) + '</button></' + h + '>';
     }
     /* What only the details show: the pairing page, the question about the app in the FAQ
        and its other versions. The cards carry the same links, hidden (`links`): the

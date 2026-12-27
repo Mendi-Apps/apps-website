@@ -542,7 +542,7 @@ test('what each design puts on a card, and nothing said twice', async () => {
       /* Besides them, the name opens the details (a tap anywhere on the card too), and it says so. */
       const mine = [...el.querySelectorAll('a, button')].filter((e) => !e.closest('[hidden]'));
       assert.strictEqual(mine.length, el.querySelectorAll('.only-b.acts a').length + 2, at);
-      assert.deepStrictEqual([...el.querySelectorAll('h3 .opens')].map((e) => [e.textContent, e.getAttribute('aria-label').includes(a.name)]), [[a.name, true]], at);
+      assert.deepStrictEqual([...el.querySelectorAll((el.id === 'launch' ? 'h2' : 'h3') + ' .opens')].map((e) => [e.textContent, e.getAttribute('aria-label').includes(a.name)]), [[a.name, true]], at);
       assert.strictEqual(el.querySelector('.only-c').dataset.open, a.name);
       assert(el.querySelectorAll('.tag').length <= 1);
       const baked = at + ' has a weekly figure baked in, which would grow old';
