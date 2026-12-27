@@ -166,7 +166,7 @@ const figures = (() => {
 
 function question(key, T, { code, tag }) {
   const Q = QUESTIONS[key], A = Q.app, X = A.sums, both = T.pacer;
-  const S = { ...T[key], app: A, lang: tag, rtl: code === 'he', page: names.follower(code), names: { ...names.app(key, code), menus: names.menus(code) } }, W = S.steps;
+  const S = { ...T[key], key, app: A, lang: tag, rtl: code === 'he', page: names.follower(code), names: { ...names.app(key, code), menus: names.menus(code) } }, W = S.steps;
   /* What the script needs to write the numbers: the words of the screen that change. */
   const words = A.data ? A.data(S) : S.names.avg ? { avg: S.names.avg, now: S.names.now } : {};
   /* {avg}, {now} and {track} are what the screen says, so the words beside it say the same. */

@@ -157,6 +157,8 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 .words b { color: var(--fg); font-weight: 600; }
 .note { font-size: 15px; color: var(--muted); }
 .words .note { color: var(--muted); }
+/* An address may be wider than a small phone. */
+.words b { overflow-wrap: anywhere; }
 .gets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px; margin: 0 0 14px; }
 .get { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 10px; color: var(--fg); line-height: 1.35; text-decoration: none; }
 .get b { color: inherit; }

@@ -33,8 +33,9 @@ const side = (S, x, w, y, text, more = '') => (S.rtl ? say(x + w, y, SIZE, text,
 const box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none"/>`;
 const ring = (k, x, y, w, h) => `<rect class="ring" data-cell="${k}" x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/>`;
 
-/* The numbers, on a card so wide. In the example they change (`live`); in the steps they don't. */
-function card(S, x, y, w, text, live) {
+/* The numbers, on a card so wide. In the example they change (`live`); in the steps they
+   don't, and the page goes on below the phone, so only the rows before `end` are drawn. */
+function card(S, x, y, w, text, live, end = Infinity) {
   const label = Math.round((w - 20) * 0.53), value = w - 20 - label - 8, k = (name) => (live ? ` data-k="${name}"` : '');
   const left = S.rtl ? x + 10 + value + 8 : x + 10, right = S.rtl ? x + 10 : x + 10 + label + 8;
   const put = (key, from, yy) => {
@@ -47,6 +48,7 @@ function card(S, x, y, w, text, live) {
     let inside = '';
     rows.forEach(([name, keys]) => {
       const lines = wrap(S.page[name], label / SIZE), tall = ROW + (Math.max(lines.length, keys.length) - 1) * STEP;
+      if (at + tall > end) { end = 0; return; }
       if (at > y + 6) body += `<path d="M${x + 10} ${at}H${x + w - 10}" stroke="${LINE}"/>`;
       inside += `<g class="fit">${box(left, at, label, tall)}${lines.map((l, i) => side(S, left, label, (at + 15 + i * STEP).toFixed(1), l, ` fill="${GREY}"`)).join('')}</g>
 <g class="fit">${box(right, at, value, tall)}${keys.map((key, i) => put(key, right, (at + 15 + i * STEP).toFixed(1))).join('')}</g>`;
@@ -55,7 +57,7 @@ function card(S, x, y, w, text, live) {
     body += live ? `<g data-cell="${cell}">${inside}</g>` : inside;
     rings += ring(cell, x + 3, from + 1, w - 6, at - from - 2);
   });
-  const h = at + 6 - y;
+  const h = (end ? at + 6 : 400) - y;
   return { h, body: `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${CARD}" stroke="${LINE}"/>${body}`, rings };
 }
 /* The countdown over the card. */
@@ -75,14 +77,14 @@ function ask(S, x, y, w, typed) {
     button: [b + wide / 2, y + 15]
   };
 }
-const address = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="20" rx="10" fill="#26262b"/>${say(x + w / 2, y + 14, 11.5, ADDRESS, ` text-anchor="middle" fill="${INK}"`)}`;
+const address = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="20" rx="10" fill="#26262b"/>${say(x + w / 2, y + 14, 12, ADDRESS, ` text-anchor="middle" fill="${INK}"`)}`;
 const id = (x, y) => say(x, y, 14, ID, ` font-weight="600" fill="${INK}"`);
 
 function race(S) {
   const w = 240, inner = w - 32, text = numbers(S, Tracker.STILL);
-  const c = card(S, 16, 108, inner, text, true), h = Math.max(300, 108 + c.h + 14);
+  const c = card(S, 16, 115, inner, text, true), h = Math.max(300, 115 + c.h + 14);
   return `<svg viewBox="-6 -6 ${w + 12} ${h + 12}" class="watch follower" role="img" aria-label="${D.esc(S.race.alt)}" xmlns="http://www.w3.org/2000/svg">${
-    phone(0, 0, w, h, address(16, 24, inner) + ask(S, 16, 52, inner, id).body + next(S, 18, 100, inner - 4, text.next, true) + c.body + nextRing(18, 100, inner - 4) + c.rings, PAGE)}</svg>`;
+    phone(0, 0, w, h, address(16, 24, inner) + ask(S, 16, 52, inner, id).body + next(S, 18, 104, inner - 4, text.next, true) + c.body + nextRing(18, 104, inner - 4) + c.rings, PAGE)}</svg>`;
 }
 /* The same card, alone: there is a lot to read beside it. */
 function parts(S) {
@@ -98,12 +100,12 @@ const map = (S, k) => `<svg class="map" viewBox="-116 -116 232 232" aria-hidden=
 /* The ID goes from the watch to a friend, with the address of the page. */
 function share(S) {
   const still = 2;
-  const left = small(88, 135, 0.6, watch(field(), { strap: 30, over: on('1-2', still, `<rect x="-3" y="-20" width="88" height="40" rx="12" fill="none" stroke="${BLUE}" stroke-width="5"/>`) }));
-  const bubble = (y, h, body) => `<g class="fit"><rect x="14" y="${y}" width="114" height="${h}" rx="13" fill="${BLUE}"/>${body}</g>`;
-  const right = phone(172, 24, 140, 222, `
+  const left = small(88, 135, 0.6, watch(field(), { strap: 30, over: on('0-1', still, `<rect x="-3" y="-20" width="88" height="40" rx="12" fill="none" stroke="${BLUE}" stroke-width="5"/>`) }));
+  const bubble = (y, h, body) => `<g class="fit"><rect x="14" y="${y}" width="120" height="${h}" rx="13" fill="${BLUE}"/>${body}</g>`;
+  const right = phone(168, 24, 146, 222, `
 <rect x="14" y="30" width="78" height="26" rx="13" fill="#d9dde2"/><rect x="14" y="62" width="54" height="26" rx="13" fill="#d9dde2"/>
-${on('2', still, bubble(100, 62, say(71, 118, 11.5, 'apps.mmendelson', ' text-anchor="middle" fill="#fff"') + say(71, 132, 11.5, '.com/tracker', ' text-anchor="middle" fill="#fff"') + say(71, 153, 17, ID, ' text-anchor="middle" font-weight="700" fill="#fff"')), 'menu')}
-<rect x="14" y="184" width="112" height="24" rx="12" fill="#fff" stroke="#b9bfc7"/>`);
+${on('2', still, bubble(100, 62, say(74, 118, 12, 'apps.mmendelson', ' text-anchor="middle" fill="#fff"') + say(74, 133, 12, '.com/tracker', ' text-anchor="middle" fill="#fff"') + say(74, 154, 17, ID, ' text-anchor="middle" font-weight="700" fill="#fff"')), 'menu')}
+<rect x="14" y="184" width="118" height="24" rx="12" fill="#fff" stroke="#b9bfc7"/>`);
   return { still, times: [1400, 1500, 3600], body: left + right + on('1', still, [0, 1, 2].map((i) => `<circle class="fly" style="animation-delay:${i * 0.22}s" cx="162" cy="135" r="4" fill="${BLUE}"/>`).join('')) };
 }
 
@@ -113,7 +115,7 @@ function follow(S) {
   const typed = (x, y) => [...ID].map((_, i) => on(i === n - 1 ? `${n}-9` : String(i + 1), still, say(x, y, 14, ID.slice(0, i + 1), ` font-weight="600" fill="${INK}"`))).join('') +
     on(`0-${n}`, still, `<g data-move="${Array.from({ length: n + 1 }, (_, i) => `${i}:${i * 9.2} 0`).join(';')}" style="transform:translate(${n * 9.2}px,0px)"><path class="caret" d="M${x + 1} ${y - 13}v17" stroke="${BLUE}" stroke-width="2"/></g>`);
   const top = ask(S, 14, 50, inner, typed);
-  const at = (km, list) => { const text = numbers(S, km); return on(list, still, next(S, 16, 98, inner - 4, text.next) + card(S, 14, 106, inner, text).body); };
+  const at = (km, list) => { const text = numbers(S, km); return on(list, still, next(S, 16, 98, inner - 4, text.next) + card(S, 14, 106, inner, text, false, 252).body); };
   const page = `<clipPath id="followers"><path d="M6 20H${w - 6}V243q0 15-15 15H21q-15 0-15-15Z"/></clipPath>
 <g clip-path="url(#followers)">${address(14, 23, inner)}${top.body}${at(Tracker.FIRST, '7')}${at(3, '8')}${at(Tracker.STILL, '9')}</g>
 ${on('6', still, `<circle class="tap" cx="${top.button[0]}" cy="${top.button[1]}" r="15" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="2"/>`)}`;

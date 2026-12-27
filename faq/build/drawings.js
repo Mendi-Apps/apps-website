@@ -167,16 +167,23 @@ const say = (x, y, size, text, extra = '') => `<text x="${x}" y="${y}" font-size
 const tick = (x, y, k, color) => `<path d="M${x - 9 * k} ${y}l${6.5 * k} ${6.5 * k}L${x + 10 * k} ${y - 7 * k}" fill="none" stroke="${color}" stroke-width="${3.6 * k}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const phone = (x, y, w, h, body, page = '#f4f5f7') => `<g class="fit" transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="20" fill="#2b2f34" stroke="#6b737c" stroke-width="1.5"/><rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="15" fill="${page}"/><rect x="${w / 2 - 16}" y="11" width="32" height="6" rx="3" fill="#2b2f34"/>${body}</g>`;
 
+/* A text in one line if it fits, or in the two closest in size. */
+const cutsOf = (text) => [...text].map((c, i) => (c === ' ' ? [text.slice(0, i), text.slice(i + 1)] : null)).filter(Boolean);
+const halves = (text, most) => (width(text) <= most ? [text] : cutsOf(text).sort((a, b) => Math.max(...a.map(width)) - Math.max(...b.map(width)))[0] || [text]);
+
 /* 1. The app goes from the phone to the watch. */
 function install(S) {
   const still = 3;
   const icon = (x, y, w) => `<image href="${S.app.icon}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
   const button = (fill, body) => `<g class="fit"><rect x="16" y="150" width="108" height="34" rx="17" fill="${fill}"/>${body}</g>`;
   const arrow = '<path d="M70 157V173M62.5 166.5L70 174L77.5 166.5M61 178.5H79" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  /* A long name takes two lines. */
+  const [one, two] = halves(S.names.name, 124 / 14);
+  const title = `<g class="label">${(two ? [[114, one], [130, two]] : [[122, one]]).map(([y, text]) => say(70, y, 14, text, ' text-anchor="middle" font-weight="600" fill="#15171a"')).join('')}</g>`;
   const left = phone(10, 14, 140, 242, `
 ${icon(38, 34, 64)}
-${say(70, 122, 14, S.names.name, ' text-anchor="middle" font-weight="600" fill="#15171a"')}
-<path d="M34 136H106" stroke="#c9ced4" stroke-width="5" stroke-linecap="round"/>
+${title}
+<path d="M34 ${two ? 140 : 136}H106" stroke="#c9ced4" stroke-width="5" stroke-linecap="round"/>
 ${on('0-1', still, button(BLUE, arrow))}
 ${on('2', still, button('#c9d9f5', '<rect class="fillup" x="16" y="150" width="108" height="34" rx="17" fill="#3b82f6"/>'))}
 ${on('3', still, button('#dff3e4', tick(70, 167, 1, '#17692f')))}
@@ -219,7 +226,7 @@ ${row(y[3], A.seconds, '13', value(y[3] + 24, [['0-14', '0']]) + caret('13', y[3
 
 /* 3. The menus of the watch, down to Pacer. A long name gets smaller, and then two lines. */
 function lines(text) {
-  const cuts = [...text].map((c, i) => (c === ' ' ? [text.slice(0, i), text.slice(i + 1)] : null)).filter(Boolean);
+  const cuts = cutsOf(text);
   const size = (list) => Math.min(26, 190 / Math.max(...list.map(width)));
   if (size([text]) >= 20 || !cuts.length) return word(0, 0, size([text]).toFixed(1), text);
   const two = cuts.sort((a, b) => size(b) - size(a))[0], s = Math.min(22, size(two));

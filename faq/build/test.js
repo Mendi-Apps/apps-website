@@ -13,6 +13,8 @@ const assert = require('assert');
 const { JSDOM } = require('jsdom');
 const Pacer = require('../assets/pacer.js');
 const Split = require('../assets/split.js');
+const { LiveTime, LivePremium, LiveGoals } = require('../assets/live.js');
+const Tracker = require('../assets/tracker.js');
 const { build, languages, text, REVIEW, QUESTIONS, order } = require('./build.js');
 const names = require('./names.js');
 
@@ -40,7 +42,8 @@ function open(lang, o = {}) {
   if (o.kept) w.sessionStorage.setItem('v2_metrics', JSON.stringify(o.kept));
   w.eval(core);
   w.eval(asset('pacer.js'));
-  w.eval(asset('split.js'));
+  /* The files with the sums of the questions of this page, in the order the page has them. */
+  [...files[lang + '/index.html'].matchAll(/src="\/faq\/assets\/(split|live|tracker)\.js/g)].forEach(([, f]) => w.eval(asset(f + '.js')));
   w.eval(asset('faq.js'));
   return {
     w, d: w.document, $: (q) => w.document.querySelector(q),
