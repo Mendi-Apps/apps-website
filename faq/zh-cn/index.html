@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常见问题 – M. Mendelson 的 Garmin 应用</title>
+<meta name="description" content="M. Mendelson 的 Garmin 应用怎么用：图文讲解，一步一步来。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://apps.mmendelson.com/faq/zh-cn/">
+<link rel="alternate" hreflang="de" href="https://apps.mmendelson.com/faq/de/">
+<link rel="alternate" hreflang="en" href="https://apps.mmendelson.com/faq/en/">
+<link rel="alternate" hreflang="es" href="https://apps.mmendelson.com/faq/es/">
+<link rel="alternate" hreflang="fr" href="https://apps.mmendelson.com/faq/fr/">
+<link rel="alternate" hreflang="it" href="https://apps.mmendelson.com/faq/it/">
+<link rel="alternate" hreflang="pt" href="https://apps.mmendelson.com/faq/pt/">
+<link rel="alternate" hreflang="ru" href="https://apps.mmendelson.com/faq/ru/">
+<link rel="alternate" hreflang="nl" href="https://apps.mmendelson.com/faq/nl/">
+<link rel="alternate" hreflang="pt-PT" href="https://apps.mmendelson.com/faq/pt-pt/">
+<link rel="alternate" hreflang="pl" href="https://apps.mmendelson.com/faq/pl/">
+<link rel="alternate" hreflang="cs" href="https://apps.mmendelson.com/faq/cs/">
+<link rel="alternate" hreflang="sk" href="https://apps.mmendelson.com/faq/sk/">
+<link rel="alternate" hreflang="sl" href="https://apps.mmendelson.com/faq/sl/">
+<link rel="alternate" hreflang="hr" href="https://apps.mmendelson.com/faq/hr/">
+<link rel="alternate" hreflang="hu" href="https://apps.mmendelson.com/faq/hu/">
+<link rel="alternate" hreflang="el" href="https://apps.mmendelson.com/faq/el/">
+<link rel="alternate" hreflang="da" href="https://apps.mmendelson.com/faq/da/">
+<link rel="alternate" hreflang="nb" href="https://apps.mmendelson.com/faq/nb/">
+<link rel="alternate" hreflang="sv" href="https://apps.mmendelson.com/faq/sv/">
+<link rel="alternate" hreflang="fi" href="https://apps.mmendelson.com/faq/fi/">
+<link rel="alternate" hreflang="ja" href="https://apps.mmendelson.com/faq/ja/">
+<link rel="alternate" hreflang="ko" href="https://apps.mmendelson.com/faq/ko/">
+<link rel="alternate" hreflang="zh-CN" href="https://apps.mmendelson.com/faq/zh-cn/">
+<link rel="alternate" hreflang="zh-TW" href="https://apps.mmendelson.com/faq/zh-tw/">
+<link rel="alternate" hreflang="th" href="https://apps.mmendelson.com/faq/th/">
+<link rel="alternate" hreflang="he" href="https://apps.mmendelson.com/faq/he/">
+<link rel="alternate" hreflang="id" href="https://apps.mmendelson.com/faq/id/">
+<link rel="alternate" hreflang="ms" href="https://apps.mmendelson.com/faq/ms/">
+<link rel="alternate" hreflang="x-default" href="https://apps.mmendelson.com/faq/">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Roboto+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="/faq/assets/family.css?v=2f84451a">
+<link rel="stylesheet" href="/faq/assets/faq.css?v=edcdf549">
+<!-- Google Analytics (GA4), Consent Mode v2. ONE measurement ID for the whole
+     mmendelson.com family, so a hub -> apps -> run journey is one session:
+     the _ga cookies land on .mmendelson.com and every site reads the same
+     ones. Which site a hit came from is the built-in Hostname dimension, not
+     a parameter. Denied by default -> cookieless pings until the visitor
+     accepts. See website/ANALYTICS_TRACKING.md. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('consent', 'default', { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', wait_for_update:500 });
+  // Consent is shared across the family, so it cannot live in localStorage
+  // alone: that is per ORIGIN, and the hub, apps and run are three origins.
+  // The record is a cookie on .mmendelson.com; localStorage stays as the
+  // fallback for hosts where that domain cannot be set (a local preview, the
+  // github.io project URL) and for visitors who answered before this change.
+  function mmConsentGet(k){ var m = document.cookie.match('(^|; )' + k + '=([^;]*)');
+    if (m) return decodeURIComponent(m[2]);
+    try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function mmConsentSet(k, v){
+    try { localStorage.setItem(k, v); } catch (e) {}
+    try { document.cookie = k + '=' + v + '; domain=.mmendelson.com; path=/; max-age=15552000; SameSite=Lax; Secure'; } catch (e) {}
+  }
+  // mm_consent_v is the banner VERSION the visitor answered. Only '2' — the
+  // banner that names the demographic signals — may grant them, so an older
+  // 'granted' stays analytics-only until the visitor is asked again.
+  try { var mmC = mmConsentGet('mm_consent'), mmV = mmConsentGet('mm_consent_v');
+        if (mmC === 'granted') { var mmU = { analytics_storage:'granted' };
+          if (mmV === '2') { mmU.ad_storage='granted'; mmU.ad_user_data='granted'; mmU.ad_personalization='granted'; }
+          gtag('consent','update', mmU); } } catch(e){}
+  // The three things GA4 does not collect by itself: the language actually
+  // RENDERED (it only sees the browser's), the colour scheme, and whether this
+  // is an installed PWA rather than a tab. They go in the CONFIG call, not
+  // gtag('set', …) — measured against the real collect payload, custom keys
+  // passed to set() never leave the page, while config params ride along on
+  // every event to this destination.
+  gtag('config', 'G-0MHS4QK452', { ui_lang: document.documentElement.lang || '', ui_theme: (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light', display_mode: (window.matchMedia && matchMedia('(display-mode: standalone)').matches) ? 'standalone' : 'browser' });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0MHS4QK452"></script>
+</head>
+<body>
+<header class="bar">
+<a class="brand-logo" href="/" aria-label="apps.mmendelson.com — home">
+    <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <g transform="translate(2 0)" stroke="currentColor" stroke-width="4" stroke-linejoin="miter">
+        <path d="M6 7H23V25H38V42"></path>
+        <path d="M6 13H17V30H34V42"></path>
+      </g>
+    </svg>
+  </a>
+<div class="site-switch" role="navigation" aria-label="Sister sites">
+    <a href="https://mmendelson.com">Home</a>
+    <a href="/" class="active" aria-current="page">Apps</a>
+    <a href="https://run.mmendelson.com">Run</a>
+  </div>
+<div class="lang-selector"><button type="button" class="lang-btn" aria-label="Language" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu"><a href="/faq/zh-cn/" class="lang-option active" lang="zh-CN" aria-current="true">简体中文</a><a href="/faq/de/" class="lang-option" lang="de">Deutsch</a><a href="/faq/en/" class="lang-option" lang="en">English</a><a href="/faq/es/" class="lang-option" lang="es">Español</a><a href="/faq/fr/" class="lang-option" lang="fr">Français</a><a href="/faq/it/" class="lang-option" lang="it">Italiano</a><a href="/faq/pt/" class="lang-option" lang="pt">Português (Brasil)</a><a href="/faq/ru/" class="lang-option" lang="ru">Русский</a><a href="/faq/nl/" class="lang-option" lang="nl">Nederlands</a><a href="/faq/pt-pt/" class="lang-option" lang="pt-PT">Português (Portugal)</a><a href="/faq/pl/" class="lang-option" lang="pl">Polski</a><a href="/faq/cs/" class="lang-option" lang="cs">Čeština</a><a href="/faq/sk/" class="lang-option" lang="sk">Slovenčina</a><a href="/faq/sl/" class="lang-option" lang="sl">Slovenščina</a><a href="/faq/hr/" class="lang-option" lang="hr">Hrvatski</a><a href="/faq/hu/" class="lang-option" lang="hu">Magyar</a><a href="/faq/el/" class="lang-option" lang="el">Ελληνικά</a><a href="/faq/da/" class="lang-option" lang="da">Dansk</a><a href="/faq/nb/" class="lang-option" lang="nb">Norsk bokmål</a><a href="/faq/sv/" class="lang-option" lang="sv">Svenska</a><a href="/faq/fi/" class="lang-option" lang="fi">Suomi</a><a href="/faq/ja/" class="lang-option" lang="ja">日本語</a><a href="/faq/ko/" class="lang-option" lang="ko">한국어</a><a href="/faq/zh-tw/" class="lang-option" lang="zh-TW">繁體中文</a><a href="/faq/th/" class="lang-option" lang="th">ไทย</a><a href="/faq/he/" class="lang-option" lang="he">עברית</a><a href="/faq/id/" class="lang-option" lang="id">Bahasa Indonesia</a><a href="/faq/ms/" class="lang-option" lang="ms">Bahasa Melayu</a></div></div>
+</header>
+<main>
+<h1>常见问题</h1>
+<article id="pacer">
+<div class="lead">
+<h2>Pacer Data Field 怎么用？</h2>
+<p>设好距离和目标时间，Pacer 就会告诉你要达成目标需要什么配速。起步慢了？它会马上重新计算。</p>
+<p>它不只适合跑步。骑行、步行、徒步，只要是记录距离的活动，Pacer 都能用，屏幕上可以显示配速或速度。</p>
+</div>
+
+<section class="race" id="race" data-avg="Avg" data-now="Instant">
+<svg viewBox="-150 -174 300 348" class="watch" role="img" aria-label="手表上的 Pacer，跑到 5 公里，用时 26:00。预计成绩 52:00，红色显示 +2:00，需要的配速是每公里 4:48。" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="w111s" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1d4380"/><stop offset=".5" stop-color="#2f66bd"/><stop offset="1" stop-color="#1d4380"/></linearGradient>
+<linearGradient id="w111c" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6b737c"/><stop offset=".45" stop-color="#3a3f45"/><stop offset="1" stop-color="#24272b"/></linearGradient>
+<clipPath id="w111p"><circle r="108"/></clipPath>
+</defs>
+<path d="M-60 -92L-53 -160Q-52 -172-40 -172H40Q52 -172 53 -160L60 -92Z" fill="url(#w111s)"/>
+<path d="M-46 -120L-42 -163M46 -120L42 -163" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><path d="M-60 92L-53 160Q-52 172-40 172H40Q52 172 53 160L60 92Z" fill="url(#w111s)"/>
+<path d="M-46 120L-42 163M46 120L42 163" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><rect x="-6" y="143.3" width="12" height="5" rx="2.5" fill="#0d1a2e"/><rect x="-6" y="155.8" width="12" height="5" rx="2.5" fill="#0d1a2e"/><path d="M-80 -92L-68 -129Q-67 -133-62 -133H-56L-52 -112H52L56 -133H62Q67 -133 68 -129L80 -92Z" fill="#33383e" stroke="#15171a" stroke-width="1.5"/><path d="M-80 92L-68 129Q-67 133-62 133H-56L-52 112H52L56 133H62Q67 133 68 129L80 92Z" fill="#33383e" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(213)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(180)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(147)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(-33)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(33)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/>
+<circle r="129" fill="url(#w111c)" stroke="#0d0e10" stroke-width="1.5"/>
+<circle r="121" fill="#17191c" stroke="#828a93" stroke-width="1"/><path d="M0-114.5V-120" transform="rotate(0)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(30)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(60)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(90)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(120)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(150)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(180)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(210)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(240)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(270)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(300)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(330)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/>
+<circle r="112.5" fill="#000"/>
+<g clip-path="url(#w111p)"><g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff">
+<path d="M0 0H108A108 108 0 0 1 93.53 54H0Z" fill="#FF0000" data-k="box" data-cell="gap"/>
+<path d="M-93.53-54H93.53M-108 0H108M-93.53 54H93.53M0-54V54" stroke="#fff" stroke-width=".9" fill="none"/>
+<g data-cell="dist"><text x="0" y="-71.1" font-size="25" text-anchor="middle" data-k="dist">5.00 km</text></g>
+<g data-cell="own"><text x="-52" y="-31.4" font-size="21.5" text-anchor="middle" data-k="who">Avg</text><text x="-52" y="-7.4" font-size="21.5" text-anchor="middle" data-k="own">5:12/km</text></g>
+<g data-cell="left"><text x="48" y="-31.4" font-size="21.5" text-anchor="middle" data-k="left">5km</text><text x="48" y="-7.4" font-size="21.5" text-anchor="middle" data-k="eta">52:00</text></g>
+<g data-cell="need"><text x="-52" y="35.9" font-size="25" text-anchor="middle" data-k="need">4:48/km</text></g>
+<g data-cell="gap"><text x="48" y="35.9" font-size="25" text-anchor="middle" fill="#000" data-k="gap">+2:00</text></g>
+<g data-cell="time"><text x="0" y="74.6" font-size="21.5" text-anchor="middle">Time</text><text x="0" y="98.6" font-size="21.5" text-anchor="middle" data-k="time">26:00</text></g>
+<g data-cell="hr"><path d="M-52.20 90.41A104.4 104.4 0 1 1 52.20 90.41" fill="none" stroke="#000" stroke-width="6.2"/><path data-zone="0" d="M-53.77 89.49A104.4 104.4 0 0 1 -104.38 1.82" fill="none" stroke="#555555" stroke-width="4.3"/><path data-zone="1" d="M-104.38 -1.82A104.4 104.4 0 0 1 -53.77 -89.49" fill="none" stroke="#1F5A8A" stroke-width="4.3"/><path data-zone="2" d="M-50.61 -91.31A104.4 104.4 0 0 1 50.61 -91.31" fill="none" stroke="#1E5C23" stroke-width="4.3"/><path data-zone="3" d="M53.77 -89.49A104.4 104.4 0 0 1 104.38 -1.82" fill="none" stroke="#FF9A1F" stroke-width="4.3"/><path data-zone="4" d="M104.38 1.82A104.4 104.4 0 0 1 53.77 89.49" fill="none" stroke="#6B1A1A" stroke-width="4.3"/><g data-k="bubble" transform="translate(67.74 -65.89)"><circle r="13" fill="#FF9A1F"/><text x="0" y="4.8" font-size="13.5" text-anchor="middle" fill="#000" data-k="bpm">157</text></g></g><path class="ring" data-cell="dist" d="M-93.53-54A108 108 0 0 1 93.53-54Z"/><path class="ring" data-cell="own" d="M0-54H-93.53A108 108 0 0 0-108 0H0Z"/><path class="ring" data-cell="left" d="M0-54H93.53A108 108 0 0 1 108 0H0Z"/><path class="ring" data-cell="need" d="M0 0H-108A108 108 0 0 0-93.53 54H0Z"/><path class="ring" data-cell="gap" d="M0 0H108A108 108 0 0 1 93.53 54H0Z"/><path class="ring" data-cell="time" d="M-93.53 54A108 108 0 0 0 93.53 54Z"/></g></g></svg>
+<div class="side">
+<h3>示例：50:00 跑完 10 公里</h3>
+<div class="says"><p class="off">起步很轻松，每公里 5:12。</p><p>半程用时 26:00。从这里开始每公里跑 4:48，仍然来得及。</p><p class="off">你提速到 4:40，差距在缩小。</p><p class="off">变成绿色了：你又回到目标节奏了。</p><p class="off">保持下去，你会提前完成目标。</p><p class="off">49:20 完成，比目标快 40 秒。成绩会留在屏幕上。</p></div>
+<div class="track" style="--p:.5"><div class="lane"><i></i></div><svg class="arch" viewBox="0 0 56 72" aria-hidden="true"><path class="flag" d="M5 6H51V18H5Z"/><path d="M5 4V70M51 4V70M5 6H51M5 18H51"/><path class="stripes" d="M13 6l-4 12M23 6l-4 12M33 6l-4 12M43 6l-4 12"/></svg><div class="pin"><svg class="runner" viewBox="0 0 48 56" aria-hidden="true">
+<g class="run">
+<g class="arm b"><path d="M25 19L18 26L24 31"/></g>
+<g class="leg b"><path d="M22 34L20 43"/><g class="shin"><path d="M20 43L12 47"/></g></g>
+<path d="M26 17L22 34"/>
+<g class="leg a"><path d="M22 34L29 41"/><g class="shin"><path d="M29 41L27 51"/></g></g>
+<g class="arm a"><path d="M25 19L30 27L37 23"/></g>
+<circle cx="28" cy="10" r="6"/>
+</g>
+<g class="won">
+<path d="M24 18V35M24 21Q13 22 11 9M24 21Q35 22 37 9M24 35L17 52M24 35L31 52"/>
+<circle cx="24" cy="11" r="6"/>
+</g>
+</svg></div><input type="range" min="0" max="10" step="0.05" value="5" aria-label="已完成的距离" aria-valuetext="5.00 km" disabled></div>
+<div class="marks" aria-hidden="true"><span>0</span><span>5</span><span>10 km</span></div>
+<div class="buttons"><button type="button" class="big" data-toggle hidden aria-label="播放"><svg class="i i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><button type="button" class="big" data-again hidden aria-label="重新开始"><svg class="i i-again" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></svg></button></div>
+</div>
+</section>
+
+<section>
+<h3>4 步完成设置</h3>
+<ol class="steps">
+<li class="step" id="pacer-install">
+<figure data-scenes="1300,450,1700,2600" data-still="3">
+<svg viewBox="0 0 320 270" role="img" aria-label="应用从手机传到手表。" xmlns="http://www.w3.org/2000/svg"><g class="fit" transform="translate(10 14)"><rect width="140" height="242" rx="20" fill="#2b2f34" stroke="#6b737c" stroke-width="1.5"/><rect x="6" y="6" width="128" height="230" rx="15" fill="#f4f5f7"/><rect x="54" y="11" width="32" height="6" rx="3" fill="#2b2f34"/>
+<image href="/img/pacer.jpeg" x="38" y="34" width="64" height="64"/>
+<text x="70" y="122" font-size="14" font-family="'IBM Plex Sans', system-ui, sans-serif" text-anchor="middle" font-weight="600" fill="#15171a">Pacer Data Field</text>
+<path d="M34 136H106" stroke="#c9ced4" stroke-width="5" stroke-linecap="round"/>
+<g data-on="0-1" class="off"><g class="fit"><rect x="16" y="150" width="108" height="34" rx="17" fill="#3b82f6"/><path d="M70 157V173M62.5 166.5L70 174L77.5 166.5M61 178.5H79" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g data-on="2" class="off"><g class="fit"><rect x="16" y="150" width="108" height="34" rx="17" fill="#c9d9f5"/><rect class="fillup" x="16" y="150" width="108" height="34" rx="17" fill="#3b82f6"/></g></g>
+<g data-on="3"><g class="fit"><rect x="16" y="150" width="108" height="34" rx="17" fill="#dff3e4"/><path d="M61 167l6.5 6.5L80 160" fill="none" stroke="#17692f" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<path d="M24 204H116M24 218H88" stroke="#d9dde2" stroke-width="5" stroke-linecap="round"/>
+<g data-on="1" class="off"><circle class="tap" cx="98" cy="172" r="15" fill="#15171a" fill-opacity=".2" stroke="#15171a" stroke-width="2"/></g></g><g transform="translate(238 134) scale(0.56)"><defs>
+<linearGradient id="w112s" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1d4380"/><stop offset=".5" stop-color="#2f66bd"/><stop offset="1" stop-color="#1d4380"/></linearGradient>
+<linearGradient id="w112c" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6b737c"/><stop offset=".45" stop-color="#3a3f45"/><stop offset="1" stop-color="#24272b"/></linearGradient>
+<clipPath id="w112p"><circle r="108"/></clipPath>
+</defs>
+<path d="M-60 -92L-53 -160Q-52 -172-40 -172H40Q52 -172 53 -160L60 -92Z" fill="url(#w112s)"/>
+<path d="M-46 -120L-42 -163M46 -120L42 -163" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><path d="M-60 92L-53 160Q-52 172-40 172H40Q52 172 53 160L60 92Z" fill="url(#w112s)"/>
+<path d="M-46 120L-42 163M46 120L42 163" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><rect x="-6" y="143.3" width="12" height="5" rx="2.5" fill="#0d1a2e"/><rect x="-6" y="155.8" width="12" height="5" rx="2.5" fill="#0d1a2e"/><path d="M-80 -92L-68 -129Q-67 -133-62 -133H-56L-52 -112H52L56 -133H62Q67 -133 68 -129L80 -92Z" fill="#33383e" stroke="#15171a" stroke-width="1.5"/><path d="M-80 92L-68 129Q-67 133-62 133H-56L-52 112H52L56 133H62Q67 133 68 129L80 92Z" fill="#33383e" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(213)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(180)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(147)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(-33)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(33)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/>
+<circle r="129" fill="url(#w112c)" stroke="#0d0e10" stroke-width="1.5"/>
+<circle r="121" fill="#17191c" stroke="#828a93" stroke-width="1"/><path d="M0-114.5V-120" transform="rotate(0)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(30)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(60)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(90)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(120)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(150)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(180)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(210)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(240)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(270)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(300)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(330)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/>
+<circle r="112.5" fill="#000"/>
+<g clip-path="url(#w112p)">
+<g data-on="0-1" class="off"><g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff"><text x="0" y="19.9" font-size="56" text-anchor="middle">10:09</text></g></g>
+<g data-on="2" class="off"><circle r="56" fill="none" stroke="#2a2f36" stroke-width="11"/><g class="spin"><path d="M0.00 -56.00A56 56 0 0 1 56.00 0.00" fill="none" stroke="#3b82f6" stroke-width="11" stroke-linecap="round"/></g></g>
+<g data-on="3"><circle r="60" fill="#35B844"/><path d="M-30.599999999999998 1l22.099999999999998 22.099999999999998L34 -22.8" fill="none" stroke="#fff" stroke-width="12.24" stroke-linecap="round" stroke-linejoin="round"/></g></g></g><g data-on="2" class="off"><circle class="fly" style="animation-delay:0s" cx="156" cy="134" r="4.5" fill="#3b82f6"/><circle class="fly" style="animation-delay:0.22s" cx="156" cy="134" r="4.5" fill="#3b82f6"/><circle class="fly" style="animation-delay:0.44s" cx="156" cy="134" r="4.5" fill="#3b82f6"/></g></svg>
+<button type="button" class="mini" data-toggle hidden aria-label="播放"><svg class="i i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+</figure>
+<div class="words">
+<h4>安装</h4>
+<p>两个按钮打开的都是 Connect IQ 商店，得到的 Pacer 也完全一样，选哪个都行。然后等手表同步完成。</p>
+<div class="gets">
+<a class="get ciq-badge" href="https://apps.garmin.com/apps/738acc8f-c8eb-44cf-a929-b6a2ed083947" target="_blank" rel="noopener" data-app="Pacer Data Field"><b>免费试用</b> <span>免费使用 24 小时，之后由你决定。</span></a>
+<a class="get ciq-badge" href="https://apps.garmin.com/apps/7f0fc44b-4ee7-4b01-b911-ea60205c654b" target="_blank" rel="noopener" data-app="Pacer Data Field"><b>直接购买</b> <span>通过 Garmin 官方渠道付款。</span></a>
+</div>
+</div>
+</li>
+<li class="step" id="pacer-goal">
+<figure data-scenes="1200,350,170,170,170,170,200,1300,350,500,350,230,600,500,3200" data-still="14">
+<svg viewBox="0 0 320 270" role="img" aria-label="手机上的设置：目标距离 10000，0 小时 50 分 0 秒。" xmlns="http://www.w3.org/2000/svg"><g class="fit" transform="translate(12 6)"><rect width="186" height="258" rx="20" fill="#2b2f34" stroke="#6b737c" stroke-width="1.5"/><rect x="6" y="6" width="174" height="246" rx="15" fill="#f4f5f7"/><rect x="77" y="11" width="32" height="6" rx="3" fill="#2b2f34"/>
+<text x="14" y="37" font-size="14" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">Pacer Data Field</text>
+<text x="14" y="58" font-size="12.0" font-family="'IBM Plex Sans', system-ui, sans-serif" fill="#4a5058">Target distance (meters):</text>
+<rect x="14" y="64" width="158" height="26" rx="6" fill="#fff" stroke="#b9bfc7"/><g data-on="1-7" class="off"><rect x="14" y="64" width="158" height="26" rx="6" fill="none" stroke="#3b82f6" stroke-width="2.5"/></g><g data-on="0" class="off"><text x="20" y="82" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">42195</text></g><g data-on="2" class="off"><text x="20" y="82" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">1</text></g><g data-on="3" class="off"><text x="20" y="82" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">10</text></g><g data-on="4" class="off"><text x="20" y="82" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">100</text></g><g data-on="5" class="off"><text x="20" y="82" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">1000</text></g><g data-on="6-14"><text x="20" y="82" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">10000</text></g><g data-on="1" class="off"><path class="caret" d="M21.5 69v17" stroke="#3b82f6" stroke-width="2"/></g><g data-on="2" class="off"><path class="caret" d="M30.5 69v17" stroke="#3b82f6" stroke-width="2"/></g><g data-on="3" class="off"><path class="caret" d="M39.5 69v17" stroke="#3b82f6" stroke-width="2"/></g><g data-on="4" class="off"><path class="caret" d="M48.5 69v17" stroke="#3b82f6" stroke-width="2"/></g><g data-on="5" class="off"><path class="caret" d="M57.5 69v17" stroke="#3b82f6" stroke-width="2"/></g><g data-on="6-7" class="off"><path class="caret" d="M66.5 69v17" stroke="#3b82f6" stroke-width="2"/></g>
+<text x="14" y="104" font-size="12.0" font-family="'IBM Plex Sans', system-ui, sans-serif" fill="#4a5058">Hours for target:</text>
+<rect x="14" y="110" width="158" height="26" rx="6" fill="#fff" stroke="#b9bfc7"/><g data-on="8-9" class="off"><rect x="14" y="110" width="158" height="26" rx="6" fill="none" stroke="#3b82f6" stroke-width="2.5"/></g><g data-on="0-7" class="off"><text x="20" y="128" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">4</text></g><g data-on="9-14"><text x="20" y="128" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">0</text></g><g data-on="8" class="off"><path class="caret" d="M21.5 115v17" stroke="#3b82f6" stroke-width="2"/></g><g data-on="9" class="off"><path class="caret" d="M30.5 115v17" stroke="#3b82f6" stroke-width="2"/></g>
+<text x="14" y="150" font-size="12.0" font-family="'IBM Plex Sans', system-ui, sans-serif" fill="#4a5058">Minutes for target:</text>
+<rect x="14" y="156" width="158" height="26" rx="6" fill="#fff" stroke="#b9bfc7"/><g data-on="10-12" class="off"><rect x="14" y="156" width="158" height="26" rx="6" fill="none" stroke="#3b82f6" stroke-width="2.5"/></g><g data-on="0-9" class="off"><text x="20" y="174" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">0</text></g><g data-on="11" class="off"><text x="20" y="174" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">5</text></g><g data-on="12-14"><text x="20" y="174" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">50</text></g><g data-on="10" class="off"><path class="caret" d="M21.5 161v17" stroke="#3b82f6" stroke-width="2"/></g><g data-on="11" class="off"><path class="caret" d="M30.5 161v17" stroke="#3b82f6" stroke-width="2"/></g><g data-on="12" class="off"><path class="caret" d="M39.5 161v17" stroke="#3b82f6" stroke-width="2"/></g>
+<text x="14" y="196" font-size="12.0" font-family="'IBM Plex Sans', system-ui, sans-serif" fill="#4a5058">Seconds for target:</text>
+<rect x="14" y="202" width="158" height="26" rx="6" fill="#fff" stroke="#b9bfc7"/><g data-on="13" class="off"><rect x="14" y="202" width="158" height="26" rx="6" fill="none" stroke="#3b82f6" stroke-width="2.5"/></g><g data-on="0-14"><text x="20" y="220" font-size="15" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#15171a">0</text></g><g data-on="13" class="off"><path class="caret" d="M30.5 207v17" stroke="#3b82f6" stroke-width="2"/></g></g><g data-on="7-14"><path d="M206 72h5q5 0 5 5v14q0 5-5 5h-5" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/><text x="225" y="93" font-size="26" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#eee">10 km</text></g><g data-on="14"><path d="M206 118h5q5 0 5 5v106q0 5-5 5h-5" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/><text x="225" y="185" font-size="26" font-family="'IBM Plex Sans', system-ui, sans-serif" font-weight="600" fill="#eee">50:00</text></g></svg>
+<button type="button" class="mini" data-toggle hidden aria-label="播放"><svg class="i i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+</figure>
+<div class="words">
+<h4>设置目标</h4>
+<p>在手机上的 Connect IQ 应用里打开 Pacer，点按<b>设置</b>。距离以米为单位，10 公里就填 10000。时间按时、分、秒分别填写。想看速度而不是配速，也在这里切换。</p>
+</div>
+</li>
+<li class="step" id="pacer-add">
+<figure data-scenes="1600,1300,1100,1100,1100,1100,1500,1300,1500,3200" data-still="8">
+<svg viewBox="0 0 320 270" role="img" aria-label="手表菜单一层一层往下，直到 Pacer Data Field。" xmlns="http://www.w3.org/2000/svg"><g transform="translate(160 135) scale(0.74)"><defs>
+<linearGradient id="w113s" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1d4380"/><stop offset=".5" stop-color="#2f66bd"/><stop offset="1" stop-color="#1d4380"/></linearGradient>
+<linearGradient id="w113c" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6b737c"/><stop offset=".45" stop-color="#3a3f45"/><stop offset="1" stop-color="#24272b"/></linearGradient>
+<clipPath id="w113p"><circle r="108"/></clipPath>
+</defs>
+<path d="M-60 -92L-53 -164Q-52 -176-40 -176H40Q52 -176 53 -164L60 -92Z" fill="url(#w113s)"/>
+<path d="M-46 -120L-42 -167M46 -120L42 -167" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><path d="M-60 92L-53 164Q-52 176-40 176H40Q52 176 53 164L60 92Z" fill="url(#w113s)"/>
+<path d="M-46 120L-42 167M46 120L42 167" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><rect x="-6" y="144.7" width="12" height="5" rx="2.5" fill="#0d1a2e"/><rect x="-6" y="158.6" width="12" height="5" rx="2.5" fill="#0d1a2e"/><path d="M-80 -92L-68 -129Q-67 -133-62 -133H-56L-52 -112H52L56 -133H62Q67 -133 68 -129L80 -92Z" fill="#33383e" stroke="#15171a" stroke-width="1.5"/><path d="M-80 92L-68 129Q-67 133-62 133H-56L-52 112H52L56 133H62Q67 133 68 129L80 92Z" fill="#33383e" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(213)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(180)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(147)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(-33)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(33)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/>
+<circle r="129" fill="url(#w113c)" stroke="#0d0e10" stroke-width="1.5"/>
+<circle r="121" fill="#17191c" stroke="#828a93" stroke-width="1"/><path d="M0-114.5V-120" transform="rotate(0)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(30)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(60)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(90)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(120)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(150)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(180)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(210)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(240)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(270)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(300)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(330)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/>
+<circle r="112.5" fill="#000"/>
+<g clip-path="url(#w113p)">
+<g data-on="0" class="off"><g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff"><text x="0" y="19.9" font-size="56" text-anchor="middle">10:09</text></g></g>
+<g data-on="1" class="menu fit off"><rect x="-104" y="-27" width="208" height="54" rx="8" fill="#3b82f6"/>
+<path d="M-46-62H46M-32-88H32M-46 62H46M-32 88H32" stroke="#5a626b" stroke-width="9" stroke-linecap="round"/>
+<g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff"><text x="0" y="9.2" font-size="26.0" text-anchor="middle">活动与应用</text></g></g>
+<g data-on="2" class="menu fit off"><rect x="-104" y="-27" width="208" height="54" rx="8" fill="#3b82f6"/>
+<path d="M-46-62H46M-32-88H32M-46 62H46M-32 88H32" stroke="#5a626b" stroke-width="9" stroke-linecap="round"/>
+<g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff"><g transform="translate(0 0) scale(0.8) translate(-24 -28)" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 19L18 26L24 31M22 34L20 43L12 47M26 17L22 34L29 41L27 51M25 19L30 27L37 23"/><circle cx="28" cy="10" r="5" fill="#fff" stroke="none"/></g></g></g>
+<g data-on="3" class="menu fit off"><rect x="-104" y="-27" width="208" height="54" rx="8" fill="#3b82f6"/>
+<path d="M-46-62H46M-32-88H32M-46 62H46M-32 88H32" stroke="#5a626b" stroke-width="9" stroke-linecap="round"/>
+<g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff"><g transform="translate(-20 0) scale(0.8) translate(-24 -28)" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 19L18 26L24 31M22 34L20 43L12 47M26 17L22 34L29 41L27 51M25 19L30 27L37 23"/><circle cx="28" cy="10" r="5" fill="#fff" stroke="none"/></g><g transform="translate(20 0) scale(1.05)" fill="none" stroke="#fff"><circle r="9" stroke-width="5"/><path d="M0-12V-17" stroke-width="6" transform="rotate(0)"/><path d="M0-12V-17" stroke-width="6" transform="rotate(45)"/><path d="M0-12V-17" stroke-width="6" transform="rotate(90)"/><path d="M0-12V-17" stroke-width="6" transform="rotate(135)"/><path d="M0-12V-17" stroke-width="6" transform="rotate(180)"/><path d="M0-12V-17" stroke-width="6" transform="rotate(225)"/><path d="M0-12V-17" stroke-width="6" transform="rotate(270)"/><path d="M0-12V-17" stroke-width="6" transform="rotate(315)"/></g></g></g>
+<g data-on="4" class="menu fit off"><rect x="-104" y="-27" width="208" height="54" rx="8" fill="#3b82f6"/>
+<path d="M-46-62H46M-32-88H32M-46 62H46M-32 88H32" stroke="#5a626b" stroke-width="9" stroke-linecap="round"/>
+<g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff"><text x="0" y="9.2" font-size="26.0" text-anchor="middle">数据页面</text></g></g>
+<g data-on="5" class="menu fit off"><rect x="-104" y="-27" width="208" height="54" rx="8" fill="#3b82f6"/>
+<path d="M-46-62H46M-32-88H32M-46 62H46M-32 88H32" stroke="#5a626b" stroke-width="9" stroke-linecap="round"/>
+<g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff"><text x="0" y="9.2" font-size="26.0" text-anchor="middle">新增</text></g></g>
+<g data-on="6" class="off"><circle r="50" fill="none" stroke="#fff" stroke-width="4"/><circle r="38" fill="#3b82f6"/><g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff"><text x="0" y="14.2" font-size="40" text-anchor="middle">1</text></g></g>
+<g data-on="7" class="menu fit off"><rect x="-104" y="-27" width="208" height="54" rx="8" fill="#3b82f6"/>
+<path d="M-46-62H46M-32-88H32M-46 62H46M-32 88H32" stroke="#5a626b" stroke-width="9" stroke-linecap="round"/>
+<g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff"><text x="0" y="9.2" font-size="26.0" text-anchor="middle">Connect IQ</text></g></g>
+<g data-on="8" class="menu fit"><rect x="-104" y="-27" width="208" height="54" rx="8" fill="#3b82f6"/>
+<path d="M-46-62H46M-32-88H32M-46 62H46M-32 88H32" stroke="#5a626b" stroke-width="9" stroke-linecap="round"/>
+<g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff"><text x="0" y="9.2" font-size="25.8" text-anchor="middle">Pacer Data Field</text></g></g>
+<g data-on="9" class="off"><g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff">
+<path d="M0 0H108A108 108 0 0 1 93.53 54H0Z" fill="#FF0000" data-k="box" data-cell="gap"/>
+<path d="M-93.53-54H93.53M-108 0H108M-93.53 54H93.53M0-54V54" stroke="#fff" stroke-width=".9" fill="none"/>
+<g data-cell="dist"><text x="0" y="-71.1" font-size="25" text-anchor="middle" data-k="dist">5.00 km</text></g>
+<g data-cell="own"><text x="-52" y="-31.4" font-size="21.5" text-anchor="middle" data-k="who">Avg</text><text x="-52" y="-7.4" font-size="21.5" text-anchor="middle" data-k="own">5:12/km</text></g>
+<g data-cell="left"><text x="48" y="-31.4" font-size="21.5" text-anchor="middle" data-k="left">5km</text><text x="48" y="-7.4" font-size="21.5" text-anchor="middle" data-k="eta">52:00</text></g>
+<g data-cell="need"><text x="-52" y="35.9" font-size="25" text-anchor="middle" data-k="need">4:48/km</text></g>
+<g data-cell="gap"><text x="48" y="35.9" font-size="25" text-anchor="middle" fill="#000" data-k="gap">+2:00</text></g>
+<g data-cell="time"><text x="0" y="74.6" font-size="21.5" text-anchor="middle">Time</text><text x="0" y="98.6" font-size="21.5" text-anchor="middle" data-k="time">26:00</text></g>
+</g></g></g><g data-on="0" class="off"><circle class="tap" cx="-133.00" cy="0.00" r="15" fill="#3b82f6" fill-opacity=".35" stroke="#3b82f6" stroke-width="3"/></g><g data-on="1-8"><circle class="tap" cx="111.54" cy="-72.44" r="15" fill="#3b82f6" fill-opacity=".35" stroke="#3b82f6" stroke-width="3"/></g></g></svg>
+<button type="button" class="mini" data-toggle hidden aria-label="播放"><svg class="i i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+</figure>
+<div class="words">
+<h4>给它单独的页面</h4>
+<p>在手表上选择你要用的活动，比如跑步，再为 Pacer 单独添加一个数据页面，只放一个字段：</p>
+<ol class="path"><li data-lit="0">长按 MENU</li><li data-lit="1">活动与应用</li><li data-lit="2">跑步</li><li data-lit="3">跑步设置</li><li data-lit="4">数据页面</li><li data-lit="5">新增</li><li data-lit="6">1 个字段</li><li data-lit="7">Connect IQ 字段</li><li data-lit="8">Pacer Data Field</li></ol>
+<p class="note">想在哪些活动里用 Pacer，就在每个活动里都这样设置一次。不同手表的菜单名称会略有不同。Instinct 2 请选择两个字段的布局。</p>
+</div>
+</li>
+<li class="step" id="pacer-go">
+<figure data-scenes="1500,800,3000" data-still="2">
+<svg viewBox="0 0 320 270" role="img" aria-label="手表从另一个数据页面翻到 Pacer 的页面。" xmlns="http://www.w3.org/2000/svg"><g transform="translate(160 135) scale(0.74)"><defs>
+<linearGradient id="w114s" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1d4380"/><stop offset=".5" stop-color="#2f66bd"/><stop offset="1" stop-color="#1d4380"/></linearGradient>
+<linearGradient id="w114c" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6b737c"/><stop offset=".45" stop-color="#3a3f45"/><stop offset="1" stop-color="#24272b"/></linearGradient>
+<clipPath id="w114p"><circle r="108"/></clipPath>
+</defs>
+<path d="M-60 -92L-53 -164Q-52 -176-40 -176H40Q52 -176 53 -164L60 -92Z" fill="url(#w114s)"/>
+<path d="M-46 -120L-42 -167M46 -120L42 -167" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><path d="M-60 92L-53 164Q-52 176-40 176H40Q52 176 53 164L60 92Z" fill="url(#w114s)"/>
+<path d="M-46 120L-42 167M46 120L42 167" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><rect x="-6" y="144.7" width="12" height="5" rx="2.5" fill="#0d1a2e"/><rect x="-6" y="158.6" width="12" height="5" rx="2.5" fill="#0d1a2e"/><path d="M-80 -92L-68 -129Q-67 -133-62 -133H-56L-52 -112H52L56 -133H62Q67 -133 68 -129L80 -92Z" fill="#33383e" stroke="#15171a" stroke-width="1.5"/><path d="M-80 92L-68 129Q-67 133-62 133H-56L-52 112H52L56 133H62Q67 133 68 129L80 92Z" fill="#33383e" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(213)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(180)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(147)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(-33)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(33)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/>
+<circle r="129" fill="url(#w114c)" stroke="#0d0e10" stroke-width="1.5"/>
+<circle r="121" fill="#17191c" stroke="#828a93" stroke-width="1"/><path d="M0-114.5V-120" transform="rotate(0)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(30)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(60)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(90)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(120)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(150)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(180)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(210)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(240)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(270)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(300)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(330)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/>
+<circle r="112.5" fill="#000"/>
+<g clip-path="url(#w114p)"><g data-move="0:0 0;2:0 -216" class="slide" style="transform:translate(0px,-216px)"><g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff"><path d="M-93.53-36H93.53M-93.53 36H93.53" stroke="#fff" stroke-width=".9"/>
+<path d="M-40-81c-6-9-20-2-13 8l13 13l13-13c7-10-7-17-13-8Z" fill="#E53935"/><text x="16" y="-56.5" font-size="38" text-anchor="middle">152</text><text x="0" y="17.8" font-size="50" text-anchor="middle">3:07</text><text x="0" y="79.4" font-size="32" text-anchor="middle">0.60 km</text></g><g transform="translate(0 216)"><g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff">
+<path d="M0 0H108A108 108 0 0 1 93.53 54H0Z" fill="#FF0000" data-k="box" data-cell="gap"/>
+<path d="M-93.53-54H93.53M-108 0H108M-93.53 54H93.53M0-54V54" stroke="#fff" stroke-width=".9" fill="none"/>
+<g data-cell="dist"><text x="0" y="-71.1" font-size="25" text-anchor="middle" data-k="dist">0.62 km</text></g>
+<g data-cell="own"><text x="-52" y="-31.4" font-size="21.5" text-anchor="middle" data-k="who">Avg</text><text x="-52" y="-7.4" font-size="21.5" text-anchor="middle" data-k="own">5:12/km</text></g>
+<g data-cell="left"><text x="48" y="-31.4" font-size="21.5" text-anchor="middle" data-k="left">9.38km</text><text x="48" y="-7.4" font-size="21.5" text-anchor="middle" data-k="eta">52:00</text></g>
+<g data-cell="need"><text x="-52" y="35.9" font-size="25" text-anchor="middle" data-k="need">4:59/km</text></g>
+<g data-cell="gap"><text x="48" y="35.9" font-size="25" text-anchor="middle" fill="#000" data-k="gap">+2:00</text></g>
+<g data-cell="time"><text x="0" y="74.6" font-size="21.5" text-anchor="middle">Time</text><text x="0" y="98.6" font-size="21.5" text-anchor="middle" data-k="time">3:13</text></g>
+</g></g></g></g><g data-on="1" class="off"><circle class="tap" cx="-111.54" cy="72.44" r="15" fill="#3b82f6" fill-opacity=".35" stroke="#3b82f6" stroke-width="3"/></g></g></svg>
+<button type="button" class="mini" data-toggle hidden aria-label="播放"><svg class="i i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+</figure>
+<div class="words">
+<h4>出发</h4>
+<p>开始活动，翻到 Pacer 的页面，然后跟着它给出的配速走就行。</p>
+</div>
+</li>
+</ol>
+</section>
+
+<section class="parts" id="parts">
+<h3>每个数字的含义</h3>
+<div class="cols">
+<div class="stay"><svg viewBox="-150 -152 300 304" class="watch" role="img" aria-label="示例中跑到 5 公里时的 Pacer 页面。" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="w115s" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1d4380"/><stop offset=".5" stop-color="#2f66bd"/><stop offset="1" stop-color="#1d4380"/></linearGradient>
+<linearGradient id="w115c" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6b737c"/><stop offset=".45" stop-color="#3a3f45"/><stop offset="1" stop-color="#24272b"/></linearGradient>
+<clipPath id="w115p"><circle r="108"/></clipPath>
+</defs>
+<path d="M-60 -92L-53 -138Q-52 -150-40 -150H40Q52 -150 53 -138L60 -92Z" fill="url(#w115s)"/>
+<path d="M-46 -120L-42 -141M46 -120L42 -141" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><path d="M-60 92L-53 138Q-52 150-40 150H40Q52 150 53 138L60 92Z" fill="url(#w115s)"/>
+<path d="M-46 120L-42 141M46 120L42 141" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><rect x="-6" y="138.0" width="12" height="5" rx="2.5" fill="#0d1a2e"/><path d="M-80 -92L-68 -129Q-67 -133-62 -133H-56L-52 -112H52L56 -133H62Q67 -133 68 -129L80 -92Z" fill="#33383e" stroke="#15171a" stroke-width="1.5"/><path d="M-80 92L-68 129Q-67 133-62 133H-56L-52 112H52L56 133H62Q67 133 68 129L80 92Z" fill="#33383e" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(213)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(180)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(147)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(-33)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/><rect x="121" y="-14" width="16" height="28" rx="5" transform="rotate(33)" fill="#6a717a" stroke="#15171a" stroke-width="1.5"/>
+<circle r="129" fill="url(#w115c)" stroke="#0d0e10" stroke-width="1.5"/>
+<circle r="121" fill="#17191c" stroke="#828a93" stroke-width="1"/><path d="M0-114.5V-120" transform="rotate(0)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(30)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(60)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(90)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(120)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(150)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(180)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(210)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(240)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(270)" stroke="#c9ced4" stroke-width="3" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(300)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/><path d="M0-114.5V-120" transform="rotate(330)" stroke="#c9ced4" stroke-width="1.4" stroke-opacity=".8"/>
+<circle r="112.5" fill="#000"/>
+<g clip-path="url(#w115p)"><g font-family="'Roboto Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#fff">
+<path d="M0 0H108A108 108 0 0 1 93.53 54H0Z" fill="#FF0000" data-k="box" data-cell="gap"/>
+<path d="M-93.53-54H93.53M-108 0H108M-93.53 54H93.53M0-54V54" stroke="#fff" stroke-width=".9" fill="none"/>
+<g data-cell="dist"><text x="0" y="-71.1" font-size="25" text-anchor="middle" data-k="dist">5.00 km</text></g>
+<g data-cell="own"><text x="-52" y="-31.4" font-size="21.5" text-anchor="middle" data-k="who">Avg</text><text x="-52" y="-7.4" font-size="21.5" text-anchor="middle" data-k="own">5:12/km</text></g>
+<g data-cell="left"><text x="48" y="-31.4" font-size="21.5" text-anchor="middle" data-k="left">5km</text><text x="48" y="-7.4" font-size="21.5" text-anchor="middle" data-k="eta">52:00</text></g>
+<g data-cell="need"><text x="-52" y="35.9" font-size="25" text-anchor="middle" data-k="need">4:48/km</text></g>
+<g data-cell="gap"><text x="48" y="35.9" font-size="25" text-anchor="middle" fill="#000" data-k="gap">+2:00</text></g>
+<g data-cell="time"><text x="0" y="74.6" font-size="21.5" text-anchor="middle">Time</text><text x="0" y="98.6" font-size="21.5" text-anchor="middle" data-k="time">26:00</text></g>
+<g data-cell="hr"><path d="M-52.20 90.41A104.4 104.4 0 1 1 52.20 90.41" fill="none" stroke="#000" stroke-width="6.2"/><path data-zone="0" d="M-53.77 89.49A104.4 104.4 0 0 1 -104.38 1.82" fill="none" stroke="#555555" stroke-width="4.3"/><path data-zone="1" d="M-104.38 -1.82A104.4 104.4 0 0 1 -53.77 -89.49" fill="none" stroke="#1F5A8A" stroke-width="4.3"/><path data-zone="2" d="M-50.61 -91.31A104.4 104.4 0 0 1 50.61 -91.31" fill="none" stroke="#1E5C23" stroke-width="4.3"/><path data-zone="3" d="M53.77 -89.49A104.4 104.4 0 0 1 104.38 -1.82" fill="none" stroke="#FF9A1F" stroke-width="4.3"/><path data-zone="4" d="M104.38 1.82A104.4 104.4 0 0 1 53.77 89.49" fill="none" stroke="#6B1A1A" stroke-width="4.3"/><g data-k="bubble" transform="translate(67.74 -65.89)"><circle r="13" fill="#FF9A1F"/><text x="0" y="4.8" font-size="13.5" text-anchor="middle" fill="#000" data-k="bpm">157</text></g></g><path class="ring" data-cell="dist" d="M-93.53-54A108 108 0 0 1 93.53-54Z"/><path class="ring" data-cell="own" d="M0-54H-93.53A108 108 0 0 0-108 0H0Z"/><path class="ring" data-cell="left" d="M0-54H93.53A108 108 0 0 1 108 0H0Z"/><path class="ring" data-cell="need" d="M0 0H-108A108 108 0 0 0-93.53 54H0Z"/><path class="ring" data-cell="gap" d="M0 0H108A108 108 0 0 1 93.53 54H0Z"/><path class="ring" data-cell="time" d="M-93.53 54A108 108 0 0 0 93.53 54Z"/></g></g></svg></div>
+<ol>
+<li><button type="button" data-part="dist"><svg class="map" viewBox="-116 -116 232 232" aria-hidden="true"><path class="here" d="M-93.53-54A108 108 0 0 1 93.53-54Z"/><circle r="108"/><path d="M-93.53-54H93.53M-108 0H108M-93.53 54H93.53M0-54V54"/></svg><span><b>距离</b><span>你已经完成的距离。</span></span></button></li>
+<li><button type="button" data-part="own"><svg class="map" viewBox="-116 -116 232 232" aria-hidden="true"><path class="here" d="M0-54H-93.53A108 108 0 0 0-108 0H0Z"/><circle r="108"/><path d="M-93.53-54H93.53M-108 0H108M-93.53 54H93.53M0-54V54"/></svg><span><b>你的配速</b><span>平均配速（Avg）和当前配速（Instant）轮流显示。</span></span></button></li>
+<li><button type="button" data-part="left"><svg class="map" viewBox="-116 -116 232 232" aria-hidden="true"><path class="here" d="M0-54H93.53A108 108 0 0 1 108 0H0Z"/><circle r="108"/><path d="M-93.53-54H93.53M-108 0H108M-93.53 54H93.53M0-54V54"/></svg><span><b>还剩多少</b><span>剩余距离，以及保持平均配速时的完成时间。</span></span></button></li>
+<li><button type="button" data-part="need"><svg class="map" viewBox="-116 -116 232 232" aria-hidden="true"><path class="here" d="M0 0H-108A108 108 0 0 0-93.53 54H0Z"/><circle r="108"/><path d="M-93.53-54H93.53M-108 0H108M-93.53 54H93.53M0-54V54"/></svg><span><b>需要的配速</b><span>从现在到终点需要的配速。跟着它走就对了。</span></span></button></li>
+<li><button type="button" data-part="gap"><svg class="map" viewBox="-116 -116 232 232" aria-hidden="true"><path class="here" d="M0 0H108A108 108 0 0 1 93.53 54H0Z"/><circle r="108"/><path d="M-93.53-54H93.53M-108 0H108M-93.53 54H93.53M0-54V54"/></svg><span><b>领先或落后</b><span>预计完成时与目标时间的差距。绿色的 − 表示领先，红色的 + 表示落后。</span></span></button></li>
+<li><button type="button" data-part="time"><svg class="map" viewBox="-116 -116 232 232" aria-hidden="true"><path class="here" d="M-93.53 54A108 108 0 0 0 93.53 54Z"/><circle r="108"/><path d="M-93.53-54H93.53M-108 0H108M-93.53 54H93.53M0-54V54"/></svg><span><b>时间</b><span>到目前为止的用时。</span></span></button></li>
+<li><button type="button" data-part="hr"><svg class="map" viewBox="-116 -116 232 232" aria-hidden="true"><circle r="108"/><path d="M-93.53-54H93.53M-108 0H108M-93.53 54H93.53M0-54V54"/><path class="here-arc" d="M-50.00 86.60A100 100 0 1 1 50.00 86.60"/></svg><span><b>彩色弧线</b><span>你的心率和所在的心率区间，显示在圆形彩屏手表上。可以在设置里关闭。</span></span></button></li>
+</ol>
+</div>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="foot-social" role="navigation" aria-label="Social profiles">
+      <a href="https://www.linkedin.com/in/mateusmendelson/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/mendelson" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.youtube.com/mateusmendelson" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.strava.com/athletes/9485255" target="_blank" rel="noopener">Strava</a>
+      <a href="https://instagram.com/byte.papo" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://open.spotify.com/show/1zGax7Ftyup8WKN7BQGJ1g" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://t.me/mmendelson" target="_blank" rel="noopener">Telegram</a>
+    </div>
+<div class="foot-switch" role="navigation" aria-label="Sister sites">
+      <a href="https://mmendelson.com">Home</a>
+      <a href="/" class="active">Apps</a>
+      <a href="https://run.mmendelson.com">Run</a>
+    </div>
+</div>
+<div class="foot-copy">© 2026 M. Mendelson · <a href="#" class="foot-cookies" data-consent="reset">Cookies</a></div>
+</footer>
+<div id="consent-bar" class="consent-bar" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p class="consent-text"></p>
+  <div class="consent-actions">
+    <button type="button" class="consent-btn consent-btn--ghost" data-consent="decline"></button>
+    <button type="button" class="consent-btn" data-consent="accept"></button>
+  </div>
+</div>
+<script type="application/json" id="words">{"play":"播放","pause":"暂停","again":"重新开始","distance":"已完成的距离"}</script>
+<script src="/assets/js/consent.js?v=3"></script>
+<script src="/faq/assets/pacer.js?v=8e14d6f6"></script>
+<script src="/faq/assets/faq.js?v=b76ce4d3"></script>
+</body>
+</html>

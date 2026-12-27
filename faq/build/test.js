@@ -13,6 +13,7 @@ const assert = require('assert');
 const { JSDOM } = require('jsdom');
 const Pacer = require('../assets/pacer.js');
 const { build, languages, REVIEW, QUESTIONS } = require('./build.js');
+const names = require('./names.js');
 
 const FAQ = path.join(__dirname, '..');
 const ROOT = path.join(FAQ, '..');
@@ -181,6 +182,23 @@ test('/faq/ sends each visitor to a language the FAQ has, and keeps the question
   assert.strictEqual(go(['en-US']), '/faq/en/#pacer');
   assert.strictEqual(go(['pt-BR', 'en']), '/faq/' + first(['pt', 'en']) + '/#pacer');
   assert.strictEqual(go(['tlh']), '/faq/en/#pacer');
+});
+
+/* He has nobody to read 28 languages, so this keeps the drawings honest: each word in them is
+   a word of the app or of the watch in that language, never a translation of ours. */
+test('the drawings only show words that the app and the watch really show', () => {
+  const NUMBER = /^[+-]?[\d:.]+( ?km|\/km)?$/;
+  languages.forEach(({ code }) => {
+    const p = open(code), real = [...Object.values(names.app(code)), ...names.menus(code), 'Connect IQ'];
+    const words = [...p.d.querySelectorAll('svg[role="img"]')].flatMap((svg) => {
+      const menus = [...svg.querySelectorAll('.menu')];
+      return [...menus.map((g) => [...g.querySelectorAll('text')].map((t) => t.textContent).join(' ')), ...[...svg.querySelectorAll('text')].filter((t) => !t.closest('.menu')).map((t) => t.textContent)];
+    });
+    assert(words.length > 40, code + ' has only ' + words.length + ' words');
+    words.filter(Boolean).forEach((w) => assert(NUMBER.test(w) || real.includes(w), code + ' shows "' + w + '", and neither the app nor the watch does'));
+    const { avg, now } = names.app(code), own = p.$('#pacer .parts').textContent;
+    assert(own.includes(avg) && own.includes(now), code + ' explains the pace with words that are not on the screen');
+  });
 });
 
 let bad = 0;

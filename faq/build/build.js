@@ -11,6 +11,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const D = require('./drawings.js');
+const names = require('./names.js');
+const site = require('../../v2/build/strings.js');
 
 /* While the owner reviews it, search engines are told to leave the page alone. Turn this
    off to open it, and then add the pages to sitemap.xml and link them from the site. */
@@ -71,6 +73,11 @@ const model = JSON.stringify(shape(text.en));
 must(!model.includes('"nothing"'), 'text/en.js has an empty text');
 languages.forEach(({ code }) => must(JSON.stringify(shape(text[code])) === model, 'text/' + code + '.js does not have the same texts as text/en.js'));
 
+/* Words the site already has are read from there: the names of the two store buttons, and
+   how the apps are called in the title of the privacy policy. */
+const button = (code, k) => must(site.T[code] && site.T[code][site.KEYS.indexOf(k)], 'no ' + k + ' in ' + code + ' in v2/build/strings.js');
+const apps = (code) => must(/<title>[^<]* – ([^<]+)<\/title>/.exec(read('privacy_policy/' + code + '/index.html')), 'the title of the privacy policy in ' + code)[1];
+
 /* ---------- pieces ---------- */
 
 const ICON = {
@@ -82,8 +89,10 @@ const icon = (k) => `<svg class="i i-${k}" viewBox="0 0 24 24" aria-hidden="true
 /* The button says what a press does. It starts hidden: without JavaScript nothing moves. */
 const toggle = (T, cls) => `<button type="button" class="${cls}" data-toggle hidden aria-label="${esc(T.controls.play)}">${icon('pause')}${icon('play')}</button>`;
 
-function pacer(T) {
-  const S = T.pacer, W = S.steps;
+function pacer(T, code) {
+  const S = { ...T.pacer, names: { ...names.app(code), menus: names.menus(code) } }, W = S.steps;
+  /* {avg} and {now} are what the screen says, so the words beside it say the same. */
+  const fill = (s) => s.replace(/\{(avg|now)\}/g, (_, k) => S.names[k]);
   const step = (k, more = '') => {
     const d = D.step(k, S);
     return `<li class="step" id="pacer-${k}">
@@ -97,25 +106,25 @@ ${toggle(T, 'mini')}
 ${more}</div>
 </li>`;
   };
-  const path = `<ol class="path">${W.add.path.map((name, i) => `<li data-lit="${i}">${esc(name)}</li>`).join('')}</ol>
+  const { hold, run, settings, one, iq } = W.add.path, [activities, screens, add] = S.names.menus;
+  const way = [hold, activities, run, settings, screens, add, one, iq, S.names.name];
+  const path = `<ol class="path">${way.map((name, i) => `<li data-lit="${i}">${esc(name)}</li>`).join('')}</ol>
 <p class="note">${esc(W.add.note)}</p>
 `;
-  const get = (k, method) => {
-    const [name, about] = W.install[k];
-    return `<a class="get ciq-badge" href="${store('Pacer Data Field', method)}" target="_blank" rel="noopener" data-app="Pacer Data Field"><b>${esc(name)}</b> <span>${esc(about.replace('{h}', trialHours))}</span></a>`;
-  };
+  const get = (name, about, method) => `<a class="get ciq-badge" href="${store('Pacer Data Field', method)}" target="_blank" rel="noopener" data-app="Pacer Data Field"><b>${esc(name)}</b> <span>${esc(about.replace('{h}', trialHours))}</span></a>`;
   const gets = `<div class="gets">
-${get('trial', 'kiezelpay')}
-${get('buy', 'garmin-pay')}
+${get(button(code, 'try'), W.install.trial, 'kiezelpay')}
+${get(button(code, 'gpay'), W.install.buy, 'garmin-pay')}
 </div>
 `;
   return `<article id="pacer">
 <div class="lead">
 <h2>${esc(S.title)}</h2>
 <p>${esc(S.intro)}</p>
+<p>${esc(S.sports)}</p>
 </div>
 
-<section class="race" id="race" data-avg="${esc(S.app.avg)}" data-now="${esc(S.app.now)}">
+<section class="race" id="race" data-avg="${esc(S.names.avg)}" data-now="${esc(S.names.now)}">
 ${D.raceWatch(S)}
 <div class="side">
 <h3>${esc(S.race.label)}</h3>
@@ -141,7 +150,7 @@ ${step('go')}
 <div class="cols">
 <div class="stay">${D.partsWatch(S)}</div>
 <ol>
-${D.CELLS.map((k) => `<li><button type="button" data-part="${k}">${D.map(k)}<span><b>${esc(S.parts[k][0])}</b><span>${esc(S.parts[k][1])}</span></span></button></li>`).join('\n')}
+${D.CELLS.map((k) => `<li><button type="button" data-part="${k}">${D.map(k)}<span><b>${esc(S.parts[k][0])}</b><span>${esc(fill(S.parts[k][1]))}</span></span></button></li>`).join('\n')}
 </ol>
 </div>
 </section>
@@ -171,7 +180,7 @@ function page(lang) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(T.page.title)}</title>
+<title>${esc(T.page.h1 + ' – ' + apps(lang.code))}</title>
 <meta name="description" content="${esc(T.page.description)}">
 ${robots}<link rel="canonical" href="${SITE}/faq/${lang.code}/">
 ${alternates}<meta name="theme-color" content="#111111">
@@ -190,7 +199,7 @@ ${menu}
 </header>
 <main>
 <h1>${esc(T.page.h1)}</h1>
-${list}${names.map((k) => QUESTIONS[k](T)).join('\n\n')}
+${list}${names.map((k) => QUESTIONS[k](T, lang.code)).join('\n\n')}
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -222,7 +231,7 @@ function door() {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(text.en.page.title)}</title>
+<title>${esc(text.en.page.h1 + ' – ' + apps('en'))}</title>
 ${robots}<link rel="canonical" href="${SITE}/faq/en/">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 ${js}

@@ -1,0 +1,52 @@
+{
+  "eng": {
+    "name": "Pacer Data Field",
+    "avg": "Avg",
+    "now": "Instant",
+    "time": "Time",
+    "distance": "Target distance (meters):",
+    "hours": "Hours for target:",
+    "minutes": "Minutes for target:",
+    "seconds": "Seconds for target:"
+  },
+  "por": {
+    "name": "Pacer Data Field",
+    "avg": "Méd",
+    "now": "Instant.",
+    "time": "Tempo",
+    "distance": "Distância alvo (metros):",
+    "hours": "Horas para o alvo:",
+    "minutes": "Minutos para o alvo:",
+    "seconds": "Segundos para o alvo:"
+  },
+  "fre": {
+    "name": "Pacer Data Field",
+    "avg": "Moy",
+    "now": "Actuel",
+    "time": "Temps",
+    "distance": "Distance cible (mètres) :",
+    "hours": "Heures pour la cible :",
+    "minutes": "Minutes pour la cible :",
+    "seconds": "Secondes pour la cible :"
+  },
+  "deu": {
+    "name": "Pacer Data Field",
+    "avg": "Ø",
+    "now": "Aktuell",
+    "time": "Zeit",
+    "distance": "Zieldistanz (Meter):",
+    "hours": "Stunden für das Ziel:",
+    "minutes": "Minuten für das Ziel:",
+    "seconds": "Sekunden für das Ziel:"
+  },
+  "rus": {
+    "name": "Pacer Data Field",
+    "avg": "Сред.",
+    "now": "Текущ.",
+    "time": "Время",
+    "distance": "Целевая дистанция (метры):",
+    "hours": "Часы для цели:",
+    "minutes": "Минуты для цели:",
+    "seconds": "Секунды для цели:"
+  }
+}
