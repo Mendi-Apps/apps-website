@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Copies the words of a data field from its own source, one set for each language the app
+/* Copies the words of an app from its own source, one set for each language the app
    has, so the drawings show what the app shows and never a translation of ours. Those repos
    are private, so what is read is kept in app-strings.json.
 
@@ -51,26 +51,61 @@ const IDS = {
     name: 'AppName', avg: 'avg', now: 'instant', time: 'time_text', tracked: 'distances', rotate: 'rotateFields', count: 'nTargetsToTrack',
     ...Object.assign({}, ...[1, 2, 3].map((n) => numbered(n, { distance: 'distance', hours: 'hours', minutes: 'minutes', seconds: 'seconds' }))),
     others: 'otherConfigsGroup', ...UNIT, window: 'avgPaceWindow', swap: 'timeToAlternate', ...INVERT
+  },
+
+  /* The watch faces. Without a mark, the name of a setting; "is:", what it can be; "see:",
+     what is written on the watch. */
+  'football-matches': {
+    name: 'AppName', code: 'PairSettingTitle', competition: 'SetChampTitle', venue: 'SetVenueTitle', kickoff: 'SetKickoffTitle', teams: 'SetNamesTitle',
+    seconds: 'SetSecondsTitle', format: 'SetTimeFmtTitle', previous: 'SetPrevTitle', left: 'Comp1Title', right: 'Comp2Title',
+    'is:auto': 'SetTimeFmtAuto', 'is:24': 'SetTimeFmt24', 'is:12': 'SetTimeFmt12', 'is:heart': 'cHeartRate', 'is:battery': 'cBattery',
+    'see:live': 'sLive', 'see:soon': 'sSoon', 'see:first': 'sFirstHalf', 'see:half': 'sHalfTime', 'see:second': 'sSecondHalf', 'see:end': 'sFullTime', 'see:goal': 'sGoal',
+    'see:kickoff': 'sKickOff', 'see:next': 'sNextMatch', 'see:vs': 'sVs', 'see:today': 'sToday', 'see:tomorrow': 'sTomorrow', 'see:saturday': 'sSaturday', 'see:sunday': 'sSunday',
+    'see:sun': 'sSun', 'see:month': 'sNov', 'see:pm': 'sPm',
+    'see:pair': 'sPairTitle', 'see:open': 'sPairOpen', 'see:enter': 'sPairEnter', 'see:getting': 'sPairGetting', 'see:wait': 'sPairWait'
+  },
+  'route-silhouette': {
+    name: 'AppName', premium: 'PremiumTitle', seconds: 'showSecondsTitle', background: 'BackgroundColorTitle', numbers: 'DataTextColorTitle', route: 'RouteColorTitle',
+    units: 'unitsTitle', show: 'paceSpeedTitle', 'is:black': 'ColorBlack', 'is:white': 'ColorWhite', 'is:red': 'ColorRed', 'is:km': 'unitsKilometers', 'is:mi': 'unitsMiles',
+    'is:pace': 'pace', 'is:speed': 'speed'
+  },
+  'premium-route-silhouette': {
+    name: 'AppName', layout: 'layoutStyleTitle', activity: 'activityModeTitle', link: 'activityLinkTitle', field1: 'routeField1Title', field2: 'routeField2Title', field3: 'routeField3Title',
+    left: 'complication1Title', center: 'complication2Title', right: 'complication3Title', vertical: 'sepVTitle', horizontal: 'sepHTitle', show: 'paceSpeedTitle', seconds: 'showSecondsTitle',
+    aodDate: 'aodDateTitle', aodRoute: 'aodRouteTitle', aodFields: 'aodFieldsTitle', aodBottom: 'aodCompsTitle', route: 'RouteColorTitle', numbers: 'DataTextColorTitle',
+    labels: 'LabelColorTitle', accent: 'AccentColorTitle', low: 'lpTitle', background: 'bgStyleTitle',
+    'is:sport': 'layoutFlanking', 'is:vertical': 'layoutVertical', 'is:classic': 'layoutClassic', 'is:hold': 'activityModeHold', 'is:latest': 'activityModeLatest', 'is:link': 'activityModeLink',
+    'is:distance': 'rfDist', 'is:paceSpeed': 'rfPace', 'is:time': 'rfTime', 'is:none': 'rfNone', 'is:heart': 'cHeartRate', 'is:battery': 'cBatL', 'is:body': 'cBodyL', 'is:pace': 'pace', 'is:speed': 'speed',
+    'is:amber': 'ColorAmber', 'is:white': 'ColorWhite', 'is:light': 'ColorLightGray', 'is:full': 'lpFull', 'is:reduced': 'lpMinimal', 'is:copper': 'bgCopper', 'is:ocean': 'bgOceanNight', 'is:alpine': 'bgAlpineDay',
+    'is:obsidian': 'bgObsidian', 'is:autoOcean': 'bgAutoOcean', 'is:autoAlpine': 'bgAuto',
+    'see:syncing': 'MsgSyncingRoute', 'see:visit': 'MsgPairClassic', 'see:day': 'Dow7', 'see:bpm': 'LabelBpm', 'see:bat': 'ScBat', 'see:body': 'ScBody', 'see:time': 'TitleTime'
   }
 };
+/* The faces keep some of their words in other folders too, and their monkey.jungle names the
+   languages watch by watch: there the languages are read from the folders. */
+const MORE = { 'football-matches': ['resources-settings'], 'route-silhouette': [], 'premium-route-silhouette': ['resources-bg'] };
 
 function read(name, app) {
   const file = (f) => fs.readFileSync(path.join(app, f), 'utf8');
   const plain = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
   /* "round:" is a word only the round screens have, in a folder of their own. */
-  const words = (dir) => {
-    const xml = file(dir + '/strings/strings.xml'), round = path.join(app, dir.replace('resources', 'resources-round'), 'strings', 'strings.xml');
+  const inside = (dir) => dir + '/strings/strings.xml', exists = (dir) => fs.existsSync(path.join(app, inside(dir)));
+  const words = (dir, lang) => {
+    const others = (MORE[name] || []).map((d) => d + (lang ? '-' + lang : '')).filter(exists);
+    const xml = [dir, ...others].map((d) => file(inside(d))).join('\n'), round = path.join(app, dir.replace('resources', 'resources-round'), 'strings', 'strings.xml');
     return Object.fromEntries(Object.entries(IDS[name]).map(([k, of]) => {
       const [, own, id] = /^(round:)?(.+)$/.exec(of);
       const found = new RegExp(`<string id="${id}"[^>]*>([^<]*)</string>`).exec(own ? fs.readFileSync(round, 'utf8') : xml);
+      /* Without a name of its own in a language, the app keeps the English one. */
+      if (!found && k === 'name' && lang) return [k, words('resources').name];
       if (!found) throw new Error(dir + ' has no ' + id);
       return [k, plain(found[1])];
     }));
   };
   /* The languages are named in monkey.jungle, or else are the folders resources-<language>. */
-  const named = [...file('monkey.jungle').matchAll(/^base\.lang\.(\w+)\s*=\s*(\S+)/gm)].map(([, lang, dir]) => [lang, dir]);
-  const folders = fs.readdirSync(app).filter((f) => /^resources-[a-z]{3}$/.test(f)).sort().map((f) => [f.slice(-3), f]);
-  return Object.fromEntries([['eng', words('resources')], ...(named.length ? named : folders).map(([lang, dir]) => [lang, words(dir)])]);
+  const named = MORE[name] ? [] : [...file('monkey.jungle').matchAll(/^base\.lang\.(\w+)\s*=\s*(\S+)/gm)].map(([, lang, dir]) => [lang, dir]);
+  const folders = fs.readdirSync(app).filter((f) => /^resources-[a-z]{3}$/.test(f) && exists(f)).sort().map((f) => [f.slice(-3), f]);
+  return Object.fromEntries([['eng', words('resources')], ...(named.length ? named : folders).map(([lang, dir]) => [lang, words(dir, lang)])]);
 }
 
 if (require.main === module) {
