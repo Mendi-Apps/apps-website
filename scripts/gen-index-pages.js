@@ -374,10 +374,19 @@ const title = V2.KEYS.indexOf("h1");
 const H1 = /(<h1 class="visually-hidden">)[^<]*(<\/h1>)/;
 if (!H1.test(template)) throw new Error("the hidden <h1> was not found in index.html");
 
+// The styles go inside each language page, as in the v2 pages, so that a phone draws the
+// page without waiting for one more file. The root keeps the link.
+const STYLES = /<link rel="stylesheet" href="(\/assets\/css\/visual\.css)\?v=\d+" \/>/;
+const cssFile = (template.match(STYLES) || [])[1];
+if (!cssFile) throw new Error("the link to visual.css was not found in index.html");
+const css = fs.readFileSync(path.join(ROOT, cssFile), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, " ").trim();
+if (/url\(\s*["']?\.|<\/style/i.test(css)) throw new Error("visual.css has something that cannot go inside a page");
+
 for (const [lang, t] of Object.entries(T)) {
   const html = translate(stampHead(template, t, `${SITE}/${lang}/`), lang)
     .replace(/<html lang="en"/, `<html lang="${HTML_LANG[lang] || lang}"${RTL.has(lang) ? ' dir="rtl"' : ""}`)
     .replace(H1, (all, open, close) => open + esc(V2.T[lang][title]) + close)
+    .replace(STYLES, () => `<style>${css}</style>`)
     // The links to the FAQ open it in the language of the page.
     .replace(/href="\/faq\/en\//g, `href="/faq/${lang}/`);
 
