@@ -133,6 +133,7 @@ a{color:#9cc2ff}
       await wait(700);
       say(all.every((y) => y.open === (y === x)), name + ' does not open alone');
       say(seen(x), name + ' leaves the screen when it opens: ' + top(x.firstElementChild));
+      say(Math.abs(top(x) - top(x.firstElementChild)) < 1, name + ' opens in the middle of its answer');
       w.scrollTo(0, x.getBoundingClientRect().bottom + w.scrollY - w.innerHeight * 0.7);
       await wait(500);
       if (x.offsetHeight > w.innerHeight * 2) say(Math.abs(top(x.firstElementChild)) < 1, name + ' does not stay on top while it is read');

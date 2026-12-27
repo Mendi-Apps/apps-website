@@ -189,7 +189,8 @@
      where it was, although a long answer closes above it, brings it up when it is low on the
      screen, and puts it in the address, so the link copied from there opens it. */
   var questions = document.querySelectorAll('.q'), root = document.documentElement;
-  function top(q) { return q.firstElementChild.getBoundingClientRect().top; }
+  /* Where an answer begins. Its question may be lower than that, while it stays on top. */
+  function start(q) { return q.getBoundingClientRect().top; }
   function only(chosen) {
     each(questions, function (q) { if (q !== chosen) q.open = false; });
     if (chosen) chosen.open = true;
@@ -205,10 +206,10 @@
     var question = q.firstElementChild, answer = q.lastElementChild;
     question.addEventListener('click', function (e) {
       e.preventDefault();
-      var was = top(q);
+      var was = question.getBoundingClientRect().top;
       only(q.open ? null : q);
-      move(top(q) - was);
-      if (q.open && top(q) > innerHeight * 0.45) move(q.getBoundingClientRect().top, calm ? 'instant' : 'smooth');
+      move(start(q) - was);
+      if (q.open && start(q) > innerHeight * 0.45) move(start(q), calm ? 'instant' : 'smooth');
       address(q.open ? '#' + answer.id : '');
     });
     /* A browser that does not know they share a name, or that opened one to show what was searched for. */
@@ -219,7 +220,7 @@
     var id = location.hash.slice(1), el = id && document.getElementById(id), q = el && el.closest('.q');
     if (!q) return;
     only(q);
-    if (el === q.lastElementChild) move(q.getBoundingClientRect().top); else el.scrollIntoView({ behavior: 'instant' });
+    if (el === q.lastElementChild) move(start(q)); else el.scrollIntoView({ behavior: 'instant' });
   }
   if (questions.length) {
     follow();
