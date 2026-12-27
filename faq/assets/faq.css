@@ -22,7 +22,8 @@ p { margin: 0 0 12px; text-wrap: pretty; }
 article { scroll-margin-top: 64px; }
 article > section { margin-top: 64px; }
 .lead p { max-width: 38em; font-size: 18px; color: #cfcfcf; }
-.list { margin: 0 0 32px; padding: 0; list-style: none; }
+article + article { margin-top: 96px; padding-top: 64px; border-top: 1px solid var(--line); }
+.list { display: grid; gap: 8px; margin: 0 0 40px; padding: 0; list-style: none; font-size: 18px; }
 
 svg { display: block; }
 svg[role=img] { direction: ltr; }
@@ -37,7 +38,7 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 .says { display: grid; min-height: 4.1em; font: 500 21px/1.35 'IBM Plex Serif', Georgia, serif; }
 .says p { margin: 0; animation: rise .35s ease-out; }
 
-.track { position: relative; height: 74px; margin-top: 14px; }
+.track { --tall: 74px; position: relative; height: var(--tall); margin-top: 14px; }
 .lane { position: absolute; inset: auto 0 0; height: 6px; border-radius: 3px; background: var(--bg3); overflow: hidden; }
 .lane i { position: absolute; inset-block: 0; inset-inline-start: 0; width: calc(var(--p) * (100% - 48px) + 24px); background: var(--accent); }
 .arch { position: absolute; bottom: 4px; inset-inline-end: -4px; width: 56px; height: 72px; fill: none; stroke: #cfd4da; stroke-width: 3; stroke-linecap: round; }
@@ -51,13 +52,28 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 .done .runner .won { display: inline; animation: jump .5s ease-out 3; }
 [dir=rtl] .runner { transform: scaleX(-1); }
 .track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; opacity: 0; cursor: grab; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
-.track input::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 74px; }
-.track input::-moz-range-thumb { width: 48px; height: 74px; border: 0; }
+.track input::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: var(--tall); }
+.track input::-moz-range-thumb { width: 48px; height: var(--tall); border: 0; }
 .track:has(input:focus-visible) .pin { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+/* A road that goes up and down: --h is how high the runner is, --up a flag, --at how far. */
+.hill { --tall: 112px; --high: 38px; }
+.hill .pin { bottom: calc(5px + var(--h) * var(--high)); }
+.hill .land, .hill .path-all, .hill .path-done { position: absolute; bottom: 3px; inset-inline-start: 24px; width: calc(100% - 48px); height: var(--high); overflow: visible; fill: none; stroke-width: 6; }
+.hill .land { bottom: 0; height: calc(var(--high) + 3px); fill: #202327; }
+.hill path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.hill .path-all { stroke: var(--bg3); }
+.hill .path-done { stroke: var(--accent); clip-path: inset(-10px calc(100% - var(--p) * 100%) -10px -10px); }
+[dir=rtl] .hill :is(.land, .path-all, .path-done, .post) { transform: scaleX(-1); }
+.post { position: absolute; bottom: calc(6px + var(--up) * var(--high)); inset-inline-start: calc(14px + var(--at) * (100% - 48px)); width: 20px; height: 40px; fill: none; stroke: #cfd4da; stroke-width: 2.5; stroke-linecap: round; }
+.post .flag { fill: #2f66bd; stroke: #2f66bd; stroke-width: 1; }
 .marks { display: flex; justify-content: space-between; margin-top: 8px; font: 400 13px/1 'IBM Plex Mono', monospace; color: var(--muted); }
 .marks span { flex: 1; }
 .marks span:nth-child(2) { text-align: center; }
 .marks span:nth-child(3) { text-align: end; }
+.marks.goals { position: relative; height: 34px; }
+.marks.goals span { position: absolute; inset-inline-start: calc(24px + var(--at) * (100% - 48px)); transform: translateX(-50%); text-align: center; white-space: nowrap; }
+[dir=rtl] .goals span { transform: translateX(50%); }
+.goals b { display: block; margin-top: 7px; font-weight: 500; color: var(--fg); }
 .buttons { display: flex; gap: 10px; margin-top: 20px; }
 
 .big, .mini { display: grid; place-items: center; border: 1px solid var(--line); background: var(--bg3); color: var(--fg); cursor: pointer; padding: 0; }
@@ -71,6 +87,8 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 
 .watch [data-cell] { transition: opacity .25s; }
 .picked [data-cell]:not(.on) { opacity: .28; }
+/* Done: what is left to look at is the result. */
+[data-sums=Split].done .watch [data-cell]:not(.on, .ring) { opacity: .28; }
 .watch .ring { fill: none; stroke: var(--accent); stroke-width: 5; }
 .watch .ring:not(.on) { opacity: 0; }
 
@@ -101,7 +119,8 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 .words h4::before { content: counter(step) '. '; color: var(--accent); }
 .words p { color: #cfcfcf; }
 .words b { color: var(--fg); font-weight: 600; }
-.words .note { font-size: 15px; color: var(--muted); }
+.note { font-size: 15px; color: var(--muted); }
+.words .note { color: var(--muted); }
 .gets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px; margin: 0 0 14px; }
 .get { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 10px; color: var(--fg); line-height: 1.35; text-decoration: none; }
 .get b { color: inherit; }
@@ -147,6 +166,8 @@ figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-st
 @media (min-width: 760px) {
   main { padding-top: 44px; }
   article > section { margin-top: 88px; }
+  article + article { margin-top: 128px; padding-top: 96px; }
+  .step:last-child:nth-child(odd) { grid-column: 1 / -1; }
   article > .race { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 40px; padding: 32px 48px; }
   .says { font-size: 27px; min-height: 4.2em; }
   .steps { grid-template-columns: 1fr 1fr; }

@@ -60,15 +60,20 @@ const width = (text) => [...text].reduce((sum, c) => sum + (/[\u0e31\u0e34-\u0e3
 
 const word = (x, y, size, text, extra = '') => `<text x="${x}" y="${(y + size * 0.355).toFixed(1)}" font-size="${size}" text-anchor="middle"${extra}>${esc(text)}</text>`;
 
-/* What the field shows, in the middle of 0,0. */
-function field(S, km, opts = {}) {
-  const v = Pacer.screen(km), h = Pacer.heart(km);
-  const cell = (k, body) => `<g data-cell="${k}">${body}</g>`;
-  const rings = opts.rings ? Object.keys(CELLS).map((k) => `<path class="ring" data-cell="${k}" d="${CELLS[k]}"/>`).join('') : '';
+const cell = (k, body) => `<g data-cell="${k}">${body}</g>`;
+const ringsOf = (cells) => Object.keys(cells).map((k) => `<path class="ring" data-cell="${k}" d="${cells[k]}"/>`).join('');
+/* The arc of the heart rate, the same in the Pacer and in Split Pacer Pro. */
+function arcOf(h) {
   const [bx, by] = at(h.angle, R - 13.5);
-  const heart = opts.heart ? `<g data-cell="hr"><path d="${arcPath(240, -60, ARC)}" fill="none" stroke="#000" stroke-width="6.2"/>${
+  return `<g data-cell="hr"><path d="${arcPath(240, -60, ARC)}" fill="none" stroke="#000" stroke-width="6.2"/>${
     DIM.map((c, i) => `<path data-zone="${i}" d="${arcPath(239 - 60 * i, 181 - 60 * i, ARC)}" fill="none" stroke="${i === h.zone ? BRIGHT[i] : c}" stroke-width="4.3"/>`).join('')
-  }<g data-k="bubble" transform="translate(${bx} ${by})"><circle r="13" fill="${BRIGHT[h.zone]}"/>${word(0, 0, 13.5, h.bpm, ' fill="#000" data-k="bpm"')}</g></g>` : '';
+  }<g data-k="bubble" transform="translate(${bx} ${by})"><circle r="13" fill="${BRIGHT[h.zone]}"/>${word(0, 0, 13.5, h.bpm, ' fill="#000" data-k="bpm"')}</g></g>`;
+}
+
+/* What the Pacer shows, in the middle of 0,0. */
+function field(S, km, opts = {}) {
+  const v = Pacer.screen(km);
+  const rings = opts.rings ? ringsOf(CELLS) : '', heart = opts.heart ? arcOf(Pacer.heart(km)) : '';
   return `<g ${FACE} fill="#fff">
 <path d="${CELLS.gap}" fill="${v.ahead ? '#00FF00' : '#FF0000'}" data-k="box" data-cell="gap"/>
 <path d="M-${X}-54H${X}M-${R} 0H${R}M-${X} 54H${X}M0-54V54" stroke="#fff" stroke-width=".9" fill="none"/>
@@ -84,6 +89,7 @@ ${heart}${rings}</g>`;
 /* The whole watch: strap, body, buttons and screen. Two on the right, three on the left. */
 const BUTTONS = { light: 213, menu: 180, down: 147, start: -33, back: 33 };
 let count = 0;
+const newPage = () => { count = 0; };
 function watch(screen, opts = {}) {
   const id = 'w' + (++count), strap = opts.strap || 46, end = 126 + strap;
   const band = (s) => `<path d="M-60 ${s * 92}L-53 ${s * (end - 12)}Q-52 ${s * end}-40 ${s * end}H40Q52 ${s * end} 53 ${s * (end - 12)}L60 ${s * 92}Z" fill="url(#${id}s)"/>
@@ -111,18 +117,25 @@ function press(k, list, still) {
 
 const svg = (box, label, body, cls = '') => `<svg viewBox="${box}"${cls ? ` class="${cls}"` : ''} role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
 
+/* What changes from one app to the other: the screen, the moment of the example that the
+   still drawings show, the shape of each number on the screen and the lines between them,
+   the icon, and how large the watch is in the steps. */
+const PACER = {
+  sums: Pacer, field, km: Pacer.STILL, cells: CELLS, lines: `M-${X}-54H${X}M-${R} 0H${R}M-${X} 54H${X}M0-54V54`,
+  icon: '/img/pacer.jpeg', size: 0.74, strap: 50
+};
+
 function raceWatch(S) {
-  return svg('-150 -174 300 348', S.race.alt, watch(field(S, 5, { heart: true, rings: true })), 'watch');
+  return svg('-150 -174 300 348', S.race.alt, watch(S.app.field(S, S.app.km, { heart: true, rings: true })), 'watch');
 }
 function partsWatch(S) {
-  return svg('-150 -152 300 304', S.parts.alt, watch(field(S, 5, { heart: true, rings: true }), { strap: 24 }), 'watch');
+  return svg('-150 -152 300 304', S.parts.alt, watch(S.app.field(S, S.app.km, { heart: true, rings: true }), { strap: 24 }), 'watch');
 }
 
 /* The small map beside each explanation: where on the screen that number is. */
-function map(k) {
-  const lines = `<path d="M-${X}-54H${X}M-${R} 0H${R}M-${X} 54H${X}M0-54V54"/>`;
+function map(S, k) {
   const arc = `<path class="here-arc" d="${arcPath(240, -60, 100)}"/>`;
-  return `<svg class="map" viewBox="-116 -116 232 232" aria-hidden="true">${k === 'hr' ? '' : `<path class="here" d="${CELLS[k]}"/>`}<circle r="${R}"/>${lines}${k === 'hr' ? arc : ''}</svg>`;
+  return `<svg class="map" viewBox="-116 -116 232 232" aria-hidden="true">${k === 'hr' ? '' : `<path class="here" d="${S.app.cells[k]}"/>`}<circle r="${R}"/><path d="${S.app.lines}"/>${k === 'hr' ? arc : ''}</svg>`;
 }
 
 /* ---------- the runner: the stick man of the app's own icon ---------- */
@@ -146,7 +159,7 @@ const man = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k}) transla
 const gear = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#fff"><circle r="9" stroke-width="5"/>${Array.from({ length: 8 }, (_, i) => `<path d="M0-12V-17" stroke-width="6" transform="rotate(${i * 45})"/>`).join('')}</g>`;
 const arch = `<svg class="arch" viewBox="0 0 56 72" aria-hidden="true"><path class="flag" d="M5 6H51V18H5Z"/><path d="M5 4V70M51 4V70M5 6H51M5 18H51"/><path class="stripes" d="M13 6l-4 12M23 6l-4 12M33 6l-4 12M43 6l-4 12"/></svg>`;
 
-/* ---------- the four steps, all on 320 x 270 ---------- */
+/* ---------- the steps, all on 320 x 270 ---------- */
 
 const BOX = '0 0 320 270';
 const small = (x, y, k, body) => `<g transform="translate(${x} ${y}) scale(${k})">${body}</g>`;
@@ -157,7 +170,7 @@ const phone = (x, y, w, h, body) => `<g class="fit" transform="translate(${x} ${
 /* 1. The app goes from the phone to the watch. */
 function install(S) {
   const still = 3;
-  const icon = (x, y, w) => `<image href="/img/pacer.jpeg" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
+  const icon = (x, y, w) => `<image href="${S.app.icon}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
   const button = (fill, body) => `<g class="fit"><rect x="16" y="150" width="108" height="34" rx="17" fill="${fill}"/>${body}</g>`;
   const arrow = '<path d="M70 157V173M62.5 166.5L70 174L77.5 166.5M61 178.5H79" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
   const left = phone(10, 14, 140, 242, `
@@ -228,29 +241,34 @@ ${item(5, lines(add))}
 ${on('6', still, `<circle r="50" fill="none" stroke="#fff" stroke-width="4"/><circle r="38" fill="${BLUE}"/><g ${FACE} fill="#fff">${word(0, 0, 40, '1')}</g>`)}
 ${item(7, lines('Connect IQ'))}
 ${item(8, lines(S.names.name))}
-${on('9', still, field(S, 5))}`;
+${on('9', still, S.app.field(S, S.app.km))}`;
   return {
     still, times: [1600, 1300, 1100, 1100, 1100, 1100, 1500, 1300, 1500, 3200],
-    body: small(160, 135, 0.74, watch(screen, { strap: 50, over: press('menu', '0', still) + press('start', '1-8', still) }))
+    body: small(160, 135, S.app.size, watch(screen, { strap: S.app.strap, over: press('menu', '0', still) + press('start', '1-8', still) }))
   };
 }
 
-/* 4. From another data screen to Pacer. */
+/* 4. From another data screen to the one of the app. */
+const other = `<g ${FACE} fill="#fff"><path d="M-${X}-36H${X}M-${X} 36H${X}" stroke="#fff" stroke-width=".9"/>
+<path d="M-40-81c-6-9-20-2-13 8l13 13l13-13c7-10-7-17-13-8Z" fill="#E53935"/>${word(16, -70, 38, '152')}${word(0, 0, 50, '3:07')}${word(0, 68, 32, '0.60 km')}</g>`;
 function go(S) {
   const still = 2;
-  const other = `<g ${FACE} fill="#fff"><path d="M-${X}-36H${X}M-${X} 36H${X}" stroke="#fff" stroke-width=".9"/>
-<path d="M-40-81c-6-9-20-2-13 8l13 13l13-13c7-10-7-17-13-8Z" fill="#E53935"/>${word(16, -70, 38, '152')}${word(0, 0, 50, '3:07')}${word(0, 68, 32, '0.60 km')}</g>`;
   const screens = moved([[0, 0, 0], [2, 0, -216]], still, other + `<g transform="translate(0 216)">${field(S, 0.62)}</g>`);
   return {
     still, times: [1500, 800, 3000],
-    body: small(160, 135, 0.74, watch(screens, { strap: 50, over: press('down', '1', still) }))
+    body: small(160, 135, S.app.size, watch(screens, { strap: S.app.strap, over: press('down', '1', still) }))
   };
 }
 
 const STEPS = { install, goal, add, go };
+PACER.steps = STEPS;
 function step(k, S) {
-  const d = STEPS[k](S);
+  const d = S.app.steps[k](S);
   return { still: d.still, times: d.times, svg: svg(BOX, S.steps[k].alt, d.body) };
 }
 
-module.exports = { raceWatch, partsWatch, map, runner, arch, step, inside, esc, CELLS: [...Object.keys(CELLS), 'hr'] };
+module.exports = {
+  PACER, raceWatch, partsWatch, map, runner, arch, step, inside, esc, newPage, time: Pacer.time,
+  /* for the drawings of the other apps */
+  parts: { R, BLUE, FACE, on, moved, width, word, cell, ringsOf, arcOf, watch, press, small, say, phone, other, STEPS }
+};
