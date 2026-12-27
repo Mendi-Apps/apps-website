@@ -92,7 +92,7 @@ article > .race { display: grid; gap: 22px; margin-top: 28px; padding: 24px 20px
 .picked [data-cell]:not(.on) { opacity: .28; }
 /* Done: what is left to look at is the result. */
 [data-sums=Split].done .watch [data-cell]:not(.on, .ring) { opacity: .28; }
-.watch .ring { fill: none; stroke: var(--accent); stroke-width: 5; }
+.ring { fill: none; stroke: var(--accent); stroke-width: 5; }
 .watch .ring:not(.on) { opacity: 0; }
 
 .leg, .shin, .arm { animation: 0s linear infinite paused; }
