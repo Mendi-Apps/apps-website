@@ -1,5 +1,6 @@
 /* The drawings of the FAQ, made with code: no picture files, no artwork of others.
-   Every text comes from text/<lang>.js.
+   The only words in them are the ones of the app and of the watch, from names.js: what is
+   not known for sure is a picture, never a translation of ours.
 
    A drawing that moves is a row of scenes. These attributes say what each scene shows,
    and faq.js does nothing but change the scene:
@@ -53,6 +54,10 @@ const ARC = 104.4;
 const at = (deg, r) => { const a = deg * Math.PI / 180; return [(r * Math.cos(a)).toFixed(2), (-r * Math.sin(a)).toFixed(2)]; };
 const arcPath = (from, to, r) => `M${at(from, r).join(' ')}A${r} ${r} 0 ${from - to > 180 ? 1 : 0} 1 ${at(to, r).join(' ')}`;
 
+/* About how wide a text is, for each unit of its size: enough to choose the size, and
+   check.html measures the real thing. */
+const width = (text) => [...text].reduce((sum, c) => sum + (/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c) ? 0 : /[\u2e80-\ud7ff\uff00-\uff60]/.test(c) ? 1 : /[A-ZА-ЯΑ-Ω&мшщжюыф]/.test(c) ? 0.62 : /[ .,:;iljtfr'()]/.test(c) ? 0.3 : 0.53), 0);
+
 const word = (x, y, size, text, extra = '') => `<text x="${x}" y="${(y + size * 0.355).toFixed(1)}" font-size="${size}" text-anchor="middle"${extra}>${esc(text)}</text>`;
 
 /* What the field shows, in the middle of 0,0. */
@@ -68,11 +73,11 @@ function field(S, km, opts = {}) {
 <path d="${CELLS.gap}" fill="${v.ahead ? '#00FF00' : '#FF0000'}" data-k="box" data-cell="gap"/>
 <path d="M-${X}-54H${X}M-${R} 0H${R}M-${X} 54H${X}M0-54V54" stroke="#fff" stroke-width=".9" fill="none"/>
 ${cell('dist', word(0, -80, 25, v.dist, ' data-k="dist"'))}
-${cell('own', word(-52, -39, 21.5, S.app.avg, ' data-k="who"') + word(-52, -15, 21.5, v.avg, ' data-k="own"'))}
+${cell('own', word(-52, -39, 21.5, S.names.avg, ' data-k="who"') + word(-52, -15, 21.5, v.avg, ' data-k="own"'))}
 ${cell('left', word(48, -39, 21.5, v.left, ' data-k="left"') + word(48, -15, 21.5, v.eta, ' data-k="eta"'))}
 ${cell('need', word(-52, 27, 25, v.need, ' data-k="need"'))}
 ${cell('gap', word(48, 27, 25, v.gap, ' fill="#000" data-k="gap"'))}
-${cell('time', word(0, 67, 21.5, S.app.time) + word(0, 91, 21.5, v.time, ' data-k="time"'))}
+${cell('time', word(0, 67, 21.5, S.names.time) + word(0, 91, 21.5, v.time, ' data-k="time"'))}
 ${heart}${rings}</g>`;
 }
 
@@ -136,6 +141,9 @@ const runner = `<svg class="runner" viewBox="0 0 48 56" aria-hidden="true">
 <circle cx="24" cy="11" r="6"/>
 </g>
 </svg>`;
+/* The same man standing still, to put in another drawing. */
+const man = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k}) translate(-24 -28)" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 19L18 26L24 31M22 34L20 43L12 47M26 17L22 34L29 41L27 51M25 19L30 27L37 23"/><circle cx="28" cy="10" r="5" fill="#fff" stroke="none"/></g>`;
+const gear = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#fff"><circle r="9" stroke-width="5"/>${Array.from({ length: 8 }, (_, i) => `<path d="M0-12V-17" stroke-width="6" transform="rotate(${i * 45})"/>`).join('')}</g>`;
 const arch = `<svg class="arch" viewBox="0 0 56 72" aria-hidden="true"><path class="flag" d="M5 6H51V18H5Z"/><path d="M5 4V70M51 4V70M5 6H51M5 18H51"/><path class="stripes" d="M13 6l-4 12M23 6l-4 12M33 6l-4 12M43 6l-4 12"/></svg>`;
 
 /* ---------- the four steps, all on 320 x 270 ---------- */
@@ -149,17 +157,16 @@ const phone = (x, y, w, h, body) => `<g class="fit" transform="translate(${x} ${
 /* 1. The app goes from the phone to the watch. */
 function install(S) {
   const still = 3;
-  const t = S.steps.install;
   const icon = (x, y, w) => `<image href="/img/pacer.jpeg" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
   const button = (fill, body) => `<g class="fit"><rect x="16" y="150" width="108" height="34" rx="17" fill="${fill}"/>${body}</g>`;
-  const label = (text, fill) => say(70, 172, 14, text, ` text-anchor="middle" font-weight="600" fill="${fill}"`);
+  const arrow = '<path d="M70 157V173M62.5 166.5L70 174L77.5 166.5M61 178.5H79" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
   const left = phone(10, 14, 140, 242, `
 ${icon(38, 34, 64)}
-${say(70, 122, 14, S.app.name, ' text-anchor="middle" font-weight="600" fill="#15171a"')}
+${say(70, 122, 14, S.names.name, ' text-anchor="middle" font-weight="600" fill="#15171a"')}
 <path d="M34 136H106" stroke="#c9ced4" stroke-width="5" stroke-linecap="round"/>
-${on('0-1', still, button(BLUE, label(t.get, '#fff')))}
+${on('0-1', still, button(BLUE, arrow))}
 ${on('2', still, button('#c9d9f5', '<rect class="fillup" x="16" y="150" width="108" height="34" rx="17" fill="#3b82f6"/>'))}
-${on('3', still, button('#dff3e4', label(t.done, '#17692f')))}
+${on('3', still, button('#dff3e4', tick(70, 167, 1, '#17692f')))}
 <path d="M24 204H116M24 218H88" stroke="#d9dde2" stroke-width="5" stroke-linecap="round"/>
 ${on('1', still, '<circle class="tap" cx="98" cy="172" r="15" fill="#15171a" fill-opacity=".2" stroke="#15171a" stroke-width="2"/>')}`);
   const right = small(238, 134, 0.56, watch(`
@@ -173,10 +180,10 @@ ${on('3', still, `<circle r="60" fill="#35B844"/>${tick(0, 1, 3.4, '#fff')}`)}`)
 /* 2. The goal, typed in the settings of the app on the phone. */
 function goal(S) {
   const still = 14;
-  const A = S.app;
+  const A = S.names;
   const value = (y, steps) => steps.map(([list, text]) => on(list, still, say(20, y, 15, text, ' font-weight="600" fill="#15171a"'))).join('');
   const caret = (list, y, chars) => on(list, still, `<path class="caret" d="M${21.5 + chars * 9} ${y - 13}v17" stroke="${BLUE}" stroke-width="2"/>`);
-  const row = (y, label, focus, body) => `${say(14, y, 12, label, ' fill="#4a5058"')}
+  const row = (y, label, focus, body) => `${say(14, y, Math.min(12, 158 / width(label)).toFixed(1), label, ' fill="#4a5058"')}
 <rect x="14" y="${y + 6}" width="158" height="26" rx="6" fill="#fff" stroke="#b9bfc7"/>${on(focus, still, `<rect x="14" y="${y + 6}" width="158" height="26" rx="6" fill="none" stroke="${BLUE}" stroke-width="2.5"/>`)}${body}`;
   const y = [58, 104, 150, 196];
   const typed = ['1', '10', '100', '1000', '10000'];
@@ -192,24 +199,35 @@ ${row(y[3], A.seconds, '13', value(y[3] + 24, [['0-14', '0']]) + caret('13', y[3
     still,
     times: [1200, 350, 170, 170, 170, 170, 200, 1300, 350, 500, 350, 230, 600, 500, 3200],
     body: left +
-      on('7-14', still, brace(72, 96) + mark(93, S.steps.goal.distance)) +
-      on('14', still, brace(118, 234) + mark(185, S.steps.goal.time))
+      on('7-14', still, brace(72, 96) + mark(93, '10 km')) +
+      on('14', still, brace(118, 234) + mark(185, '50:00'))
   };
 }
 
-/* 3. The menus of the watch, down to Pacer. */
+/* 3. The menus of the watch, down to Pacer. A long name gets smaller, and then two lines. */
+function lines(text) {
+  const cuts = [...text].map((c, i) => (c === ' ' ? [text.slice(0, i), text.slice(i + 1)] : null)).filter(Boolean);
+  const size = (list) => Math.min(26, 190 / Math.max(...list.map(width)));
+  if (size([text]) >= 20 || !cuts.length) return word(0, 0, size([text]).toFixed(1), text);
+  const two = cuts.sort((a, b) => size(b) - size(a))[0], s = Math.min(22, size(two));
+  return word(0, -12, s.toFixed(1), two[0]) + word(0, 12, s.toFixed(1), two[1]);
+}
 function add(S) {
   const still = 8;
-  const t = S.steps.add;
-  const item = (n, text) => on(String(n), still, `<rect x="-104" y="-27" width="208" height="54" rx="8" fill="${BLUE}"/>
+  const [activities, screens, add] = S.names.menus;
+  const item = (n, body) => on(String(n), still, `<rect x="-104" y="-27" width="208" height="54" rx="8" fill="${BLUE}"/>
 <path d="M-46-62H46M-32-88H32M-46 62H46M-32 88H32" stroke="#5a626b" stroke-width="9" stroke-linecap="round"/>
-<g ${FACE} fill="#fff">${word(0, 0, text.length > 14 ? 23 : 26, text)}</g>`, 'menu fit');
+<g ${FACE} fill="#fff">${body}</g>`, 'menu fit');
   const screen = `
 ${on('0', still, `<g ${FACE} fill="#fff">${word(0, 0, 56, '10:09')}</g>`)}
-${t.path.slice(1, 6).map((text, i) => item(i + 1, text)).join('\n')}
-${on('6', still, `<circle r="50" fill="none" stroke="#fff" stroke-width="4"/><circle r="38" fill="${BLUE}"/><g ${FACE} fill="#fff">${word(0, 0, 40, '1')}${word(0, 78, 25, t.path[6])}</g>`)}
-${item(7, t.path[7])}
-${item(8, t.path[8])}
+${item(1, lines(activities))}
+${item(2, man(0, 0, 0.8))}
+${item(3, man(-20, 0, 0.8) + gear(20, 0, 1.05))}
+${item(4, lines(screens))}
+${item(5, lines(add))}
+${on('6', still, `<circle r="50" fill="none" stroke="#fff" stroke-width="4"/><circle r="38" fill="${BLUE}"/><g ${FACE} fill="#fff">${word(0, 0, 40, '1')}</g>`)}
+${item(7, lines('Connect IQ'))}
+${item(8, lines(S.names.name))}
 ${on('9', still, field(S, 5))}`;
   return {
     still, times: [1600, 1300, 1100, 1100, 1100, 1100, 1500, 1300, 1500, 3200],

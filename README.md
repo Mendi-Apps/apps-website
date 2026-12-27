@@ -275,13 +275,15 @@ on-page data exists (never invent them — it violates schema policy).
 
 Answers for people who use the apps, with drawings that move. Each question has an address of its own (`https://apps.mmendelson.com/faq/en/#pacer`), to send to a user or to put in a store description; `/faq/#pacer` picks the language by itself.
 
-**Under review.** The first question is "How do I use the Pacer Data Field?", in English only. The other languages come after the owner approves the English one. Until then the page is `noindex`, is not in `sitemap.xml` and nothing links to it.
+**Under review.** The first question is "How do I use the Pacer Data Field?", in the 28 languages of the site. Until the owner opens it, the page is `noindex`, is not in `sitemap.xml` and nothing links to it.
 
 It does not take part in the ABC test: it loads neither `ab.js` nor the test's settings.
 
 | File | What it is |
 |---|---|
 | `faq/build/text/{lang}.js` | All the words of one language, and nothing else |
+| `faq/build/names.js` | The words inside the drawings: the ones of the app and of the watch menus, never ours |
+| `faq/build/app-strings.json` | The app's own words, copied from its source by `app-strings.js`. **Do not edit by hand** |
 | `faq/build/drawings.js` | The drawings: watch, phone, runner. No words in it |
 | `faq/build/build.js` | Puts the page together and writes `faq/index.html`, `faq/{lang}/index.html` and `faq/assets/family.css`. **Do not edit those by hand** |
 | `faq/assets/pacer.js` | The numbers of the example race, with the same sums as the data field |
@@ -302,9 +304,21 @@ The bar, the footer, the cookie notice, the analytics and the store links are re
 
 **How the drawings move.** Each drawing is one SVG with scenes. `data-scenes` on its `<figure>` has the time of each scene; `data-on` says in which scenes a part shows, `data-move` where it goes, `data-lit` when a name of the path lights up. A drawing only moves while it is on the screen, and each one has a pause button. The page is written in the scene that explains the most (`data-still`), so it is complete without JavaScript and for visitors who asked their phone for less movement.
 
-**Store buttons.** A paid app has two, always together and in this order: "Try it free" goes to the listing with the free trial (`kiezelpay` in `index.html`) and "Buy now" to the one paid through Garmin (`garmin-pay`). The app is the same in both, and the page says that either one will do. No prices. The names are the ones of the home page: for a new language, copy `try` and `gpay` from `v2/build/strings.js`.
+**Store buttons.** A paid app has two, always together and in this order: "Try it free" goes to the listing with the free trial (`kiezelpay` in `index.html`) and "Buy now" to the one paid through Garmin (`garmin-pay`). The app is the same in both, and the page says that either one will do. No prices. The names are the ones of the home page, read from `try` and `gpay` in `v2/build/strings.js`.
 
 **Drawing rules.** Whole watch always, never cut. No Garmin logo or artwork. What the screen shows comes from the source of the data field, not from memory: names from its `strings.xml`, sums from its view.
+
+**Words inside a drawing.** Only what the app and the watch really write in that language. The app has 5 languages (English, French, German, Portuguese, Russian); in the other 23 it writes in English, so the drawing does too. The menus of the watch come from Garmin's manuals. A name that no source confirms is a picture (the runner for Run, the runner and a gear for Run Settings, a circle with a 1 for one field). `test.js` fails when a drawing has any other word.
+
+When the app gets a new language or changes a word:
+
+```sh
+node faq/build/app-strings.js <source of the app> && node faq/build/build.js
+```
+
+A language that is new in the app also needs its line in `APP`, in `names.js`.
+
+**Texts.** Nobody reviews the 28 languages after us, so write each one as a runner of that country would say it, not word by word from the English, and read it again later without the English beside it. Use the names of the Garmin menus in that language for "activity" and "data screen", talk to the reader in the same way (formal or not) as the rest of the site does, and never make the trial sound like it ends in a charge. The field works in any activity with distance: the example is a run, the text is not only for runners.
 
 ### Adding a question
 
@@ -317,7 +331,7 @@ The bar, the footer, the cookie notice, the analytics and the store links are re
 ### Adding a language
 
 1. Copy `faq/build/text/en.js` to `faq/build/text/{code}.js`, with the codes of the privacy policy (`pt`, `pt-pt`, `zh-cn`, `he`...), and translate it.
-2. `app` in that file is what the app itself writes: copy it from the data field's `strings.xml` in that language, and keep the English where the app has no translation.
+2. In `faq/build/names.js`, add the names of the watch menus from Garmin's manual in that language, and the app's own language to `APP` if it has it.
 3. Run `build.js`. The language menu, `/faq/` and the `hreflang` links take the new page by themselves.
 4. Open `check.html?lang={code}` and look at it with `?view=`. Longer words are what breaks.
 

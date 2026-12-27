@@ -22,7 +22,7 @@ article > section { margin-top: 64px; }
 .lead p { max-width: 38em; font-size: 18px; color: #cfcfcf; }
 .list { margin: 0 0 32px; padding: 0; list-style: none; }
 
-svg { display: block; }
+svg { display: block; direction: ltr; }
 .i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- the race ---------- */
