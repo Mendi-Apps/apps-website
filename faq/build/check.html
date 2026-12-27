@@ -15,12 +15,17 @@ a{color:#9cc2ff}
 <body>
 <!--
   Not a page for visitors. It opens the FAQ at phone sizes and measures it: nothing may
-  be cut, stick out or be too small to read, in any language. Then it pauses the race.
+  be cut, stick out or be too small to read, in any language, with every question closed
+  and with each one open. Then it opens and closes them, and pauses the race.
 
   ?                                 measure every language at every size
   ?lang=pt,he&w=320,360             only that
   ?view=320,360,412&lang=pt         look at it, side by side
-  &at=pacer-goal                    from that part of the page on (the id of any element)
+  &at=pacer-goal                    from that part of the page on (the id of any element);
+                                    its question opens
+  &ref=claude/some-branch           the same, with the pages, styles and scripts of a branch of
+                                    this repo, before it is live. GitHub takes up to 5 minutes
+                                    to show a new push; the full id of a commit has no wait
   &h=800                            the height of the phone
 
   Google Analytics is left out of the pages opened here.
@@ -36,8 +41,24 @@ a{color:#9cc2ff}
   const stage = document.getElementById('stage'), log = document.getElementById('log'), verdict = document.getElementById('verdict');
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  const ref = /^(claude\/[a-z0-9-]+|[0-9a-f]{40})$/.test(q.get('ref') || '') ? 'https://raw.githubusercontent.com/Mendi-Apps/apps-website/' + q.get('ref') : '';
+  const text = async (path) => {
+    const r = await fetch(ref + path, { cache: 'no-store' });
+    if (!r.ok) throw new Error(path + ': ' + r.status);
+    return r.text();
+  };
+  /* The page of a branch, with its own styles and scripts written inside it. */
+  async function page(lang) {
+    let html = await text('/faq/' + lang + '/index.html');
+    if (ref) for (const [tag, path] of html.matchAll(/<(?:link rel="stylesheet" href|script src)="(\/faq\/assets\/[^"?]+)[^>]*>(?:<\/script>)?/g)) {
+      const body = await text(path);
+      html = html.replace(tag, () => (path.endsWith('.css') ? '<style>' + body + '</style>' : '<script>' + body + '<\/script>'));
+    }
+    return html;
+  }
+
   async function open(lang, w, h) {
-    const html = (await (await fetch('/faq/' + lang + '/', { cache: 'no-store' })).text())
+    const html = (await page(lang))
       .replace(/<script async src="https:\/\/www\.googletagmanager[^>]*><\/script>/, '')
       .replace('<head>', '<head><script>window.errs=[];addEventListener("error",function(e){errs.push(e.message||"could not load "+(e.target.src||e.target.href))},true)<\/script><style>::-webkit-scrollbar{display:none}.measure .off{display:inline!important}#consent-bar{display:none!important}</style>');
     const f = document.createElement('iframe');
@@ -87,11 +108,48 @@ a{color:#9cc2ff}
     return bad;
   }
 
+  const top = (e) => e.getBoundingClientRect().top;
+  const press = async (question) => { question.firstElementChild.click(); await wait(400); };
+
+  /* Every question closed, and then each one open. */
+  async function measureAll(f) {
+    const bad = measure(f);
+    for (const x of f.contentDocument.querySelectorAll('.q')) {
+      await press(x);
+      measure(f).forEach((b) => { if (!bad.includes(b)) bad.push(b); });
+    }
+    return bad;
+  }
+
+  /* One answer at a time, and the question pressed never leaves the screen. */
+  async function turns(f) {
+    const w = f.contentWindow, d = f.contentDocument, all = [...d.querySelectorAll('.q')], bad = [];
+    const say = (ok, what) => { if (!ok) bad.push(what); };
+    const seen = (x) => top(x.firstElementChild) > -1 && top(x.firstElementChild) < w.innerHeight * 0.6;
+    say(all.every((x) => !x.open), 'one starts open');
+    for (const x of [...all, ...all.slice().reverse()]) {
+      const name = x.lastElementChild.id;
+      await press(x);
+      await wait(700);
+      say(all.every((y) => y.open === (y === x)), name + ' does not open alone');
+      say(seen(x), name + ' leaves the screen when it opens: ' + top(x.firstElementChild));
+      w.scrollTo(0, x.getBoundingClientRect().bottom + w.scrollY - w.innerHeight * 0.7);
+      await wait(500);
+      if (x.offsetHeight > w.innerHeight * 2) say(Math.abs(top(x.firstElementChild)) < 1, name + ' does not stay on top while it is read');
+      say(!all.some((y) => y !== x && y.querySelector('.playing')), 'something plays in a closed answer');
+    }
+    await press(all[0]);
+    say(all.every((x) => !x.open) && seen(all[0]), 'the last one does not close in place');
+    return bad;
+  }
+
   /* Paused, the race still shows the words of the place it was dragged to, and nothing
      goes on moving in a drawing that is not playing. */
   async function pause(f) {
     const d = f.contentDocument, bad = [], road = {};
     for (const race of d.querySelectorAll('.race')) for (const km of [2, 3, 5, 6, 8, 9, 10]) {
+      const question = race.closest('.q');
+      if (question && !question.open) await press(question);
       const slider = race.querySelector('input');
       slider.value = km;
       slider.dispatchEvent(new f.contentWindow.Event('input'));
@@ -114,7 +172,8 @@ a{color:#9cc2ff}
     for (const lang of langs) for (const w of list('view')) {
       const f = await open(lang, +w, +(q.get('h') || 760));
       const el = q.get('at') && f.contentDocument.getElementById(q.get('at'));
-      if (el) f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.scrollY - 60);
+      if (el && el.closest('.q')) await press(el.closest('.q'));
+      if (el) el.scrollIntoView();
     }
     return;
   }
@@ -130,13 +189,18 @@ a{color:#9cc2ff}
     verdict.textContent = 'Measuring ' + lang + ' at ' + w + '...';
     const f = await open(lang, +w, 760);
     await wait(150);
-    write(lang + ' ' + w, measure(f));
+    write(lang + ' ' + w, await measureAll(f));
     f.remove();
   }
   verdict.textContent = 'Pausing...';
   const f = await open(langs[0], 390, 760);
   write('paused', await pause(f));
   f.remove();
+  for (const w of [360, 1280]) {
+    const g = await open(langs[0], w, 760);
+    if (g.contentDocument.querySelector('.q')) write('open and close at ' + w, await turns(g));
+    g.remove();
+  }
   verdict.textContent = bad ? bad + ' problems' : 'All ok: ' + langs.length * widths.length + ' pages measured';
 })();
 </script>

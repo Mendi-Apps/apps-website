@@ -1,33 +1,64 @@
 /* The FAQ. Colors, bar, footer and cookie notice come from family.css. */
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 400 17px/1.55 'IBM Plex Sans', system-ui, sans-serif; }
 [hidden], .off { display: none !important; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-.bar { position: sticky; top: 0; z-index: 999; display: flex; align-items: center; gap: 10px; padding: 4px 20px; background: var(--bg2); border-bottom: 1px solid var(--line); }
+.bar { position: relative; z-index: 999; display: flex; align-items: center; gap: 10px; padding: 4px 20px; background: var(--bg2); border-bottom: 1px solid var(--line); }
 .bar .lang-selector { margin-inline-start: auto; }
 
 main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 0; }
-h1 { margin: 0 0 10px; font: 500 14px/1.4 'IBM Plex Mono', monospace; letter-spacing: .08em; color: var(--accent); }
-h2, h3 { font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 500; text-wrap: balance; }
-h2 { margin: 0 0 14px; font-size: clamp(30px, 6vw, 46px); line-height: 1.15; }
-h3 { margin: 0 0 22px; font-size: clamp(24px, 4vw, 32px); line-height: 1.2; }
+h1, h2, h3 { font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 500; text-wrap: balance; overflow-wrap: break-word; }
+h1 { margin: 0; font-size: 32px; line-height: 1.15; }
+h2 { margin: 0; font-size: 19px; line-height: 1.25; }
+h3 { margin: 0 0 22px; font-size: clamp(24px, 3.4vw, 30px); line-height: 1.2; }
 h4 { margin: 0 0 6px; font-size: 19px; font-weight: 600; line-height: 1.3; }
 p { margin: 0 0 12px; text-wrap: pretty; }
 /* Korean breaks between words, not inside them. */
 :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
-article { scroll-margin-top: 64px; }
 article > section { margin-top: 64px; }
 .lead p { max-width: 38em; font-size: 18px; color: #cfcfcf; }
-article + article { margin-top: 96px; padding-top: 64px; border-top: 1px solid var(--line); }
-.list { display: grid; gap: 8px; margin: 0 0 40px; padding: 0; list-style: none; font-size: 18px; }
 
 svg { display: block; }
 svg[role=img] { direction: ltr; }
 .i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- the questions ---------- */
+
+.top { margin-bottom: 14px; }
+.top p { margin: 8px 0 0; font-size: 17px; color: var(--muted); }
+/* What opens and closes moves the page by itself (faq.js); the browser must not do it too. */
+.q { overflow-anchor: none; }
+/* While its answer is open, the question stays on top: one press closes it, from anywhere.
+   The band behind the card hides what goes under it. */
+summary { position: relative; z-index: 10; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding: 20px 14px 12px 12px; background: var(--bg); list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ''; position: absolute; inset: 8px 0 0; z-index: -1; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); transition: border-color .2s; }
+summary:focus-visible { outline: none; }
+summary:focus-visible::before { outline: 2px solid var(--accent); outline-offset: -1px; }
+summary img { grid-row: 1 / 3; width: 60px; height: 60px; border-radius: 14px; background: var(--bg); }
+summary h2 { align-self: end; }
+.has { grid-column: 2; align-self: start; margin-top: 4px; font-size: 14px; line-height: 1.35; color: var(--muted); }
+summary .i { grid-area: 1 / 3 / 3 / 4; color: var(--muted); transition: transform .25s; }
+[dir=rtl] summary { padding: 20px 12px 12px 14px; }
+[open] > summary { position: sticky; top: 0; }
+[open] > summary .i { transform: rotate(180deg); color: var(--fg); }
+[open] > summary img { width: 44px; height: 44px; border-radius: 11px; }
+[open] > summary h2 { align-self: center; grid-row: 1 / 3; }
+[open] .has { display: none; }
+[open] > article { padding: 22px 0 56px; animation: rise .3s ease-out; }
+/* --head is how tall the question is while it stays on top. */
+article, article [id] { scroll-margin-top: calc(var(--head, 84px) + 14px); }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.jump a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--fg); font-size: 15px; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.jump .i { flex: none; width: 16px; height: 16px; color: var(--accent); }
+@media (hover: hover) {
+  summary:hover::before, .jump a:hover { border-color: var(--accent); }
+  summary:hover .i { color: var(--fg); }
+}
 
 /* ---------- the race ---------- */
 
@@ -155,7 +186,7 @@ figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-st
 /* ---------- what each number tells ---------- */
 
 .cols ol { margin: 0; padding: 0; list-style: none; }
-.stay { position: sticky; top: 49px; z-index: 5; margin: 0 -20px; padding: 10px 20px; background: var(--bg); box-shadow: 0 10px 14px -6px var(--bg); }
+.stay { position: sticky; top: var(--head, 84px); z-index: 5; margin: 0 -20px; padding: 10px 20px; background: var(--bg); box-shadow: 0 10px 14px -6px var(--bg); }
 .stay .watch { width: 232px; margin: 0 auto; }
 .cols button { display: flex; gap: 14px; align-items: center; width: 100%; padding: 12px; border: 1px solid transparent; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; transition: background .2s, border-color .2s; }
 .cols button:hover { background: var(--bg2); }
@@ -169,7 +200,17 @@ figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-st
 @media (min-width: 760px) {
   main { padding-top: 44px; }
   article > section { margin-top: 88px; }
-  article + article { margin-top: 128px; padding-top: 96px; }
+  h1 { font-size: clamp(36px, 4.8vw, 56px); line-height: 1.1; }
+  h2 { font-size: 26px; }
+  .top { margin-bottom: 26px; }
+  .top p { margin-top: 12px; font-size: 19px; }
+  summary, [dir=rtl] summary { column-gap: 20px; padding: 24px 24px 16px 16px; }
+  [dir=rtl] summary { padding: 24px 16px 16px 24px; }
+  summary img { width: 84px; height: 84px; }
+  .has { font-size: 16px; }
+  summary .i { width: 26px; height: 26px; }
+  [open] > summary { padding-block: 20px 12px; }
+  [open] > article { padding: 30px 0 88px; }
   .step:last-child:nth-child(odd) { grid-column: 1 / -1; }
   article > .race { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 40px; padding: 32px 48px; }
   .says { font-size: 27px; min-height: 4.2em; }
@@ -180,5 +221,18 @@ figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-st
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .says p:not(.off), .menu, .slide, .done .runner .won { animation: none; transition: none; }
+  .says p:not(.off), .menu, .slide, .done .runner .won, [open] > article, summary .i { animation: none; transition: none; }
 }
+
+/* ---------- the look before the questions opened and closed ----------
+   Only for the languages without "top" in their text, until the owner validates the English.
+   When all of them have it, delete from here to the end, and "old" in build.js. */
+
+.old { --head: 49px; }
+.old .bar { position: sticky; top: 0; }
+.old h1 { margin: 0 0 10px; font: 500 14px/1.4 'IBM Plex Mono', monospace; letter-spacing: .08em; color: var(--accent); }
+.old h2 { margin: 0 0 14px; font-size: clamp(30px, 6vw, 46px); line-height: 1.15; }
+.old h3 { font-size: clamp(24px, 4vw, 32px); }
+.old .race h3 { font-size: 14px; }
+.old .list { display: grid; gap: 8px; margin: 0 0 40px; padding: 0; list-style: none; font-size: 18px; }
+.old article + article { margin-top: 96px; padding-top: 64px; border-top: 1px solid var(--line); }
