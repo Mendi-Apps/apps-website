@@ -3,10 +3,14 @@
 
    app(name, lang)  the words of the app, copied from its source by app-strings.js. In a
                     language the app does not have, it writes in English, and so do the drawings.
+   follower(lang)   the words of the page the followers of the Tracker open, /tracker/, which
+                    is on this site and in all its languages.
    menus(lang)      the menus of a Garmin watch, as Garmin's own manuals write them, short forms
                 included. The other names of the path (Run, Run Settings, 1 field, Connect IQ
                 Fields) are in no manual, so the watch shows a picture instead. */
 'use strict';
+const fs = require('fs');
+const path = require('path');
 const strings = require('./app-strings.json');
 
 const APP = { pt: 'por', 'pt-pt': 'por', fr: 'fre', de: 'deu', ru: 'rus' };
@@ -47,4 +51,16 @@ MENUS.ms = MENUS.en;
 
 const menus = (lang) => MENUS[lang];
 
-module.exports = { app, menus, strings };
+/* The texts of /tracker/ are an object inside the page itself. */
+const PAGE = (() => {
+  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'tracker', 'index.html'), 'utf8');
+  const found = /\n  var I18N = (\{[\s\S]*?\n  \});/.exec(html);
+  if (!found) throw new Error('the texts of /tracker/ could not be read');
+  return require('vm').runInNewContext('(' + found[1] + ')');
+})();
+const follower = (lang) => {
+  if (!PAGE[lang]) throw new Error('/tracker/ is not in ' + lang);
+  return PAGE[lang];
+};
+
+module.exports = { app, follower, menus, strings };
