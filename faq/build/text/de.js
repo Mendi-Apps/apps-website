@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Deine Zeit am Zwischenziel', 'Deine Gesamtzeit bei der Ankunft dort, wenn du dein Durchschnittstempo hältst.'],
       time: ['Zeit', 'Deine Zeit bis jetzt.'],
       dist: ['Distanz', 'So weit bist du schon. Der Balken füllt sich bis zum Ende des Abschnitts.'],
+      hr: ['Der farbige Bogen', 'Deine Herzfrequenz mit dem jeweiligen Bereich, auf runden Uhren mit Farbdisplay. Du kannst ihn in den Einstellungen ausschalten.'],
       finish: ['Das Ziel', 'Links die Distanz und das Tempo, das du bis dahin brauchst. Rechts dein erwarteter Vorsprung oder Rückstand und deine Endzeit. Nach dem letzten Zwischenziel rückt das Ziel in den Mittelpunkt.'],
       note: 'Manche Uhren, zum Beispiel solche ohne Farbdisplay, zeigen weniger Zahlen. Achte dort einfach auf das Vorzeichen: − heißt Vorsprung, + heißt Rückstand.'
     }

@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Din tid vid delmålet', 'Din totala tid när du kommer dit, om du håller snittempot.'],
       time: ['Tid', 'Din tid hittills.'],
       dist: ['Distans', 'Så långt har du kommit. Stapeln fylls på fram till slutet av delsträckan.'],
+      hr: ['Den färgade bågen', 'Din puls och vilken zon den ligger i, på runda klockor med färgskärm. Du kan stänga av bågen i inställningarna.'],
       finish: ['Målet', 'Till vänster ser du distansen och tempot du behöver för att klara slutmålet. Till höger ser du hur långt före eller efter du väntas ligga, och din sluttid. Efter det sista delmålet tar målet över huvudplatsen.'],
       note: 'Vissa klockor, till exempel de utan färgskärm, visar färre siffror. Titta då bara på tecknet: − är före, + är efter.'
     }

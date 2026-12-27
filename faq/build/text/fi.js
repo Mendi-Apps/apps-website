@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Aikasi välitavoitteessa', 'Kokonaisaika, jolla pääset sinne, jos pidät keskivauhtisi.'],
       time: ['Aika', 'Aikasi tähän mennessä.'],
       dist: ['Matka', 'Näin pitkälle olet päässyt. Palkki täyttyy osuuden loppuun mennessä.'],
+      hr: ['Värillinen kaari', 'Sykkeesi ja sykealueesi pyöreissä kelloissa, joissa on värinäyttö. Voit poistaa kaaren käytöstä asetuksissa.'],
       finish: ['Maali', 'Vasemmalla ovat matka ja vauhti, jolla pääset tavoitteeseen. Oikealla näet, kuinka paljon edellä tai jäljessä olisit maalissa, ja loppuaikasi. Viimeisen välitavoitteen jälkeen maali nousee näytön pääpaikalle.'],
       note: 'Joissakin kelloissa, kuten niissä, joissa ei ole värinäyttöä, lukuja on vähemmän. Katso silloin vain etumerkkiä: − tarkoittaa edellä, + jäljessä.'
     }

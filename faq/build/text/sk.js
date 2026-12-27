@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Váš čas na konci úseku', 'Celkový čas, s ktorým tam dorazíte, ak udržíte priemerné tempo.'],
       time: ['Čas', 'Váš doterajší čas.'],
       dist: ['Vzdialenosť', 'Koľko už máte za sebou. Pruh sa plní až do konca úseku.'],
+      hr: ['Farebný oblúk', 'Váš srdcový tep a jeho zóna, na okrúhlych hodinkách s farebným displejom. V nastaveniach ho môžete vypnúť.'],
       finish: ['Cieľ', 'Vľavo je vzdialenosť a tempo, ktoré k cieľu potrebujete. Vpravo je očakávaný náskok alebo strata a váš výsledný čas. Po poslednom medzičase sa cieľ presunie na hlavné miesto.'],
       note: 'Niektoré hodinky, napríklad tie bez farebného displeja, ukazujú menej čísel. Tam sa riaďte znamienkom: − je náskok, + je strata.'
     }

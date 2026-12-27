@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Vaš čas ob koncu odseka', 'Skupni čas, s katerim boste prišli tja, če ohranite povprečni tempo.'],
       time: ['Čas', 'Vaš dosedanji čas.'],
       dist: ['Razdalja', 'Koliko ste že opravili. Črta se polni do konca odseka.'],
+      hr: ['Barvni lok', 'Vaš srčni utrip in njegovo območje, na okroglih urah z barvnim zaslonom. V nastavitvah ga lahko izklopite.'],
       finish: ['Cilj', 'Levo sta razdalja in tempo, ki ga potrebujete, da dosežete cilj. Desno sta predvidena prednost ali zaostanek in vaš končni čas. Po zadnjem vmesnem času se cilj premakne na glavno mesto na zaslonu.'],
       note: 'Nekatere ure, na primer tiste brez barvnega zaslona, prikazujejo manj številk. Tam glejte predznak: − je prednost, + je zaostanek.'
     }

@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Je tijd op dit tussenpunt', 'Je totale tijd als je daar aankomt en je gemiddelde tempo vasthoudt.'],
       time: ['Tijd', 'Je tijd tot nu toe.'],
       dist: ['Afstand', 'Hoe ver je al bent. De balk loopt vol tot het eind van het traject.'],
+      hr: ['De gekleurde boog', 'Je hartslag en de zone waarin die zit, op ronde horloges met kleurenscherm. Je kunt de boog uitzetten in de instellingen.'],
       finish: ['De finish', 'Links de afstand en het tempo dat je nodig hebt om je doel te halen. Rechts je verwachte voorsprong of achterstand en je eindtijd. Na het laatste tussenpunt krijgt de finish de hoofdplek op het scherm.'],
       note: 'Sommige horloges, zoals die zonder kleurenscherm, tonen minder getallen. Let daar gewoon op het teken: − is voor, + is achter.'
     }

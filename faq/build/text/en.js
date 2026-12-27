@@ -31,7 +31,7 @@ module.exports = {
       title: 'Set it up in 4 steps',
       install: {
         title: 'Install it',
-        text: 'Both buttons open the Connect IQ store and give you the same Pacer, so pick whichever you like. Then let your watch sync.',
+        text: 'Both buttons open the Connect IQ store and give you the same Pacer. The free trial is on fewer watches, so if yours isn’t there, use the other button. Then let your watch sync.',
         trial: '{h} hours free. Then you decide.',
         buy: 'With Garmin’s official checkout.',
         alt: 'The app goes from the phone to the watch.'
@@ -64,7 +64,7 @@ module.exports = {
       need: ['The pace you need', 'From here to the finish. This is the one to follow.'],
       gap: ['Ahead or behind', 'How far from your goal you’ll finish. Green with − is ahead, red with + is behind.'],
       time: ['Time', 'Your time so far.'],
-      hr: ['The colored arc', 'Your heart rate and its zone, on round color screens. You can turn it off in the settings.']
+      hr: ['The colored arc', 'Your heart rate and its zone, on most round color screens. You can turn it off in the settings.']
     }
   },
   /* What is the same as in the Pacer is not repeated here: the words of the store buttons,
@@ -129,6 +129,7 @@ module.exports = {
       eta: ['Your time at this split', 'Your total time when you get there, if you keep your average pace.'],
       time: ['Time', 'Your time so far.'],
       dist: ['Distance', 'How far you’ve gone. The bar fills up until the end of the split.'],
+      hr: ['The colored arc', 'Your heart rate and its zone, on round color screens. You can turn it off in the settings.'],
       finish: ['The finish', 'On the left, its distance and the pace you need to make it. On the right, how far ahead or behind you’ll be, and your finish time. After the last split, the finish takes the main spot.'],
       note: 'Some watches, like the ones without a color screen, show fewer numbers. There, just go by the sign: − is ahead, + is behind.'
     }
@@ -209,7 +210,7 @@ module.exports = {
       title: 'Set it up in 5 steps',
       install: {
         title: 'Install it',
-        text: 'Both buttons open the Connect IQ store and give you the same Tracker, so pick whichever you like. Then let your watch sync.',
+        text: 'Both buttons open the Connect IQ store and give you the same Tracker. A few watches are only behind one of them, so if yours isn’t there, use the other button. Then let your watch sync.',
         alt: 'The app goes from the phone to the watch.'
       },
       add: {
@@ -221,7 +222,7 @@ module.exports = {
       share: {
         title: 'Share your Track ID',
         text: 'Open the activity and scroll to the Tracker screen. The code there is your Track ID. Send it to your fans, with the address <b>apps.mmendelson.com/tracker</b>. It stays the same in every activity, so you only do this once.',
-        note: 'Want a new one? In the Connect IQ app on your phone, open Tracker, tap Settings and turn on the option to generate a new Track ID. Your next activity gets it. Then turn the option off, so that it stays the same.',
+        note: 'Want a new one? In the Connect IQ app on your phone, open Tracker, tap Settings and turn on the option to generate a new Track ID. Your next activity gets it, and the option turns itself off, so the new one stays.',
         alt: 'The watch shows Track Id: 7K2QX. The code goes to a friend in a message, with the address of the page.'
       },
       follow: {
@@ -273,7 +274,7 @@ module.exports = {
       title: 'Set it up in 4 steps',
       install: {
         title: 'Install it',
-        text: 'Both buttons open the Connect IQ store and give you the same Live Predictor Premium, so pick whichever you like. Then let your watch sync.',
+        text: 'Both buttons open the Connect IQ store and give you the same Live Predictor Premium. A few watches are only behind one of them, so if yours isn’t there, use the other button. Then let your watch sync.',
         alt: 'The app goes from the phone to the watch.'
       },
       targets: {
@@ -327,7 +328,7 @@ module.exports = {
       title: 'Set it up in 4 steps',
       install: {
         title: 'Install it',
-        text: 'Both buttons open the Connect IQ store and give you the same Live Pace Speed Calculator, so pick whichever you like. Then let your watch sync.',
+        text: 'Both buttons open the Connect IQ store and give you the same Live Pace Speed Calculator. A few watches are only behind one of them, so if yours isn’t there, use the other button. Then let your watch sync.',
         alt: 'The app goes from the phone to the watch.'
       },
       goals: {
@@ -434,7 +435,7 @@ module.exports = {
     },
     tracker: {
       id: 'The code you share, the same one you see on your watch. If it says <b>undefined</b>, open an activity with Tracker once and come back.',
-      newId: 'Your next activity gets a new Track ID. Then turn this off, so that it stays the same.'
+      newId: 'Your next activity gets a new Track ID. Then this turns itself off, so the new one stays.'
     },
     'live-predictor-premium': {
       record: 'Garmin Connect gets a graph of each prediction, from start to finish. Turn this on to keep only your final results.',

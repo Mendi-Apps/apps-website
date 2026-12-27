@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Seu tempo nesta parcial', 'O tempo total que você terá ao chegar lá, se mantiver o ritmo médio.'],
       time: ['Tempo', 'O seu tempo até agora.'],
       dist: ['Distância', 'Quanto você já percorreu. A barra se completa no fim do trecho.'],
+      hr: ['O arco colorido', 'Sua frequência cardíaca e a zona em que ela está, em relógios redondos com tela colorida. Dá para desligar nas configurações.'],
       finish: ['A chegada', 'À esquerda, a distância e o ritmo necessário para cumprir a meta. À direita, a vantagem ou o atraso previsto na chegada e o seu tempo final. Depois da última parcial, a chegada ocupa o lugar principal.'],
       note: 'Alguns relógios, como os que não têm tela colorida, mostram menos números. Neles, guie-se pelo sinal: − é à frente, + é atrás.'
     }

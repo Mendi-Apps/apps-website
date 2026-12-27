@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Tiden din ved delmålet', 'Den samlede tiden din når du kommer dit, hvis du holder gjennomsnittstempoet.'],
       time: ['Tid', 'Tiden din så langt.'],
       dist: ['Distanse', 'Så langt har du kommet. Linjen fylles opp fram til slutten av etappen.'],
+      hr: ['Den fargede buen', 'Pulsen din og pulssonen du er i, på runde klokker med fargeskjerm. Du kan slå av buen i innstillingene.'],
       finish: ['Mål', 'Til venstre ser du distansen og tempoet du må holde for å klare sluttmålet. Til høyre ser du hvor langt foran eller bak du ligger an til å komme i mål, og sluttiden din. Etter det siste delmålet får målet hovedplassen på skjermen.'],
       note: 'Noen klokker, for eksempel de uten fargeskjerm, viser færre tall. Da ser du bare på fortegnet: − er foran, + er bak.'
     }

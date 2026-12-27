@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Vaše vrijeme na kraju dionice', 'Ukupno vrijeme s kojim ćete onamo stići ako zadržite prosječni tempo.'],
       time: ['Vrijeme', 'Vaše dosadašnje vrijeme.'],
       dist: ['Udaljenost', 'Koliko ste već prešli. Traka se puni do kraja dionice.'],
+      hr: ['Obojeni luk', 'Vaš puls i zona u kojoj je, na okruglim satovima sa zaslonom u boji. Možete ga isključiti u postavkama.'],
       finish: ['Cilj', 'Lijevo su udaljenost i tempo koji vam treba da ostvarite cilj. Desno su predviđena prednost ili zaostatak i vaše završno vrijeme. Nakon posljednjeg prolaza cilj prelazi na glavno mjesto na zaslonu.'],
       note: 'Neki satovi, na primjer oni bez zaslona u boji, prikazuju manje brojeva. Ondje gledajte predznak: − je prednost, + je zaostatak.'
     }

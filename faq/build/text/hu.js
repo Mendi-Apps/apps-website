@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Az ideje a szakasz végén', 'A teljes idő, amellyel odaér, ha tartja az átlagtempóját.'],
       time: ['Idő', 'Az eddigi ideje.'],
       dist: ['Táv', 'Ennyit tett meg eddig. A sáv a szakasz végére telik meg.'],
+      hr: ['A színes ív', 'A pulzusa és az aktuális pulzuszónája, színes kijelzős, kerek órákon. A beállításokban kikapcsolhatja.'],
       finish: ['A cél', 'Balra a táv és a cél eléréséhez szükséges tempó. Jobbra a várható előny vagy lemaradás és a várható végső ideje. Az utolsó részidő után a cél kerül a fő helyre.'],
       note: 'Egyes órák, például a színes kijelző nélküliek, kevesebb számot mutatnak. Ott egyszerűen az előjelet figyelje: a − előny, a + lemaradás.'
     }

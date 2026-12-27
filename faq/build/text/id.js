@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Waktu Anda di akhir segmen', 'Total waktu saat Anda tiba di sana, jika pace rata-rata dipertahankan.'],
       time: ['Waktu', 'Waktu Anda sejauh ini.'],
       dist: ['Jarak', 'Jarak yang sudah Anda tempuh. Bilahnya terisi penuh di akhir segmen.'],
+      hr: ['Busur berwarna', 'Detak jantung Anda dan zonanya, di jam tangan bulat dengan layar berwarna. Bisa dimatikan di pengaturan.'],
       finish: ['Finis', 'Di kiri, jarak dan pace yang dibutuhkan untuk mencapai target akhir. Di kanan, perkiraan unggul atau tertinggalnya dan waktu akhir Anda. Setelah target antara terakhir, finis menempati posisi utama di layar.'],
       note: 'Beberapa jam tangan, misalnya yang layarnya tidak berwarna, menampilkan lebih sedikit angka. Di sana, cukup lihat tandanya: − berarti unggul, + berarti tertinggal.'
     }

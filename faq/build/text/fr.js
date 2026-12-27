@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Votre temps à ce point', 'Votre temps total quand vous y arriverez, si vous gardez votre allure moyenne.'],
       time: ['Temps', 'Votre temps depuis le départ.'],
       dist: ['Distance', 'Ce que vous avez déjà parcouru. La barre se remplit jusqu’à la fin du tronçon.'],
+      hr: ['L’arc coloré', 'Votre fréquence cardiaque et sa zone, sur les montres rondes à écran couleur. Vous pouvez le désactiver dans les réglages.'],
       finish: ['L’arrivée', 'À gauche, sa distance et l’allure à tenir pour atteindre votre objectif. À droite, votre avance ou votre retard à l’arrivée, et votre temps final. Après le dernier point de passage, c’est l’arrivée qui prend la place principale.'],
       note: 'Certaines montres, comme celles sans écran couleur, affichent moins de chiffres. Fiez-vous alors au signe : − pour l’avance, + pour le retard.'
     }

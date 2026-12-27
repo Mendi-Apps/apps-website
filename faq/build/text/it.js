@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Il tuo tempo a fine tratto', 'Il tempo totale con cui ci arriverai, se mantieni il passo medio.'],
       time: ['Tempo', 'Il tuo tempo finora.'],
       dist: ['Distanza', 'Quanta strada hai già fatto. La barra si riempie fino alla fine del tratto.'],
+      hr: ['L’arco colorato', 'La tua frequenza cardiaca e la sua zona, sugli orologi rotondi con schermo a colori. Puoi disattivarlo nelle impostazioni.'],
       finish: ['Il traguardo', 'A sinistra, la distanza e il passo che serve per centrare l’obiettivo. A destra, il vantaggio o il ritardo previsto e il tuo tempo finale. Dopo l’ultimo intertempo, il traguardo passa in primo piano.'],
       note: 'Alcuni orologi, come quelli senza schermo a colori, mostrano meno numeri. In quel caso guarda il segno: − vuol dire in vantaggio, + in ritardo.'
     }

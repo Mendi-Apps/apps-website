@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Masa anda di hujung segmen', 'Jumlah masa apabila anda tiba di situ, jika pace purata dikekalkan.'],
       time: ['Masa', 'Masa anda setakat ini.'],
       dist: ['Jarak', 'Jarak yang telah anda lalui. Bar ini penuh di hujung segmen.'],
+      hr: ['Lengkok berwarna', 'Kadar denyutan jantung anda dan zonnya, pada jam tangan bulat dengan skrin berwarna. Anda boleh mematikannya dalam tetapan.'],
       finish: ['Penamat', 'Di kiri, jarak dan pace yang diperlukan untuk mencapai sasaran akhir. Di kanan, anggaran sejauh mana anda di hadapan atau ketinggalan, dan masa tamat anda. Selepas sasaran antara yang terakhir, penamat mengambil tempat utama pada skrin.'],
       note: 'Sesetengah jam tangan, contohnya yang tidak mempunyai skrin berwarna, memaparkan lebih sedikit nombor. Di situ, lihat sahaja tandanya: − bermaksud di hadapan, + bermaksud ketinggalan.'
     }

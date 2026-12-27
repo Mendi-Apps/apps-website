@@ -121,6 +121,7 @@ module.exports = {
       eta: ['Twój czas na końcu odcinka', 'Łączny czas, z jakim tam dotrzesz, jeśli utrzymasz średnie tempo.'],
       time: ['Czas', 'Twój czas do tej pory.'],
       dist: ['Dystans', 'Tyle już za tobą. Pasek wypełnia się do końca odcinka.'],
+      hr: ['Kolorowy łuk', 'Twoje tętno i jego strefa, na okrągłych zegarkach z kolorowym ekranem. Możesz go wyłączyć w ustawieniach.'],
       finish: ['Meta', 'Po lewej dystans i tempo, jakiego potrzebujesz, żeby osiągnąć cel. Po prawej przewidywana przewaga lub strata i twój czas końcowy. Po ostatnim międzyczasie meta zajmuje główne miejsce na ekranie.'],
       note: 'Niektóre zegarki, na przykład te bez kolorowego ekranu, pokazują mniej liczb. Wtedy kieruj się znakiem: − to przewaga, + to strata.'
     }
