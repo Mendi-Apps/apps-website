@@ -15,9 +15,9 @@ const SPLIT = require('./split-drawings.js');
 const names = require('./names.js');
 const site = require('../../v2/build/strings.js');
 
-/* While the owner reviews it, search engines are told to leave the page alone. Turn this
-   off to open it, and then add the pages to sitemap.xml and link them from the site. */
-const REVIEW = true;
+/* Open to search engines since 2026-12-26, listed in sitemap.xml and linked from the site.
+   `true` tells them to leave the pages alone. */
+const REVIEW = false;
 
 const ROOT = path.join(__dirname, '..', '..');
 const FAQ = path.join(ROOT, 'faq');
@@ -34,7 +34,11 @@ const indexHtml = read('index.html');
 const brand = block(indexHtml, /<a class="brand-logo"[\s\S]*?<\/a>/, 'the brand mark') + '\n' + block(indexHtml, /<div class="site-switch"[\s\S]*?<\/div>/, 'the site switch');
 const social = block(indexHtml, /<div class="foot-social"[\s\S]*?<\/div>/, 'the social links');
 const footSwitch = block(indexHtml, /<div class="foot-switch"[\s\S]*?<\/div>/, 'the footer switch');
-const copyright = block(indexHtml, /<div class="foot-copy"[\s\S]*?<\/div>/, 'the copyright').replace(/ data-i18n="[^"]*"/, '');
+/* Without the link to this page itself. */
+const copyright = (() => {
+  const all = block(indexHtml, /<div class="foot-copy"[\s\S]*?<\/div>/, 'the copyright').replace(/<span data-i18n="footer">([^<]*)<\/span>/, '$1');
+  return all.replace(block(all, /<a [^>]*class="foot-faq"[^>]*>[^<]*<\/a> · /, 'the FAQ link of the footer'), '');
+})();
 const consentBar = block(indexHtml, /<div id="consent-bar"[\s\S]*?<\/div>\s*<\/div>/, 'the cookie notice');
 const consentJs = block(indexHtml, /<script src="\/assets\/js\/consent\.js\?v=\d+"><\/script>/, 'consent.js');
 const analytics = block(read('privacy_policy/en/index.html'), /<!-- Google Analytics[\s\S]*?<script async src="https:\/\/www\.googletagmanager\.com[^>]*><\/script>/, 'the analytics of the privacy policy');
@@ -130,7 +134,7 @@ function question(key, T, code) {
   const fill = (s) => s.replace(/\{(avg|now)\}/g, (_, k) => S.names[k]);
   const { hold, run, settings, one, iq } = both.steps.add.path, [activities, screens, add] = S.names.menus;
   const way = [hold, activities, run, settings, screens, add, one, iq, S.names.name];
-  const get = (name, about, method) => `<a class="get ciq-badge" href="${store(Q.store, method)}" target="_blank" rel="noopener" data-app="${Q.store}"><b>${esc(name)}</b> <span>${esc(about.replace('{h}', trialHours))}</span></a>`;
+  const get = (name, about, method) => `<a class="get ciq-badge" href="${store(Q.store, method)}" target="_blank" rel="noopener" data-app="${Q.store}" data-method="${method}"><b>${esc(name)}</b> <span>${esc(about.replace('{h}', trialHours))}</span></a>`;
   const more = {
     install: `<div class="gets">
 ${get(button(code, 'try'), both.steps.install.trial, 'kiezelpay')}

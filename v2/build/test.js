@@ -597,6 +597,31 @@ test('the pairing link: in the details of two apps, and in a search that finds n
   assert.deepStrictEqual(p.errors, []);
 });
 
+test('"How to use it": in the details of the apps the FAQ answers for, in the language of the page', async () => {
+  const { QUESTIONS, text } = require('../../faq/build/build.js');
+  assert.deepStrictEqual(apps.filter((a) => a.faq).map((a) => [a.name, a.faq]).sort(), Object.entries(QUESTIONS).filter(([k]) => languages.every((l) => text[l.code][k])).map(([k, q]) => [q.store, k]).sort());
+  const said = new Set();
+  for (const { code } of languages) {
+    const { S, site } = stringsFor(code), foot = new JSDOM(files[code + '/index.html']).window.document.querySelector('.foot-faq');
+    assert.deepStrictEqual([foot.getAttribute('href'), foot.textContent], ['/faq/' + code + '/', text[code].page.h1], code);
+    assert.strictEqual(site.faq, text[code].page.h1, code + ': the footer calls the FAQ by another name');
+    said.add(S.how_to);
+  }
+  assert(said.size >= 25, 'still in English somewhere');
+  const p = await open('pt', { cookies: YES });
+  for (const { name, faq } of apps) {
+    p.click(`.app[data-name="${name}"] [data-open]`);
+    const links = [...p.d.querySelectorAll('#sheet .help')];
+    assert.deepStrictEqual(links.map((a) => [a.getAttribute('href'), a.textContent]), faq ? [['/faq/pt/#' + faq, stringsFor('pt').S.how_to]] : [], name);
+    links.forEach((a) => p.click(a));
+    p.click('#sheet-close');
+  }
+  p.click('.foot-faq');
+  const at = { link_url: 'https://apps.mmendelson.com/faq/pt/', link_domain: 'apps.mmendelson.com' };
+  assert.deepStrictEqual(p.events().filter((e) => e[0] === 'v2b_faq_click').map((e) => e[1]).sort((x, y) => (x.content_id || 'z') < (y.content_id || 'z') ? -1 : 1), [
+    { ...at, content_id: 'Pacer Data Field', link_id: 'sheet' }, { ...at, content_id: 'Split Pacer Pro', link_id: 'sheet' }, { ...at, link_id: 'footer' }]);
+});
+
 test('the family look: the current site\'s own header, footer and colors', () => {
   const visual = fs.readFileSync(path.join(V2, '..', 'assets/css/visual.css'), 'utf8'), family = files['assets/family.css'];
   family.split(/(?=^\/\* =+\n)/m).slice(1).forEach((part) => assert(visual.includes(part.trim()), part.slice(0, 80)));
@@ -610,7 +635,9 @@ test('the family look: the current site\'s own header, footer and colors', () =>
       const read = (doc) => [...doc.querySelectorAll(sel)].map((a) => [a.textContent, a.getAttribute('href').replace(/^\/$/, '#top'), a.className]);
       assert.deepStrictEqual(read(d), read(site), code + ' ' + sel);
     });
-    assert.strictEqual(d.querySelector('.foot-copy').innerHTML, site.querySelector('.foot-copy').innerHTML);
+    const line = (doc) => [...doc.querySelector('.foot-copy').querySelectorAll('a')].map((a) => a.className);
+    assert.deepStrictEqual(line(d), line(site));
+    assert(/^© \d{4} M\. Mendelson · .+ · Cookies$/.test(d.querySelector('.foot-copy').textContent), d.querySelector('.foot-copy').textContent);
     const menu = [...d.querySelectorAll('.lang-option')];
     assert.strictEqual(menu.length, 28);
     assert.strictEqual(menu[0].getAttribute('href'), '/' + code + '/');

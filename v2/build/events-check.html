@@ -188,6 +188,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
     click('.app[data-name="Pacer Data Field"] .open'); await wait(300);
     click('#sheet [data-store="garmin_pay"]'); await wait(300);
     click('#sheet [data-store="other_version"]'); await wait(300);
+    click('#sheet .help'); await wait(300);
     click('#sheet-close');
     click('#watch-more'); await wait(300);
     click('[data-tab="data"]'); await wait(1500);
@@ -196,6 +197,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
     click('.site-switch a[href*="run."]'); await wait(300);
     click('.foot-social a'); await wait(300);
     click('footer a[href^="mailto"]'); await wait(300);
+    click('.foot-faq'); await wait(300);
     w.scrollTo(0, d.documentElement.scrollHeight); await wait(1500);
     w.dispatchEvent(new w.Event('resize')); await wait(2500);
 
@@ -229,7 +231,7 @@ li,td{overflow-wrap:anywhere}td{padding:4px 12px 4px 0;vertical-align:top;border
     var foreign = names.filter(function (n) { return n.indexOf(OWN) !== 0 && !/^ab_/.test(n); });
     var rest = foreign.filter(function (n) { return n !== 'user_engagement'; });
     say(!rest.length, rest.length ? 'names that are not its own: ' + rest.join(', ') : 'every event name starts with ' + OWN + ' or ab_' + (foreign.length ? ' (plus user_engagement, which Google adds alone and does not let anyone rename)' : ''));
-    ['page_view', 'ciq_click', 'version_click', 'app_open', 'show_more', 'tab_click', 'section_view', 'search', 'pair_click', 'language_change', 'site_switch_click', 'link_click', 'contact_click'].forEach(function (n) {
+    ['page_view', 'ciq_click', 'version_click', 'app_open', 'show_more', 'tab_click', 'section_view', 'search', 'pair_click', 'faq_click', 'language_change', 'site_switch_click', 'link_click', 'contact_click'].forEach(function (n) {
       if (!list[OWN + n]) say(false, OWN + n + ' was not seen');
     });
     names.forEach(function (n) {

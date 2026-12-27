@@ -102,13 +102,17 @@
       if (d.app) p.content_id = d.app;
       p.link_id = d.place;
       track('pair_click', p);
+    } else if (a.matches('a[href^="/faq/"]')) {
+      if (d.app) p.content_id = d.app;
+      p.link_id = d.place || 'footer';
+      track('faq_click', p);
     } else if (a.protocol === 'mailto:') track('contact_click');
     else track('link_click', p);
   }
 
   /* ---------- the page ---------- */
 
-  var ctx = { S: D.S, tag: D.tag, config: D.config, desc: D.desc, versionNames: D.versionNames };
+  var ctx = { S: D.S, lang: D.lang, tag: D.tag, config: D.config, desc: D.desc, versionNames: D.versionNames };
   var V = C.view(ctx);
   var apps = D.apps, rows = D.snapshot, model = null, haystack = {};
   var sheet = $('sheet'), input = $('q'), tools = $('tools');

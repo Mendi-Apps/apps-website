@@ -34,11 +34,13 @@
     while ((m = re.exec(html))) {
       var before = html.slice(0, m.index), body = m[2];
       var isData = before.lastIndexOf('id="data-fields"') > before.lastIndexOf('id="watch-faces"');
-      var links = {}, versions = [], pair = '', a;
+      var links = {}, versions = [], pair = '', faq = '', a;
       var anchor = /<a\b([^>]*)>([\s\S]*?)<\/a>/g;
       while ((a = anchor.exec(body))) {
         var href = attr(a[1], 'href');
         if (/\bpair-link\b/.test(attr(a[1], 'class')) && /^https:\/\/([\w-]+\.)*mmendelson\.com\//.test(href)) pair = href;
+        /* Its question in the FAQ. The language comes from the page that shows the link. */
+        if (/\bhelp-link\b/.test(attr(a[1], 'class'))) faq = (/^\/faq\/[a-z-]+\/#([a-z0-9-]+)$/.exec(href) || [])[1] || '';
         if (!/^https:\/\/apps\.garmin\.com\/apps\/[0-9a-f-]{36}$/i.test(href)) continue;
         if (/\bciq-badge\b/.test(attr(a[1], 'class'))) {
           var method = attr(a[1], 'data-method');
@@ -58,7 +60,8 @@
         en: p ? unesc(p[1].replace(/<[^>]+>/g, '')).trim() : '',
         links: links,
         versions: versions,
-        pair: pair
+        pair: pair,
+        faq: faq
       });
     }
     return apps;
@@ -328,6 +331,7 @@
           '<div class="sheet-acts">' + button(a, b.main, 'sheet', 'cta', LONG[b.main]) +
           (b.other ? button(a, b.other, 'sheet', 'ghost', LONG[b.other]) : '') + '</div>' +
           (a.pair ? '<a class="pair" href="' + esc(a.pair) + '" data-pair data-app="' + esc(a.name) + '" data-place="sheet">' + esc(S.pair) + '</a>' : '') +
+          (a.faq ? '<a class="help" href="/faq/' + ctx.lang + '/#' + a.faq + '" data-app="' + esc(a.name) + '" data-place="sheet">' + esc(S.how_to) + '</a>' : '') +
           (a.versions.length ? '<p class="versions"><span>' + esc(S.versions) + '</span>' + a.versions.map(function (v) {
             var text = (ctx.versionNames && ctx.versionNames[v.key]) || v.label;
             return '<a href="' + esc(v.url) + '" target="_blank" rel="noopener" data-store="other_version" data-app="' + esc(a.name) +
@@ -354,7 +358,7 @@
 
   /* What decides whether the baked list is still the current one. */
   function signature(apps) {
-    return JSON.stringify(apps.map(function (a) { return [a.name, a.kind, a.img, a.links, a.versions.map(function (v) { return v.url; }), a.pair]; }));
+    return JSON.stringify(apps.map(function (a) { return [a.name, a.kind, a.img, a.links, a.versions.map(function (v) { return v.url; }), a.pair, a.faq]; }));
   }
 
   return {

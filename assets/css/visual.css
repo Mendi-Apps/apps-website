@@ -304,11 +304,12 @@ nav a:hover {
 }
 
 /* ===========================
-   WATCH PAIRING LINK
-   For who already has the app, so it stays quieter than the store badge.
+   WATCH PAIRING LINK, AND THE WAY TO THE FAQ ("HOW TO USE IT")
+   For who already has the app or is deciding, so they stay quieter than the store badge.
 =========================== */
 
-.pair-link {
+.pair-link,
+.help-link {
   display: block;
   width: fit-content;
   margin-inline: auto;
@@ -320,11 +321,13 @@ nav a:hover {
   text-underline-offset: 3px;
 }
 
-.pair-link:hover {
+.pair-link:hover,
+.help-link:hover {
   color: #fff;
 }
 
-.card > .pair-link {
+.card > .pair-link,
+.card > .help-link {
   margin-top: 4px;
 }
 
@@ -2528,8 +2531,8 @@ footer.site-footer {
 /* ===========================
    CONSENT BAR (GA4 Consent Mode)
 =========================== */
-.foot-cookies { color: var(--muted); text-decoration: none; }
-.foot-cookies:hover { color: var(--accent); }
+.foot-cookies, .foot-faq { color: var(--muted); text-decoration: none; }
+.foot-cookies:hover, .foot-faq:hover { color: var(--accent); }
 .consent-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
