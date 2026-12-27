@@ -222,6 +222,37 @@
     only(q);
     if (el === q.lastElementChild) move(start(q)); else el.scrollIntoView({ behavior: 'instant' });
   }
+
+  /* They come in the order of their apps on the site, which changes with the figures, by
+     the same rule (v2/assets/core.js) and the same cache (v2/assets/v2.js). The page has
+     the order of the last known ones. A figure that comes late only moves a question while
+     nobody has touched the page. */
+  var CACHE = 'v2_metrics', FRESH = 10 * 60e3, touched = false;
+  function arrange(rows) {
+    var F = JSON.parse(document.getElementById('figures').textContent), all = {}, k;
+    for (k in F.snapshot) all[k] = Object.assign({}, F.snapshot[k], { last_week: null, last_users: null });
+    var m = window.V2Core.model(F.apps, Object.assign(all, rows), F.config, Date.now());
+    var names = m.watch.concat(m.data).map(function (a) { return a.name; });
+    var now = Array.prototype.slice.call(document.querySelectorAll('.q'));
+    var next = now.slice().sort(function (a, b) { return names.indexOf(a.dataset.about) - names.indexOf(b.dataset.about); });
+    if (next.every(function (q, i) { return q === now[i]; })) return;
+    var move = function () { next.forEach(function (q) { q.parentNode.appendChild(q); }); };
+    if (document.startViewTransition && !calm && document.readyState === 'complete') document.startViewTransition(move); else move();
+  }
+  function figures() {
+    var kept = null;
+    try { kept = JSON.parse(sessionStorage.getItem(CACHE)); } catch (e) {}
+    if (kept && Date.now() - kept.at < FRESH) return arrange(kept.rows);
+    if (window.top !== window || !window.fetch) return;  /* check.html opens hundreds of these */
+    ['pointerdown', 'keydown', 'scroll'].forEach(function (e) { addEventListener(e, function () { touched = true; }, { passive: true, once: true }); });
+    fetch(JSON.parse(document.getElementById('figures').textContent).api).then(function (r) { return r.json(); }).then(function (rows) {
+      if (!Object.keys(rows).some(function (k) { return Number(rows[k].total_downloads) > 0; })) return;
+      try { sessionStorage.setItem(CACHE, JSON.stringify({ at: Date.now(), rows: rows })); } catch (e) {}
+      if (!touched && !document.querySelector('.q[open]')) arrange(rows);
+    }).catch(function () { /* the last known order stays */ });
+  }
+  if (questions.length > 1 && window.V2Core) figures();
+
   if (questions.length) {
     follow();
     addEventListener('hashchange', follow);

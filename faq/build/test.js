@@ -13,13 +13,14 @@ const assert = require('assert');
 const { JSDOM } = require('jsdom');
 const Pacer = require('../assets/pacer.js');
 const Split = require('../assets/split.js');
-const { build, languages, text, REVIEW, QUESTIONS } = require('./build.js');
+const { build, languages, text, REVIEW, QUESTIONS, order } = require('./build.js');
 const names = require('./names.js');
 
 const FAQ = path.join(__dirname, '..');
 const ROOT = path.join(FAQ, '..');
 const files = build();
 const asset = (f) => fs.readFileSync(path.join(FAQ, 'assets', f), 'utf8');
+const core = fs.readFileSync(path.join(ROOT, 'v2/assets/core.js'), 'utf8');
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 
@@ -35,6 +36,9 @@ function open(lang, o = {}) {
   w.gtag = (...a) => w.sent.push(a);
   w.scrollBy = () => {};
   w.HTMLElement.prototype.scrollIntoView = function () { w.at = this.id; };
+  w.fetch = (url) => { w.asked = url; return o.figures ? Promise.resolve({ json: async () => o.figures }) : Promise.reject(new Error('down')); };
+  if (o.kept) w.sessionStorage.setItem('v2_metrics', JSON.stringify(o.kept));
+  w.eval(core);
   w.eval(asset('pacer.js'));
   w.eval(asset('split.js'));
   w.eval(asset('faq.js'));
@@ -117,7 +121,7 @@ languages.forEach(({ code, tag }) => test(code + ': the page is complete and dra
   assert.deepStrictEqual([...d.querySelectorAll('.foot-copy a')].map((a) => a.className), ['foot-cookies'], 'the footer links the FAQ from the FAQ');
   assert.strictEqual(fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').includes('<loc>https://apps.mmendelson.com/faq/' + code + '/</loc>'), !REVIEW, 'sitemap.xml');
   assert.strictEqual(html.match(/G-0MHS4QK452/g).length, 2);
-  const here = Object.keys(QUESTIONS).filter((q) => text[code][q]), ids = [...d.querySelectorAll('[id]')].map((e) => e.id);
+  const here = order.filter((q) => text[code][q]), ids = [...d.querySelectorAll('[id]')].map((e) => e.id);
   here.forEach((q) => assert(d.getElementById(q), 'no address for ' + q));
   assert.deepStrictEqual([...d.querySelectorAll('.q > article')].map((a) => a.id), here);
   assert(code === 'en' || text[code].top.pick !== text.en.top.pick, 'still in English');
@@ -145,6 +149,49 @@ test('one question opens at a time, and its address opens it', () => {
   const deep = open('en', { hash: '#pacer-goal' });
   assert.deepStrictEqual([now(deep), deep.w.at], ['pacer', 'pacer-goal']);
   assert.strictEqual(now(open('en', { hash: '#nothing' })), '');
+});
+
+test('the questions come in the order of their apps on the site, and follow the figures', async () => {
+  const about = (p) => [...p.d.querySelectorAll('.q')].map((q) => q.dataset.about), stores = Object.values(QUESTIONS).map((q) => q.store);
+  /* In the files: the order of the cards of versions B and C. */
+  languages.forEach(({ code }) => {
+    const cards = [...new JSDOM(fs.readFileSync(path.join(ROOT, 'v2', code, 'index.html'), 'utf8')).window.document.querySelectorAll('#lists .app')].map((el) => el.dataset.name);
+    assert.deepStrictEqual(about(open(code)), cards.filter((n) => stores.includes(n)), code);
+  });
+  /* With the figures of the moment: Split Pacer Pro first of the week, then only the most used. */
+  const row = (total, week, users) => ({ total_downloads: total, installs_7_days: week, users_7_days: users, launch_date_iso: '2025-01-16' });
+  const P = 'Pacer Data Field', S = 'Split Pacer Pro', T = 'Tracker Data Field', L = 'Live Time Predictor';
+  const soon = () => new Promise((r) => setTimeout(r, 5));
+  const good = { [L]: row(1729, 4, 194), [P]: row(882, 1, 39), [T]: row(722, 1, 36), [S]: row(140, 30, 60) };
+  const most = { [L]: row(1729, 4, 194), [P]: row(882, 1, 39), [T]: row(1000, 1, 36), [S]: row(140, 3, 60) };
+  const calmer = { ...good, [S]: row(140, 1, 60) };
+  for (const [figures, want] of [[good, [S, P]], [most, [S, P]], [calmer, [P, S]]]) {
+    const p = open('pt', { figures });
+    assert.match(p.w.asked, /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/);
+    await soon();
+    assert.deepStrictEqual(about(p), want);
+    assert.deepStrictEqual(JSON.parse(p.w.sessionStorage.getItem('v2_metrics')).rows, figures, 'kept for the next page');
+    /* The questions still open one at a time after they moved. */
+    p.d.querySelectorAll('.q summary')[0].click();
+    p.d.querySelectorAll('.q summary')[1].click();
+    assert.deepStrictEqual([...p.d.querySelectorAll('.q')].map((q) => q.open), [false, true]);
+  }
+  /* Nothing moves under somebody who is already reading or pressing. */
+  const reading = open('en', { figures: good, hash: '#pacer' }), scrolled = open('en', { figures: good });
+  scrolled.w.dispatchEvent(new scrolled.w.Event('scroll'));
+  await soon();
+  [reading, scrolled].forEach((p) => assert.deepStrictEqual(about(p), [P, S]));
+  /* Figures the visit already has are used at once, without asking again. */
+  const again = open('en', { kept: { at: Date.now(), rows: good }, hash: '#pacer' });
+  assert.deepStrictEqual([about(again), again.w.asked, again.$('.q[open]').dataset.about], [[S, P], undefined, P]);
+  /* Old ones are not, and a service that is down or answers something else changes nothing. */
+  for (const o of [{ kept: { at: Date.now() - 11 * 60e3, rows: good } }, {}, { figures: {} }, { figures: { error: 'x' } }]) {
+    const p = open('en', o);
+    assert(p.w.asked);
+    await soon();
+    assert.deepStrictEqual(about(p), [P, S]);
+    if (!o.kept) assert.strictEqual(p.w.sessionStorage.getItem('v2_metrics'), null);
+  }
 });
 
 test('the race goes slow, on goal, ahead and done, and starts again', () => {
@@ -302,9 +349,11 @@ test('the drawings only show words that the app and the watch really show', () =
   }));
 });
 
-let bad = 0;
-tests.forEach(([name, fn]) => {
-  try { fn(); console.log('ok   ' + name); } catch (e) { bad++; console.log('FAIL ' + name + '\n     ' + (e.message || e).split('\n').slice(0, 12).join('\n     ')); }
-});
-console.log(bad ? bad + ' of ' + tests.length + ' failed' : 'all ' + tests.length + ' passed');
-process.exit(bad ? 1 : 0);
+(async () => {
+  let bad = 0;
+  for (const [name, fn] of tests) {
+    try { await fn(); console.log('ok   ' + name); } catch (e) { bad++; console.log('FAIL ' + name + '\n     ' + (e.message || e).split('\n').slice(0, 12).join('\n     ')); }
+  }
+  console.log(bad ? bad + ' of ' + tests.length + ' failed' : 'all ' + tests.length + ' passed');
+  process.exit(bad ? 1 : 0);
+})();

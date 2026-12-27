@@ -535,6 +535,23 @@ test('the wheel button also opens the store, the right one does not', async () =
   });
 });
 
+test('one single download does not turn the data fields of the current site over', async () => {
+  const p = await open('A');
+  const order = (id, figures) => {
+    const grid = p.d.querySelector('#' + id + ' .grid');
+    grid.querySelectorAll(':scope > .card').forEach((c) => { const [total, installs, users] = figures[c.dataset.name] || [0, 0, 0]; Object.assign(c.querySelector('.metrics').dataset, { total, installs, users }); });
+    p.w.rankCardsInGrid(grid, {});
+    return [...grid.querySelectorAll(':scope > .card')].sort((a, b) => a.style.order - b.style.order).map((c) => c.dataset.name);
+  };
+  const L = 'Live Time Predictor', C = 'Live Pace Speed Calculator';
+  const usual = { [L]: [1729, 1, 194], 'Pacer Data Field': [882, 1, 39], 'Tracker Data Field': [722, 1, 36], 'Live Predictor Premium': [356, 1, 25], 'Split Pacer Pro': [86, 0, 16], [C]: [235, 0, 9] };
+  const want = [L, 'Pacer Data Field', 'Tracker Data Field', 'Live Predictor Premium', 'Split Pacer Pro', C];
+  assert.deepStrictEqual(order('data-fields', usual), want);
+  assert.deepStrictEqual(order('data-fields', { ...usual, [C]: [237, 2, 9] }), want, 'two downloads say nothing');
+  assert.strictEqual(order('data-fields', { ...usual, [C]: [265, 30, 35] })[0], C, 'thirty do');
+  p.close();
+});
+
 test('every other thing that can be pressed has a name, the same on the three versions', async () => {
   const names = {};
   await each({ cookies: YES }, (p, v) => {

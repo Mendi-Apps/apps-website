@@ -106,23 +106,23 @@
   }
 
   /* The order of a list follows the tags on its cards (owner, 2026-12-26), so it can
-     be checked by looking:
-       1. the leader: the first of the week. A category without it opens with the most
-          downloaded of the page or, if that is elsewhere too, its own best week;
-       2. the category's most downloaded paid app, tag "pick";
-       3. the most downloaded of the page, when it is not the leader: no app with a tag
-          stands behind one without;
+     be checked by looking. The tags are worked out inside each category, so data fields
+     get them by the same rule as watch faces (owner, the same day):
+       1. the leader: the first of the week or, without one, the most downloaded;
+       2. the most downloaded paid app, tag "pick";
+       3. the most downloaded, when it is not the leader: no app with a tag stands
+          behind one without;
        4. rising, 5. launches of the last `newDays`, 6. the others.
      Inside a step: the largest figure of the week, then the newest launch, then the
-     total. A weekly figure counts from `showFrom` up, as on the card, so no hidden
-     number decides a place. */
+     people using it in the last 7 days, then the total. The total comes last because it
+     only grows: where the week is too small to say anything, as with data fields, it
+     would keep the oldest app first for good. A figure counts from `showFrom` up, as on
+     the card, so no hidden number decides a place. */
   function rank(list) {
-    if (!list.length) return list;
     var by = function (x, y) {
-      return y.shows - x.shows || (x.tag === 'new' && y.tag === 'new' ? x.age - y.age : 0) || y.n.total - x.n.total;
+      return y.shows - x.shows || (x.tag === 'new' && y.tag === 'new' ? x.age - y.age : 0) || y.using - x.using || y.n.total - x.n.total;
     };
-    var lead = list.filter(function (a) { return a.tag === 'first'; })[0] || list.filter(function (a) { return a.top; })[0] ||
-      list.slice().sort(by)[0];
+    var lead = list.filter(function (a) { return a.tag === 'first'; })[0] || list.filter(function (a) { return a.top; })[0];
     var step = function (a) { return a === lead ? 6 : a.pick ? 5 : { top: 4, hot: 3, 'new': 2 }[a.tag] || 0; };
     return list.map(function (a, i) { return { a: a, i: i, s: step(a) }; }).sort(function (x, y) {
       return y.s - x.s || by(x.a, y.a) || x.i - y.i;
@@ -143,6 +143,8 @@
       a.age = ageDays(a, now);
       a.week = (live ? a.n.week : a.n.lastWeek) || 0;
       a.shows = a.week >= config.showFrom ? a.week : 0;
+      a.using = (live ? a.n.users : a.n.lastUsers) || 0;
+      if (a.using < config.showFrom) a.using = 0;
       a.growth = a.n.total ? a.week / a.n.total : 0;
     });
     /* The one with the largest `value`; of equals, the one with more in total. */
@@ -154,26 +156,37 @@
     };
     var total = function (a) { return a.n.total; }, week = function (a) { return a.shows; };
     var watch = all.filter(function (a) { return a.kind === 'watch'; }), data = all.filter(function (a) { return a.kind === 'data'; });
-    var topTotal = best(all, total);
-    var topWeek = best(all.filter(function (a) { return a.week >= t.hotWeek; }), function (a) { return a.week; });
+    var ofWeek = function (l) { return best(l.filter(function (a) { return a.week >= t.hotWeek; }), function (a) { return a.week; }); };
     var picks = [watch, data].map(function (l) { return best(l.filter(function (a) { return !a.links.free; }), total); }).filter(Boolean);
-    all.forEach(function (a) {
-      a.top = a === topTotal;
-      a.pick = picks.indexOf(a) >= 0;
-      a.isNew = a.age !== null && a.age <= t.newDays;
-      a.tag = a === topWeek ? 'first'
-        : a.top ? 'top'
+    var tagIn = function (a, first, top) {
+      return a === first ? 'first'
+        : a === top ? 'top'
         : a.pick ? 'pick'
         : a.week >= t.hotWeek && a.n.total >= t.hotTotal && a.growth >= t.hotShare ? 'hot'
         : a.isNew ? 'new'
         : null;
-      a.wait = !live && (a.tag === 'first' || a.tag === 'hot');
+    };
+    all.forEach(function (a) {
+      a.pick = picks.indexOf(a) >= 0;
+      a.isNew = a.age !== null && a.age <= t.newDays;
+    });
+    /* `tag`: on the card, true of the category it is listed in. `wide`: true of the whole
+       page, for the app at the top, which stands under no category. */
+    var pageFirst = ofWeek(all), topTotal = best(all, total);
+    [watch, data].forEach(function (l) {
+      var first = ofWeek(l), top = best(l, total);
+      l.forEach(function (a) {
+        a.top = a === top;
+        a.tag = tagIn(a, first, top);
+        a.wide = tagIn(a, pageFirst, topTotal);
+        a.wait = !live;
+      });
     });
     /* The top of the page: one app, always (owner, 2026-12-26). The newest launch (of the
        same day, the one with the better week); without one, the rising app that grew the
        most; without one, the paid pick with the better week. */
     var newest = best(all.filter(function (a) { return a.isNew; }), function (a) { return 1e6 * (1 + t.newDays - Math.floor(a.age)) + a.week; });
-    var rising = best(all.filter(function (a) { return a.tag === 'hot'; }), function (a) { return a.growth; });
+    var rising = best(all.filter(function (a) { return a.wide === 'hot'; }), function (a) { return a.growth; });
     var pick = best(picks, week) || best(picks, total);
     var sum = function (k) { return all.reduce(function (s, a) { return s + (a.n[k] || 0); }, 0); };
     return {
@@ -226,9 +239,10 @@
       return '<img class="pic ' + a.kind + '" src="' + esc(a.img) + '" alt="" width="300" height="300"' +
         (eager ? '' : ' loading="lazy"') + ' decoding="async">';
     }
-    /* The top of the page says "new" of a launch, whatever else it is. */
-    function tagOf(a, place) { return place === 'launch' && a.isNew ? 'new' : a.tag; }
-    var waits = function (a, key) { return a.wait && key === a.tag; };
+    /* The top of the page says "new" of a launch, whatever else it is, and of another
+       app only what is true of the whole page. */
+    function tagOf(a, place) { return place !== 'launch' ? a.tag : a.isNew ? 'new' : a.wide; }
+    var waits = function (a, key) { return a.wait && (key === 'first' || key === 'hot'); };
     function tag(a, place) {
       var key = tagOf(a, place);
       return !key ? '' : waits(a, key) ? '<span class="tag soon"><b></b></span>' : '<span class="tag ' + key + '">' + esc(S['tag_' + key]) + '</span>';

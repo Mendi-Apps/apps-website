@@ -73,34 +73,45 @@ li{overflow-wrap:anywhere}
   var tagIn = function (el) { var t = el && el.querySelector('.tag'); return t ? t.className.replace('tag ', '') : ''; };
   function read(d, k) {
     return [].map.call(d.querySelectorAll('#' + k + '-grid .app'), function (el) {
-      var lines = [].map.call(el.querySelectorAll('.proof b'), function (b) { return b.textContent; });
-      var week = lines.filter(function (t) { return t[0] === '+'; })[0], total = lines.filter(function (t) { return t[0] !== '+'; })[0];
-      return { name: el.dataset.name, week: week ? digits(week) : 0, total: total ? digits(total) : 0, tag: tagIn(el) };
+      var last = [].map.call(el.querySelectorAll('.proof .now b'), function (b) { return b.textContent; }), all = el.querySelector('.proof > span:not(.now) b');
+      var week = last.filter(function (t) { return t[0] === '+'; })[0], users = last.filter(function (t) { return t[0] !== '+'; })[0];
+      return { name: el.dataset.name, week: week ? digits(week) : 0, users: users ? digits(users) : 0, total: all ? digits(all.textContent) : 0, tag: tagIn(el), paid: !!el.querySelector('[data-store="trial"]') };
     });
   }
   /* The leader of the list, then the tags one after the other, then the cards without
-     one. In each of these steps the weekly figures go down, and after them the totals. */
+     one. In each of these steps the downloads of the week go down, after them the people
+     who used the app in the week, and after them the totals. Each category has its own
+     first of the week and its own most downloaded. */
   var STEPS = ['pick', 'top', 'hot', 'new', ''];
   function outOfPlace(list) {
     var has = function (t) { return list.some(function (c) { return c.tag === t; }); }, lead = list[0], rest = list.slice(1);
-    var less = function (b, c) { return b.week < c.week || (b.week === c.week && c.tag !== 'new' && b.total < c.total); };
-    var led = has('first') ? lead.tag === 'first' : has('top') ? lead.tag === 'top' : !rest.some(function (c) { return less(lead, c); });
+    var less = function (b, c) { return b.week < c.week || (b.week === c.week && c.tag !== 'new' && (b.users < c.users || (b.users === c.users && b.total < c.total))); };
+    var led = has('first') ? lead.tag === 'first' : lead.tag === 'top' && !rest.some(function (c) { return lead.total < c.total; });
     return (led ? [] : [lead]).concat(rest.slice(1).filter(function (c, i) {
       var b = rest[i], x = STEPS.indexOf(b.tag), y = STEPS.indexOf(c.tag);
       return x < 0 || y < 0 || x > y || (x === y && less(b, c));
     })).map(function (c) { return c.name; });
+  }
+  /* The rising apps for the top of the page, where the first of the week and the most
+     downloaded are those of the whole page: a data field that leads its own list with a
+     good week is a rising app there. */
+  function risers(all) {
+    var most = function (l, k) { return l.slice().sort(function (x, y) { return y[k] - x[k] || y.total - x.total; })[0]; };
+    var out = [most(all, 'total'), most(all, 'week')].concat(['watch', 'data'].map(function (k) { return most(all.filter(function (c) { return c.kind === k && c.paid; }), 'total'); }));
+    return all.filter(function (c) { return out.indexOf(c) < 0 && c.week >= 10 && c.total >= 100 && c.week / c.total >= 0.15; });
   }
   /* `kept`: the app a visitor who already scrolled was shown at the top. It stays there. */
   function judge(d, what, kept) {
     var both = [];
     ['watch', 'data'].forEach(function (k) {
       var list = read(d, k), wrong = outOfPlace(list);
+      list.forEach(function (c) { c.kind = k; });
       both = both.concat(list);
       say(!wrong.length, what + ', ' + k + ': ' + (wrong.length ? 'out of place: ' + wrong.join(', ') : list.map(function (c) {
-        return c.name + ' (' + [c.tag, c.week ? '+' + c.week : '', c.total].filter(Boolean).join(', ') + ')';
+        return c.name + ' (' + [c.tag, c.week ? '+' + c.week : '', c.users ? c.users + ' active' : '', c.total].filter(Boolean).join(', ') + ')';
       }).join(', ')));
     });
-    var at = top(d), hot = both.filter(function (c) { return c.tag === 'hot'; }).sort(function (x, y) { return y.week / y.total - x.week / x.total; });
+    var at = top(d), hot = risers(both).sort(function (x, y) { return y.week / y.total - x.week / x.total; });
     say(kept ? at.name === kept : at.tag === 'new' || (!both.some(function (c) { return c.tag === 'new'; }) && (hot.length ? at.name === hot[0].name : /^(pick|first|top)$/.test(at.tag))),
       what + ', at the top: ' + at.name + (kept ? ', as before' : ' (' + at.tag + ')'));
   }
