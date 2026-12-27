@@ -239,8 +239,8 @@ mix with A's. `ab_*` measures the same things on the three.
 After a change that could touch any of this, open the three (`/pt/?ab=a`, `?ab=b`,
 `?ab=c`) in [PageSpeed Insights](https://pagespeed.web.dev/) and in the
 [Rich Results Test](https://search.google.com/test/rich-results). PageSpeed on a
-phone, before and after 2026-12-27: A 79 to 85, B 75 to 95, C 52 to 93, and 100 in SEO for
-the three. A stays behind because of its loading screen, which is part of its design.
+phone, before and after 2026-12-27: A 79 to 88, B 75 to 92, C 52 to 92, and 100 in SEO for
+the three (the number moves 2 or 3 points from one run to the next). A stays behind because of its loading screen, which is part of its design.
 
 **Changing the test.** The settings are the first line of the script in `index.html`:
 `TEST` (its name), `ON`, `AWAY` (how long away ends a visit). After any change:
