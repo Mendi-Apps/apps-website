@@ -86,7 +86,7 @@ a{color:#9cc2ff}
   /* Paused, the race still shows the words of the place it was dragged to, and nothing
      goes on moving in a drawing that is not playing. */
   async function pause(f) {
-    const d = f.contentDocument, bad = [];
+    const d = f.contentDocument, bad = [], road = {};
     for (const race of d.querySelectorAll('.race')) for (const km of [2, 3, 5, 6, 8, 9, 10]) {
       const slider = race.querySelector('input');
       slider.value = km;
@@ -94,6 +94,8 @@ a{color:#9cc2ff}
       await wait(450);
       const p = race.querySelector('.says p:not(.off)');
       if (!p || getComputedStyle(p).opacity !== '1') bad.push('no words at ' + km + ' km while paused in ' + race.id);
+      const y = race.querySelector('.track').getBoundingClientRect().top - race.getBoundingClientRect().top;
+      if (Math.abs(y - (road[race.id] = road[race.id] || y)) > 0.5) bad.push('the road moves at ' + km + ' km in ' + race.id);
     }
     d.querySelectorAll('figure:not(.playing)').forEach((g) => {
       if (g.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) bad.push('still moving: ' + g.closest('[id]').id);
