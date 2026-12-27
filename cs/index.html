@@ -137,6 +137,16 @@
 <meta name="description" content="Aplikace Garmin Connect IQ od M. Mendelsona. Datová pole a ciferníky v obchodě Connect IQ Store." />
 <link rel="canonical" href="https://apps.mmendelson.com/cs/" />
 
+<!-- What a shared link shows. Title, description and address: scripts/gen-index-pages.js. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aplikace pro Garmin – M. Mendelson">
+<meta property="og:description" content="Aplikace Garmin Connect IQ od M. Mendelsona. Datová pole a ciferníky v obchodě Connect IQ Store.">
+<meta property="og:url" content="https://apps.mmendelson.com/cs/">
+<meta property="og:image" content="https://apps.mmendelson.com/assets/favicon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+
 <link rel="alternate" hreflang="de"       href="https://apps.mmendelson.com/de/">
 <link rel="alternate" hreflang="en"       href="https://apps.mmendelson.com/en/">
 <link rel="alternate" hreflang="es"       href="https://apps.mmendelson.com/es/">
@@ -170,7 +180,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/visual.css?v=36" />
+<link rel="stylesheet" href="/assets/css/visual.css?v=37" />
 <style>
 .header-subtitle-row{display:flex;align-items:center;justify-content:center;gap:8px;}
 .header-subtitle-row p{margin:0;}
@@ -554,7 +564,7 @@
     <div id="loader-container"></div>
   </div>
 
-  <h1 class="visually-hidden">Garmin Apps</h1>
+  <h1 class="visually-hidden">Aplikace pro vaše Garmin</h1>
 
 <nav>
   <a class="brand-logo" href="/" aria-label="apps.mmendelson.com — home">
@@ -607,36 +617,36 @@
     </div>
   </div>
   <ul>
-    <li><a href="#featured"    data-i18n="navFeatured">Featured</a></li>
-    <li><a href="#watch-faces" data-i18n="navWatchFaces">Watch Faces</a></li>
-    <li><a href="#data-fields" data-i18n="navDataFields">Data Fields</a></li>
-    <li><a href="#tracker-web"    data-i18n="navTracker">Live Tracker</a></li>
-    <li><a href="#run-aggregator" data-i18n="navRun">Run Aggregator</a></li>
-    <li><a href="#contact"        data-i18n="navContact">Contact</a></li>
+    <li><a href="#featured"    data-i18n="navFeatured">Doporučené</a></li>
+    <li><a href="#watch-faces" data-i18n="navWatchFaces">Ciferníky</a></li>
+    <li><a href="#data-fields" data-i18n="navDataFields">Datová pole</a></li>
+    <li><a href="#tracker-web"    data-i18n="navTracker">Živé sledování</a></li>
+    <li><a href="#run-aggregator" data-i18n="navRun">Kalendář běhů</a></li>
+    <li><a href="#contact"        data-i18n="navContact">Kontakt</a></li>
   </ul>
 </nav>
 
 <div class="search-container">
-  <input type="text" id="search" data-i18n="searchPlaceholder" placeholder="Search apps…">
+  <input type="text" id="search" data-i18n="searchPlaceholder" placeholder="Hledat aplikace…">
   <div id="search-none" role="status">
-    <p hidden><span data-i18n="searchNone">No app with that name.</span> <span data-i18n="pairHint">Did Route Silhouette show a code on your watch?</span>
-    <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Connect your watch to Strava</a></p>
+    <p hidden><span data-i18n="searchNone">Žádná aplikace s tímto názvem.</span> <span data-i18n="pairHint">Zobrazuje Route Silhouette na hodinkách kód?</span>
+    <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Propojit hodinky se Stravou</a></p>
   </div>
 </div>
 
 <!-- ================= FEATURED ================= -->
 <section id="featured" class="section">
-<h2 data-i18n="navFeatured">Featured</h2>
-<p class="desc" data-i18n="featuredDesc">Fresh picks and crowd favorites — updated from live stats.</p>
+<h2 data-i18n="navFeatured">Doporučené</h2>
+<p class="desc" data-i18n="featuredDesc">Čerstvé tipy a oblíbené aplikace — aktualizované podle živých statistik.</p>
 
 <div id="featured-carousel">
   <div class="carousel">
     <div class="carousel-stage">
-      <button type="button" class="carousel-nav carousel-prev" data-i18n-aria="carouselPrev" aria-label="Previous featured app">&#10094;</button>
+      <button type="button" class="carousel-nav carousel-prev" data-i18n-aria="carouselPrev" aria-label="Předchozí doporučená aplikace">&#10094;</button>
       <div class="carousel-viewport">
         <div class="carousel-track"></div>
       </div>
-      <button type="button" class="carousel-nav carousel-next" data-i18n-aria="carouselNext" aria-label="Next featured app">&#10095;</button>
+      <button type="button" class="carousel-nav carousel-next" data-i18n-aria="carouselNext" aria-label="Další doporučená aplikace">&#10095;</button>
     </div>
     <div class="carousel-indicators"></div>
   </div>
@@ -645,18 +655,18 @@
 
 <!-- ================= WATCH FACES ================= -->
 <section id="watch-faces" class="section">
-<h2 data-i18n="navWatchFaces">Watch Faces</h2>
-<p class="desc" data-i18n="watchFacesDesc">Creative watch faces with distinctive visual concepts.</p>
+<h2 data-i18n="navWatchFaces">Ciferníky</h2>
+<p class="desc" data-i18n="watchFacesDesc">Kreativní ciferníky s výrazným vizuálním pojetím.</p>
 
 <div class="grid">
 
 <!-- ROUTE SILHOUETTE -->
 <div class="card" data-name="Route Silhouette">
-  <div class="badge-slot"><span class="free" data-i18n="freeBadge">FREE</span></div>
+  <div class="badge-slot"><span class="free" data-i18n="freeBadge">ZDARMA</span></div>
 
-  <img class="thumb" src="/img/route-silhouette.png" loading="lazy"/>
+  <img class="thumb" src="/img/route-silhouette.png" loading="lazy" alt="Route Silhouette"/>
   <h3>Route Silhouette</h3>
-  <p>You sweated for this route. Now wear it on your wrist.</p>
+  <p>Tahle trasa vás stála pot. Teď ji noste na zápěstí.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -670,20 +680,20 @@
   </div>
 
   <a class="ciq-badge" href="https://apps.garmin.com/apps/2ee2a842-8ded-4f19-b9cd-f0d6c621454d">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Route Silhouette, Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Route Silhouette, Connect IQ Store"/>
   </a>
 
-  <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Connect your watch to Strava</a>
+  <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Propojit hodinky se Stravou</a>
 </div>
 
 <!-- PREMIUM ROUTE SILHOUETTE -->
 <div class="card" data-name="Premium Route Silhouette">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/premium-route-silhouette.png" loading="lazy"/>
+  <img class="thumb" src="/img/premium-route-silhouette.png" loading="lazy" alt="Premium Route Silhouette"/>
   <h3>Premium Route Silhouette</h3>
-  <p>Your route deserves the spotlight. You choose the style.</p>
+  <p>Vaše trasa si zaslouží hlavní roli. Styl vybíráte vy.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -697,29 +707,29 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/e392daf7-7b55-4ffa-9f18-e77cd8e83906">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Premium Route Silhouette (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Premium Route Silhouette (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="premium-route-silhouette">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/80ff15cd-01ff-4ecc-b9cf-d43c750e8758">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Premium Route Silhouette, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Premium Route Silhouette, Connect IQ Store"/>
     </a>
   </div>
 
-  <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Connect your watch to Strava</a>
+  <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Propojit hodinky se Stravou</a>
 </div>
 
 <!-- TIME ACROSS THE GALAXY -->
 <div class="card" data-name="Time Across The Galaxy">
-  <div class="badge-slot"><span class="free" data-i18n="freeBadge">FREE</span></div>
+  <div class="badge-slot"><span class="free" data-i18n="freeBadge">ZDARMA</span></div>
 
-  <img class="thumb" src="/img/galaxy.png" />
+  <img class="thumb" src="/img/galaxy.png" alt="Time Across The Galaxy"/>
   <h3>Time Across The Galaxy</h3>
-  <p>What time is it in a galaxy far, far away? Read it in the local language.</p>
+  <p>Kolik je hodin v jedné předaleké galaxii? Přečtěte si to v místním jazyce.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -733,18 +743,18 @@
   </div>
 
   <a class="ciq-badge" href="https://apps.garmin.com/apps/5f4dad46-077c-4876-b860-9000e3285ef1">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Time Across The Galaxy, Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Time Across The Galaxy, Connect IQ Store"/>
   </a>
 </div>
 
 <!-- SOLVE FOR X -->
 <div class="card" data-name="Solve for X">
-  <div class="badge-slot"><span class="free" data-i18n="freeBadge">FREE</span></div>
+  <div class="badge-slot"><span class="free" data-i18n="freeBadge">ZDARMA</span></div>
 
-  <img class="thumb" src="/img/solve-for-x.png" loading="lazy"/>
+  <img class="thumb" src="/img/solve-for-x.png" loading="lazy" alt="Solve for X"/>
   <h3>Solve for X</h3>
-  <p>Telling the time got too easy. Solve the equation first.</p>
+  <p>Zjistit čas bylo moc snadné. Nejdřív vyřešte rovnici.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -758,18 +768,18 @@
   </div>
 
   <a class="ciq-badge" href="https://apps.garmin.com/apps/f6ae5589-7a3a-41c3-8f38-d46d39d898bb">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Solve for X, Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Solve for X, Connect IQ Store"/>
   </a>
 </div>
 
 <!-- DYNAMIC HOURS -->
 <div class="card" data-name="Dynamic Hours">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/dynamic-hours.png" loading="lazy"/>
+  <img class="thumb" src="/img/dynamic-hours.png" loading="lazy" alt="Dynamic Hours"/>
   <h3>Dynamic Hours</h3>
-  <p>Your whole day crosses your wrist, one hour at a time.</p>
+  <p>Celý den vám proběhne po zápěstí, hodinu po hodině.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -783,26 +793,26 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/aeb269d7-e3df-49f9-95d7-5107084f5fc3">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Dynamic Hours (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Dynamic Hours (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="dynamic-hours">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/466cecf3-b4db-4f3d-b7b0-ac00f456de12">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Dynamic Hours, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Dynamic Hours, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 <div class="card" data-name="Football Matches">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/football-matches.png" loading="lazy"/>
+  <img class="thumb" src="/img/football-matches.png" loading="lazy" alt="Football Matches"/>
   <h3>Football Matches</h3>
-  <p>Stuck in a meeting? Your team’s score is on your wrist.</p>
+  <p>Uvízli jste na poradě? Skóre svého týmu máte na zápěstí.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -816,26 +826,26 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/009380c9-8085-402d-8f57-a85ec5862da5">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Football Matches (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Football Matches (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="football-matches">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/c1a20142-f24b-49dc-81f4-c8ec688e3aa1">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Football Matches, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Football Matches, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 <div class="card" data-name="Volty">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/volty.png" loading="lazy"/>
+  <img class="thumb" src="/img/volty.png" loading="lazy" alt="Volty"/>
   <h3>Volty</h3>
-  <p>When the battery drops, Volty suffers too. Take good care of him.</p>
+  <p>Když baterie klesá, Volty trpí s ní. Dobře se o něj starejte.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -849,27 +859,27 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/652e229b-1a38-4f44-87da-d82973c4b622">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Volty (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Volty (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="volty">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/836bd25a-0618-42c8-a58b-813ed84114f3">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Volty, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Volty, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 
 <div class="card" data-name="Discomfort">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/discomfort.png" loading="lazy"/>
+  <img class="thumb" src="/img/discomfort.png" loading="lazy" alt="Discomfort"/>
   <h3>Discomfort</h3>
-  <p>Something is wrong with this watch. Good luck ignoring it.</p>
+  <p>Na těchhle hodinkách něco nesedí. Hodně štěstí při ignorování.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -883,27 +893,27 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/864768fd-cbd0-45c4-8c2a-010deab9f2cd">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Discomfort (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Discomfort (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="discomfort">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/4631ca8f-5f11-46f9-9e01-3f738c839b8e">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Discomfort, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Discomfort, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 <!-- DEMOTIVATION -->
 <div class="card" data-name="Demotivation">
-  <div class="badge-slot"><span class="free" data-i18n="freeBadge">FREE</span></div>
+  <div class="badge-slot"><span class="free" data-i18n="freeBadge">ZDARMA</span></div>
 
-  <img class="thumb" src="/img/demotivation.png" loading="lazy"/>
+  <img class="thumb" src="/img/demotivation.png" loading="lazy" alt="Demotivation"/>
   <h3>Demotivation</h3>
-  <p>A toxic relationship, right on your wrist. And you’ll be back tomorrow.</p>
+  <p>Toxický vztah přímo na zápěstí. A zítra se zase vrátíte.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -917,18 +927,18 @@
   </div>
 
   <a class="ciq-badge" href="https://apps.garmin.com/apps/803da4af-5863-42dd-87d8-e5ad1fe2e121">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Demotivation, Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Demotivation, Connect IQ Store"/>
   </a>
 </div>
 
 <!-- CUTOUT -->
 <div class="card" data-name="Cutout">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/cutout.png" loading="lazy"/>
+  <img class="thumb" src="/img/cutout.png" loading="lazy" alt="Cutout"/>
   <h3>Cutout</h3>
-  <p>A watch that looks like a machine, with your whole day in view.</p>
+  <p>Hodinky, které vypadají jako stroj, a celý váš den na očích.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -942,27 +952,27 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/96266569-c295-4098-a2bb-099959899ed6">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Cutout (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Cutout (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="cutout">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/cb888886-eb30-461b-8c92-67eba44fb4e0">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Cutout, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Cutout, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 <!-- MERIDIAN -->
 <div class="card" data-name="Meridian">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/meridian.png" loading="lazy"/>
+  <img class="thumb" src="/img/meridian.png" loading="lazy" alt="Meridian"/>
   <h3>Meridian</h3>
-  <p>For those who live here with their heart in another time zone.</p>
+  <p>Pro ty, kdo žijí tady, ale srdcem jsou v jiném časovém pásmu.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -976,27 +986,27 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/1bf80cf4-3d4e-4020-819a-894822216685">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Meridian (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Meridian (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="meridian">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/363facb2-b001-48eb-b41d-3462981f6626">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Meridian, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Meridian, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 <!-- NIGHTFIELD -->
 <div class="card" data-name="Nightfield">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/nightfield.png" loading="lazy"/>
+  <img class="thumb" src="/img/nightfield.png" loading="lazy" alt="Nightfield"/>
   <h3>Nightfield</h3>
-  <p>Dark outside? This is its time to shine.</p>
+  <p>Setmělo se? Teď je jeho čas zazářit.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1010,26 +1020,26 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/786692e6-99a4-42b6-b178-b045cc598946">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Nightfield (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Nightfield (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="nightfield">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/1b9b6eab-4fbc-44eb-9885-ce987db0e551">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Nightfield, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Nightfield, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 <div class="card" data-name="Backsweep">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/backsweep.png" loading="lazy"/>
+  <img class="thumb" src="/img/backsweep.png" loading="lazy" alt="Backsweep"/>
   <h3>Backsweep</h3>
-  <p>The hands sweep out, swing back and steal the show.</p>
+  <p>Ručičky vyrazí, vrátí se a ukradnou si celou show.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1043,27 +1053,27 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/97f18a14-74f2-4d1e-9636-145a6f12baa2">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Backsweep (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Backsweep (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="backsweep">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/63463b63-991a-42e8-a538-5b7908af29a7">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Backsweep, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Backsweep, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 
 <div class="card" data-name="Sunwell">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/sunwell.png" loading="lazy"/>
+  <img class="thumb" src="/img/sunwell.png" loading="lazy" alt="Sunwell"/>
   <h3>Sunwell</h3>
-  <p>Take the sunrise with you, any time of day.</p>
+  <p>Vezměte si východ slunce na kteroukoli hodinu dne.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1077,16 +1087,16 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/ef1ae444-df96-4272-901e-6c4443e146a8">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Sunwell (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Sunwell (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="sunwell">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/a6372767-869e-4d5f-82f7-e3b79e32fcfe">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Sunwell, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Sunwell, Connect IQ Store"/>
     </a>
   </div>
 </div>
@@ -1095,18 +1105,18 @@
 
 <!-- ================= DATA FIELDS ================= -->
 <section id="data-fields" class="section">
-<h2 data-i18n="navDataFields">Data Fields</h2>
-<p class="desc" data-i18n="dataFieldsDesc">Performance tools for pacing, prediction and live tracking.</p>
+<h2 data-i18n="navDataFields">Datová pole</h2>
+<p class="desc" data-i18n="dataFieldsDesc">Nástroje pro tempo, předpovědi a živé sledování.</p>
 
 <div class="grid">
 
 <!-- LIVE PREDICTOR PREMIUM -->
 <div class="card" data-name="Live Predictor Premium">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/live-predictor-premium.jpeg" loading="lazy"/>
+  <img class="thumb" src="/img/live-predictor-premium.jpeg" loading="lazy" alt="Live Predictor Premium"/>
   <h3>Live Predictor Premium</h3>
-  <p>See how your race will end while you can still change the ending.</p>
+  <p>Zjistěte, jak závod skončí, dokud se konec ještě dá změnit.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1120,34 +1130,34 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/050e3354-5f00-4a72-9a88-3371a131d92f">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Live Predictor Premium (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Live Predictor Premium (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="live-predictor-premium">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/f608915d-7edf-49d8-9d8b-69bac9f9db08">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Live Predictor Premium, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Live Predictor Premium, Connect IQ Store"/>
     </a>
   </div>
 
   <div class="versions">
-    <button data-i18n="moreVersions">More versions ▾</button>
+    <button data-i18n="moreVersions">Další verze ▾</button>
     <div class="dropdown">
-      <a href="https://apps.garmin.com/apps/3df7d8a5-43d4-4d51-b379-abd8b03a84f9" data-i18n="liteVersion">Lite version</a>
+      <a href="https://apps.garmin.com/apps/3df7d8a5-43d4-4d51-b379-abd8b03a84f9" data-i18n="liteVersion">Verze Lite</a>
     </div>
   </div>
 </div>
 
 <!-- LIVE TIME PREDICTOR -->
 <div class="card" data-name="Live Time Predictor">
-  <div class="badge-slot"><span class="free" data-i18n="freeBadge">FREE</span></div>
+  <div class="badge-slot"><span class="free" data-i18n="freeBadge">ZDARMA</span></div>
 
-  <img class="thumb" src="/img/live-time-predictor.jpeg" loading="lazy"/>
+  <img class="thumb" src="/img/live-time-predictor.jpeg" loading="lazy" alt="Live Time Predictor"/>
   <h3>Live Time Predictor</h3>
-  <p>Could today be a record? Find out before the finish line.</p>
+  <p>Padne dnes rekord? Zjistěte to ještě před cílem.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1161,18 +1171,18 @@
   </div>
 
   <a class="ciq-badge" href="https://apps.garmin.com/apps/8faa55af-a318-45a1-a20a-86f3b57e2766">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Live Time Predictor, Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Live Time Predictor, Connect IQ Store"/>
   </a>
 </div>
 
 <!-- PACER -->
 <div class="card" data-name="Pacer Data Field">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/pacer.jpeg" loading="lazy"/>
+  <img class="thumb" src="/img/pacer.jpeg" loading="lazy" alt="Pacer Data Field"/>
   <h3>Pacer Data Field</h3>
-  <p>Started slow? Pace and speed adjust live so you still hit your goal.</p>
+  <p>Pomalý start? Tempo a rychlost se naživo upravují, abyste splnili cíl.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1186,38 +1196,38 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/7f0fc44b-4ee7-4b01-b911-ea60205c654b">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Pacer Data Field (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Pacer Data Field (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="pacer">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/738acc8f-c8eb-44cf-a929-b6a2ed083947">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Pacer Data Field, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Pacer Data Field, Connect IQ Store"/>
     </a>
   </div>
 
-  <a class="help-link" href="/faq/cs/#pacer" data-i18n="howTo">How to use it</a>
+  <a class="help-link" href="/faq/cs/#pacer" data-i18n="howTo">Jak se používá</a>
 
   <div class="versions">
-    <button data-i18n="moreVersions">More versions ▾</button>
+    <button data-i18n="moreVersions">Další verze ▾</button>
     <div class="dropdown">
       <a href="https://apps.garmin.com/apps/d9f06aa8-5905-492f-9951-9e0a7b539a41" data-i18n="mirrorB">Mirror B</a>
       <a href="https://apps.garmin.com/apps/947be485-d8f3-4bd2-8a7b-c68ef1a92984" data-i18n="mirrorC">Mirror C</a>
-      <a href="https://apps.garmin.com/apps/0dd6e1a1-b0b5-4e05-80de-8a4d21c2d857" data-i18n="milesVersion">Miles version</a>
+      <a href="https://apps.garmin.com/apps/0dd6e1a1-b0b5-4e05-80de-8a4d21c2d857" data-i18n="milesVersion">Verze v mílích</a>
     </div>
   </div>
 </div>
 
 <!-- SPLIT PACER PRO -->
 <div class="card" data-name="Split Pacer Pro">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
   <img class="thumb" src="/img/split-pacer-pro.png" loading="lazy" alt="Split Pacer Pro"/>
   <h3>Split Pacer Pro</h3>
-  <p>Lost time on the climb? The split’s pace adjusts live to win it back.</p>
+  <p>Ztráta v kopci? Tempo úseku se naživo upraví, abyste ji dohnali.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1231,29 +1241,29 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/8a352d96-c19d-4a5c-a922-de362349e240">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Get on Connect IQ"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Get on Connect IQ"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Split Pacer Pro (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Split Pacer Pro (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="split-pacer-pro">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/c3be19e9-b06e-482c-96b4-bbbc576288b2">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Get on Connect IQ"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Get on Connect IQ"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Split Pacer Pro, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Split Pacer Pro, Connect IQ Store"/>
     </a>
   </div>
 
-  <a class="help-link" href="/faq/cs/#split-pacer-pro" data-i18n="howTo">How to use it</a>
+  <a class="help-link" href="/faq/cs/#split-pacer-pro" data-i18n="howTo">Jak se používá</a>
 </div>
 
 <!-- LIVE PACE SPEED CALCULATOR -->
 <div class="card" data-name="Live Pace Speed Calculator">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/pace-speed-calculator.jpeg" loading="lazy"/>
+  <img class="thumb" src="/img/pace-speed-calculator.jpeg" loading="lazy" alt="Live Pace Speed Calculator"/>
   <h3>Live Pace Speed Calculator</h3>
-  <p>Up to five goals. The pace for each changes live with your run so far.</p>
+  <p>Až pět cílů. Tempo každého se mění naživo podle toho, co už máte za sebou.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1267,34 +1277,34 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/bacd16b3-8f20-4224-bf7e-c7f0f54f5fac">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Live Pace Speed Calculator (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Live Pace Speed Calculator (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="pace-speed-calculator">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/240b756e-1e5b-4374-9d4b-9e67d5049759">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Live Pace Speed Calculator, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Live Pace Speed Calculator, Connect IQ Store"/>
     </a>
   </div>
 
   <div class="versions">
-    <button data-i18n="moreVersions">More versions ▾</button>
+    <button data-i18n="moreVersions">Další verze ▾</button>
     <div class="dropdown">
-      <a href="https://apps.garmin.com/apps/41a74229-1e7e-488d-8f43-1d01d28bad27" data-i18n="liteVersion">Lite version</a>
+      <a href="https://apps.garmin.com/apps/41a74229-1e7e-488d-8f43-1d01d28bad27" data-i18n="liteVersion">Verze Lite</a>
     </div>
   </div>
 </div>
 
 <!-- TRACKER -->
 <div class="card" data-name="Tracker Data Field">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">ZKUŠEBNÍ VERZE ZDARMA</span></div>
 
-  <img class="thumb" src="/img/tracker.jpeg" loading="lazy"/>
+  <img class="thumb" src="/img/tracker.jpeg" loading="lazy" alt="Tracker Data Field"/>
   <h3>Tracker Data Field</h3>
-  <p>Your fans come along, even when they stay home.</p>
+  <p>Vaši fanoušci jsou s vámi, i když zůstanou doma.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1308,16 +1318,16 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/1bcdf5f3-fc2e-460a-80f8-b0c32246f4cd">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Tracker Data Field (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Tracker Data Field (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="tracker">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Zkušební verze zdarma a další způsoby platby níže</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/30200a33-2330-4b15-8a6a-e87045bbf126">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Tracker Data Field, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Tracker Data Field, Connect IQ Store"/>
     </a>
   </div>
 </div>
@@ -1327,28 +1337,28 @@
 
 <!-- ================= TRACKER WEB ================= -->
 <section id="tracker-web" class="section">
-<h2 data-i18n="navTracker">Live Tracker</h2>
+<h2 data-i18n="navTracker">Živé sledování</h2>
 <div class="tracker-web-card">
-  <p data-i18n="trackerWebDesc">Follow your activity live directly on Google Maps — with Garmin integration.</p>
-  <a href="/live_tracker/" target="_blank" rel="noopener" class="tracker-web-btn" data-i18n="trackerWebBtn">Open Tracker →</a>
+  <p data-i18n="trackerWebDesc">Sledujte sportovce v reálném čase přes Garmin LiveTrack: živá trasa, metriky a vaše poloha na mapě. Jedním klepnutím vás Mapy Google navedou ke sportovci.</p>
+  <a href="/live_tracker/" target="_blank" rel="noopener" class="tracker-web-btn" data-i18n="trackerWebBtn">Otevřít sledování →</a>
 </div>
 </section>
 
 <!-- ================= RUN AGGREGATOR ================= -->
 <section id="run-aggregator" class="section">
-<h2 data-i18n="navRun">Run Aggregator</h2>
+<h2 data-i18n="navRun">Kalendář běhů</h2>
 <div class="tracker-web-card">
-  <p data-i18n="runWebDesc">Find your next races in one place.</p>
-  <a href="https://run.mmendelson.com" class="tracker-web-btn" data-i18n="runWebBtn">Open Aggregator →</a>
+  <p data-i18n="runWebDesc">Najděte své další závody na jednom místě.</p>
+  <a href="https://run.mmendelson.com" class="tracker-web-btn" data-i18n="runWebBtn">Otevřít kalendář →</a>
 </div>
 </section>
 
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="contact-card">
-    <h2 data-i18n="contactTitle">Contact</h2>
-    <p data-i18n="contactText">Questions, feedback or feature ideas? I'd be glad to hear from you.</p>
-    <button id="emailBtn" data-i18n="contactBtn">Send email</button>
+    <h2 data-i18n="contactTitle">Kontakt</h2>
+    <p data-i18n="contactText">Dotazy, zpětná vazba nebo nápady na funkce? Rád se ozvu.</p>
+    <button id="emailBtn" data-i18n="contactBtn">Poslat e-mail</button>
   </div>
 </section>
 
@@ -1369,7 +1379,7 @@
       <a href="https://run.mmendelson.com">Run</a>
     </div>
   </div>
-  <div class="foot-copy"><span data-i18n="footer">© 2026 M. Mendelson</span> · <a href="/faq/cs/" class="foot-faq" data-i18n="faq">FAQ</a> · <a href="#" class="foot-cookies" data-consent="reset">Cookies</a></div>
+  <div class="foot-copy"><span data-i18n="footer">© 2026 M. Mendelson</span> · <a href="/faq/cs/" class="foot-faq" data-i18n="faq">Časté dotazy</a> · <a href="#" class="foot-cookies" data-consent="reset">Cookies</a></div>
 </footer>
 
 <div id="consent-bar" class="consent-bar" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
@@ -1382,7 +1392,7 @@
 
 <script src="/assets/js/i18n.js?v=7"></script>
 <script src="/assets/js/script.js?v=14"></script>
-<script src="/assets/js/consent.js?v=3"></script>
+<script src="/assets/js/consent.js?v=4"></script>
 <script src="/assets/js/ab.js?v=5"></script>
 
 <script>

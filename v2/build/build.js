@@ -9,7 +9,7 @@
  * of apps here on purpose: names, pictures and links come from the cards of
  * index.html and the texts from assets/js/i18n.js. The header, the footer and
  * the cookie bar are the current site's own blocks and rules, copied at build
- * time (family.css), so the family looks the same without a second version.
+ * time, so the family looks the same without a second version.
  *
  * These pages are the versions B and C of the test and are never visited by
  * themselves: the script at the top of the home page puts them in the place of
@@ -64,7 +64,7 @@ must(/data-consent="reset"/.test(copyright), 'no cookies link in the footer of i
 const FAMILY = ['DESIGN TOKENS', 'LANGUAGE SELECTOR', 'FAMILY CHROME', 'CONSENT BAR'];
 const familyCss = (() => {
   const parts = read('assets/css/visual.css').split(/(?=^\/\* =+\n)/m);
-  return '/* Made by v2/build/build.js from assets/css/visual.css. Do not edit. */\n\n' + FAMILY.map((title) => {
+  return FAMILY.map((title) => {
     const found = parts.filter((x) => x.split('\n')[1].trim().startsWith(title));
     must(found.length === 1, 'the part "' + title + '" of visual.css could not be read');
     return found[0].trim();
@@ -128,10 +128,18 @@ const ICONS = {
 };
 const sprite = '<svg class="sprite" aria-hidden="true">' + Object.entries(ICONS).map(([k, d]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${d}</symbol>`).join('') + '</svg>';
 
-const version = (f) => f + '?v=' + crypto.createHash('sha256').update(f === 'family.css' ? familyCss : fs.readFileSync(path.join(V2, 'assets', f))).digest('hex').slice(0, 8);
+const version = (f) => f + '?v=' + crypto.createHash('sha256').update(fs.readFileSync(path.join(V2, 'assets', f))).digest('hex').slice(0, 8);
+
+/* The styles go inside the page. As files they came a moment after it: a browser does not
+   hold the first drawing for the styles of a page written in the place of another, so the
+   visitor saw it bare and then jump (2026-12-27: layout shift 0.9 to 1.2 in PageSpeed). */
+const styles = (familyCss + '\n' + read('v2/assets/v2.css')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s+/gm, '').trim();
+/* The very same address of the current page: its browser has already asked for it. */
+const fonts = must(/<link href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)" rel="stylesheet">/.exec(indexHtml), 'no fonts in index.html')[1];
 /* A search engine can be drawn too, and gets B or C on the address of the current page.
    So what describes the page to it is the current page's own, word for word: title,
-   description, canonical, the 28 languages and the list of apps. Never noindex: it could
+   description, canonical, the 28 languages, what a shared link shows and the list of
+   apps. Never noindex: it could
    take that for an order to drop the page.
    https://developers.google.com/search/docs/crawling-indexing/website-testing */
 function describe(code) {
@@ -139,9 +147,11 @@ function describe(code) {
   const one = (re, what) => must(re.exec(html), 'no ' + what + ' in ' + code)[0];
   const alternates = html.match(/<link rel="alternate" hreflang="[^"]+"\s+href="[^"]+"\s*\/?>/g) || [];
   must(alternates.length === languages.length + 1, 'the languages of ' + code + ' could not be read');
+  const shared = html.match(/<meta (?:property="og:|name="twitter:)[^>]+>/g) || [];
+  must(shared.length >= 8, 'what a shared link shows could not be read in ' + code);
   const list = must(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html), 'no list of apps in ' + code)[1];
   return [one(/<title>[\s\S]*?<\/title>/, 'title'), one(/<meta name="description"[^>]*>/, 'description'),
-    one(/<link rel="canonical"[^>]*>/, 'canonical'), ...alternates,
+    one(/<link rel="canonical"[^>]*>/, 'canonical'), ...shared, ...alternates,
     `<script type="application/ld+json">${JSON.stringify(JSON.parse(list))}</script>`].join('\n');
 }
 const META = `<meta charset="UTF-8">
@@ -182,9 +192,10 @@ ${describe(lang.code)}
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/v2/assets/${version('family.css')}">
-<link rel="stylesheet" href="/v2/assets/${version('v2.css')}">
+<link rel="stylesheet" href="${fonts}">
+<style>
+${styles}
+</style>
 </head>
 <body class="waiting">
 ${sprite}
@@ -273,7 +284,7 @@ async function refreshNumbers() {
 function build(day = new Date().toISOString().slice(0, 10)) {
   const now = Date.parse(day + 'T12:00:00Z');
   const rows = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
-  const files = { 'index.html': oldAddress, 'assets/family.css': familyCss };
+  const files = { 'index.html': oldAddress };
   languages.forEach((l) => { files[l.code + '/index.html'] = page(l, rows, now); });
   return files;
 }
@@ -290,4 +301,4 @@ if (require.main === module) {
   })().catch((e) => { console.error(e.message || e); process.exit(1); });
 }
 
-module.exports = { build, apps, languages, stringsFor, api, config, indexHtml, i18nSrc };
+module.exports = { build, apps, languages, stringsFor, api, config, indexHtml, i18nSrc, familyCss };

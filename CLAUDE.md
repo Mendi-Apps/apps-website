@@ -103,7 +103,7 @@ browser loads directly.
   (`mmConsentGet`/`mmConsentSet`, defined in that head block, used by
   `assets/js/consent.js`), never `localStorage` — that is per-origin and made
   each site ask again. Bump the `consent.js?v=` cache-buster when the helper
-  changes, and re-run **both** generators (`gen-index-pages.js`,
+  changes (also in `gen-privacy-policy.js`, `404.html`, `tracker/`, `live_tracker/` and `fm-pair/`), and re-run **both** generators (`gen-index-pages.js`,
   `gen-privacy-policy.js`) after touching `index.html` or the policy strings.
 - **The privacy policy is the family's, not this site's.** It covers all three
   domains and is the page every consent banner links to, including the ones on
