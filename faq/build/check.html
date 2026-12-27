@@ -73,7 +73,10 @@ a{color:#9cc2ff}
     });
     d.querySelectorAll('.fit').forEach((g) => {
       const box = g.querySelector('rect').getBoundingClientRect();
-      g.querySelectorAll('text').forEach((t) => { if (!within(t.getBoundingClientRect(), box, 1)) say('does not fit: "' + t.textContent + '"'); });
+      g.querySelectorAll('text').forEach((t) => {
+        const r = t.getBoundingClientRect(), rolls = t.closest('[data-move]');  /* a list that rolls hides what is above and below */
+        if (r.width && !(rolls ? r.left >= box.left - 1 && r.right <= box.right + 1 : within(r, box, 1))) say('does not fit: "' + t.textContent + '"');
+      });
     });
     d.querySelectorAll('main *:not(svg):not(svg *)').forEach((e) => {
       const r = e.getBoundingClientRect(), name = e.tagName + ' ' + (e.id || e.className);
