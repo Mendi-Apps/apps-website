@@ -275,7 +275,7 @@ on-page data exists (never invent them — it violates schema policy).
 
 Answers for people who use the apps, with drawings that move. Each question has an address of its own (`https://apps.mmendelson.com/faq/en/#pacer`), to send to a user or to put in a store description; `/faq/#pacer` picks the language by itself.
 
-**Under review.** Two questions so far: "How do I use the Pacer Data Field?" (`#pacer`), in the 28 languages of the site, and "How do I use Split Pacer Pro?" (`#split-pacer-pro`), in English only until the owner validates it. Until the owner opens it, the page is `noindex`, is not in `sitemap.xml` and nothing links to it.
+**Under review.** Two questions so far, both in the 28 languages of the site: "How do I use the Pacer Data Field?" (`#pacer`) and "How do I use Split Pacer Pro?" (`#split-pacer-pro`). A new question starts in English only, and goes to the other languages after the owner validates it. Until the owner opens it, the page is `noindex`, is not in `sitemap.xml` and nothing links to it.
 
 It does not take part in the ABC test: it loads neither `ab.js` nor the test's settings.
 

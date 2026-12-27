@@ -60,5 +60,68 @@ module.exports = {
       time: ['Tid', 'Tiden din så langt.'],
       hr: ['Den fargede buen', 'Pulsen din og pulssonen du er i, på runde klokker med fargeskjerm. Du kan slå av buen i innstillingene.']
     }
+  },
+  'split-pacer-pro': {
+    title: 'Hvordan bruker jeg Split Pacer Pro?',
+    intro: 'Legg inn et sluttmål og opptil 4 delmål underveis, hvert med sin egen tid. Skjermen viser tempoet du må holde fram til neste delmål, og sluttiden du ligger an til. Tapte du tid i en motbakke? Alt regnes ut på nytt med en gang.',
+    sports: 'Ikke bare for løping. Split Pacer Pro fungerer i alle aktiviteter som måler distanse, for eksempel sykling, gåturer eller fotturer, med tempo eller fart på skjermen.',
+    race: {
+      label: 'Eksempel: 10 km på 50:00, med delmål ved 3 km og 6 km',
+      alt: 'En klokke med Split Pacer Pro ved 4,5 km, mellom delmålene ved 3 km og 6 km. Forventet tid ved 6 km er 30:30, det står +0:30 i rødt, og tempoet du trenger, er 4:45 per km. Under står målet: 50:50, 50 sekunder bak.',
+      says: [
+        'Du går raskt ut, med 4:55 per km.',
+        'Første delmål, 15 sekunder foran. Det neste kommer fram av seg selv.',
+        'I motbakken går det saktere, 5:25. Forspranget forsvinner, og du havner bak.',
+        'På toppen av bakken, 1 minutt bak. Nå må du holde 4:45 per km helt inn til mål.',
+        'Nedover løper du på 4:40 og tar igjen tid.',
+        'Nå er det grønt: Du er i rute igjen.',
+        'Ferdig på 49:40, 20 sekunder under måltiden. Resultatet blir stående på skjermen.'
+      ]
+    },
+    steps: {
+      title: 'Klar på 5 trinn',
+      install: {
+        title: 'Installer',
+        text: 'Begge knappene åpner Connect IQ-butikken og gir deg samme Split Pacer Pro. Gratis prøveversjon finnes for færre klokker, så hvis din ikke er med, bruker du den andre knappen. Vent deretter til klokken er synkronisert.',
+        alt: 'Appen går fra telefonen til klokken.'
+      },
+      goal: {
+        title: 'Angi sluttmålet',
+        text: 'Åpne Split Pacer Pro i Connect IQ-appen på telefonen, og trykk på <b>Innstillinger</b>. Sluttmålet kommer først. Distansen angis i meter, selv om klokken din viser miles, så 10 km er 10000. Tiden angis i timer, minutter og sekunder.',
+        alt: 'Innstillingene på telefonen: sluttdistanse 10000, 0 timer, 50 minutter og 0 sekunder.'
+      },
+      splits: {
+        title: 'Legg til delmålene',
+        text: 'Lenger ned velger du hvor mange delmål du vil ha (i appen heter de «splits»), og legger inn distanse og tid for hvert av dem, fra det korteste til det lengste. Begge deler regnes fra start: 3 km på 15:00, 6 km på 30:00.',
+        note: 'Noen klokker kan ha høyst 2 delmål. Vil du heller legge inn et tempo enn en tid? Det går på de fleste klokker: Det er gjennomsnittstempoet ditt fra start, per km. Nederst i listen kan du bytte fra tempo til fart på skjermen.',
+        alt: 'Innstillingene på telefonen: 2 delmål, 3000 meter på 15 minutter og 6000 meter på 30 minutter.'
+      },
+      add: {
+        title: 'Gi Split Pacer Pro sin egen skjerm',
+        text: 'Velg aktiviteten du vil bruke på klokken, for eksempel Løp, og lag en dataskjerm bare for Split Pacer Pro, med ett enkelt felt:',
+        note: 'Gjør det samme for hver aktivitet der du vil bruke Split Pacer Pro. Navnene varierer litt fra klokke til klokke. På en Instinct 2 velger du oppsettet med to felt.',
+        alt: 'Menyene på klokken, én etter én, helt fram til Split Pacer Pro.'
+      },
+      go: {
+        title: 'Sett i gang',
+        text: 'Start aktiviteten, bla til skjermen med Split Pacer Pro, og følg tempoet som står der. Når du når et delmål, flyttes resultatet øverst, og det neste delmålet kommer fram av seg selv.',
+        note: 'Med de fleste klokker kan du etterpå se passeringstidene dine i Garmin Connect.',
+        alt: 'Klokken blar til Split Pacer Pro. Ved 3 km er det første delmålet nådd, på 14:45, og det ved 6 km kommer fram.'
+      }
+    },
+    parts: {
+      title: 'Hva hvert tall betyr',
+      alt: 'Skjermen med Split Pacer Pro ved 4,5 km i eksempelet.',
+      seg: ['Etappen du er på', 'Hvor den begynner, og hvor den slutter.'],
+      last: ['Ditt forrige delmål', 'Distansen, tiden din der og avviket fra planen.'],
+      gap: ['Foran eller bak', 'Hvor langt foran eller bak planen du kommer til å ligge når denne etappen er slutt. Grønt med − betyr foran, rødt med + betyr bak.'],
+      need: ['Tempoet du trenger', 'Herfra til slutten av etappen. Det er dette du skal følge. Står det --, er tiden du satte for dette delmålet, allerede gått ut.'],
+      now: ['Tempoet ditt akkurat nå', 'Grønt når det er nok, rødt når det er for sakte.'],
+      eta: ['Tiden din ved delmålet', 'Den samlede tiden din når du kommer dit, hvis du holder gjennomsnittstempoet.'],
+      time: ['Tid', 'Tiden din så langt.'],
+      dist: ['Distanse', 'Så langt har du kommet. Linjen fylles opp fram til slutten av etappen.'],
+      finish: ['Mål', 'Til venstre ser du distansen og tempoet du må holde for å klare sluttmålet. Til høyre ser du hvor langt foran eller bak du ligger an til å komme i mål, og sluttiden din. Etter det siste delmålet får målet hovedplassen på skjermen.'],
+      note: 'Noen klokker, for eksempel de uten fargeskjerm, viser færre tall. Da ser du bare på fortegnet: − er foran, + er bak.'
+    }
   }
 };
