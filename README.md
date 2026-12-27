@@ -275,7 +275,7 @@ on-page data exists (never invent them — it violates schema policy).
 
 Answers for people who use the apps, with drawings that move. Each question has an address of its own (`https://apps.mmendelson.com/faq/en/#pacer`), to send to a user or to put in a store description; `/faq/#pacer` picks the language by itself.
 
-**Under review.** The first question is "How do I use the Pacer Data Field?", in the 28 languages of the site. Until the owner opens it, the page is `noindex`, is not in `sitemap.xml` and nothing links to it.
+**Under review.** Two questions so far: "How do I use the Pacer Data Field?" (`#pacer`), in the 28 languages of the site, and "How do I use Split Pacer Pro?" (`#split-pacer-pro`), in English only until the owner validates it. Until the owner opens it, the page is `noindex`, is not in `sitemap.xml` and nothing links to it.
 
 It does not take part in the ABC test: it loads neither `ab.js` nor the test's settings.
 
@@ -284,9 +284,10 @@ It does not take part in the ABC test: it loads neither `ab.js` nor the test's s
 | `faq/build/text/{lang}.js` | All the words of one language, and nothing else |
 | `faq/build/names.js` | The words inside the drawings: the ones of the app and of the watch menus, never ours |
 | `faq/build/app-strings.json` | The app's own words, copied from its source by `app-strings.js`. **Do not edit by hand** |
-| `faq/build/drawings.js` | The drawings: watch, phone, runner. No words in it |
+| `faq/build/drawings.js` | The drawings: watch, phone, runner, and the screen of the Pacer. No words in it |
+| `faq/build/split-drawings.js` | The screen and the settings of Split Pacer Pro |
 | `faq/build/build.js` | Puts the page together and writes `faq/index.html`, `faq/{lang}/index.html` and `faq/assets/family.css`. **Do not edit those by hand** |
-| `faq/assets/pacer.js` | The numbers of the example race, with the same sums as the data field |
+| `faq/assets/pacer.js`, `split.js` | The numbers of each example, with the same sums as the data field |
 | `faq/assets/faq.js`, `faq.css` | Movement and layout |
 | `faq/build/test.js` | Checks without a browser |
 | `faq/build/check.html` | Checks in a browser, on phone and desktop sizes |
@@ -308,12 +309,12 @@ The bar, the footer, the cookie notice, the analytics and the store links are re
 
 **Drawing rules.** Whole watch always, never cut. No Garmin logo or artwork. What the screen shows comes from the source of the data field, not from memory: names from its `strings.xml`, sums from its view.
 
-**Words inside a drawing.** Only what the app and the watch really write in that language. The app has 5 languages (English, French, German, Portuguese, Russian); in the other 23 it writes in English, so the drawing does too. The menus of the watch come from Garmin's manuals. A name that no source confirms is a picture (the runner for Run, the runner and a gear for Run Settings, a circle with a 1 for one field). `test.js` fails when a drawing has any other word.
+**Words inside a drawing.** Only what the app and the watch really write in that language. The Pacer and Split Pacer Pro have 5 languages (English, French, German, Portuguese, Russian); in the other 23 they write in English, so the drawing does too. Split Pacer Pro is read from the edition with the free trial: the one paid through Garmin also has Dutch and Spanish, and words some settings in another way. The menus of the watch come from Garmin's manuals. A name that no source confirms is a picture (the runner for Run, the runner and a gear for Run Settings, a circle with a 1 for one field). `test.js` fails when a drawing has any other word.
 
 When the app gets a new language or changes a word:
 
 ```sh
-node faq/build/app-strings.js <source of the app> && node faq/build/build.js
+node faq/build/app-strings.js <pacer or split-pacer-pro> <source of the app> && node faq/build/build.js
 ```
 
 A language that is new in the app also needs its line in `APP`, in `names.js`.
@@ -322,11 +323,15 @@ A language that is new in the app also needs its line in `APP`, in `names.js`.
 
 ### Adding a question
 
-1. In `faq/build/text/en.js`, add a block next to `pacer` with the title and the texts.
-2. In `faq/build/drawings.js`, draw what is new. The watch, the phone, the menu and the pressed button are ready to use.
-3. In `faq/build/build.js`, add the question to `QUESTIONS`. Its key becomes the address (`#key`).
-4. Add its checks to `faq/build/test.js`.
-5. Do the same block in every other language that already has a page. `build.js` stops when a text is missing.
+English always comes first, and the owner validates it before any other language is written. `build.js` allows that: a language without the new block leaves the question out of its page, and `build.js` says which ones still lack it.
+
+1. In `faq/build/text/en.js`, add a block next to `pacer` with the title and the texts. What is the same for every app (the words of the store buttons, the path on the watch, the colored arc) is read from `pacer`.
+2. Draw what is new. The watch, the phone, the menu and the pressed button of `drawings.js` are ready to use. For another data field, make a file like `split-drawings.js` (its screen, its settings, the shape of each number) and one like `split.js` in `faq/assets/` (its sums, taken from the view of the app, and the moments of its example).
+3. Add the app to `IDS` in `faq/build/app-strings.js` and run it, so the drawings use the app's own words.
+4. In `faq/build/build.js`, add the question to `QUESTIONS`. Its key becomes the address (`#key`).
+5. Add its checks to `faq/build/test.js`.
+6. Publish the English, look at it with `check.html?lang=en`, send the owner the link and wait. What he asks to change is changed in English only.
+7. After he validates it, do the same block in every other language that already has a page, and read each one again later without the English beside it.
 
 ### Adding a language
 

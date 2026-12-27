@@ -1,16 +1,16 @@
 /* Every word the drawings show, apart from numbers. A drawing never shows a translation of
    ours: only what the app and the watch really write in that language.
 
-   app(lang)    the words of the app, copied from its source by app-strings.js. In a language
-                the app does not have, it writes in English, and so do the drawings.
-   menus(lang)  the menus of a Garmin watch, as Garmin's own manuals write them, short forms
+   app(name, lang)  the words of the app, copied from its source by app-strings.js. In a
+                    language the app does not have, it writes in English, and so do the drawings.
+   menus(lang)      the menus of a Garmin watch, as Garmin's own manuals write them, short forms
                 included. The other names of the path (Run, Run Settings, 1 field, Connect IQ
                 Fields) are in no manual, so the watch shows a picture instead. */
 'use strict';
 const strings = require('./app-strings.json');
 
 const APP = { pt: 'por', 'pt-pt': 'por', fr: 'fre', de: 'deu', ru: 'rus' };
-const app = (lang) => strings[APP[lang] || 'eng'];
+const app = (name, lang) => strings[name][APP[lang]] || strings[name].eng;
 
 /* Settings > this > the activity > its settings > this > this */
 const MENUS = {

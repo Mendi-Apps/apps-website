@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const D = require('./drawings.js');
+const SPLIT = require('./split-drawings.js');
 const names = require('./names.js');
 const site = require('../../v2/build/strings.js');
 
@@ -62,16 +63,19 @@ const ALL = [...read('privacy_policy/en/index.html').matchAll(/<a href="\/privac
 must(ALL.length >= 28, 'the languages of the privacy policy could not be read');
 const languages = ALL.filter((l) => fs.existsSync(path.join(__dirname, 'text', l.code + '.js')));
 
-/* Every language has the same texts as the English one. */
+/* Every language has the same texts as the English one. A question that is still being
+   reviewed in English may be missing in the others: their pages leave it out. */
 function shape(x) {
   if (Array.isArray(x)) return x.map(shape);
   if (x && typeof x === 'object') return Object.fromEntries(Object.keys(x).sort().map((k) => [k, shape(x[k])]));
   return String(x || '').trim() ? 'text' : 'nothing';
 }
 const text = Object.fromEntries(languages.map((l) => [l.code, require('./text/' + l.code + '.js')]));
-const model = JSON.stringify(shape(text.en));
-must(!model.includes('"nothing"'), 'text/en.js has an empty text');
-languages.forEach(({ code }) => must(JSON.stringify(shape(text[code])) === model, 'text/' + code + '.js does not have the same texts as text/en.js'));
+must(!JSON.stringify(shape(text.en)).includes('"nothing"'), 'text/en.js has an empty text');
+languages.forEach(({ code }) => {
+  Object.keys(text[code]).forEach((k) => must(JSON.stringify(shape(text[code][k])) === JSON.stringify(shape(text.en[k])), 'text/' + code + '.js does not have the same texts as text/en.js in "' + k + '"'));
+  ['page', 'controls', 'pacer'].forEach((k) => must(text[code][k], 'text/' + code + '.js has no "' + k + '"'));
+});
 
 /* Words the site already has are read from there: the names of the two store buttons, and
    how the apps are called in the title of the privacy policy. */
@@ -89,13 +93,52 @@ const icon = (k) => `<svg class="i i-${k}" viewBox="0 0 24 24" aria-hidden="true
 /* The button says what a press does. It starts hidden: without JavaScript nothing moves. */
 const toggle = (T, cls) => `<button type="button" class="${cls}" data-toggle hidden aria-label="${esc(T.controls.play)}">${icon('pause')}${icon('play')}</button>`;
 
-function pacer(T, code) {
-  const S = { ...T.pacer, names: { ...names.app(code), menus: names.menus(code) } }, W = S.steps;
+/* The runner's road under the example. In the Pacer it is flat, with the distances below it. */
+const km = (n) => `<bdi dir="ltr">${n} km</bdi>`;
+const flat = {
+  road: '<div class="lane"><i></i></div>',
+  marks: `<div class="marks" aria-hidden="true"><span>0</span><span>5</span><span>${km(10)}</span></div>`
+};
+/* In Split Pacer Pro it goes up and down, with a flag at each split and its goal below it. */
+const hilly = (() => {
+  const { RACE, road } = SPLIT.sums, points = Array.from({ length: 101 }, (_, i) => (i * 10) + ' ' + (100 - 100 * road(i / 10)).toFixed(1));
+  const line = (cls) => `<svg class="${cls}" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${points.join('L')}"/></svg>`;
+  const at = (x, more = '') => ` style="--at:${x.at / RACE.distance}${more}"`;
+  const stops = [...RACE.splits, { at: RACE.distance, target: RACE.target }];
+  return {
+    road: `<svg class="land" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100L${points.join('L')}V100Z"/></svg><div class="lane"><i></i></div>${line('path-all')}${line('path-done')}${
+      RACE.splits.map((x) => `<svg class="post" viewBox="0 0 20 40"${at(x, ';--up:' + road(x.at))} aria-hidden="true"><path d="M10 2V40"/><path class="flag" d="M10 3H20L16.5 8.5L20 14H10Z"/></svg>`).join('')}`,
+    marks: `<div class="marks goals" aria-hidden="true"><span style="--at:0">0</span>${stops.map((x) => `<span${at(x)}>${km(x.at)}<b>${D.time(x.target)}</b></span>`).join('')}</div>`
+  };
+})();
+
+/* Which app each question is about: its name in the store, its drawings, where the runner
+   goes, and its steps, in order. The numbers of the example come from the script sums. */
+const QUESTIONS = {
+  pacer: { store: 'Pacer Data Field', app: D.PACER, sums: 'Pacer', ground: flat, steps: ['install', 'goal', 'add', 'go'] },
+  'split-pacer-pro': { store: 'Split Pacer Pro', app: SPLIT, sums: 'Split', ground: hilly, steps: ['install', 'goal', 'splits', 'add', 'go'] }
+};
+
+function question(key, T, code) {
+  const Q = QUESTIONS[key], A = Q.app, X = A.sums, both = T.pacer;
+  const S = { ...T[key], app: A, names: { ...names.app(key, code), menus: names.menus(code) } }, W = S.steps;
   /* {avg} and {now} are what the screen says, so the words beside it say the same. */
   const fill = (s) => s.replace(/\{(avg|now)\}/g, (_, k) => S.names[k]);
-  const step = (k, more = '') => {
+  const { hold, run, settings, one, iq } = both.steps.add.path, [activities, screens, add] = S.names.menus;
+  const way = [hold, activities, run, settings, screens, add, one, iq, S.names.name];
+  const get = (name, about, method) => `<a class="get ciq-badge" href="${store(Q.store, method)}" target="_blank" rel="noopener" data-app="${Q.store}"><b>${esc(name)}</b> <span>${esc(about.replace('{h}', trialHours))}</span></a>`;
+  const more = {
+    install: `<div class="gets">
+${get(button(code, 'try'), both.steps.install.trial, 'kiezelpay')}
+${get(button(code, 'gpay'), both.steps.install.buy, 'garmin-pay')}
+</div>
+`,
+    add: `<ol class="path">${way.map((name, i) => `<li data-lit="${i}">${esc(name)}</li>`).join('')}</ol>
+`
+  };
+  const step = (k) => {
     const d = D.step(k, S);
-    return `<li class="step" id="pacer-${k}">
+    return `<li class="step" id="${key}-${k}">
 <figure data-scenes="${d.times.join(',')}" data-still="${d.still}">
 ${d.svg}
 ${toggle(T, 'mini')}
@@ -103,34 +146,24 @@ ${toggle(T, 'mini')}
 <div class="words">
 <h4>${esc(W[k].title)}</h4>
 <p>${W[k].text}</p>
-${more}</div>
+${more[k] || ''}${W[k].note ? `<p class="note">${esc(W[k].note)}</p>\n` : ''}</div>
 </li>`;
   };
-  const { hold, run, settings, one, iq } = W.add.path, [activities, screens, add] = S.names.menus;
-  const way = [hold, activities, run, settings, screens, add, one, iq, S.names.name];
-  const path = `<ol class="path">${way.map((name, i) => `<li data-lit="${i}">${esc(name)}</li>`).join('')}</ol>
-<p class="note">${esc(W.add.note)}</p>
-`;
-  const get = (name, about, method) => `<a class="get ciq-badge" href="${store('Pacer Data Field', method)}" target="_blank" rel="noopener" data-app="Pacer Data Field"><b>${esc(name)}</b> <span>${esc(about.replace('{h}', trialHours))}</span></a>`;
-  const gets = `<div class="gets">
-${get(button(code, 'try'), W.install.trial, 'kiezelpay')}
-${get(button(code, 'gpay'), W.install.buy, 'garmin-pay')}
-</div>
-`;
-  return `<article id="pacer">
+  const start = X.view(X.STILL, 0, {}), end = X.RACE.distance;
+  return `<article id="${key}">
 <div class="lead">
 <h2>${esc(S.title)}</h2>
 <p>${esc(S.intro)}</p>
 <p>${esc(S.sports)}</p>
 </div>
 
-<section class="race" id="race" data-avg="${esc(S.names.avg)}" data-now="${esc(S.names.now)}">
+<section class="race" id="${key}-race" data-sums="${Q.sums}"${S.names.avg ? ` data-avg="${esc(S.names.avg)}" data-now="${esc(S.names.now)}"` : ''}>
 ${D.raceWatch(S)}
 <div class="side">
 <h3>${esc(S.race.label)}</h3>
-<div class="says">${S.race.says.map((line, i) => `<p${i === 1 ? '' : ' class="off"'}>${esc(line)}</p>`).join('')}</div>
-<div class="track" style="--p:.5"><div class="lane"><i></i></div>${D.arch}<div class="pin">${D.runner}</div><input type="range" min="0" max="10" step="0.05" value="5" aria-label="${esc(T.controls.distance)}" aria-valuetext="5.00 km" disabled></div>
-<div class="marks" aria-hidden="true"><span>0</span><span>5</span><span><bdi dir="ltr">10 km</bdi></span></div>
+<div class="says">${S.race.says.map((line, i) => `<p${i === X.START ? '' : ' class="off"'}>${esc(line)}</p>`).join('')}</div>
+<div class="track${X.road ? ' hill' : ''}" style="--p:${X.STILL / end}${X.road ? ';--h:' + X.road(X.STILL).toFixed(3) : ''}">${Q.ground.road}${D.arch}<div class="pin">${D.runner}</div><input type="range" min="0" max="${end}" step="0.05" value="${X.STILL}" aria-label="${esc(T.controls.distance)}" aria-valuetext="${start.km}" disabled></div>
+${Q.ground.marks}
 <div class="buttons">${toggle(T, 'big')}<button type="button" class="big" data-again hidden aria-label="${esc(T.controls.again)}">${icon('again')}</button></div>
 </div>
 </section>
@@ -138,27 +171,21 @@ ${D.raceWatch(S)}
 <section>
 <h3>${esc(W.title)}</h3>
 <ol class="steps">
-${step('install', gets)}
-${step('goal')}
-${step('add', path)}
-${step('go')}
+${Q.steps.map(step).join('\n')}
 </ol>
 </section>
 
-<section class="parts" id="parts">
+<section class="parts" id="${key}-parts">
 <h3>${esc(S.parts.title)}</h3>
 <div class="cols">
 <div class="stay">${D.partsWatch(S)}</div>
 <ol>
-${D.CELLS.map((k) => `<li><button type="button" data-part="${k}">${D.map(k)}<span><b>${esc(S.parts[k][0])}</b><span>${esc(fill(S.parts[k][1]))}</span></span></button></li>`).join('\n')}
+${[...Object.keys(A.cells), 'hr'].map((k) => { const [name, about] = S.parts[k] || both.parts[k]; return `<li><button type="button" data-part="${k}">${D.map(S, k)}<span><b>${esc(name)}</b><span>${esc(fill(about))}</span></span></button></li>`; }).join('\n')}
 </ol>
 </div>
-</section>
+${S.parts.note ? `<p class="note">${esc(S.parts.note)}</p>\n` : ''}</section>
 </article>`;
 }
-
-/* A new question: a function like pacer() above, its texts in text/, and its name here. */
-const QUESTIONS = { pacer };
 
 /* ---------- pages ---------- */
 
@@ -169,11 +196,12 @@ const icons = `<link rel="icon" href="/assets/favicon.ico" sizes="any">
 const robots = REVIEW ? '<meta name="robots" content="noindex">\n' : '';
 
 function page(lang) {
+  D.newPage();
   const T = text[lang.code];
   const alternates = languages.length < 2 ? '' : languages.map((l) => `<link rel="alternate" hreflang="${l.tag}" href="${SITE}/faq/${l.code}/">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}/faq/">\n`;
   const menu = languages.length < 2 ? '' : `<div class="lang-selector"><button type="button" class="lang-btn" aria-label="Language" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu">${
     [lang, ...languages.filter((l) => l !== lang)].map((l) => `<a href="/faq/${l.code}/" class="lang-option${l === lang ? ' active' : ''}" lang="${l.tag}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('')}</div></div>`;
-  const names = Object.keys(QUESTIONS);
+  const names = Object.keys(QUESTIONS).filter((k) => T[k]);
   const list = names.length < 2 ? '' : `<ul class="list">${names.map((k) => `<li><a href="#${k}">${esc(T[k].title)}</a></li>`).join('')}</ul>\n`;
   return `<!DOCTYPE html>
 <html lang="${lang.tag}"${lang.code === 'he' ? ' dir="rtl"' : ''}>
@@ -199,7 +227,7 @@ ${menu}
 </header>
 <main>
 <h1>${esc(T.page.h1)}</h1>
-${list}${names.map((k) => QUESTIONS[k](T, lang.code)).join('\n\n')}
+${list}${names.map((k) => question(k, T, lang.code)).join('\n\n')}
 </main>
 <footer class="site-footer">
 <div class="footer-inner">
@@ -212,7 +240,7 @@ ${consentBar}
 <script type="application/json" id="words">${JSON.stringify(T.controls).replace(/</g, '\\u003c')}</script>
 ${consentJs}
 <script src="${asset('pacer.js')}"></script>
-<script src="${asset('faq.js')}"></script>
+${T['split-pacer-pro'] ? `<script src="${asset('split.js')}"></script>\n` : ''}<script src="${asset('faq.js')}"></script>
 </body>
 </html>
 `;
@@ -255,5 +283,9 @@ if (require.main === module) {
     fs.writeFileSync(path.join(FAQ, file), body);
   });
   console.log('FAQ written: ' + languages.map((l) => l.code).join(', ') + (REVIEW ? ' (hidden from search engines)' : ''));
+  Object.keys(QUESTIONS).forEach((k) => {
+    const missing = languages.filter((l) => !text[l.code][k]).map((l) => l.code);
+    if (missing.length) console.log('"' + k + '" is not in ' + missing.join(', '));
+  });
 }
-module.exports = { build, languages, REVIEW, QUESTIONS };
+module.exports = { build, languages, text, REVIEW, QUESTIONS };

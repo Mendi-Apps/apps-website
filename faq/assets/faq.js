@@ -82,43 +82,40 @@
 
   /* ---------- the race ---------- */
 
+  /* data-sums says whose race it is: the numbers come from Pacer (pacer.js) or Split (split.js). */
   each(document.querySelectorAll('.race'), function (race) {
-    /* From km, to km, how long it takes here, and the number it is about. */
-    var PARTS = [[0, 5, 10000, 'own'], [5, 5, 5500, 'need'], [5, 8, 7500, 'gap'], [8, 8, 3500, 'gap'], [8, 10, 5500, 'left'], [10, 10, 7000, '']];
+    var app = window[race.dataset.sums], PARTS = app.MOMENTS;
     var svg = race.querySelector('.watch'), slider = race.querySelector('input'), track = race.querySelector('.track');
-    var lines = race.querySelectorAll('.says p'), part = 1, spent = 0, clock = 0, last = {};
+    var lines = race.querySelectorAll('.says p'), part = app.START, spent = 0, clock = 0, last = {};
     var k = {};
     each(svg.querySelectorAll('[data-k]'), function (el) { k[el.dataset.k] = el; });
     function put(name, text) { if (last[name] !== text) { last[name] = text; k[name].textContent = text; } }
 
     function draw(km) {
-      var v = P.screen(km), h = P.heart(km), instant = Math.floor(clock / 2000) % 2 === 1;
-      put('dist', v.dist);
-      put('who', instant ? race.dataset.now : race.dataset.avg);
-      put('own', instant ? v.now : v.avg);
-      put('left', v.left);
-      put('eta', v.eta);
-      put('need', v.need);
-      put('gap', v.gap);
-      put('time', v.time);
+      var v = app.view(km, clock, race.dataset), h = v.heart, name, a;
+      for (name in v.text) put(name, v.text[name]);
+      for (name in v.set) for (a in v.set[name]) k[name].setAttribute(a, v.set[name][a]);
+      for (name in v.off) k[name].classList.toggle('off', v.off[name]);
       put('bpm', String(h.bpm));
-      k.box.setAttribute('fill', v.ahead ? '#00FF00' : '#FF0000');
-      var a = h.angle * Math.PI / 180;
+      a = h.angle * Math.PI / 180;
       k.bubble.setAttribute('transform', 'translate(' + (94.5 * Math.cos(a)).toFixed(2) + ' ' + (-94.5 * Math.sin(a)).toFixed(2) + ')');
       k.bubble.firstElementChild.setAttribute('fill', P.BRIGHT[h.zone]);
       each(svg.querySelectorAll('[data-zone]'), function (z, i) { z.setAttribute('stroke', i === h.zone ? P.BRIGHT[i] : P.DIM[i]); });
       if (last.part !== part) {
         last.part = part;
         each(lines, function (line, i) { line.classList.toggle('off', i !== part); });
-        each(svg.querySelectorAll('[data-cell]'), function (c) { c.classList.toggle('on', c.dataset.cell === PARTS[part][3]); });
+        each(svg.querySelectorAll('[data-cell]'), function (c) { c.classList.toggle('on', PARTS[part][3].split(' ').indexOf(c.dataset.cell) >= 0); });
         race.classList.toggle('stopped', PARTS[part][0] === PARTS[part][1]);
-        race.classList.toggle('fast', part > 1);
+        race.classList.toggle('fast', pace(part) < pace(0));
         race.classList.toggle('done', part === PARTS.length - 1);
       }
-      track.style.setProperty('--p', km / P.RACE.distance);
+      track.style.setProperty('--p', km / app.RACE.distance);
+      if (app.road) track.style.setProperty('--h', app.road(km).toFixed(3));
       slider.value = km;
-      slider.setAttribute('aria-valuetext', v.dist);
+      slider.setAttribute('aria-valuetext', v.km);
     }
+    /* How fast the example goes in that moment. */
+    function pace(n) { return app.RACE.legs.filter(function (leg) { return PARTS[n][1] <= leg.to; })[0].pace; }
     function here() {
       var p = PARTS[part];
       return p[0] + (p[1] - p[0]) * Math.min(1, spent / p[2]);
@@ -147,7 +144,7 @@
     var again = race.querySelector('[data-again]');
     again.hidden = false;
     again.addEventListener('click', function () { started = false; p.set(true); });
-    draw(5);
+    draw(app.STILL);
   });
 
   /* ---------- what each number tells ---------- */

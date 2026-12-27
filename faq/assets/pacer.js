@@ -62,12 +62,31 @@
   var ZONES = [95, 114, 133, 152, 171, 190];
   var DIM = ['#555555', '#1F5A8A', '#1E5C23', '#6B4310', '#6B1A1A'];
   var BRIGHT = ['#AAAAAA', '#2E9BE6', '#35B844', '#FF9A1F', '#E53935'];
-  function heart(km) {
-    var bpm = Math.round(156 + km * 0.2);
+  function pulse(bpm) {
     var z = 0;
     while (z < 4 && bpm >= ZONES[z + 1]) z++;
     return { bpm: bpm, zone: z, angle: 240 - 60 * (z + (bpm - ZONES[z]) / (ZONES[z + 1] - ZONES[z])) };
   }
+  function heart(km) { return pulse(Math.round(156 + km * 0.2)); }
 
-  return { RACE: RACE, DIM: DIM, BRIGHT: BRIGHT, screen: screen, heart: heart };
+  /* The moments of the race: from km, to km, how long it takes here, and the numbers it is about. */
+  var MOMENTS = [[0, 5, 10000, 'own'], [5, 5, 5500, 'need'], [5, 8, 7500, 'gap'], [8, 8, 3500, 'gap'], [8, 10, 5500, 'left'], [10, 10, 7000, '']];
+
+  /* What faq.js writes in the drawing after so many km: texts, attributes and what is not there.
+     The field changes between average and instant every two seconds. */
+  function view(km, clock, words) {
+    var v = screen(km), instant = Math.floor(clock / 2000) % 2 === 1;
+    return {
+      km: v.dist,
+      text: { dist: v.dist, who: instant ? words.now : words.avg, own: instant ? v.now : v.avg, left: v.left, eta: v.eta, need: v.need, gap: v.gap, time: v.time },
+      set: { box: { fill: v.ahead ? '#00FF00' : '#FF0000' } },
+      off: {},
+      heart: heart(km)
+    };
+  }
+
+  return {
+    RACE: RACE, MOMENTS: MOMENTS, START: 1, STILL: 5, DIM: DIM, BRIGHT: BRIGHT,
+    screen: screen, heart: heart, pulse: pulse, view: view, elapsed: elapsed, time: time, whole: whole
+  };
 });
