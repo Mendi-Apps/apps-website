@@ -86,8 +86,8 @@ a{color:#9cc2ff}
       if (r.left < -0.5 || r.right > wide + 0.5) say('sticks out: ' + name);
       const box = s.closest('figure');
       if (box && !within(r, box.getBoundingClientRect(), 0.5)) say('cut: ' + name);
-      /* The watches of "which data field" and the screens of the settings are small pictures: the words are beside them. */
-      const least = s.closest('.which') ? 0 : s.matches('.face') ? 6 : wide < 320 ? 8 : 10;
+      /* The watches side by side and the screens of the settings are small pictures: the words are beside them. */
+      const least = s.closest('.which, .versions') ? 0 : s.matches('.face') ? 6 : wide < 320 ? 8 : 10;
       s.querySelectorAll('text').forEach((t) => {
         const size = parseFloat(t.getAttribute('font-size')) * t.getScreenCTM().a;
         if (size < least) say('small: "' + t.textContent + '" ' + size.toFixed(1) + ' px in ' + name);
@@ -150,17 +150,17 @@ a{color:#9cc2ff}
      goes on moving in a drawing that is not playing. */
   async function pause(f) {
     const d = f.contentDocument, bad = [], road = {};
-    for (const race of d.querySelectorAll('.race')) for (const km of [2, 3, 5, 6, 8, 9, 10]) {
+    for (const race of d.querySelectorAll('.race')) for (const tenth of [2, 3, 5, 6, 8, 9, 10]) {
       const question = race.closest('.q');
       if (question && !question.open) await press(question);
-      const slider = race.querySelector('input');
+      const slider = race.querySelector('input'), km = tenth * slider.max / 10;  /* of 10 km, or of a day */
       slider.value = km;
       slider.dispatchEvent(new f.contentWindow.Event('input'));
       await wait(450);
       const p = race.querySelector('.says p:not(.off)');
-      if (!p || getComputedStyle(p).opacity !== '1') bad.push('no words at ' + km + ' km while paused in ' + race.id);
+      if (!p || getComputedStyle(p).opacity !== '1') bad.push('no words at ' + km + ' while paused in ' + race.id);
       const y = race.querySelector('.track').getBoundingClientRect().top - race.getBoundingClientRect().top;
-      if (Math.abs(y - (road[race.id] = road[race.id] || y)) > 0.5) bad.push('the road moves at ' + km + ' km in ' + race.id);
+      if (Math.abs(y - (road[race.id] = road[race.id] || y)) > 0.5) bad.push('the road moves at ' + km + ' in ' + race.id);
     }
     d.querySelectorAll('figure:not(.playing)').forEach((g) => {
       if (g.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) bad.push('still moving: ' + g.closest('[id]').id);

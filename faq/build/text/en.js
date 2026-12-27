@@ -523,7 +523,7 @@ module.exports = {
     parts: {
       title: 'What’s on the screen',
       alt: 'A watch with the Football Matches watch face during a match, with everything it shows.',
-      date: ['The date', 'With the time below it.'],
+      date: ['The date and the time', 'You can add the seconds in the settings.'],
       data: ['Two numbers of yours', 'Heart rate and battery, until you choose others in the settings.'],
       tag: ['What’s going on', '{live} while they play. In the half hour before, it says {soon}.'],
       minute: ['The minute', 'How far into the match, or how long until kick-off. It’s blank when there’s no official minute, like at half-time.'],

@@ -74,12 +74,12 @@ function race(S) {
     group('after', idle(S, v.text.clock3, true, 'clock3') + ring('previous', -90, -35, 180, 38))
   )), 'watch');
 }
-const parts = (S) => svg('-150 -152 300 304', S.parts.alt, watch(ground(card(S, Match.STILL) + ring('date', -72, -94, 144, 19) + ring('data', -56, -78, 114, 19) + RINGS), { strap: 24 }), 'watch');
-const ROWS = { date: -82, data: -60, tag: 2, minute: 2, state: 24, score: 46, goal: 70 };
+const parts = (S) => svg('-150 -152 300 304', S.parts.alt, watch(ground(card(S, Match.STILL) + ring('date', -72, -94, 144, 19) + ring('data', -56, -78, 114, 19) + ring('clock', -56, -58, 112, 32) + RINGS), { strap: 24 }), 'watch');
+const ROWS = { date: -84, data: -64, clock: -36, tag: 2, minute: 2, state: 24, score: 46, goal: 70 };
 const map = (S, k) => `<svg class="map" viewBox="-116 -116 232 232" aria-hidden="true"><circle r="${R}"/>${
   Object.keys(ROWS).map((name) => {
-    const [a, b] = { tag: [-90, -40], minute: [48, 90], date: [-46, 46], data: [-36, 36], goal: [-50, 50] }[name] || [-74, 74];
-    return name === k ? `<rect class="here" x="${a - 8}" y="${ROWS[name] - 13}" width="${b - a + 16}" height="26" rx="6"/>` : `<path d="M${a} ${ROWS[name]}H${b}" stroke-width="5" stroke-opacity=".55"/>`;
+    const [a, b] = { tag: [-90, -40], minute: [48, 90], date: [-46, 46], data: [-36, 36], clock: [-40, 40], goal: [-50, 50] }[name] || [-74, 74];
+    return k.split(' ').includes(name) ? `<rect class="here" x="${a - 8}" y="${ROWS[name] - 13}" width="${b - a + 16}" height="26" rx="6"/>` : `<path d="M${a} ${ROWS[name]}H${b}" stroke-width="5" stroke-opacity=".55"/>`;
   }).join('')}</svg>`;
 
 /* ---------- the steps ---------- */
@@ -122,6 +122,7 @@ function go(S) {
 
 module.exports = {
   sums: Match, km: Match.STILL, icon: '/img/football-matches.png', race, parts, map, data, card, idle, ground, pair, top,
-  about: Object.fromEntries(Object.keys(ROWS).map((k) => [k, k])),
+  /* The time is explained with the date. */
+  about: Object.fromEntries(Object.keys(ROWS).filter((k) => k !== 'clock').map((k) => [k, k === 'date' ? 'date clock' : k])),
   steps: { install: STEPS.install, code, teams, go }
 };
