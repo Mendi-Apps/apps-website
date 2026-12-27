@@ -1,5 +1,5 @@
-/* The sums of Split Pacer Pro, as in SplitPacerProView.mc (version 106), and the race of
-   its example on the FAQ page. Used by the page and by build.js. */
+/* The sums of Split Pacer Pro, as in SplitPacerProView.mc (version 106, but the finish as in
+   107), and the race of its example on the FAQ page. Used by the page and by build.js. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./pacer.js'));
   else root.Split = factory(root.Pacer);
@@ -23,12 +23,14 @@
   function pace(s) { return s === null ? '--' : time(Math.max(0, Math.min(5999, s))) + '/km'; }
 
   /* One target of the field after so many km: the time it predicts there, the pace it asks
-     for, how far from the goal, and if it is done. Everything is cut to whole seconds. */
+     for, how far from the goal, and if it is done. Everything is cut to whole seconds.
+     There is no pace to ask for (null, "--" on the screen, your pace in red) only when the
+     goal is out of reach. Done in time, it keeps the pace of the goal, and yours is green. */
   function look(goal, km, race) {
     var t = Pacer.elapsed(km, race), m = whole(km * 1000), end = goal.at * 1000;
     if (m >= end) {
       var there = whole(Pacer.elapsed(goal.at, race));
-      return { at: goal.at, done: true, eta: there, gap: there - goal.target, need: null };
+      return { at: goal.at, done: true, eta: there, gap: there - goal.target, need: there <= goal.target ? whole(goal.target / goal.at) : null };
     }
     if (!m) return { at: goal.at, done: false, eta: goal.target, gap: 0, need: whole(goal.target / goal.at) };
     var eta = whole(goal.at * t / km), rest = goal.target - whole(t);
@@ -51,7 +53,7 @@
       last: last ? last.at + 'km | ' + time(last.eta) + ' | ' + offset(last.gap) : '',
       gap: offset(next.gap), ahead: next.gap <= 0,
       need: pace(next.need),
-      now: pace(now), fast: next.need !== null && now <= next.need,
+      now: pace(now), fast: next.need !== null && (next.done || now <= next.need),
       eta: time(next.eta),
       time: time(Pacer.elapsed(km, race)),
       dist: km.toFixed(2) + 'km',

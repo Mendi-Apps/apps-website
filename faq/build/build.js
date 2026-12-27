@@ -63,8 +63,9 @@ const ALL = [...read('privacy_policy/en/index.html').matchAll(/<a href="\/privac
 must(ALL.length >= 28, 'the languages of the privacy policy could not be read');
 const languages = ALL.filter((l) => fs.existsSync(path.join(__dirname, 'text', l.code + '.js')));
 
-/* Every language has the same texts as the English one. A question that is still being
-   reviewed in English may be missing in the others: their pages leave it out. */
+/* Every language has the same texts as the English one. What is still being reviewed in
+   English may be missing in the others: without a question, their pages leave it out;
+   without "top", they keep the look from before the questions opened and closed. */
 function shape(x) {
   if (Array.isArray(x)) return x.map(shape);
   if (x && typeof x === 'object') return Object.fromEntries(Object.keys(x).sort().map((k) => [k, shape(x[k])]));
@@ -87,7 +88,9 @@ const apps = (code) => must(/<title>[^<]* – ([^<]+)<\/title>/.exec(read('priva
 const ICON = {
   pause: '<path d="M8 5v14M16 5v14"/>',
   play: '<path d="M8 5l11 7-11 7z"/>',
-  again: '<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/>'
+  again: '<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/>',
+  more: '<path d="M6 9l6 6l6-6"/>',
+  down: '<path d="M12 5v14M6 13l6 6l6-6"/>'
 };
 const icon = (k) => `<svg class="i i-${k}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 /* The button says what a press does. It starts hidden: without JavaScript nothing moves. */
@@ -150,13 +153,12 @@ ${more[k] || ''}${W[k].note ? `<p class="note">${esc(W[k].note)}</p>\n` : ''}</d
 </li>`;
   };
   const start = X.view(X.STILL, 0, {}), end = X.RACE.distance;
-  return `<article id="${key}">
+  const answer = `<article id="${key}">
 <div class="lead">
-<h2>${esc(S.title)}</h2>
-<p>${esc(S.intro)}</p>
+${T.top ? '' : `<h2>${esc(S.title)}</h2>\n`}<p>${esc(S.intro)}</p>
 <p>${esc(S.sports)}</p>
 </div>
-
+${T.top ? `<nav class="jump"><a href="#${key}-steps">${esc(W.title)}${icon('down')}</a><a href="#${key}-parts">${esc(S.parts.title)}${icon('down')}</a></nav>\n` : ''}
 <section class="race" id="${key}-race" data-sums="${Q.sums}"${S.names.avg ? ` data-avg="${esc(S.names.avg)}" data-now="${esc(S.names.now)}"` : ''}>
 ${D.raceWatch(S)}
 <div class="side">
@@ -168,7 +170,7 @@ ${Q.ground.marks}
 </div>
 </section>
 
-<section>
+<section id="${key}-steps">
 <h3>${esc(W.title)}</h3>
 <ol class="steps">
 ${Q.steps.map(step).join('\n')}
@@ -185,6 +187,12 @@ ${[...Object.keys(A.cells), 'hr'].map((k) => { const [name, about] = S.parts[k] 
 </div>
 ${S.parts.note ? `<p class="note">${esc(S.parts.note)}</p>\n` : ''}</section>
 </article>`;
+  /* One card for each question. The browser itself opens it and closes the others (they
+     share a name), with a finger, a mouse or the keyboard, and with no JavaScript. */
+  return T.top ? `<details class="q" name="faq">
+<summary><img src="${A.icon}" alt="" width="84" height="84"><h2>${esc(S.title)}</h2><span class="has">${esc(W.title)} · ${esc(S.parts.title)}</span>${icon('more')}</summary>
+${answer}
+</details>` : answer;
 }
 
 /* ---------- pages ---------- */
@@ -202,7 +210,8 @@ function page(lang) {
   const menu = languages.length < 2 ? '' : `<div class="lang-selector"><button type="button" class="lang-btn" aria-label="Language" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu">${
     [lang, ...languages.filter((l) => l !== lang)].map((l) => `<a href="/faq/${l.code}/" class="lang-option${l === lang ? ' active' : ''}" lang="${l.tag}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('')}</div></div>`;
   const names = Object.keys(QUESTIONS).filter((k) => T[k]);
-  const list = names.length < 2 ? '' : `<ul class="list">${names.map((k) => `<li><a href="#${k}">${esc(T[k].title)}</a></li>`).join('')}</ul>\n`;
+  const top = T.top ? `<div class="top">\n<h1>${esc(T.page.h1)}</h1>\n<p>${esc(T.top.pick)}</p>\n</div>` : `<h1>${esc(T.page.h1)}</h1>`;
+  const list = T.top || names.length < 2 ? '' : `<ul class="list">${names.map((k) => `<li><a href="#${k}">${esc(T[k].title)}</a></li>`).join('')}</ul>\n`;
   return `<!DOCTYPE html>
 <html lang="${lang.tag}"${lang.code === 'he' ? ' dir="rtl"' : ''}>
 <head>
@@ -220,13 +229,13 @@ ${icons}
 <link rel="stylesheet" href="${asset('faq.css')}">
 ${analytics}
 </head>
-<body>
+<body${T.top ? '' : ' class="old"'}>
 <header class="bar">
 ${brand}
 ${menu}
 </header>
 <main>
-<h1>${esc(T.page.h1)}</h1>
+${top}
 ${list}${names.map((k) => question(k, T, lang.code)).join('\n\n')}
 </main>
 <footer class="site-footer">
