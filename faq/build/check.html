@@ -86,9 +86,11 @@ a{color:#9cc2ff}
       if (r.left < -0.5 || r.right > wide + 0.5) say('sticks out: ' + name);
       const box = s.closest('figure');
       if (box && !within(r, box.getBoundingClientRect(), 0.5)) say('cut: ' + name);
+      /* The watches of "which data field" and the screens of the settings are small pictures: the words are beside them. */
+      const least = s.closest('.which') ? 0 : s.matches('.face') ? 6 : wide < 320 ? 8 : 10;
       s.querySelectorAll('text').forEach((t) => {
         const size = parseFloat(t.getAttribute('font-size')) * t.getScreenCTM().a;
-        if (size < (wide < 320 ? 8 : 10)) say('small: "' + t.textContent + '" ' + size.toFixed(1) + ' px in ' + name);
+        if (size < least) say('small: "' + t.textContent + '" ' + size.toFixed(1) + ' px in ' + name);
         if (!t.closest('[data-move]') && !within(t.getBoundingClientRect(), r, 1)) say('text out of the drawing: "' + t.textContent + '" in ' + name);
       });
     });
