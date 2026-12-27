@@ -23,7 +23,8 @@ const ROOT = path.join(__dirname, '..', '..');
 const FAQ = path.join(ROOT, 'faq');
 const SITE = 'https://apps.mmendelson.com';
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const { esc } = D;
+/* A number and its unit stay on the same line: 10 km, 6 公里. */
+const keep = (html) => html.replace(/(\d) (?=km|км|χλμ|ק״מ|กม|公里)/g, '$1\u00a0'), esc = (s) => keep(D.esc(s));
 function must(x, why) { if (!x) throw new Error(why); return x; }
 const block = (html, re, what) => must(re.exec(html), 'could not find ' + what)[0];
 
@@ -148,7 +149,7 @@ ${toggle(T, 'mini')}
 </figure>
 <div class="words">
 <h4>${esc(W[k].title)}</h4>
-<p>${W[k].text}</p>
+<p>${keep(W[k].text)}</p>
 ${more[k] || ''}${W[k].note ? `<p class="note">${esc(W[k].note)}</p>\n` : ''}</div>
 </li>`;
   };
