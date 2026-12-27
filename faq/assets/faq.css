@@ -223,20 +223,3 @@ figure:not(.playing) :is(.tap, .caret, .fillup, .spin, .fly) { animation-play-st
 @media (prefers-reduced-motion: reduce) {
   .says p:not(.off), .menu, .slide, .done .runner .won, [open] > article, summary .i { animation: none; transition: none; }
 }
-
-/* ---------- the look before the questions opened and closed ----------
-   Only for the languages without "top" in their text, until the owner validates the English.
-   When all of them have it, delete from here to the end, and "old" in build.js. */
-
-.old { --head: 49px; }
-.old .bar { position: sticky; top: 0; }
-.old h1 { margin: 0 0 10px; font: 500 14px/1.4 'IBM Plex Mono', monospace; letter-spacing: .08em; color: var(--accent); }
-.old h2 { margin: 0 0 14px; font-size: clamp(30px, 6vw, 46px); line-height: 1.15; }
-.old h3 { font-size: clamp(24px, 4vw, 32px); }
-.old .race h3 { font-size: 14px; }
-.old .list { display: grid; gap: 8px; margin: 0 0 40px; padding: 0; list-style: none; font-size: 18px; }
-.old article + article { margin-top: 96px; padding-top: 64px; border-top: 1px solid var(--line); }
-@media (min-width: 760px) {
-  .old .cols { align-items: center; }
-  .old .stay { position: static; }
-}

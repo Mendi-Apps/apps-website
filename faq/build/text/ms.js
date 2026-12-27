@@ -5,6 +5,7 @@ module.exports = {
     h1: 'Soalan lazim',
     description: 'Cara menggunakan aplikasi Garmin daripada M. Mendelson, langkah demi langkah dan bergambar.'
   },
+  top: { pick: 'Pilih soalan, dan jawapannya akan terus dipaparkan di bawahnya.' },
   controls: { play: 'Mainkan', pause: 'Jeda', again: 'Mula semula', distance: 'Jarak yang telah dilalui' },
   pacer: {
     title: 'Bagaimanakah cara menggunakan Pacer Data Field?',

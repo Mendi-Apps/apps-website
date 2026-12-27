@@ -5,6 +5,7 @@ module.exports = {
     h1: 'Česta pitanja',
     description: 'Kako koristiti Garmin aplikacije autora M. Mendelsona, korak po korak i sa slikama.'
   },
+  top: { pick: 'Odaberite pitanje i odgovor će se otvoriti odmah ispod njega.' },
   controls: { play: 'Pokreni', pause: 'Pauziraj', again: 'Ispočetka', distance: 'Prijeđena udaljenost' },
   pacer: {
     title: 'Kako se koristi Pacer Data Field?',

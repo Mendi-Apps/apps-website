@@ -45,7 +45,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Roboto+Condensed:wght@700&display=swap">
 <link rel="stylesheet" href="/faq/assets/family.css?v=2f84451a">
-<link rel="stylesheet" href="/faq/assets/faq.css?v=47735162">
+<link rel="stylesheet" href="/faq/assets/faq.css?v=f344644d">
 <!-- Google Analytics (GA4), Consent Mode v2. ONE measurement ID for the whole
      mmendelson.com family, so a hub -> apps -> run journey is one session:
      the _ga cookies land on .mmendelson.com and every site reads the same
@@ -86,7 +86,7 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0MHS4QK452"></script>
 </head>
-<body class="old">
+<body>
 <header class="bar">
 <a class="brand-logo" href="/" aria-label="apps.mmendelson.com — home">
     <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -104,14 +104,18 @@
 <div class="lang-selector"><button type="button" class="lang-btn" aria-label="Language" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu"><a href="/faq/th/" class="lang-option active" lang="th" aria-current="true">ไทย</a><a href="/faq/de/" class="lang-option" lang="de">Deutsch</a><a href="/faq/en/" class="lang-option" lang="en">English</a><a href="/faq/es/" class="lang-option" lang="es">Español</a><a href="/faq/fr/" class="lang-option" lang="fr">Français</a><a href="/faq/it/" class="lang-option" lang="it">Italiano</a><a href="/faq/pt/" class="lang-option" lang="pt">Português (Brasil)</a><a href="/faq/ru/" class="lang-option" lang="ru">Русский</a><a href="/faq/nl/" class="lang-option" lang="nl">Nederlands</a><a href="/faq/pt-pt/" class="lang-option" lang="pt-PT">Português (Portugal)</a><a href="/faq/pl/" class="lang-option" lang="pl">Polski</a><a href="/faq/cs/" class="lang-option" lang="cs">Čeština</a><a href="/faq/sk/" class="lang-option" lang="sk">Slovenčina</a><a href="/faq/sl/" class="lang-option" lang="sl">Slovenščina</a><a href="/faq/hr/" class="lang-option" lang="hr">Hrvatski</a><a href="/faq/hu/" class="lang-option" lang="hu">Magyar</a><a href="/faq/el/" class="lang-option" lang="el">Ελληνικά</a><a href="/faq/da/" class="lang-option" lang="da">Dansk</a><a href="/faq/nb/" class="lang-option" lang="nb">Norsk bokmål</a><a href="/faq/sv/" class="lang-option" lang="sv">Svenska</a><a href="/faq/fi/" class="lang-option" lang="fi">Suomi</a><a href="/faq/ja/" class="lang-option" lang="ja">日本語</a><a href="/faq/ko/" class="lang-option" lang="ko">한국어</a><a href="/faq/zh-cn/" class="lang-option" lang="zh-CN">简体中文</a><a href="/faq/zh-tw/" class="lang-option" lang="zh-TW">繁體中文</a><a href="/faq/he/" class="lang-option" lang="he">עברית</a><a href="/faq/id/" class="lang-option" lang="id">Bahasa Indonesia</a><a href="/faq/ms/" class="lang-option" lang="ms">Bahasa Melayu</a></div></div>
 </header>
 <main>
+<div class="top">
 <h1>คำถามที่พบบ่อย</h1>
-<ul class="list"><li><a href="#pacer">Pacer Data Field ใช้งานอย่างไร</a></li><li><a href="#split-pacer-pro">Split Pacer Pro ใช้งานอย่างไร</a></li></ul>
+<p>เลือกคำถาม แล้วคำตอบจะแสดงขึ้นด้านล่างทันที</p>
+</div>
+<details class="q" name="faq">
+<summary><img src="/img/pacer.jpeg" alt="" width="84" height="84"><h2>Pacer Data Field ใช้งานอย่างไร</h2><span class="has">ตั้งค่าใน 4 ขั้นตอน · ตัวเลขแต่ละตัวบอกอะไร</span><svg class="i i-more" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg></summary>
 <article id="pacer">
 <div class="lead">
-<h2>Pacer Data Field ใช้งานอย่างไร</h2>
 <p>ใส่ระยะทางและเวลาเป้าหมาย แล้ว Pacer จะบอกเพซที่ต้องใช้เพื่อไปให้ถึงเป้า ถ้าออกตัวช้า แอปจะคำนวณเพซให้ใหม่ทันที</p>
 <p>ไม่ได้มีไว้สำหรับวิ่งอย่างเดียว Pacer ใช้ได้กับทุกกิจกรรมที่วัดระยะทาง เช่น ปั่นจักรยาน เดิน หรือเดินป่า โดยเลือกให้หน้าจอแสดงเพซหรือความเร็วก็ได้</p>
 </div>
+<nav class="jump"><a href="#pacer-steps">ตั้งค่าใน 4 ขั้นตอน<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a><a href="#pacer-parts">ตัวเลขแต่ละตัวบอกอะไร<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a></nav>
 
 <section class="race" id="pacer-race" data-sums="Pacer" data-avg="Avg" data-now="Instant">
 <svg viewBox="-150 -174 300 348" class="watch" role="img" aria-label="นาฬิกาที่แสดงหน้าจอ Pacer ตอนถึง 5 กม. ในเวลา 26:00 คาดว่าจะจบที่ 52:00 แสดง +2:00 เป็นสีแดง และเพซที่ต้องใช้คือ 4:48 ต่อกม." xmlns="http://www.w3.org/2000/svg"><defs>
@@ -341,13 +345,16 @@
 </div>
 </section>
 </article>
+</details>
 
+<details class="q" name="faq">
+<summary><img src="/img/split-pacer-pro.png" alt="" width="84" height="84"><h2>Split Pacer Pro ใช้งานอย่างไร</h2><span class="has">ตั้งค่าใน 5 ขั้นตอน · ตัวเลขแต่ละตัวบอกอะไร</span><svg class="i i-more" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg></summary>
 <article id="split-pacer-pro">
 <div class="lead">
-<h2>Split Pacer Pro ใช้งานอย่างไร</h2>
 <p>ตั้งเวลาเป้าหมายที่เส้นชัย และตั้งเป้าย่อยระหว่างทางได้สูงสุด 4 จุด หน้าจอจะบอกเพซที่ต้องใช้ไปให้ถึงจุดถัดไป และเวลาที่คาดว่าจะเข้าเส้นชัย ถ้าเสียเวลาตอนขึ้นเนิน ทุกอย่างจะคำนวณให้ใหม่ทันที</p>
 <p>ไม่ได้มีไว้สำหรับวิ่งอย่างเดียว Split Pacer Pro ใช้ได้กับทุกกิจกรรมที่วัดระยะทาง เช่น ปั่นจักรยาน เดิน หรือเดินป่า โดยเลือกให้หน้าจอแสดงเพซหรือความเร็วก็ได้</p>
 </div>
+<nav class="jump"><a href="#split-pacer-pro-steps">ตั้งค่าใน 5 ขั้นตอน<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a><a href="#split-pacer-pro-parts">ตัวเลขแต่ละตัวบอกอะไร<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a></nav>
 
 <section class="race" id="split-pacer-pro-race" data-sums="Split">
 <svg viewBox="-150 -174 300 348" class="watch" role="img" aria-label="นาฬิกาที่แสดงหน้าจอ Split Pacer Pro ที่ 4.5 กม. ระหว่างเป้าย่อย 3 กม. กับ 6 กม. คาดว่าจะถึง 6 กม. ในเวลา 30:30 แสดง +0:30 เป็นสีแดง และเพซที่ต้องใช้คือ 4:45 ต่อกม. ด้านล่างเป็นเส้นชัย: 50:50 ตามหลัง 50 วินาที" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -638,6 +645,7 @@
 <p class="note">นาฬิกาบางรุ่น เช่น รุ่นที่ไม่มีหน้าจอสี จะแสดงตัวเลขน้อยกว่า ให้ดูที่เครื่องหมาย: − คือนำ และ + คือตามหลัง</p>
 </section>
 </article>
+</details>
 </main>
 <footer class="site-footer">
 <div class="footer-inner">

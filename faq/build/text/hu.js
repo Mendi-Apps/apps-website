@@ -5,6 +5,7 @@ module.exports = {
     h1: 'Gyakori kérdések',
     description: 'Így használhatja M. Mendelson Garmin-alkalmazásait, lépésről lépésre, képekkel.'
   },
+  top: { pick: 'Válasszon egy kérdést, és a válasz rögtön megjelenik alatta.' },
   controls: { play: 'Lejátszás', pause: 'Szünet', again: 'Újrakezdés', distance: 'Megtett táv' },
   pacer: {
     title: 'Hogyan használható a Pacer Data Field?',

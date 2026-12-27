@@ -117,8 +117,8 @@ languages.forEach(({ code, tag }) => test(code + ': the page is complete and sta
   assert.strictEqual(html.match(/G-0MHS4QK452/g).length, 2);
   const here = Object.keys(QUESTIONS).filter((q) => text[code][q]), ids = [...d.querySelectorAll('[id]')].map((e) => e.id);
   here.forEach((q) => assert(d.getElementById(q), 'no address for ' + q));
-  assert.deepStrictEqual([...d.querySelectorAll('.list a')].map((a) => a.getAttribute('href')), !text[code].top && here.length > 1 ? here.map((q) => '#' + q) : []);
-  assert.deepStrictEqual([...d.querySelectorAll('.q > article')].map((a) => a.id), text[code].top ? here : []);
+  assert.deepStrictEqual([...d.querySelectorAll('.q > article')].map((a) => a.id), here);
+  assert(code === 'en' || text[code].top.pick !== text.en.top.pick, 'still in English');
   d.querySelectorAll('a[href^="#"]').forEach((a) => assert(a.getAttribute('href') === '#' || ids.includes(a.getAttribute('href').slice(1)) || a.closest('footer, #consent-bar, .bar'), 'nothing at ' + a.getAttribute('href')));
   assert.strictEqual(new Set(ids).size, ids.length, 'the same id twice');
   [...html.matchAll(/url\(#([^)]+)\)/g)].forEach(([, id]) => assert(ids.includes(id), 'no ' + id));

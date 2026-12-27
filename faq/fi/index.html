@@ -45,7 +45,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Roboto+Condensed:wght@700&display=swap">
 <link rel="stylesheet" href="/faq/assets/family.css?v=2f84451a">
-<link rel="stylesheet" href="/faq/assets/faq.css?v=47735162">
+<link rel="stylesheet" href="/faq/assets/faq.css?v=f344644d">
 <!-- Google Analytics (GA4), Consent Mode v2. ONE measurement ID for the whole
      mmendelson.com family, so a hub -> apps -> run journey is one session:
      the _ga cookies land on .mmendelson.com and every site reads the same
@@ -86,7 +86,7 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0MHS4QK452"></script>
 </head>
-<body class="old">
+<body>
 <header class="bar">
 <a class="brand-logo" href="/" aria-label="apps.mmendelson.com — home">
     <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -104,14 +104,18 @@
 <div class="lang-selector"><button type="button" class="lang-btn" aria-label="Language" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu"><a href="/faq/fi/" class="lang-option active" lang="fi" aria-current="true">Suomi</a><a href="/faq/de/" class="lang-option" lang="de">Deutsch</a><a href="/faq/en/" class="lang-option" lang="en">English</a><a href="/faq/es/" class="lang-option" lang="es">Español</a><a href="/faq/fr/" class="lang-option" lang="fr">Français</a><a href="/faq/it/" class="lang-option" lang="it">Italiano</a><a href="/faq/pt/" class="lang-option" lang="pt">Português (Brasil)</a><a href="/faq/ru/" class="lang-option" lang="ru">Русский</a><a href="/faq/nl/" class="lang-option" lang="nl">Nederlands</a><a href="/faq/pt-pt/" class="lang-option" lang="pt-PT">Português (Portugal)</a><a href="/faq/pl/" class="lang-option" lang="pl">Polski</a><a href="/faq/cs/" class="lang-option" lang="cs">Čeština</a><a href="/faq/sk/" class="lang-option" lang="sk">Slovenčina</a><a href="/faq/sl/" class="lang-option" lang="sl">Slovenščina</a><a href="/faq/hr/" class="lang-option" lang="hr">Hrvatski</a><a href="/faq/hu/" class="lang-option" lang="hu">Magyar</a><a href="/faq/el/" class="lang-option" lang="el">Ελληνικά</a><a href="/faq/da/" class="lang-option" lang="da">Dansk</a><a href="/faq/nb/" class="lang-option" lang="nb">Norsk bokmål</a><a href="/faq/sv/" class="lang-option" lang="sv">Svenska</a><a href="/faq/ja/" class="lang-option" lang="ja">日本語</a><a href="/faq/ko/" class="lang-option" lang="ko">한국어</a><a href="/faq/zh-cn/" class="lang-option" lang="zh-CN">简体中文</a><a href="/faq/zh-tw/" class="lang-option" lang="zh-TW">繁體中文</a><a href="/faq/th/" class="lang-option" lang="th">ไทย</a><a href="/faq/he/" class="lang-option" lang="he">עברית</a><a href="/faq/id/" class="lang-option" lang="id">Bahasa Indonesia</a><a href="/faq/ms/" class="lang-option" lang="ms">Bahasa Melayu</a></div></div>
 </header>
 <main>
+<div class="top">
 <h1>Usein kysyttyä</h1>
-<ul class="list"><li><a href="#pacer">Miten Pacer Data Fieldiä käytetään?</a></li><li><a href="#split-pacer-pro">Miten Split Pacer Prota käytetään?</a></li></ul>
+<p>Valitse kysymys, niin vastaus avautuu heti sen alle.</p>
+</div>
+<details class="q" name="faq">
+<summary><img src="/img/pacer.jpeg" alt="" width="84" height="84"><h2>Miten Pacer Data Fieldiä käytetään?</h2><span class="has">Käyttöön 4 vaiheessa · Mitä mikin luku kertoo</span><svg class="i i-more" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg></summary>
 <article id="pacer">
 <div class="lead">
-<h2>Miten Pacer Data Fieldiä käytetään?</h2>
 <p>Anna matka ja tavoiteaika, niin Pacer näyttää vauhdin, jolla pääset tavoitteeseen. Lähditkö liikkeelle hitaasti? Vauhti lasketaan heti uudelleen.</p>
 <p>Ei vain juoksuun. Pacer toimii kaikissa lajeissa, joissa mitataan matkaa, kuten pyöräilyssä, kävelyssä ja vaelluksessa. Näytöllä voi olla vauhti tai nopeus.</p>
 </div>
+<nav class="jump"><a href="#pacer-steps">Käyttöön 4 vaiheessa<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a><a href="#pacer-parts">Mitä mikin luku kertoo<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a></nav>
 
 <section class="race" id="pacer-race" data-sums="Pacer" data-avg="Avg" data-now="Instant">
 <svg viewBox="-150 -174 300 348" class="watch" role="img" aria-label="Kello ja Pacer 5 kilometrin kohdalla ajassa 26:00. Ennuste on 52:00, punaisella näkyy +2:00 ja tarvittava vauhti on 4:48/km." xmlns="http://www.w3.org/2000/svg"><defs>
@@ -341,13 +345,16 @@
 </div>
 </section>
 </article>
+</details>
 
+<details class="q" name="faq">
+<summary><img src="/img/split-pacer-pro.png" alt="" width="84" height="84"><h2>Miten Split Pacer Prota käytetään?</h2><span class="has">Käyttöön 5 vaiheessa · Mitä mikin luku kertoo</span><svg class="i i-more" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg></summary>
 <article id="split-pacer-pro">
 <div class="lead">
-<h2>Miten Split Pacer Prota käytetään?</h2>
 <p>Aseta lopputavoite ja enintään 4 välitavoitetta matkan varrelle, jokaiselle oma aikansa. Näytöltä näet, millä vauhdilla ehdit seuraavaan välitavoitteeseen ja mikä loppuaikasi olisi. Menetitkö aikaa ylämäessä? Kaikki lasketaan heti uudelleen.</p>
 <p>Ei vain juoksuun. Split Pacer Pro toimii kaikissa lajeissa, joissa mitataan matkaa, kuten pyöräilyssä, kävelyssä ja vaelluksessa. Näytöllä voi olla vauhti tai nopeus.</p>
 </div>
+<nav class="jump"><a href="#split-pacer-pro-steps">Käyttöön 5 vaiheessa<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a><a href="#split-pacer-pro-parts">Mitä mikin luku kertoo<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6l6-6"/></svg></a></nav>
 
 <section class="race" id="split-pacer-pro-race" data-sums="Split">
 <svg viewBox="-150 -174 300 348" class="watch" role="img" aria-label="Kello ja Split Pacer Pro 4,5 kilometrin kohdalla, 3 ja 6 kilometrin välitavoitteiden välissä. Ennuste 6 kilometrin kohdalle on 30:30, punaisella näkyy +0:30 ja tarvittava vauhti on 4:45/km. Alla maali: 50:50, 50 sekuntia jäljessä." xmlns="http://www.w3.org/2000/svg"><defs>
@@ -638,6 +645,7 @@
 <p class="note">Joissakin kelloissa, kuten niissä, joissa ei ole värinäyttöä, lukuja on vähemmän. Katso silloin vain etumerkkiä: − tarkoittaa edellä, + jäljessä.</p>
 </section>
 </article>
+</details>
 </main>
 <footer class="site-footer">
 <div class="footer-inner">

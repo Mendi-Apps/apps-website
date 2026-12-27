@@ -5,6 +5,7 @@ module.exports = {
     h1: '常见问题',
     description: 'M. Mendelson 的 Garmin 应用怎么用：图文讲解，一步一步来。'
   },
+  top: { pick: '选择一个问题，答案就会在下方展开。' },
   controls: { play: '播放', pause: '暂停', again: '重新开始', distance: '已完成的距离' },
   pacer: {
     title: 'Pacer Data Field 怎么用？',
