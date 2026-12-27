@@ -333,6 +333,8 @@ The bar, the footer, the cookie notice, the analytics and the store links are re
 
 **How the drawings move.** Each drawing is one SVG with scenes. `data-scenes` on its `<figure>` has the time of each scene; `data-on` says in which scenes a part shows, `data-move` where it goes, `data-lit` when a name of the path lights up. A drawing only moves while it is on the screen, and each one has a pause button. The page is written in the scene that explains the most (`data-still`), so it is complete without JavaScript and for visitors who asked their phone for less movement.
 
+**The order of the questions** is the order of their apps on the site, by the rule of versions B and C (`v2/README.md`, "Tags and order of the cards"): watch faces, then data fields, and an app without a question is skipped. Nothing is chosen by hand. `build.js` writes the order of the last known figures, read from `/v2/en/`, and `faq.js` works it out again with the figures of the moment, from the same service and the same rule (`v2/assets/core.js`). Figures that come late move a question only while nobody scrolled, pressed or opened anything; if they do not come, the last known order stays. So the FAQ is built after `/v2/`: `node v2/build/build.js && node faq/build/build.js`.
+
 **Store buttons.** A paid app has two, always together and in this order: "Try it free" goes to the listing with the free trial (`kiezelpay` in `index.html`) and "Buy now" to the one paid through Garmin (`garmin-pay`). The app is the same in both, and the page says that either one will do. No prices. The names are the ones of the home page, read from `try` and `gpay` in `v2/build/strings.js`.
 
 **Drawing rules.** Whole watch always, never cut. No Garmin logo or artwork. What the screen shows comes from the source of the data field, not from memory: names from its `strings.xml`, sums from its view.
@@ -358,7 +360,7 @@ English always comes first, and the owner validates it before any other language
 1. In `faq/build/text/en.js`, add a block next to `pacer` with the title and the texts. What is the same for every app (the words of the store buttons, the path on the watch, the colored arc) is read from `pacer`.
 2. Draw what is new. The watch, the phone, the menu and the pressed button of `drawings.js` are ready to use. For another data field, make a file like `split-drawings.js` (its screen, its settings, the shape of each number) and one like `split.js` in `faq/assets/` (its sums, taken from the view of the app, and the moments of its example).
 3. Add the app to `IDS` in `faq/build/app-strings.js` and run it, so the drawings use the app's own words.
-4. In `faq/build/build.js`, add the question to `QUESTIONS`. Its key becomes the address (`#key`).
+4. In `faq/build/build.js`, add the question to `QUESTIONS`. Its key becomes the address (`#key`). Its place on the page comes by itself, from the figures of its app.
 5. Add its checks to `faq/build/test.js`.
 6. Keep the English on a branch, look at it with `check.html?lang=en&view=400,1280&ref=claude/some-branch`, send the owner that link and wait. The FAQ is open, so what is published is seen by everyone. What he asks to change is changed in English only.
 7. After he validates it, do the same block in every other language that already has a page, and read each one again later without the English beside it.

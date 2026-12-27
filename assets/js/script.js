@@ -292,7 +292,7 @@ const TOOLTIP_TEXT = window.TOOLTIP_TEXT || {
    installs span tens, so an unnormalised weighted sum is just the totals sort
    wearing a hat. */
 const RANK_WEIGHTS = {
-  momentum:    0.35,  // weekly installs — the only signal that moves week to week
+  momentum:    0.35,  // weekly installs (weekly users in a quiet section, below)
   credibility: 0.20,  // all-time size, log-compressed
   engagement:  0.15,  // weekly users per download (stickiness, not raw size)
   recency:     0.15,  // decays to 0 over MAX_NEW_AGE_DAYS
@@ -307,6 +307,14 @@ const RANK_WEIGHTS = {
    the apps it exists to surface. */
 const MIN_CREDIBLE_TOTAL = 25;
 
+/* The same floor for `momentum`, which is a ratio too: installs over the best of the
+   section. Data fields get a handful of installs a week, all of them together, so one
+   single download could be worth the whole 0.35 and move a card to the top. When no
+   card of the section reaches this many, the week says nothing and the people who used
+   the app in it speak instead (owner, 2026-12-26: the same care for data fields as for
+   watch faces). 7 is also the smallest figure a card shows. */
+const MIN_CREDIBLE_WEEK = 7;
+
 /**
  * Rank one section's cards in place by composite score.
  * Reads the metrics already stamped onto each card's `.metrics` dataset.
@@ -319,16 +327,16 @@ function rankCardsInGrid(grid, data) {
 
   /* Normalisation bases, floored at 1 so an all-zero section cannot divide by
      zero — it simply scores every card 0 and keeps the authored order. */
-  const maxInstalls = Math.max(...cards.map(c => metricOf(c, "installs")), 1);
+  const pulse = cards.some(c => metricOf(c, "installs") >= MIN_CREDIBLE_WEEK) ? "installs" : "users";
+  const maxPulse = Math.max(...cards.map(c => metricOf(c, pulse)), 1);
   const maxLogTotal = Math.max(...cards.map(c => Math.log1p(metricOf(c, "total"))), 1);
 
   const scored = cards.map((card, domIndex) => {
     const total    = metricOf(card, "total");
-    const installs = metricOf(card, "installs");
     const users    = metricOf(card, "users");
     const ageDays  = getApproxDaysFromApi(data?.[card.dataset.name]);
 
-    const momentum    = installs / maxInstalls;
+    const momentum    = metricOf(card, pulse) / maxPulse;
     /* log1p, not the raw total: 2 -> 200 downloads is a real difference,
        2000 -> 2300 is not. Compressing the tail is what stops a legacy app
        sitting on top of its section permanently. */

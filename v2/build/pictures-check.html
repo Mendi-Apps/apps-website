@@ -129,7 +129,7 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     var view = core.view({ S: D.S, lang: D.lang, tag: D.tag, config: D.config, desc: D.desc, versionNames: D.versionNames });
     var longest = ['first', 'top', 'pick', 'hot', 'new'].sort(function (x, y) { return D.S['tag_' + y].length - D.S['tag_' + x].length; })[0];
     for (var app of core.model(D.apps, D.snapshot, D.config, Date.now()).apps) {
-      app.isNew = app.wait = false; app.tag = longest;
+      app.isNew = app.wait = false; app.wide = longest;
       d.getElementById('launch').innerHTML = view.launch(app);
       await loaded();
       measure(f, lang, 'any app', function (d) { return Array.from(d.querySelectorAll('.launch img.pic, .top-app img.pic')); });

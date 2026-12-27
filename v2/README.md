@@ -99,36 +99,49 @@ The order follows the tags, and the tags follow the figures, so the order can be
 by looking (owner, 2026-12-26: a launch at each end of the list and a rising app behind
 less relevant ones read as disorder, and the paid Route Silhouette belongs near the top).
 Nothing is chosen by hand: it is all worked out again, from the figures of that moment,
-each time someone opens the page. A card has one tag at most, the first that fits:
+each time someone opens the page. Watch faces and data fields go by the same rule, each
+category by itself (owner, 2026-12-26: the same care for both, in highlights, tags and
+order), so each list has its own first of the week and its own most downloaded. A card has
+one tag at most, the first that fits:
 
 | Place in the list | Tag, in Portuguese | Which app |
 |---|---|---|
-| 1 | Nº 1 da semana (`first`) | the most downloaded in the last 7 days, of the whole page, from 10 up |
+| 1 | Nº 1 da semana (`first`) | the most downloaded of its category in the last 7 days, from 10 up |
 | 2 | Destaque (`pick`) | the most downloaded paid app of each category |
-| 3 | O mais baixado (`top`) | the most downloaded of the whole page, when it is not the first of the week |
+| 3, or 1 without a first of the week | O mais baixado (`top`) | the most downloaded of its category, when it is not its first of the week |
 | 4 | Em alta (`hot`) | 10 or more in the week, 100 or more in total, and the week worth 15% or more of the total |
 | 5 | Lançamento (`new`) | the first 30 days |
 | 6 | no tag | the others |
 
 - Inside a step: more downloads in the last 7 days first, then the newest launch, then more
-  in total. A weekly figure counts from `showFrom` up, as on the card, so nothing hidden
-  decides a place.
-- A category without the first of the week opens with "O mais baixado" or, if that is in the
-  other category too, with its own best week. Its paid app keeps the second place.
+  people using it in the last 7 days, then more in total. The first and the third count from
+  `showFrom` up, as on the card, so nothing hidden decides a place.
+- People using it come before the total because the total only grows: data fields have a
+  handful of downloads a week, and by the total alone their order would never change.
+- The floors (10 in the week, 100 in total, 15%) are the same in both categories. A data
+  field gets "Nº 1 da semana" or "Em alta" when it earns it, not to fill the list.
 - "Destaque" is the current site's own word for it (`featuredReasons.spotlight`).
 
 **The top of the page** has one app, always (owner, 2026-12-26: there will not always be a
-launch), and no carousel. It is the first that exists of:
+launch), and no carousel. It can be of either category, by the same rule. It is the first
+that exists of:
 
 1. the newest launch, for its first 30 days;
-2. the app with the tag "Em alta" that grew the most;
+2. the rising app ("Em alta") that grew the most;
 3. the paid app: of the two with the tag "Destaque", the one with more downloads in the
    last 7 days.
 
 It is chosen again when the live figures arrive, unless the visitor already scrolled or
-opened something: then the app they were shown stays there.
+opened something: then the app they were shown stays there. It stands under no category, so
+there "Nº 1 da semana" and "O mais baixado" mean the whole page (`wide` in `core.js`), and
+the first of the week of a category is "Em alta" there if it fits.
 
-The current site (A) keeps its own order (`RANK_WEIGHTS` in `script.js`) and its carousel.
+The current site (A) keeps its own order (`RANK_WEIGHTS` in `script.js`), its tags and its
+carousel, which already treat both categories alike. In its order the week weighs 35%; when
+no card of the category has 7 downloads in the week, the people using each app in the week
+take that place (`MIN_CREDIBLE_WEEK`), so that one download does not turn the list over.
+
+The questions of the FAQ follow the order of the lists here ("FAQ" in the main README).
 
 **Until the live figures arrive** the page opens in the order of the last known ones
 (`last_week` in `snapshot.json`). They are never shown: grey bars keep the place of the

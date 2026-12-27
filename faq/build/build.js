@@ -14,6 +14,7 @@ const D = require('./drawings.js');
 const SPLIT = require('./split-drawings.js');
 const names = require('./names.js');
 const site = require('../../v2/build/strings.js');
+const Core = require('../../v2/assets/core.js');
 
 /* Open to search engines since 2026-12-26, listed in sitemap.xml and linked from the site.
    `true` tells them to leave the pages alone. */
@@ -60,6 +61,16 @@ const familyCss = (() => {
   }).join('\n\n') + '\n';
 })();
 const asset = (f) => '/faq/assets/' + f + '?v=' + crypto.createHash('sha256').update(f === 'family.css' ? familyCss : fs.readFileSync(path.join(FAQ, 'assets', f))).digest('hex').slice(0, 8);
+
+/* The apps, their last known figures and the rule that puts them in order: read from the
+   page v2/build/build.js wrote, so the questions come in the order of the apps there. */
+const home = read('v2/en/index.html');
+const site2 = JSON.parse(block(home, /<script type="application\/json" id="v2-data">[\s\S]*?<\/script>/, 'the apps of /v2/en/').replace(/<[^>]+>/g, ''));
+const coreJs = block(home, /<script src="\/v2\/assets\/core\.js\?v=[^"]+"><\/script>/, 'core.js in /v2/en/');
+const ranked = (() => {
+  const m = Core.model(site2.apps, site2.snapshot, site2.config, Date.parse(site2.built + 'T12:00:00Z'));
+  return m.watch.concat(m.data).map((a) => a.name);
+})();
 
 /* ---------- languages ---------- */
 
@@ -121,11 +132,27 @@ const hilly = (() => {
 })();
 
 /* Which app each question is about: its name in the store, its drawings, where the runner
-   goes, and its steps, in order. The numbers of the example come from the script sums. */
+   goes, and its steps, in order. The numbers of the example come from the script sums.
+   The order of the questions is not the one written here: it is the order of their apps
+   on the site, worked out from the same figures (`order` here, then faq.js in the page). */
 const QUESTIONS = {
   pacer: { store: 'Pacer Data Field', app: D.PACER, sums: 'Pacer', ground: flat, steps: ['install', 'goal', 'add', 'go'] },
   'split-pacer-pro': { store: 'Split Pacer Pro', app: SPLIT, sums: 'Split', ground: hilly, steps: ['install', 'goal', 'splits', 'add', 'go'] }
 };
+
+const order = Object.keys(QUESTIONS).sort((a, b) => ranked.indexOf(QUESTIONS[a].store) - ranked.indexOf(QUESTIONS[b].store));
+Object.values(QUESTIONS).forEach((q) => must(ranked.includes(q.store), q.store + ' is not in index.html'));
+/* What faq.js needs to do the same with the figures of the moment. A place depends on the
+   other apps of the category (which is the most downloaded, for one), so they all go. */
+const figures = (() => {
+  const kinds = new Set(site2.apps.filter((a) => order.some((k) => QUESTIONS[k].store === a.name)).map((a) => a.kind));
+  const list = site2.apps.filter((a) => kinds.has(a.kind)), { showFrom, tags } = site2.config;
+  return {
+    api: site2.api, config: { showFrom, tags },
+    apps: list.map((a) => ({ name: a.name, kind: a.kind, links: a.links.free ? { free: 1 } : {} })),
+    snapshot: Object.fromEntries(list.filter((a) => site2.snapshot[a.name]).map((a) => [a.name, site2.snapshot[a.name]]))
+  };
+})();
 
 function question(key, T, code) {
   const Q = QUESTIONS[key], A = Q.app, X = A.sums, both = T.pacer;
@@ -160,7 +187,7 @@ ${more[k] || ''}${W[k].note ? `<p class="note">${esc(W[k].note)}</p>\n` : ''}</d
   const start = X.view(X.STILL, 0, {}), end = X.RACE.distance;
   /* One card for each question. The browser itself opens it and closes the others (they
      share a name), with a finger, a mouse or the keyboard, and with no JavaScript. */
-  return `<details class="q" name="faq">
+  return `<details class="q" name="faq" data-about="${esc(Q.store)}">
 <summary><img src="${A.icon}" alt="" width="84" height="84"><h2>${esc(S.title)}</h2><span class="has">${esc(W.title)} · ${esc(S.parts.title)}</span>${icon('more')}</summary>
 <article id="${key}">
 <div class="lead">
@@ -214,7 +241,7 @@ function page(lang) {
   const alternates = languages.length < 2 ? '' : languages.map((l) => `<link rel="alternate" hreflang="${l.tag}" href="${SITE}/faq/${l.code}/">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}/faq/">\n`;
   const menu = languages.length < 2 ? '' : `<div class="lang-selector"><button type="button" class="lang-btn" aria-label="Language" aria-expanded="false" aria-controls="lang-menu">🌐</button><div class="lang-dropdown" id="lang-menu">${
     [lang, ...languages.filter((l) => l !== lang)].map((l) => `<a href="/faq/${l.code}/" class="lang-option${l === lang ? ' active' : ''}" lang="${l.tag}"${l === lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('')}</div></div>`;
-  const names = Object.keys(QUESTIONS).filter((k) => T[k]);
+  const names = order.filter((k) => T[k]);
   return `<!DOCTYPE html>
 <html lang="${lang.tag}"${lang.code === 'he' ? ' dir="rtl"' : ''}>
 <head>
@@ -253,7 +280,9 @@ ${copyright}
 </footer>
 ${consentBar}
 <script type="application/json" id="words">${JSON.stringify(T.controls).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="figures">${JSON.stringify(figures).replace(/</g, '\\u003c')}</script>
 ${consentJs}
+${coreJs}
 <script src="${asset('pacer.js')}"></script>
 ${T['split-pacer-pro'] ? `<script src="${asset('split.js')}"></script>\n` : ''}<script src="${asset('faq.js')}"></script>
 </body>
@@ -303,4 +332,4 @@ if (require.main === module) {
     if (missing.length) console.log('"' + k + '" is not in ' + missing.join(', '));
   });
 }
-module.exports = { build, languages, text, REVIEW, QUESTIONS };
+module.exports = { build, languages, text, REVIEW, QUESTIONS, order };
