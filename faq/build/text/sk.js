@@ -35,7 +35,7 @@ module.exports = {
         iq: {
           title: 'Je tam „IQ!“',
           text: 'Garmin to ukazuje, keď hodinky čakajú na aktualizáciu alebo keď sa v aplikácii niečo pokazilo. Aktualizujte hodinky. Ak nápis nezmizne, odstráňte aplikáciu v Connect IQ, synchronizujte, nainštalujte ju znova a synchronizujte ešte raz.',
-          note: 'Objavil sa znova? Dajte mi vedieť: na stránke aplikácie v obchode Connect IQ zvoľte možnosť nahlásiť problém a napíšte, aké máte hodinky.',
+          note: 'Objavil sa znova? Dajte mi vedieť: na stránke aplikácie v obchode Connect IQ ťuknite na <b>{contact}</b> a napíšte, aké máte hodinky.',
           alt: 'Hodinky ukazujú IQ!. Po aktualizácii sa objaví ciferník.'
         }
       },
@@ -87,7 +87,7 @@ module.exports = {
     },
     'purchase-and-trial': {
       title: 'Ako vyriešim problém s nákupom alebo skúšobným obdobím?',
-      has: 'Kódy, platby, účtenky a vrátenie peňazí',
+      has: 'Kódy, platby a vrátenie peňazí',
       intro: 'Nájdite, čo sa vám práve deje. Niektoré odpovede závisia od toho, ktoré tlačidlo v obchode ste použili: „{try}“ znamená Kiezel Pay a „{gpay}“ znamená Garmin.',
       list: {
         over: ['Hodinky ukazujú kód z kzl.io', 'Vašich {h} hodín zadarmo uplynulo. Ak si chcete aplikáciu nechať, otvorte [kzl.io/code](https://kzl.io/code), zadajte kód z hodiniek a zaplaťte tam. Nechajte hodinky pripojené k telefónu a aplikácia sa do 5 minút sama odomkne. Nechcete ju? Stačí ju odstrániť. Nič sa nikdy nestrhne automaticky.'],
@@ -95,8 +95,7 @@ module.exports = {
         other: ['Chcem radšej zaplatiť druhým spôsobom', 'Nainštalujte aplikáciu znova druhým tlačidlom v obchode a tú prvú odstráňte. Tu je [porovnanie oboch spôsobov](#trial-or-not).'],
         paid: ['Už mám zaplatené, a stále to chce kód', 'Otvorte [kzl.io/unlock](https://kzl.io/unlock) a zadajte kód z hodiniek a e-mail, ktorý ste použili pri platbe. Musí to byť ten istý e-mail. Bol to balíček aplikácií (bundle)? Pozrite si, [ako odomknúť aplikácie z balíčka](#bundle).'],
         none: ['Mám zaplatené v obchode a žiadny kód neprišiel', 'Žiadny nepotrebujete. S tlačidlom „{gpay}“ je aplikácia hneď odomknutá. Ak kód ukazuje Route Silhouette alebo Football Matches, s platbou to nesúvisí: slúži na [prepojenie so Stravou](#route-silhouette-strava) alebo na [výber tímov](#football-matches-teams).'],
-        receipt: ['Potrebujem starší nákup alebo účtenku', 'Pri Kiezel Pay je to na [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Pri Garmine otvorte aplikáciu Connect IQ, ťuknite na svoju profilovú fotku a otvorte históriu nákupov.'],
-        back: ['Chcem peniaze späť', 'Pri Kiezel Pay napíšte [ich podpore](https://kiezelpay.com/contact) do 30 dní. Pri Garmine máte 48 hodín: v histórii nákupov v aplikácii Connect IQ vyberte aplikáciu, nahláste problém a požiadajte o vrátenie peňazí.'],
+        back: ['Chcem peniaze späť', 'Pri Kiezel Pay napíšte [ich podpore](https://kiezelpay.com/contact) do 30 dní. Pri Garmine požiadajte o vrátenie peňazí priamo Garmin, do 48 hodín.'],
         free: ['Ktoré aplikácie sú zadarmo?', '{free}. Nie je v nich čo odomykať.']
       }
     },
@@ -131,7 +130,7 @@ module.exports = {
         each: ['Musím to urobiť pri každej aplikácii?', 'Áno, pri každej raz, keď si to vypýta. E-mail je vždy rovnaký a kód je ten, ktorý ukazuje daná aplikácia. Ak váš balíček zahŕňa aj aplikácie, ktoré ešte len vydám, pri nich je to rovnaké.'],
         none: ['Jedna z aplikácií žiadny kód neukazuje', 'V tom prípade netreba robiť nič. Buď jej ešte beží bezplatné skúšobné obdobie, alebo už je odomknutá.'],
         expired: ['Stránka kód neprijme', 'Každý kód platí hodinu. Reštartujte hodinky a dostanete nový.'],
-        email: ['Stránka tvrdí, že nemám nič kúpené', 'Skontrolujte, či je to e-mail, na ktorý prišla účtenka za balíček, a či táto aplikácia do balíčka patrí. Ak všetko sedí, napíšte [podpore Kiezel Pay](https://kiezelpay.com/contact).'],
+        email: ['Stránka tvrdí, že nemám nič kúpené', 'Skontrolujte, či je to e-mail, ktorý ste použili pri kúpe balíčka, a či táto aplikácia do balíčka patrí. Ak všetko sedí, napíšte [podpore Kiezel Pay](https://kiezelpay.com/contact).'],
         store: ['Obchod pýta platbu ešte pred inštaláciou', 'To je verzia „{gpay}“, ktorá sa platí Garminu. Váš balíček je od Kiezel Pay: nainštalujte aplikáciu tlačidlom „{try}“.']
       }
     },
@@ -626,7 +625,7 @@ module.exports = {
         code: ['Je na hodinkách kód so 4 znakmi?', 'V tom prípade Strava nie je prepojená. Otvorte {page}, zadajte kód, ktorý je práve teraz na obrazovke, a v Strave nechajte políčka označené.'],
         stopped: ['Fungovalo to a prestalo?', 'Otvorte {page} a ťuknite na <b>Reconnect with Strava</b>. Kód na to nepotrebujete. Ak hodinky ukážu nový, zadajte ho tam.'],
         kzl: ['Chce to kód z kzl.io?', 'To je iný kód: skončilo sa bezplatné skúšobné obdobie verzie Premium. Pozrite si, [ako vyriešiť problém s nákupom alebo skúšobným obdobím](#purchase-and-trial).'],
-        help: ['Stále nič?', 'Napíšte mi. Na stránke aplikácie v obchode Connect IQ zvoľte možnosť nahlásiť problém a uveďte, aké máte hodinky.']
+        help: ['Stále nič?', 'Napíšte mi. Na stránke aplikácie v obchode Connect IQ ťuknite na <b>{contact}</b> a uveďte, aké máte hodinky.']
       }
     }
   },

@@ -35,7 +35,7 @@ module.exports = {
         iq: {
           title: 'Az „IQ!” látszik',
           text: 'A Garmin ezt akkor jeleníti meg, ha az óra frissítésre vár, vagy ha valami hiba történt az alkalmazásban. Frissítse az óráját. Ha a felirat nem tűnik el, távolítsa el az alkalmazást a Connect IQ alkalmazásban, szinkronizáljon, telepítse újra, és szinkronizáljon még egyszer.',
-          note: 'Visszatért? Jelezze nekem: az alkalmazás oldalán, a Connect IQ áruházban válassza a hibabejelentés lehetőséget, és írja meg, milyen órája van.',
+          note: 'Visszatért? Jelezze nekem: az alkalmazás oldalán, a Connect IQ áruházban koppintson az <b>{contact}</b> gombra, és írja meg, milyen órája van.',
           alt: 'Az órán az IQ! felirat látszik. Frissítés után megjelenik a számlap.'
         }
       },
@@ -87,7 +87,7 @@ module.exports = {
     },
     'purchase-and-trial': {
       title: 'Mit tegyek, ha gondom van a vásárlással vagy az ingyenes próbaidővel?',
-      has: 'Kódok, fizetések, bizonylatok és visszatérítések',
+      has: 'Kódok, fizetések és visszatérítések',
       intro: 'Keresse meg, mi történik Önnel. Néhány válasz attól függ, melyik gombot használta az áruházhoz: a „{try}” a Kiezel Payt, a „{gpay}” a Garmint jelenti.',
       list: {
         over: ['Az órám egy kzl.io-kódot mutat', 'Letelt a {h} ingyenes óra. Ha meg szeretné tartani az alkalmazást, nyissa meg a [kzl.io/code](https://kzl.io/code) oldalt, írja be az órán látható kódot, és fizessen ott. Az óra maradjon kapcsolatban a telefonnal, és az alkalmazás 5 percen belül magától feloldódik. Nem kéri? Egyszerűen távolítsa el. Automatikus terhelés soha nincs.'],
@@ -95,8 +95,7 @@ module.exports = {
         other: ['Inkább a másik módon fizetnék', 'Telepítse újra az alkalmazást az áruház másik gombjával, és távolítsa el az elsőt. Itt [összehasonlíthatja a kettőt](#trial-or-not).'],
         paid: ['Már fizettem, mégis kódot kér', 'Nyissa meg a [kzl.io/unlock](https://kzl.io/unlock) oldalt, és írja be az órán látható kódot, valamint azt az e-mail-címet, amellyel fizetett. Ugyanannak a címnek kell lennie. Alkalmazáscsomagot (bundle) vett? Nézze meg, [hogyan oldhatja fel a csomag alkalmazásait](#bundle).'],
         none: ['Az áruházban fizettem, és nem kaptam kódot', 'Nincs is rá szükség. A „{gpay}” gombbal az alkalmazás eleve feloldva érkezik. Ha a Route Silhouette vagy a Football Matches mutat kódot, annak nincs köze a fizetéshez: [a Strava összekapcsolásához](#route-silhouette-strava) vagy [a csapatai kiválasztásához](#football-matches-teams) kell.'],
-        receipt: ['Egy régebbi vásárlást vagy annak bizonylatát keresem', 'A Kiezel Pay esetében itt találja: [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). A Garmin esetében nyissa meg a Connect IQ alkalmazást, koppintson a profilképére, majd nyissa meg a vásárlási előzményeket.'],
-        back: ['Vissza szeretném kapni a pénzemet', 'A Kiezel Pay esetében írjon [az ügyfélszolgálatuknak](https://kiezelpay.com/contact) 30 napon belül. A Garmin esetében 48 órája van: a Connect IQ alkalmazás vásárlási előzményeiben válassza ki az alkalmazást, jelentse be a problémát, és kérjen visszatérítést.'],
+        back: ['Vissza szeretném kapni a pénzemet', 'A Kiezel Pay esetében írjon [az ügyfélszolgálatuknak](https://kiezelpay.com/contact) 30 napon belül. A Garmin esetében a Garmintól kérje a visszatérítést, 48 órán belül.'],
         free: ['Mely alkalmazások ingyenesek?', '{free}. Ezekben nincs mit feloldani.']
       }
     },
@@ -131,7 +130,7 @@ module.exports = {
         each: ['Ezt minden alkalmazással meg kell csinálnom?', 'Igen, mindegyikkel egyszer, amikor kéri. Az e-mail-cím mindig ugyanaz, a kód pedig az, amelyet az adott alkalmazás mutat. Ha a csomagjába a később megjelenő alkalmazásaim is beletartoznak, azokkal is ugyanígy megy.'],
         none: ['Az egyik alkalmazás nem mutat kódot', 'Akkor nincs teendője. Vagy még tart az ingyenes próbaideje, vagy már fel van oldva.'],
         expired: ['Az oldal nem fogadja el a kódot', 'Minden kód egy óráig érvényes. Indítsa újra az órát, és kap egy újat.'],
-        email: ['Az oldal szerint nem vásároltam', 'Ellenőrizze, hogy erre az e-mail-címre érkezett-e a csomag bizonylata, és hogy ez az alkalmazás benne van-e. Ha minden rendben, írjon a [Kiezel Pay ügyfélszolgálatának](https://kiezelpay.com/contact).'],
+        email: ['Az oldal szerint nem vásároltam', 'Ellenőrizze, hogy ezzel az e-mail-címmel vásárolta-e meg a csomagot, és hogy ez az alkalmazás benne van-e. Ha minden rendben, írjon a [Kiezel Pay ügyfélszolgálatának](https://kiezelpay.com/contact).'],
         store: ['Az áruház már a telepítés előtt fizetést kér', 'Az a „{gpay}” változat, amelyért a Garminnak kell fizetni. Az Ön csomagja a Kiezel Paytől való: az alkalmazást a „{try}” gombbal telepítse.']
       }
     },
@@ -626,7 +625,7 @@ module.exports = {
         code: ['4 karakteres kód látszik az órán?', 'Akkor a Strava nincs összekapcsolva. Nyissa meg ezt az oldalt: {page}, írja be a képernyőn most látható kódot, és hagyja bejelölve a négyzeteket a Straván.'],
         stopped: ['Működött, aztán abbamaradt?', 'Nyissa meg ezt az oldalt: {page}, és koppintson a <b>Reconnect with Strava</b> gombra. Ehhez nem kell kód. Ha az óra újat mutat, írja be ott.'],
         kzl: ['kzl.io-kódot kér?', 'Az egy másik kód: lejárt a Premium ingyenes próbaideje. Nézze meg, [mit tehet, ha gondja van a vásárlással vagy a próbaidővel](#purchase-and-trial).'],
-        help: ['Még mindig semmi?', 'Írjon nekem. Az alkalmazás oldalán, a Connect IQ áruházban válassza a hibabejelentés lehetőséget, és írja meg, milyen órája van.']
+        help: ['Még mindig semmi?', 'Írjon nekem. Az alkalmazás oldalán, a Connect IQ áruházban koppintson az <b>{contact}</b> gombra, és írja meg, milyen órája van.']
       }
     }
   },

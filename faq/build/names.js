@@ -8,7 +8,10 @@
    pairing(lang)    the same for /fm-pair/, where the teams of Football Matches are picked.
    menus(lang)      the menus of a Garmin watch, as Garmin's own manuals write them, short forms
                 included. The other names of the path (Run, Run Settings, 1 field, Connect IQ
-                Fields) are in no manual, so the watch shows a picture instead. */
+                Fields) are in no manual, so the watch shows a picture instead.
+   contact(lang)    not in a drawing, but in the texts, as {contact}: the button of an app's page
+                    in the Connect IQ store that writes to us, as the store shows it in that
+                    language (apps.garmin.com/pt-BR/apps/…, read on 2027-01-01). */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -103,4 +106,37 @@ const wordsOf = (page) => {
 };
 const follower = wordsOf('tracker'), pairing = wordsOf('fm-pair');
 
-module.exports = { app, follower, pairing, menus, faces, strings };
+/* Never the button beside it, "Report a Problem": that one complains to Garmin. */
+const CONTACT = {
+  en: 'Contact Developer',
+  cs: 'Kontaktovat vývojáře',
+  da: 'Kontakt udvikleren',
+  de: 'Mit Entwickler Kontakt aufnehmen',
+  el: 'Επικοινωνία με τον προγραμματιστή',
+  es: 'Comuníquese con el desarrollador',
+  fi: 'Ota yhteys kehittäjään',
+  fr: 'Contacter le développeur',
+  he: 'צור קשר עם המפתח',
+  hr: 'Obrati se programeru',
+  hu: 'Üzenet a fejlesztőnek',
+  id: 'Hubungi Pengembang',
+  it: 'Contatta sviluppatore',
+  ja: '開発者へのお問い合わせ',
+  ko: '개발업체에 문의',
+  ms: 'Hubungi Pembangun',
+  nb: 'Ta kontakt med utvikleren',
+  nl: 'Neem contact op met ontwikkelaar',
+  pl: 'Skontaktuj się z producentem',
+  'pt-pt': 'Contactar o programador',
+  pt: 'Entre em contato com o desenvolvedor',
+  ru: 'Связаться с разработчиком',
+  sk: 'Kontaktovať vývojára',
+  sl: 'Obrnite se na razvijalca',
+  sv: 'Kontakta utvecklaren',
+  th: 'ติดต่อผู้พัฒนา',
+  'zh-cn': '联系开发人员',
+  'zh-tw': '聯絡開發人員'
+};
+const contact = (lang) => { if (!CONTACT[lang]) throw new Error('names.js has no contact button in ' + lang); return CONTACT[lang]; };
+
+module.exports = { app, follower, pairing, menus, faces, contact, strings };

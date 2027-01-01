@@ -35,7 +35,7 @@ module.exports = {
         iq: {
           title: 'Er staat ‘IQ!’',
           text: 'Garmin laat dit zien als je horloge op een update wacht of als er iets misging in de app. Werk je horloge bij. Staat het er nog steeds, verwijder de app dan in de Connect IQ-app, synchroniseer, installeer hem opnieuw en synchroniseer nog een keer.',
-          note: 'Is het teruggekomen? Laat het me weten: tik op de pagina van de app in de Connect IQ-winkel op de optie om een probleem te melden, en zet erbij welk horloge je hebt.',
+          note: 'Is het teruggekomen? Laat het me weten: tik op de pagina van de app in de Connect IQ-winkel op <b>{contact}</b> en zet erbij welk horloge je hebt.',
           alt: 'Op het horloge staat IQ!. Na een update is de wijzerplaat er.'
         }
       },
@@ -87,7 +87,7 @@ module.exports = {
     },
     'purchase-and-trial': {
       title: 'Hoe los ik een probleem met een aankoop of gratis proefperiode op?',
-      has: 'Codes, betalingen, bonnen en geld terug',
+      has: 'Codes, betalingen en geld terug',
       intro: 'Zoek op wat er bij jou speelt. Sommige antwoorden hangen af van de knop die je in de winkel hebt gebruikt: ‘{try}’ loopt via Kiezel Pay en ‘{gpay}’ via Garmin.',
       list: {
         over: ['Op mijn horloge staat een code van kzl.io', 'Je {h} gratis uren zijn voorbij. Wil je de app houden, open dan [kzl.io/code](https://kzl.io/code), vul de code van je horloge in en betaal daar. Houd je horloge verbonden met je telefoon, dan wordt de app binnen 5 minuten vanzelf ontgrendeld. Wil je hem niet? Verwijder hem dan gewoon. Er wordt nooit automatisch iets afgeschreven.'],
@@ -95,8 +95,7 @@ module.exports = {
         other: ['Ik betaal liever op de andere manier', 'Installeer de app opnieuw met de andere knop in de winkel en verwijder de eerste. Hier zie je [de twee manieren naast elkaar](#trial-or-not).'],
         paid: ['Ik heb al betaald, maar hij vraagt nog steeds om een code', 'Open [kzl.io/unlock](https://kzl.io/unlock) en vul de code van je horloge in, met het e-mailadres waarmee je hebt betaald. Het moet precies hetzelfde adres zijn. Was het een bundel apps (bundle)? Lees [hoe je de apps eruit ontgrendelt](#bundle).'],
         none: ['Ik heb in de winkel betaald en geen code gekregen', 'Die heb je niet nodig. Met ‘{gpay}’ is de app meteen ontgrendeld. Laat Route Silhouette of Football Matches een code zien, dan gaat het niet om betalen: daarmee [verbind je Strava](#route-silhouette-strava) of [kies je je teams](#football-matches-teams).'],
-        receipt: ['Ik zoek een eerdere aankoop of de bon ervan', 'Bij Kiezel Pay vind je die op [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Bij Garmin open je de Connect IQ-app, tik je op je profielfoto en open je je aankoopgeschiedenis.'],
-        back: ['Ik wil mijn geld terug', 'Bij Kiezel Pay schrijf je binnen 30 dagen naar [hun klantenservice](https://kiezelpay.com/contact). Bij Garmin heb je 48 uur: kies de app in je aankoopgeschiedenis, meld een probleem en vraag je geld terug.'],
+        back: ['Ik wil mijn geld terug', 'Bij Kiezel Pay schrijf je binnen 30 dagen naar [hun klantenservice](https://kiezelpay.com/contact). Bij Garmin vraag je je geld binnen 48 uur terug bij Garmin zelf.'],
         free: ['Welke apps zijn gratis?', '{free}. Daar valt niets te ontgrendelen.']
       }
     },
@@ -131,7 +130,7 @@ module.exports = {
         each: ['Moet ik dit bij elke app doen?', 'Ja, bij elke app één keer, zodra hij erom vraagt. Het e-mailadres is altijd hetzelfde en de code is die van die app. Horen de apps die ik later uitbreng ook bij je bundel, dan gaat het bij die apps net zo.'],
         none: ['Een van de apps toont geen code', 'Dan hoef je niets te doen. De gratis proefperiode loopt nog, of de app is al ontgrendeld.'],
         expired: ['De pagina accepteert de code niet', 'Elke code is een uur geldig. Start je horloge opnieuw op om een nieuwe te krijgen.'],
-        email: ['De pagina zegt dat ik niets heb gekocht', 'Controleer of het e-mailadres klopt met dat op het bewijs van je bundel, en of deze app erbij hoort. Klopt alles, schrijf dan naar de [klantenservice van Kiezel Pay](https://kiezelpay.com/contact).'],
+        email: ['De pagina zegt dat ik niets heb gekocht', 'Controleer of dit het e-mailadres is waarmee je de bundel hebt gekocht, en of deze app erbij hoort. Klopt alles, schrijf dan naar de [klantenservice van Kiezel Pay](https://kiezelpay.com/contact).'],
         store: ['De winkel wil dat ik betaal voordat ik installeer', 'Dat is de versie ‘{gpay}’, die je aan Garmin betaalt. Jouw bundel is van Kiezel Pay: installeer de app met de knop ‘{try}’.']
       }
     },
@@ -626,7 +625,7 @@ module.exports = {
         code: ['Staat er een code van 4 tekens op het horloge?', 'Dan is Strava niet verbonden. Open {page}, vul de code in die nu op het scherm staat en laat in Strava de vinkjes staan.'],
         stopped: ['Werkte het, en daarna niet meer?', 'Open {page} en tik op <b>Reconnect with Strava</b>. Daar heb je geen code voor nodig. Toont je horloge een nieuwe, vul die dan daar in.'],
         kzl: ['Vraagt hij om een code van kzl.io?', 'Dat is een andere code: je gratis proefperiode van Premium is voorbij. Lees [wat je kunt doen bij een aankoop of gratis proefperiode](#purchase-and-trial).'],
-        help: ['Nog steeds niets?', 'Schrijf me. Tik op de pagina van de app in de Connect IQ-winkel op de optie om een probleem te melden, en zet erbij welk horloge je hebt.']
+        help: ['Nog steeds niets?', 'Schrijf me. Tik op de pagina van de app in de Connect IQ-winkel op <b>{contact}</b> en zet erbij welk horloge je hebt.']
       }
     }
   },

@@ -35,7 +35,7 @@ module.exports = {
         iq: {
           title: '显示“IQ!”',
           text: '手表在等待更新，或者应用出了问题时，Garmin 就会显示这个标志。请先更新手表。如果它还在，就在 Connect IQ 应用里删除这个应用，同步一次，再重新安装，然后再同步一次。',
-          note: '又出现了？请告诉我：在 Connect IQ 商店里打开这个应用的页面，选择报告问题的选项，并写上你用的是哪款手表。',
+          note: '又出现了？请告诉我：在 Connect IQ 商店里打开这个应用的页面，点按 <b>{contact}</b>，并写上你用的是哪款手表。',
           alt: '手表显示“IQ!”。更新之后，表盘就出现了。'
         }
       },
@@ -87,7 +87,7 @@ module.exports = {
     },
     'purchase-and-trial': {
       title: '购买或试用遇到问题怎么办？',
-      has: '代码、付款、收据和退款',
+      has: '代码、付款和退款',
       intro: '找到你遇到的情况。有些答案取决于你在商店里用的是哪个按钮：“{try}”是通过 Kiezel Pay，“{gpay}”是通过 Garmin。',
       list: {
         over: ['手表显示 kzl.io 的代码', '你的 {h} 小时免费试用已经结束。想继续使用，请打开 [kzl.io/code](https://kzl.io/code)，输入手表上的代码并付款。让手表保持与手机连接，它会在 5 分钟内自动解锁。不想要了？删除应用就行，绝不会自动扣款。'],
@@ -95,8 +95,7 @@ module.exports = {
         other: ['我想换另一种方式付款', '用商店的另一个按钮重新安装应用，再删除原来的那个。[这里有两种方式的对比](#trial-or-not)。'],
         paid: ['我已经付款了，它还在要代码', '打开 [kzl.io/unlock](https://kzl.io/unlock)，输入手表上的代码和付款时用的邮箱。必须是同一个邮箱。买的是应用套装（bundle）？请看[怎样解锁套装里的应用](#bundle)。'],
         none: ['我在商店里付了款，却没有收到代码', '你不需要代码。用“{gpay}”得到的应用一开始就是解锁的。如果显示代码的是 Route Silhouette 或 Football Matches，那与付款无关：代码是用来[连接 Strava](#route-silhouette-strava) 或[选择球队](#football-matches-teams)的。'],
-        receipt: ['我需要以前的购买记录或收据', '如果用的是 Kiezel Pay，请到 [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history) 查看。如果用的是 Garmin，请打开 Connect IQ 应用，点按你的头像，再打开购买记录。'],
-        back: ['我想退款', '如果用的是 Kiezel Pay，请在 30 天内联系[他们的客服](https://kiezelpay.com/contact)。如果用的是 Garmin，期限是 48 小时：在 Connect IQ 应用的购买记录里选择这个应用，报告问题并申请退款。'],
+        back: ['我想退款', '如果用的是 Kiezel Pay，请在 30 天内联系[他们的客服](https://kiezelpay.com/contact)。如果用的是 Garmin，请在 48 小时内向 Garmin 申请退款。'],
         free: ['哪些应用是免费的？', '{free}。它们不需要解锁。']
       }
     },
@@ -131,7 +130,7 @@ module.exports = {
         each: ['每个应用都要这样做吗？', '是的，每个应用在它提示时做一次。邮箱始终是同一个，代码用那个应用显示的。如果你的套装包含我以后推出的应用，做法也一样。'],
         none: ['有一个应用没有显示代码', '那就什么都不用做。它要么还在免费试用，要么已经解锁了。'],
         expired: ['页面不接受代码', '每个代码的有效期是一小时。重启手表就会得到新的代码。'],
-        email: ['页面说我没有购买', '请检查这个邮箱是不是收到套装收据的那个，以及这个应用是否在套装里。如果都没问题，请联系 [Kiezel Pay 的客服](https://kiezelpay.com/contact)。'],
+        email: ['页面说我没有购买', '请检查这个邮箱是不是你购买套装时用的那个，以及这个应用是否在套装里。如果都没问题，请联系 [Kiezel Pay 的客服](https://kiezelpay.com/contact)。'],
         store: ['商店要我先付款才能安装', '那是“{gpay}”版本，款项付给 Garmin。你的套装来自 Kiezel Pay：请用“{try}”按钮安装应用。']
       }
     },
@@ -626,7 +625,7 @@ module.exports = {
         code: ['手表上有一个 4 位的代码吗？', '那说明 Strava 还没有连接。打开 {page}，输入屏幕上现在显示的代码，并在 Strava 里保留所有勾选。'],
         stopped: ['之前正常，后来不行了？', '打开 {page}，点按 <b>Reconnect with Strava</b>。这一步不需要代码。如果手表显示了新的代码，就在那里输入。'],
         kzl: ['它要求输入 kzl.io 的代码吗？', '那是另一种代码：你的 Premium 免费试用已经结束。请看[购买或试用遇到问题怎么办](#purchase-and-trial)。'],
-        help: ['还是没有？', '请写信告诉我。在 Connect IQ 商店里打开这个应用的页面，选择报告问题的选项，并写上你用的是哪款手表。']
+        help: ['还是没有？', '请写信告诉我。在 Connect IQ 商店里打开这个应用的页面，点按 <b>{contact}</b>，并写上你用的是哪款手表。']
       }
     }
   },

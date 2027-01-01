@@ -195,17 +195,18 @@ const figures = (shown) => {
 
 /* The words of an app's screen in one language: those of the page and those of the app itself. */
 const wordsOf = (key, T, { code, tag }) => ({
-  ...T[key], key, app: QUESTIONS[key].app, lang: tag, rtl: code === 'he', page: names.follower(code), pairing: names.pairing(code),
+  ...T[key], key, app: QUESTIONS[key].app, lang: tag, rtl: code === 'he', page: names.follower(code), pairing: names.pairing(code), contact: names.contact(code),
   names: { ...names.app(key, code), menus: names.menus(code) }, ...(QUESTIONS[key].premium ? { premium: names.app('premium-' + key, code) } : {})
 });
 const short = (store) => store.replace(' Data Field', '');
 const called = (key) => short(QUESTIONS[key].store);
 
 /* {avg}, {live}, {latest}… are what the screen or the settings of the app say, so the words
-   beside them say the same. {track} is the button of the page of Tracker, and {page} the
-   page where a watch is paired. */
+   beside them say the same. {track} is the button of the page of Tracker, {page} the
+   page where a watch is paired, and {contact} the button of the store that writes to us. */
 const filler = (words, S, Q = {}) => (s) => s.replace(/\{(\w+)\}/g, (_, k) => {
   if (k === 'track') return S.page.trackBtn;
+  if (k === 'contact') return esc(S.contact);
   if (k === 'page' && Q.page) return out(Q.page, Q.page.replace(/^https:\/\/|\/$/g, ''));
   return must(words[k] || words['see:' + k] || words['is:' + k], 'no word for {' + k + '} in ' + S.key);
 });

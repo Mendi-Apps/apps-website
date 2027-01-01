@@ -42,7 +42,7 @@ module.exports = {
         iq: {
           title: 'It shows “IQ!”',
           text: 'Garmin shows this when your watch is waiting for an update, or when something went wrong with the app. Update your watch. If it’s still there, remove the app in the Connect IQ app, sync, install it again and sync once more.',
-          note: 'Did it come back? Tell me: on the app’s page in the Connect IQ store, tap <b>Report a Problem</b>, and say which watch you have.',
+          note: 'Did it come back? Tell me: on the app’s page in the Connect IQ store, tap <b>{contact}</b>, and say which watch you have.',
           alt: 'The watch shows IQ!. After an update, the watch face is there.'
         }
       },
@@ -94,7 +94,7 @@ module.exports = {
     },
     'purchase-and-trial': {
       title: 'How do I fix a problem with a purchase or a free trial?',
-      has: 'Codes, payments, receipts and refunds',
+      has: 'Codes, payments and refunds',
       intro: 'Find what’s happening to you. Some answers depend on the button you used in the store: “{try}” is with Kiezel Pay, and “{gpay}” is with Garmin.',
       list: {
         over: ['My watch shows a code from kzl.io', 'Your {h} free hours are over. To keep the app, open [kzl.io/code](https://kzl.io/code), type the code on your watch and pay there. Keep the watch connected to your phone, and it unlocks by itself within 5 minutes. Don’t want it? Just remove the app. You’re never charged automatically.'],
@@ -102,8 +102,7 @@ module.exports = {
         other: ['I’d rather pay the other way', 'Install the app again with the other button of the store, and remove the first one. Here’s [how the two compare](#trial-or-not).'],
         paid: ['I’ve already paid, and it still asks', 'Open [kzl.io/unlock](https://kzl.io/unlock) and type the code on your watch and the email you used to pay. It has to be the same email. Was it a bundle? See [how to unlock its apps](#bundle).'],
         none: ['I paid in the store and got no code', 'You don’t need one. With “{gpay}”, the app comes unlocked. If it’s Route Silhouette or Football Matches that shows a code, it isn’t about paying: it’s to [connect Strava](#route-silhouette-strava) or to [pick your teams](#football-matches-teams).'],
-        receipt: ['I need an old purchase or its receipt', 'With Kiezel Pay, it’s at [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). With Garmin, open the Connect IQ app, tap your profile picture and then <b>Purchase History</b>.'],
-        back: ['I want my money back', 'With Kiezel Pay, write to [their support](https://kiezelpay.com/contact) within 30 days. With Garmin, you have 48 hours: in <b>Purchase History</b>, choose the app, then <b>Report a Problem</b> and <b>Request a Refund</b>.'],
+        back: ['I want my money back', 'With Kiezel Pay, write to [their support](https://kiezelpay.com/contact) within 30 days. With Garmin, ask Garmin for a refund within 48 hours.'],
         free: ['Which apps are free?', '{free}. They have nothing to unlock.']
       }
     },
@@ -138,7 +137,7 @@ module.exports = {
         each: ['Do I have to do this with every app?', 'Yes, once with each one, when it asks. The email is always the same, and the code is the one that app shows. If your bundle includes the apps I release later, it works the same way with them.'],
         none: ['One of the apps doesn’t show a code', 'Then there’s nothing to do. It’s still in its free trial, or it’s already unlocked.'],
         expired: ['The page doesn’t accept the code', 'Each code lasts an hour. Restart your watch to get a new one.'],
-        email: ['It says I haven’t bought it', 'Check that the email is the one that got the receipt of the bundle, and that this app is part of it. If it all looks right, write to [Kiezel Pay’s support](https://kiezelpay.com/contact).'],
+        email: ['It says I haven’t bought it', 'Check that the email is the one you bought the bundle with, and that this app is part of it. If it all looks right, write to [Kiezel Pay’s support](https://kiezelpay.com/contact).'],
         store: ['The store asks me to pay before I install', 'That’s the “{gpay}” version, which is paid to Garmin. Your bundle is from Kiezel Pay: install the app with the “{try}” button.']
       }
     },
@@ -649,7 +648,7 @@ module.exports = {
         code: ['Is there a code with 4 characters on the watch?', 'Then Strava isn’t connected. Open {page}, type the code that’s on the screen now, and leave the boxes ticked in Strava.'],
         stopped: ['Was it working, and then it stopped?', 'Open {page} and tap <b>Reconnect with Strava</b>. You don’t need a code for that. If your watch shows a new one, type it there.'],
         kzl: ['Does it ask for a code from kzl.io?', 'That’s another code: your free trial of Premium is over. See [how to fix a problem with a purchase or a free trial](#purchase-and-trial).'],
-        help: ['Still nothing?', 'Write to me. On the app’s page in the Connect IQ store, tap <b>Report a Problem</b>, and say which watch you have.']
+        help: ['Still nothing?', 'Write to me. On the app’s page in the Connect IQ store, tap <b>{contact}</b>, and say which watch you have.']
       }
     }
   },
