@@ -303,9 +303,9 @@ module.exports = {
         alt: 'De instellingen op de telefoon: 5 afstanden op het scherm, van 5000, 10000, 15000, 21097 en 42195 meter.'
       },
       add: {
-        title: 'Geef Pacer een eigen scherm',
+        title: 'Geef Live Time Predictor een eigen scherm',
         text: 'Kies op je horloge de gewenste activiteit, bijvoorbeeld Hardlopen, en maak voor Live Time Predictor een eigen gegevensscherm met één veld:',
-        note: 'Doe hetzelfde bij elke activiteit waarin je Split Pacer Pro wilt gebruiken. De namen verschillen iets per horloge. Kies op een Instinct 2 de indeling met twee velden.',
+        note: 'Doe hetzelfde bij elke activiteit waarin je Live Time Predictor wilt gebruiken. De namen verschillen iets per horloge. Kies op een Instinct 2 de indeling met twee velden.',
         alt: 'De menu’s van het horloge, een voor een, tot aan Live Time Predictor.'
       },
       go: {
@@ -348,9 +348,9 @@ module.exports = {
         alt: 'De app gaat van de telefoon naar het horloge.'
       },
       add: {
-        title: 'Geef Pacer een eigen scherm',
+        title: 'Geef Tracker een eigen scherm',
         text: 'Kies op je horloge de gewenste activiteit, bijvoorbeeld Hardlopen, en maak voor Tracker een eigen gegevensscherm met één veld:',
-        note: 'Doe hetzelfde bij elke activiteit waarin je Split Pacer Pro wilt gebruiken. De namen verschillen iets per horloge. Kies op een Instinct 2 de indeling met twee velden.',
+        note: 'Doe hetzelfde bij elke activiteit waarin je Tracker wilt gebruiken. De namen verschillen iets per horloge. Kies op een Instinct 2 de indeling met twee velden.',
         alt: 'De menu’s van het horloge, een voor een, tot aan Tracker Data Field.'
       },
       share: {
@@ -417,9 +417,9 @@ module.exports = {
         alt: 'De instellingen op de telefoon: 3 doelen, namelijk 5000 meter, 30 minuten en 10000 meter.'
       },
       add: {
-        title: 'Geef Pacer een eigen scherm',
+        title: 'Geef Live Predictor Premium een eigen scherm',
         text: 'Kies op je horloge de gewenste activiteit, bijvoorbeeld Hardlopen, en maak voor Live Predictor Premium een eigen gegevensscherm met één veld:',
-        note: 'Doe hetzelfde bij elke activiteit waarin je Split Pacer Pro wilt gebruiken. De namen verschillen iets per horloge. Kies op een Instinct 2 de indeling met twee velden.',
+        note: 'Doe hetzelfde bij elke activiteit waarin je Live Predictor Premium wilt gebruiken. De namen verschillen iets per horloge. Kies op een Instinct 2 de indeling met twee velden.',
         alt: 'De menu’s van het horloge, een voor een, tot aan Live Predictor Premium.'
       },
       go: {
@@ -470,9 +470,9 @@ module.exports = {
         alt: 'De instellingen op de telefoon: 3 doelen, namelijk 5000 meter in 26 minuten, 10000 meter in 52 minuten en 10000 meter in 50 minuten.'
       },
       add: {
-        title: 'Geef Pacer een eigen scherm',
+        title: 'Geef Live Pace Speed Calculator een eigen scherm',
         text: 'Kies op je horloge de gewenste activiteit, bijvoorbeeld Hardlopen, en maak voor Live Pace Speed Calculator een eigen gegevensscherm met één veld:',
-        note: 'Doe hetzelfde bij elke activiteit waarin je Split Pacer Pro wilt gebruiken. De namen verschillen iets per horloge. Kies op een Instinct 2 de indeling met twee velden.',
+        note: 'Doe hetzelfde bij elke activiteit waarin je Live Pace Speed Calculator wilt gebruiken. De namen verschillen iets per horloge. Kies op een Instinct 2 de indeling met twee velden.',
         alt: 'De menu’s van het horloge, een voor een, tot aan Live Pace Speed Calculator.'
       },
       go: {

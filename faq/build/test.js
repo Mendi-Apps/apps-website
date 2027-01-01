@@ -55,6 +55,7 @@ function open(lang, o = {}) {
   w.HTMLElement.prototype.scrollIntoView = function () { w.at = this.id; };
   w.fetch = (url) => { w.asked = url; return o.figures ? Promise.resolve({ json: async () => o.figures }) : Promise.reject(new Error('down')); };
   if (o.kept) w.sessionStorage.setItem('v2_metrics', JSON.stringify(o.kept));
+  if (o.fonts) Object.defineProperty(w.document, 'fonts', { value: { ready: o.fonts } });
   w.eval(core);
   w.eval(asset('pacer.js'));
   /* The files with the sums of the questions of this page, in the order the page has them. */
@@ -308,6 +309,21 @@ test('one question opens at a time, and its address opens it', () => {
   assert.strictEqual(now(open('en', { hash: '#nothing' })), '');
 });
 
+test('the question of the address goes back to its place when the letters arrive late, unless the reader moved', async () => {
+  for (const moved of [false, true]) {
+    let arrive;
+    const p = open('en', { hash: '#bundle', fonts: new Promise((r) => { arrive = r; }) });
+    const head = () => p.d.documentElement.style.getPropertyValue('--head');
+    let went = 0, tall = 60;
+    p.w.scrollBy = () => { went++; };
+    p.w.HTMLElement.prototype.getBoundingClientRect = () => ({ top: 30, height: tall });
+    Object.defineProperty(p.w.HTMLElement.prototype, 'offsetHeight', { get: () => tall });
+    if (moved) p.w.dispatchEvent(new p.w.Event('wheel'));
+    tall = 90; arrive(); await pause();
+    assert.strictEqual(head(), '90px');
+    assert.strictEqual(went, moved ? 0 : 1);
+  }
+});
 test('the questions come in the order of their apps on the site, and follow the figures', async () => {
   const about = (p) => [...p.d.querySelectorAll('.q[data-about]')].map((q) => q.dataset.about);
   /* In the files: the order of the cards of versions B and C. */
@@ -566,6 +582,15 @@ test('the questions about every app name the right apps, and lead to their setti
   });
 });
 
+test('the answer about an app never calls it by the name of another app', () => {
+  const title = Object.fromEntries(Object.keys(QUESTIONS).map((q) => [q, stores(q).map((n) => n.replace(' Data Field', ''))]));
+  /* The longest names first, so that "Split Pacer Pro" is not read as "Pacer". Hungarian may end it in "Pró". */
+  const all = Object.values(title).flat().sort((a, b) => b.length - a.length);
+  const named = (t) => all.filter((n) => { const re = new RegExp(n.replace(/o$/, '[oó]'), 'g'), has = re.test(t); t = t.replace(re, ''); return has; });
+  const strings = (x) => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []);
+  languages.forEach(({ code }) => Object.keys(QUESTIONS).forEach((q) => strings(text[code][q]).concat(strings((text[code].settings || {})[q]))
+    .forEach((t) => named(t).forEach((n) => assert(title[q].includes(n), code + ', ' + q + ' speaks of ' + n + ': ' + t)))));
+});
 test('every setting of an app is explained, by the name the app gives it', () => {
   /* What is not a setting, and what a setting may be. */
   const other = /^(name|avg|now|time|pace|speed|eachMinutes)$|^(is|see):/;

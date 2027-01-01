@@ -41,7 +41,7 @@ module.exports = {
       },
       list: {
         empty: ['Se näkyy, mutta reitti tai ottelu puuttuu', 'Kello täytyy vielä yhdistää Stravaan tai joukkueisiisi. Katso, [mitä tehdä Route Silhouettessa](#route-silhouette-trouble) ja [Football Matchesissa](#football-matches-code).'],
-        asks: ['Se näkyy, mutta pyytää koodia osoitteesta kzl.io', 'Ilmainen kokeilu on päättynyt. Katso, [miten oston tai kokeilun voi selvittää](#purchase-and-trial).']
+        asks: ['Se näkyy, mutta pyytää koodia osoitteesta kzl.io', 'Ilmainen kokeilu on päättynyt. Katso, [miten oston tai kokeilun ongelmat ratkaistaan](#purchase-and-trial).']
       }
     },
     'look-and-options': {
@@ -53,7 +53,7 @@ module.exports = {
       cards: {
         phone: {
           title: 'Puhelimessa',
-          text: 'Connect IQ -sovelluksessa: napauta kelloasi ja sitten kellotaulujen tai tietokenttien luetteloa. Valitse sovellus, napauta <b>Asetukset</b>, muuta mitä haluat ja tallenna.',
+          text: 'Napauta Connect IQ -sovelluksessa kelloasi ja sitten kellotaulujen tai tietokenttien luetteloa. Valitse sovellus, napauta <b>Asetukset</b>, muuta mitä haluat ja tallenna.',
           alt: 'Puhelimessa reitin väri vaihtuu punaisesta valkoiseksi. Sitten se vaihtuu kellossa.'
         },
         watch: {
@@ -82,22 +82,22 @@ module.exports = {
       },
       notes: [
         'Garmin Pay on myös sen lompakon nimi, jolla maksat lähimaksulla kaupoissa. Et tarvitse sitä kelloosi ostaaksesi sovelluksen.',
-        'Etkö ole vielä varma? Ota se, joka sopii sinulle: sovellus on sama. Jos kelloasi ei löydy toiselta sivulta, kokeile toista. Ja jos olet jo ostanut sovelluksen, katso, [miten oston tai kokeilun voi selvittää](#purchase-and-trial).'
+        'Etkö ole vielä varma? Ota se, joka sopii sinulle: sovellus on sama. Jos kelloasi ei löydy toiselta sivulta, kokeile toista. Ja jos olet jo ostanut sovelluksen, katso, [miten oston tai kokeilun ongelmat ratkaistaan](#purchase-and-trial).'
       ]
     },
     'purchase-and-trial': {
-      title: 'Miten selvitän oston tai ilmaisen kokeilun?',
+      title: 'Miten ratkaisen oston tai ilmaisen kokeilun ongelmat?',
       has: 'Koodit, maksut, kuitit ja hyvitykset',
-      intro: 'Etsi tilanteesi alta. Jotkin vastaukset riippuvat siitä, kumpaa kaupan painiketta käytit: ”{try}” toimii Kiezel Payn kautta ja ”{gpay}” Garminin kautta.',
+      intro: 'Etsi alta kohta, joka vastaa tilannettasi. Jotkin vastaukset riippuvat siitä, kumpaa kaupan painiketta käytit: ”{try}” toimii Kiezel Payn kautta ja ”{gpay}” Garminin kautta.',
       list: {
         over: ['Kello näyttää koodin osoitteesta kzl.io', 'Ilmaiset {h} tuntiasi ovat kuluneet. Jos haluat pitää sovelluksen, avaa [kzl.io/code](https://kzl.io/code), kirjoita kellossa näkyvä koodi ja maksa siellä. Pidä kello yhteydessä puhelimeen, niin lukitus avautuu itsestään 5 minuutin kuluessa. Etkö halua sovellusta? Poista se vain. Sinulta ei koskaan veloiteta mitään automaattisesti.'],
         expired: ['Koodi ei toimi', 'Jokainen koodi on voimassa tunnin. Käynnistä kello uudelleen, niin saat uuden, ja tarkista, että kirjoitit koodin, joka näkyy näytöllä nyt.'],
         other: ['Haluan mieluummin maksaa toisella tavalla', 'Asenna sovellus uudelleen toisella kaupan painikkeella ja poista ensimmäinen. Tässä voit [vertailla niitä](#trial-or-not).'],
         paid: ['Olen jo maksanut, mutta koodia pyydetään yhä', 'Avaa [kzl.io/unlock](https://kzl.io/unlock) ja kirjoita kellossa näkyvä koodi ja sähköpostiosoite, jota käytit maksaessasi. Osoitteen täytyy olla sama. Oliko se sovelluspaketti (bundle)? Katso, [miten avaat paketin sovellusten lukituksen](#bundle).'],
-        none: ['Maksoin kaupassa enkä saanut koodia', 'Et tarvitse sellaista. Painikkeella ”{gpay}” sovellus on alusta asti avattu. Jos koodia näyttää Route Silhouette tai Football Matches, kyse ei ole maksamisesta: koodilla [yhdistät Stravan](#route-silhouette-strava) tai [valitset joukkueesi](#football-matches-teams).'],
-        receipt: ['Tarvitsen vanhan ostoksen tai sen kuitin', 'Kiezel Payssa se löytyy osoitteesta [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Garminilla avaa Connect IQ -sovellus ja napauta profiilikuvaasi ja sitten ostohistoriaa.'],
+        none: ['Maksoin kaupassa enkä saanut koodia', 'Et tarvitse sellaista. Painikkeella ”{gpay}” sovelluksen lukitus on auki alusta asti. Jos koodia näyttää Route Silhouette tai Football Matches, kyse ei ole maksamisesta: koodilla [yhdistät Stravan](#route-silhouette-strava) tai [valitset joukkueesi](#football-matches-teams).'],
+        receipt: ['Etsin vanhaa ostosta tai sen kuittia', 'Kiezel Payssa se löytyy osoitteesta [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Garminilla avaa Connect IQ -sovellus ja napauta profiilikuvaasi ja sitten ostohistoriaa.'],
         back: ['Haluan rahani takaisin', 'Kiezel Payssa kirjoita [heidän tukeensa](https://kiezelpay.com/contact) 30 päivän kuluessa. Garminilla aikaa on 48 tuntia: etsi sovellus Connect IQ -sovelluksen ostohistoriasta, ilmoita ongelmasta ja pyydä rahat takaisin.'],
-        free: ['Mitkä sovellukset ovat ilmaisia?', '{free}. Niissä ei ole mitään avattavaa.']
+        free: ['Mitkä sovellukset ovat ilmaisia?', '{free}. Niissä ei ole lukitusta.']
       }
     },
     bundle: {
@@ -140,9 +140,9 @@ module.exports = {
       has: 'Mihin sitä käytetään, ja mitkä eivät tarvitse sitä',
       intro: 'Koska se tarvitsee jotain, mitä kellossa ei ole. Yhteys kulkee puhelimen kautta, ja syitä on vain kolme.',
       list: {
-        license: ['Lisenssin hoitaminen', 'Jokainen painikkeella ”{try}” asennettu sovellus tarvitsee yhteyden, jotta se voi laskea kokeiluajan ja avautua, kun maksat.'],
-        data: ['Tiedon hakeminen sinulle', 'Reittisi Stravasta, ottelun tilanne tai seuraava vuorovesi kellotaulussa. Tracker näyttää sen avulla suorituksesi niille, jotka seuraavat sinua.'],
-        usage: ['Pieni tieto käytöstä', 'Esimerkiksi se, missä kellossa sovellus on. Katso, [mitä kerätään](#usage-data).'],
+        license: ['Lisenssin hoitaminen', 'Jokainen painikkeella ”{try}” asennettu sovellus tarvitsee yhteyden, jotta se voi laskea kokeiluaikaa ja avata lukituksen, kun olet maksanut.'],
+        data: ['Tiedon hakeminen sinulle', 'Reittisi Stravasta, ottelun tilanne tai seuraavan vuoroveden ajankohta kellotaulussa. Tracker näyttää sen avulla suorituksesi niille, jotka seuraavat sinua.'],
+        usage: ['Pienen käyttötiedon lähettäminen', 'Esimerkiksi se, missä kellossa sovellus on. Katso, [mitä kerätään](#usage-data).'],
         offline: ['Jotkin eivät pyydä sitä lainkaan', 'Painikkeella ”{gpay}” näitä ovat {offline}.']
       }
     },
@@ -173,7 +173,7 @@ module.exports = {
       title: 'Käyttöön 4 vaiheessa',
       install: {
         title: 'Asenna',
-        text: 'Molemmat painikkeet avaavat Connect IQ -kaupan, ja saat kummastakin saman Pacern. Ilmainen kokeiluversio on saatavilla harvempiin kelloihin. Jos omaasi ei löydy, käytä toista painiketta. Odota sitten, että kello synkronoituu.',
+        text: 'Molemmat painikkeet avaavat Connect IQ -kaupan, ja saat kummastakin saman Pacerin. Ilmainen kokeiluversio on saatavilla harvempiin kelloihin. Jos omaasi ei löydy, käytä toista painiketta. Odota sitten, että kello synkronoituu.',
         trial: '{h} tuntia ilmaiseksi. Sen jälkeen päätät itse.',
         buy: 'Garminin virallisella maksutavalla.',
         alt: 'Sovellus siirtyy puhelimesta kelloon.'
@@ -273,7 +273,7 @@ module.exports = {
     }
   },
   'live-time-predictor': {
-    title: 'Miten Live Time Predictorta käytetään?',
+    title: 'Miten Live Time Predictoria käytetään?',
     intro: 'Se näyttää loppuaikasi jopa 5 matkalla yhtä aikaa, kun olet vielä matkalla. Syntyykö tänään ennätys? Näet sen jo ennalta.',
     sports: 'Ei vain juoksuun. Live Time Predictor toimii kaikissa lajeissa, joissa mitataan matkaa, kuten pyöräilyssä, kävelyssä ja vaelluksessa.',
     race: {
@@ -303,9 +303,9 @@ module.exports = {
         alt: 'Asetukset puhelimessa: näytöllä 5 matkaa, 5000, 10000, 15000, 21097 ja 42195 metriä.'
       },
       add: {
-        title: 'Anna Pacerille oma näkymä',
+        title: 'Anna Live Time Predictorille oma näkymä',
         text: 'Valitse kellosta haluamasi suoritus, esimerkiksi Juoksu, ja lisää Live Time Predictorille oma tietonäkymä, jossa on vain yksi kenttä:',
-        note: 'Tee sama jokaisessa suorituksessa, jossa haluat käyttää Split Pacer Prota. Nimet vaihtelevat hieman kellon mukaan. Valitse Instinct 2:ssa kahden kentän asettelu.',
+        note: 'Tee sama jokaisessa suorituksessa, jossa haluat käyttää Live Time Predictoria. Nimet vaihtelevat hieman kellon mukaan. Valitse Instinct 2:ssa kahden kentän asettelu.',
         alt: 'Kellon valikot yksi kerrallaan aina kohtaan Live Time Predictor.'
       },
       go: {
@@ -348,9 +348,9 @@ module.exports = {
         alt: 'Sovellus siirtyy puhelimesta kelloon.'
       },
       add: {
-        title: 'Anna Pacerille oma näkymä',
+        title: 'Anna Trackerille oma näkymä',
         text: 'Valitse kellosta haluamasi suoritus, esimerkiksi Juoksu, ja lisää Trackerille oma tietonäkymä, jossa on vain yksi kenttä:',
-        note: 'Tee sama jokaisessa suorituksessa, jossa haluat käyttää Split Pacer Prota. Nimet vaihtelevat hieman kellon mukaan. Valitse Instinct 2:ssa kahden kentän asettelu.',
+        note: 'Tee sama jokaisessa suorituksessa, jossa haluat käyttää Trackeria. Nimet vaihtelevat hieman kellon mukaan. Valitse Instinct 2:ssa kahden kentän asettelu.',
         alt: 'Kellon valikot yksi kerrallaan aina kohtaan Tracker Data Field.'
       },
       share: {
@@ -362,7 +362,7 @@ module.exports = {
       follow: {
         title: 'Kannustajasi kirjoittavat sen',
         text: 'He avaavat sivun, kirjoittavat Track ID:si ja napauttavat <b>{track}</b>. Siinä kaikki. Sen jälkeen sivu päivittyy itsestään 5 minuutin välein.',
-        note: 'Kun aloitat suorituksen, ensimmäisten lukujen ilmestymiseen voi mennä 10 minuuttia.',
+        note: 'Kun aloitat suorituksen, ensimmäisten lukujen ilmestymiseen voi mennä jopa 10 minuuttia.',
         alt: 'Ystävä kirjoittaa sivulle 7K2QX ja napauttaa ”Seuraa”. Suorituksen luvut tulevat näkyviin ja vaihtuvat 5 minuutin välein.'
       },
       go: {
@@ -387,7 +387,7 @@ module.exports = {
     }
   },
   'live-predictor-premium': {
-    title: 'Miten Live Predictor Premiumta käytetään?',
+    title: 'Miten Live Predictor Premiumia käytetään?',
     intro: 'Valitse enintään 5 tavoitetta, joista kukin on matka tai aika. Näytöltä näet aikasi kullakin matkalla ja sen, kuinka pitkälle pääset kussakin ajassa, tähänastisen menosi perusteella.',
     sports: 'Ei vain juoksuun. Live Predictor Premium toimii kaikissa lajeissa, joissa mitataan matkaa, kuten pyöräilyssä, kävelyssä ja vaelluksessa. Näytöllä voi olla vauhti tai nopeus.',
     race: {
@@ -417,9 +417,9 @@ module.exports = {
         alt: 'Asetukset puhelimessa: 3 tavoitetta, jotka ovat 5000 metriä, 30 minuuttia ja 10000 metriä.'
       },
       add: {
-        title: 'Anna Pacerille oma näkymä',
+        title: 'Anna Live Predictor Premiumille oma näkymä',
         text: 'Valitse kellosta haluamasi suoritus, esimerkiksi Juoksu, ja lisää Live Predictor Premiumille oma tietonäkymä, jossa on vain yksi kenttä:',
-        note: 'Tee sama jokaisessa suorituksessa, jossa haluat käyttää Split Pacer Prota. Nimet vaihtelevat hieman kellon mukaan. Valitse Instinct 2:ssa kahden kentän asettelu.',
+        note: 'Tee sama jokaisessa suorituksessa, jossa haluat käyttää Live Predictor Premiumia. Nimet vaihtelevat hieman kellon mukaan. Valitse Instinct 2:ssa kahden kentän asettelu.',
         alt: 'Kellon valikot yksi kerrallaan aina kohtaan Live Predictor Premium.'
       },
       go: {
@@ -440,7 +440,7 @@ module.exports = {
     }
   },
   'live-pace-speed-calculator': {
-    title: 'Miten Live Pace Speed Calculatorta käytetään?',
+    title: 'Miten Live Pace Speed Calculatoria käytetään?',
     intro: 'Aseta enintään 5 tavoitetta, joista kussakin on matka ja aika. Näytöltä näet, minkä vauhdin kukin tavoite vaatii tästä eteenpäin, ja väri kertoo, riittääkö vauhtisi.',
     sports: 'Ei vain juoksuun. Live Pace Speed Calculator toimii kaikissa lajeissa, joissa mitataan matkaa, kuten pyöräilyssä, kävelyssä ja vaelluksessa. Näytöllä voi olla vauhti tai nopeus.',
     race: {
@@ -470,9 +470,9 @@ module.exports = {
         alt: 'Asetukset puhelimessa: 3 tavoitetta, jotka ovat 5000 metriä 26 minuutissa, 10000 metriä 52 minuutissa ja 10000 metriä 50 minuutissa.'
       },
       add: {
-        title: 'Anna Pacerille oma näkymä',
+        title: 'Anna Live Pace Speed Calculatorille oma näkymä',
         text: 'Valitse kellosta haluamasi suoritus, esimerkiksi Juoksu, ja lisää Live Pace Speed Calculatorille oma tietonäkymä, jossa on vain yksi kenttä:',
-        note: 'Tee sama jokaisessa suorituksessa, jossa haluat käyttää Split Pacer Prota. Nimet vaihtelevat hieman kellon mukaan. Valitse Instinct 2:ssa kahden kentän asettelu.',
+        note: 'Tee sama jokaisessa suorituksessa, jossa haluat käyttää Live Pace Speed Calculatoria. Nimet vaihtelevat hieman kellon mukaan. Valitse Instinct 2:ssa kahden kentän asettelu.',
         alt: 'Kellon valikot yksi kerrallaan aina kohtaan Live Pace Speed Calculator.'
       },
       go: {
@@ -619,13 +619,13 @@ module.exports = {
       title: 'Jos reitti ei näy tai se viipyy liian kauan',
       intro: 'Käy kohdat läpi yksi kerrallaan, helpoimmasta alkaen.',
       list: {
-        map: ['Onko suoritus Stravassa, kartan kanssa?', 'Kello hakee sen sieltä. Kartattomassa suorituksessa, esimerkiksi juoksumatolla, ei ole reittiä, joten kello pitää viimeisimmän, jossa sellainen oli.'],
+        map: ['Onko suoritus Stravassa, kartan kanssa?', 'Kello hakee sen sieltä. Kartattomassa suorituksessa, esimerkiksi juoksumatolla, ei ole reittiä, joten kellossa pysyy viimeisin suoritus, jossa reitti oli.'],
         phone: ['Onko puhelin lähellä?', 'Kello etsii reittiä puhelimen kautta ja vain silloin, kun käytät Route Silhouettea kellotauluna. Tarkista, että kello on yhdistetty ja puhelin on verkossa.'],
         hour: ['Onko kulunut tunti?', 'Yleensä siihen menee muutama minuutti, mutta se voi kestää niinkin kauan.'],
         activity: ['Onko Premium asetettu seuraamaan suorituksiasi?', 'Asetuksissa kohdan <b>{activity}</b> täytyy olla <b>{latest}</b>. Muuten näytöllä pysyy valitsemasi suoritus.'],
         code: ['Näkyykö kellossa 4-merkkinen koodi?', 'Silloin Stravaa ei ole yhdistetty. Avaa {page}, kirjoita koodi, joka näkyy näytöllä nyt, ja jätä Stravassa ruudut valituiksi.'],
         stopped: ['Toimiko se ensin ja lakkasi sitten?', 'Avaa {page} ja napauta <b>Reconnect with Strava</b>. Et tarvitse siihen koodia. Jos kello näyttää uuden, kirjoita se sinne.'],
-        kzl: ['Pyytääkö se koodia osoitteesta kzl.io?', 'Se on eri koodi: Premiumin ilmainen kokeilusi on päättynyt. Katso, [miten oston tai kokeilun voi selvittää](#purchase-and-trial).'],
+        kzl: ['Pyytääkö se koodia osoitteesta kzl.io?', 'Se on eri koodi: Premiumin ilmainen kokeilusi on päättynyt. Katso, [miten oston tai kokeilun ongelmat ratkaistaan](#purchase-and-trial).'],
         help: ['Eikö vieläkään?', 'Kirjoita minulle. Valitse sovelluksen sivulla Connect IQ -kaupassa ongelman ilmoittaminen ja kirjoita, mikä kello sinulla on.']
       }
     }
@@ -654,8 +654,8 @@ module.exports = {
   },
   settings: {
     title: 'Mitä kukin asetus tekee',
-    intro: 'Avaa {name} puhelimen Connect IQ -sovelluksessa ja napauta <b>Asetukset</b>. Tässä ne ovat samassa järjestyksessä ja niillä arvoilla, jotka niissä on alussa. Muutos tulee voimaan, kun avaat suorituksen kellossa seuraavan kerran.',
-    faceIntro: 'Avaa {name} puhelimen Connect IQ -sovelluksessa ja napauta <b>Asetukset</b>. Useimmissa kelloissa voit muuttaa niitä myös suoraan kellossa: paina MENU-painiketta pitkään, valitse <b>{face}</b>, paina START ja valitse sitten <b>{customize}</b>. Tässä ne ovat samassa järjestyksessä ja niillä arvoilla, jotka niissä on alussa.',
+    intro: 'Avaa {name} puhelimen Connect IQ -sovelluksessa ja napauta <b>Asetukset</b>. Tässä ne ovat samassa järjestyksessä oletusarvoineen. Muutos tulee voimaan, kun avaat suorituksen kellossa seuraavan kerran.',
+    faceIntro: 'Avaa {name} puhelimen Connect IQ -sovelluksessa ja napauta <b>Asetukset</b>. Useimmissa kelloissa voit muuttaa niitä myös suoraan kellossa: paina MENU-painiketta pitkään, valitse <b>{face}</b>, paina START ja valitse sitten <b>{customize}</b>. Tässä ne ovat samassa järjestyksessä oletusarvoineen.',
     on: 'Käytössä',
     off: 'Ei käytössä',
     upTo: { 3: 'Sama koskee kohtia 2 ja 3.', 4: 'Sama koskee kohtia 2, 3 ja 4.', 5: 'Sama koskee kohtia 2, 3, 4 ja 5.' },
@@ -709,7 +709,7 @@ module.exports = {
       distance: 'Tavoite, kun se on matka. Se annetaan metreinä, joten 10 km on 10000.',
       time: 'Tavoite, kun se on aika. Puoli tuntia on 0, 30 ja 0.',
       window: 'Tämänhetkinen vauhtisi on viime sekuntien keskiarvo, ja tässä valitset, monenko sekunnin. Sen mukaan vauhtisi muuttuu vihreäksi tai punaiseksi. Useampi sekunti tekee siitä tasaisemman, harvempi saa sen reagoimaan nopeammin.',
-      after: 'Montako sekuntia kuluu ennen kuin Garmin Connectin kaaviot alkavat. Alussa arvo on 10 tai 60 sen mukaan, kumpaa kaupan painiketta käytit.',
+      after: 'Montako sekuntia kuluu ennen kuin Garmin Connectin kaaviot alkavat. Oletusarvo on 10 tai 60 sen mukaan, kumpaa kaupan painiketta käytit.',
       mode: 'Mitä näet vauhtinasi: keskiarvosi ({avg}), tämänhetkisen vauhtisi ({now}) vai molemmat vuorotellen.',
       swap: 'Kun molemmat näkyvät vuorotellen, montako sekuntia kumpikin näkyy.',
       noTotal: 'Garmin Connect saa myös kaavion, jossa ovat aikasi ja matkasi yhdessä. Ota tämä käyttöön, jos haluat jättää sen pois.',
@@ -721,7 +721,7 @@ module.exports = {
       competition: 'Sarja tai cup, sekä seuraavassa että käynnissä olevassa ottelussa.',
       venue: 'Seuraavan ottelun stadion, kun se on tiedossa.',
       kickoff: 'Milloin seuraava ottelusi alkaa.',
-      teams: 'Joukkueiden nimet kokonaan. Kun poistat tämän käytöstä, näet niiden kolme kirjainta.',
+      teams: 'Joukkueiden nimet kokonaan. Kun poistat tämän käytöstä, näet vain niiden kolmen kirjaimen lyhenteet.',
       seconds: 'Näyttää sekunnit kellonajan vieressä niin kauan kuin katsot kelloa.',
       format: 'Kellon oman asetuksen mukaan tai aina 24 tunnin aika tai AM ja PM.',
       previous: 'Edellinen tulos pysyy näytöllä seuraavan ottelun yläpuolella.',
@@ -758,7 +758,7 @@ module.exports = {
       note: 'Joissakin kelloissa asetuksia on vähemmän. Esimerkiksi kuvat vaativat kellon, jossa on enemmän muistia.'
     },
     'live-pace-speed-calculator': {
-      count: 'Montako tavoitetta näet yhtä aikaa. Kun niitä on vähemmän, luvut ovat suurempia. Alussa arvo on 3 tai 5 sen mukaan, kumpaa kaupan painiketta käytit.',
+      count: 'Montako tavoitetta näet yhtä aikaa. Kun niitä on vähemmän, luvut ovat suurempia. Oletusarvo on 3 tai 5 sen mukaan, kumpaa kaupan painiketta käytit.',
       goal: 'Tavoite on matka metreinä ja aika, jossa haluat sen kulkea.',
       rotate: 'Tästä on apua, kun tavoitteita on enemmän kuin näytölle mahtuu. Kun kaikki näkyvissä olevat on käyty loppuun, ensimmäinen antaa tilaa luettelosi seuraavalle.',
       window: 'Tämänhetkinen vauhtisi on viime sekuntien keskiarvo, ja tässä valitset, monenko sekunnin. Sen mukaan tavoite muuttuu valkoiseksi tai punaiseksi. Useampi sekunti tekee siitä tasaisemman, harvempi saa sen reagoimaan nopeammin.',

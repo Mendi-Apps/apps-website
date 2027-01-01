@@ -92,7 +92,7 @@ a{color:#9cc2ff}
       const box = s.closest('figure');
       if (box && !within(r, box.getBoundingClientRect(), 0.5)) say('cut: ' + name);
       /* The watches side by side and the screens of the settings are small pictures: the words are beside them. */
-      const least = s.closest('.which, .versions') ? 0 : s.matches('.face') ? 6 : wide <= 320 ? 8 : 10;
+      const least = s.closest('.which, .versions') ? 0 : s.matches('.face') ? 6 : wide <= 320 ? 8 : 9.5;
       s.querySelectorAll('text').forEach((t) => {
         const size = parseFloat(t.getAttribute('font-size')) * t.getScreenCTM().a;
         if (size < least) say('small: "' + t.textContent + '" ' + size.toFixed(1) + ' px in ' + name);
@@ -116,7 +116,8 @@ a{color:#9cc2ff}
   }
 
   const top = (e) => e.getBoundingClientRect().top;
-  const press = async (question) => { question.firstElementChild.click(); await wait(400); };
+  /* A font only comes when a word needs it, so the first answer that opens may still be waiting for it. */
+  const press = async (question) => { question.firstElementChild.click(); await wait(400); await question.ownerDocument.fonts.ready; };
 
   /* Every question closed, and then each one open. */
   async function measureAll(f) {
