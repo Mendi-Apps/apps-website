@@ -636,7 +636,7 @@ test('the pairing link: in the details of two apps, and in a search that finds n
 
 test('"How to use it": in the details of the apps the FAQ answers for, in the language of the page', async () => {
   const { QUESTIONS, text } = require('../../faq/build/build.js');
-  assert.deepStrictEqual(apps.filter((a) => a.faq).map((a) => [a.name, a.faq]).sort(), Object.entries(QUESTIONS).filter(([k]) => languages.every((l) => text[l.code][k])).map(([k, q]) => [q.store, k]).sort());
+  assert.deepStrictEqual(apps.filter((a) => a.faq).map((a) => [a.name, a.faq]).sort(), Object.entries(QUESTIONS).filter(([k]) => languages.every((l) => text[l.code][k])).flatMap(([k, q]) => [q.store, q.premium].filter(Boolean).map((name) => [name, k])).sort());
   const said = new Set();
   for (const { code } of languages) {
     const { S, site } = stringsFor(code), foot = new JSDOM(files[code + '/index.html']).window.document.querySelector('.foot-faq');
@@ -655,8 +655,8 @@ test('"How to use it": in the details of the apps the FAQ answers for, in the la
   }
   p.click('.foot-faq');
   const at = { link_url: 'https://apps.mmendelson.com/faq/pt/', link_domain: 'apps.mmendelson.com' };
-  assert.deepStrictEqual(p.events().filter((e) => e[0] === 'v2b_faq_click').map((e) => e[1]).sort((x, y) => (x.content_id || 'z') < (y.content_id || 'z') ? -1 : 1), [
-    { ...at, content_id: 'Pacer Data Field', link_id: 'sheet' }, { ...at, content_id: 'Split Pacer Pro', link_id: 'sheet' }, { ...at, link_id: 'footer' }]);
+  assert.deepStrictEqual(p.events().filter((e) => e[0] === 'v2b_faq_click').map((e) => e[1]), [
+    ...apps.filter((a) => a.faq).map((a) => ({ ...at, content_id: a.name, link_id: 'sheet' })), { ...at, link_id: 'footer' }]);
 });
 
 test('the family look: the current site\'s own header, footer and colors', () => {

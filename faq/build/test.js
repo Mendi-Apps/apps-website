@@ -4,6 +4,10 @@
      (mkdir -p /tmp/scratch && cd /tmp/scratch && npm install jsdom)
      NODE_PATH=/tmp/scratch/node_modules node faq/build/test.js
 
+   It takes minutes. In four parts at the same time it takes a quarter of that:
+
+     for p in 1 2 3 4; do NODE_PATH=/tmp/scratch/node_modules node faq/build/test.js $p/4 & done; wait
+
    What only a browser can tell (nothing cut, nothing too small, on every phone) is
    measured by faq/build/check.html. */
 'use strict';
@@ -13,8 +17,15 @@ const assert = require('assert');
 const { JSDOM } = require('jsdom');
 const Pacer = require('../assets/pacer.js');
 const Split = require('../assets/split.js');
+const { LiveTime, LivePremium, LiveGoals } = require('../assets/live.js');
+const Tracker = require('../assets/tracker.js');
+const Match = require('../assets/match.js');
+const Route = require('../assets/route.js');
 const { build, languages, text, REVIEW, QUESTIONS, order } = require('./build.js');
 const names = require('./names.js');
+const { SETTINGS, called } = require('./settings.js');
+const GENERAL = require('./general.js');
+const WHICH = require('./compare.js');
 
 const FAQ = path.join(__dirname, '..');
 const ROOT = path.join(FAQ, '..');
@@ -23,11 +34,16 @@ const asset = (f) => fs.readFileSync(path.join(FAQ, 'assets', f), 'utf8');
 const core = fs.readFileSync(path.join(ROOT, 'v2/assets/core.js'), 'utf8');
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
+/* The pages that are open. Each test closes its own, or the memory runs out with 28 languages. */
+const opened = [];
+const closeAll = () => opened.splice(0).forEach((w) => w.close());
+const pause = () => new Promise((r) => setImmediate(r));
 
 /* Opens a page with a clock of its own: run(ms) lets that much time go by. */
 function open(lang, o = {}) {
   const html = files[lang + '/index.html'].replace(/<script(?![^>]*json)[\s\S]*?<\/script>/g, '');
   const w = new JSDOM(html, { runScripts: 'outside-only', url: 'https://apps.mmendelson.com/faq/' + lang + '/' + (o.hash || '') }).window;
+  opened.push(w);
   let queue = [], now = 0, seen;
   w.matchMedia = (q) => ({ matches: /reduced-motion/.test(q) ? !!o.calm : !!o.narrow });
   w.IntersectionObserver = function (f) { seen = f; this.observe = () => {}; };
@@ -40,7 +56,8 @@ function open(lang, o = {}) {
   if (o.kept) w.sessionStorage.setItem('v2_metrics', JSON.stringify(o.kept));
   w.eval(core);
   w.eval(asset('pacer.js'));
-  w.eval(asset('split.js'));
+  /* The files with the sums of the questions of this page, in the order the page has them. */
+  [...files[lang + '/index.html'].matchAll(/src="\/faq\/assets\/(split|live|tracker|match|route)\.js/g)].forEach(([, f]) => w.eval(asset(f + '.js')));
   w.eval(asset('faq.js'));
   return {
     w, d: w.document, $: (q) => w.document.querySelector(q),
@@ -49,6 +66,9 @@ function open(lang, o = {}) {
     waiting: () => queue.length
   };
 }
+/* The apps of a question: Route Silhouette is two, the free one and the premium. */
+const stores = (q) => [QUESTIONS[q].store, QUESTIONS[q].premium].filter(Boolean);
+const site2 = JSON.parse(/<script type="application\/json" id="v2-data">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(ROOT, 'v2/en/index.html'), 'utf8'))[1]);
 const shown = (el) => !el.classList.contains('off');
 const field = (p, q = 'pacer') => Object.fromEntries([...p.d.querySelectorAll('#' + q + '-race [data-k]')].map((e) => [e.dataset.k, e.textContent]));
 
@@ -108,6 +128,97 @@ test('the words of the Split Pacer Pro example say what its screen shows', () =>
   assert.strictEqual(T.race.says.length, Split.MOMENTS.length);
 });
 
+const goals = (v) => v.goals.map((g) => (g.km ? g.km + ' ' : g.name + ' ') + g.value);
+const colours = (v) => v.goals.map((g) => ({ '#fff': 'white', '#00FF00': 'green', '#FF0000': 'red' }[g.color])).join(' ');
+const clean = (S) => { for (let km = 0; km <= 10; km += 0.01) Object.values(S.view(km, 0, { avg: 'Avg', now: 'Instant', next: 'Next {time}', recording: 'R', stopped: 'S', lang: 'en' }).text).forEach((x) => assert(!/NaN|Infinity|undefined/.test(x), km + ': ' + x)); };
+
+test('the sums of the two predictors are the ones of the apps', () => {
+  let v = LiveTime.screen(3);
+  assert.deepStrictEqual([v.time, v.pace, ...goals(v)], ['16:30', '5:30/km', '5km 27:30', '10km 55:00', '15km 1:22:30', '21.1km 1:56:02', '42.2km 3:52:04']);
+  assert.strictEqual(colours(v), 'white white white white white');
+  v = LiveTime.screen(10);
+  assert.deepStrictEqual([v.time, ...goals(v).slice(0, 3)], ['51:30', '5km 26:30', '10km 51:30', '15km 1:17:15']);
+  assert.strictEqual(colours(v), 'green green white white white');
+  /* As fast as the average, the pace keeps the colour of the rest. */
+  assert.strictEqual(LiveTime.screen(0.5).color, '#fff');
+  assert.strictEqual(LiveTime.screen(2.9).color, '#FF0000');
+  assert.strictEqual(LiveTime.screen(3.1).color, '#00FF00');
+  v = LivePremium.screen(4);
+  assert.deepStrictEqual([v.time, v.pace, ...goals(v)], ['21:20', '5:20/km', '5km 26:40', '30:00 5.63km', '10km 53:20']);
+  v = LivePremium.screen(5.5);
+  assert.deepStrictEqual([goals(v)[0], colours(v)], ['5km 26:10', 'green white white']);
+  v = LivePremium.screen(10);
+  assert.deepStrictEqual([v.time, ...goals(v)], ['50:20', '5km 26:10', '30:00 5.79km', '10km 50:20']);
+  assert.strictEqual(colours(v), 'green green green');
+  [LiveTime, LivePremium].forEach(clean);
+});
+
+test('the sums of Live Pace Speed Calculator are the ones of the app', () => {
+  let v = LiveGoals.screen(3);
+  assert.deepStrictEqual([v.time, v.pace, ...goals(v), colours(v)], ['16:00', '5:20/km', '5km 5:00/km', '10km 5:08/km', '10km 4:51/km', 'red red red']);
+  v = LiveGoals.screen(4.5);
+  assert.strictEqual(colours(v), 'white white white');
+  v = LiveGoals.screen(7);
+  assert.deepStrictEqual([...goals(v), colours(v)], ['5km 25:40', '10km 5:22/km', '10km 4:42/km', 'green white red']);
+  /* The time of the third goal is up before its distance: it keeps how far the runner got. */
+  v = LiveGoals.screen(10);
+  assert.deepStrictEqual([v.time, ...goals(v), colours(v)], ['51:10', '5km 25:40', '10km 51:10', '50:00 9.77 km', 'green green red']);
+  assert.strictEqual(LiveGoals.screen(LiveGoals.LATE - 0.01).goals[2].color, '#FF0000');
+  /* The names and the pace take turns every three seconds. */
+  const at = (ms) => { const t = LiveGoals.view(7, ms, { avg: 'Avg', now: 'Instant' }).text; return [t.who, t.own, t.n2, t.n3]; };
+  assert.deepStrictEqual([at(0), at(3000), at(6000)], [['Avg', '5:07/km', '10km', '10km'], ['Instant', '5:06/km', '52:00', '50:00'], ['Avg', '5:07/km', '10km', '10km']]);
+  clean(LiveGoals);
+});
+
+test('the page of the Tracker has the numbers of the last time the watch sent them', () => {
+  const words = { next: 'Next {time}', recording: 'R', stopped: 'S', lang: 'en' }, at = (km) => { const t = Tracker.view(km, 0, words).text; return [t.elapsed, t.dist, t.pace, t.laps, t.status]; };
+  assert.deepStrictEqual(at(Tracker.FIRST), ['5:00', '0.95 km', '5:15/km', '1', 'R']);
+  assert.deepStrictEqual(at(1.5), at(Tracker.FIRST), 'nothing moves until the next one');
+  assert.deepStrictEqual(at(Tracker.STILL), ['25:00', '4.81 km', '5:11/km', '5', 'R']);
+  assert.deepStrictEqual(at(10), ['50:30', '10.00 km', '5:03/km', '10', 'S']);
+  clean(Tracker);
+});
+
+test('the day of the match goes by the rules of Football Matches', () => {
+  const w = names.app('football-matches', 'en'), at = (m) => { const v = Match.screen(m, { kickoff: w['see:kickoff'], league: 'CITY LEAGUE', first: w['see:first'], half: w['see:half'], second: w['see:second'], end: w['see:end'] }); return [v.clock, v.minute, v.state, v.home + '-' + v.away, v.goal ? v.goal.who : '']; };
+  assert.deepStrictEqual(at(0), ['15:00', '60M', 'KICK-OFF 16:00', '0-0', '']);
+  assert.deepStrictEqual(at(Match.KICK), ['16:00', "1'", 'CITY LEAGUE · 1ST HALF', '0-0', '']);
+  /* A goal of minute 23 is on the watch with the news of minute 25. */
+  assert.deepStrictEqual([at(Match.KICK + 23.5)[3], at(Match.KICK + 24)[3]], ['0-0', '1-0']);
+  assert.deepStrictEqual(at(Match.HALF).slice(1), ['', 'CITY LEAGUE · HALF-TIME', '1-0', 'Costa']);
+  assert.deepStrictEqual(at(Match.STILL), ['17:40', "86'", 'CITY LEAGUE · 2ND HALF', '2-1', 'Costa']);
+  assert.deepStrictEqual(at(Match.END), ['17:45', '', 'FULL TIME', '2-1', '']);
+});
+
+test('the route takes the place of the one before it some minutes after the activity is saved', () => {
+  const at = (p) => { const v = Route.view(p); return [v.text.far, v.text.dist, v.text.pace, v.text.time, v.off.recording, v.off.face, v.off.new]; };
+  assert.deepStrictEqual(at(0), ['0.00 km', '5.02 km', '5:45', '28.52', false, true, true]);
+  assert.deepStrictEqual(at(Route.OUT), ['8.20 km', '5.02 km', '5:45', '28.52', true, true, true]);
+  assert.deepStrictEqual(at(Route.SAVED), ['8.20 km', '5.02 km', '5:45', '28.52', true, false, true]);
+  assert.deepStrictEqual(at(Route.THERE), ['8.20 km', '8.20 km', '5:30', '45.06', true, false, false]);
+});
+
+/* What the texts say about each example has to be what the example does. */
+test('the words of the new examples say what their screens show', () => {
+  const word = (s) => ' ' + s.replace(/&nbsp;| /g, ' ') + ' ', says = (q) => word(text.en[q].race.says.join(' ')), alt = (q) => word(text.en[q].race.alt);
+  const has = (where, list, q) => list.forEach((x) => assert(where.includes(x), q + ' does not say ' + x));
+  const speed = (S) => S.RACE.legs.map((leg) => Pacer.time(leg.pace));
+  Object.entries(QUESTIONS).forEach(([q, { app }]) => assert.strictEqual(text.en[q].race.says.length, app.sums.MOMENTS.length, q));
+  let q = 'live-time-predictor';
+  has(says(q), [speed(LiveTime)[2], LiveTime.screen(5).goals[0].value, LiveTime.screen(10).time], q);
+  has(alt(q), [LiveTime.screen(6).time, LiveTime.screen(6).goals[0].value, LiveTime.screen(6).goals[1].value], q);
+  q = 'live-predictor-premium';
+  has(says(q), [speed(LivePremium)[2], LivePremium.screen(5).goals[0].value, LivePremium.HALF.toFixed(2), LivePremium.screen(10).time], q);
+  has(alt(q), LivePremium.screen(LivePremium.STILL).goals.map((g) => g.value.replace('km', '')), q);
+  q = 'live-pace-speed-calculator';
+  has(says(q), [speed(LiveGoals)[1], LiveGoals.screen(5).goals[0].value, LiveGoals.LATE.toFixed(2), LiveGoals.screen(10).time], q);
+  has(alt(q), LiveGoals.screen(LiveGoals.STILL).goals.map((g) => g.value.replace('/km', '')), q);
+  q = 'football-matches';
+  has(alt(q), [Match.clock(Match.STILL), '86', '2', '1'], q);
+  q = 'route-silhouette';
+  has(alt(q), [Route.NEW.dist, Route.NEW.pace], q);
+});
+
 test('the pages in the repo are the ones build.js writes', () => {
   Object.entries(files).forEach(([f, body]) => assert.strictEqual(fs.readFileSync(path.join(FAQ, f), 'utf8'), body, f + ' is old: run build.js'));
 });
@@ -116,14 +227,18 @@ languages.forEach(({ code, tag }) => test(code + ': the page is complete and dra
   const html = files[code + '/index.html'], { d } = open(code);
   assert.strictEqual(d.documentElement.lang, tag);
   assert.strictEqual(/name="robots" content="noindex"/.test(html), REVIEW);
-  assert(!/undefined|NaN|\[object/.test(html));
+  /* <b>undefined</b> is what the Tracker's app writes while it has no code. */
+  assert(!/undefined|NaN|\[object/.test(html.replace('<b>undefined</b>', '')));
   assert(!/ab\.js|id="ab"|mmAb/.test(html), 'the FAQ must not take part in the test');
   assert.deepStrictEqual([...d.querySelectorAll('.foot-copy a')].map((a) => a.className), ['foot-cookies'], 'the footer links the FAQ from the FAQ');
   assert.strictEqual(fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').includes('<loc>https://apps.mmendelson.com/faq/' + code + '/</loc>'), !REVIEW, 'sitemap.xml');
   assert.strictEqual(html.match(/G-0MHS4QK452/g).length, 2);
-  const here = order.filter((q) => text[code][q]), ids = [...d.querySelectorAll('[id]')].map((e) => e.id);
+  /* The groups, in the order of the site, and in each one the order of its apps. A language
+     that has no questions about every app yet has the data fields alone. */
+  const face = (q) => site2.apps.find((a) => a.name === QUESTIONS[q].store).kind === 'watch', all = order.filter((q) => text[code][q]);
+  const here = [...(text[code].groups ? GENERAL.IDS : []), ...all.filter(face), ...all.filter((q) => !face(q))], ids = [...d.querySelectorAll('[id]')].map((e) => e.id);
   here.forEach((q) => assert(d.getElementById(q), 'no address for ' + q));
-  assert.deepStrictEqual([...d.querySelectorAll('.q > article')].map((a) => a.id), here);
+  assert.deepStrictEqual([...d.querySelectorAll('.q > article')].map((a) => a.id).filter((id) => id !== WHICH.KEY), here);
   assert(code === 'en' || text[code].top.pick !== text.en.top.pick, 'still in English');
   d.querySelectorAll('a[href^="#"]').forEach((a) => assert(a.getAttribute('href') === '#' || ids.includes(a.getAttribute('href').slice(1)) || a.closest('footer, #consent-bar, .bar'), 'nothing at ' + a.getAttribute('href')));
   assert.strictEqual(new Set(ids).size, ids.length, 'the same id twice');
@@ -152,16 +267,21 @@ test('one question opens at a time, and its address opens it', () => {
 });
 
 test('the questions come in the order of their apps on the site, and follow the figures', async () => {
-  const about = (p) => [...p.d.querySelectorAll('.q')].map((q) => q.dataset.about), stores = Object.values(QUESTIONS).map((q) => q.store);
+  const about = (p) => [...p.d.querySelectorAll('.q[data-about]')].map((q) => q.dataset.about);
   /* In the files: the order of the cards of versions B and C. */
+  const has = (code) => Object.keys(QUESTIONS).filter((q) => text[code][q]).map((q) => stores(q));
   languages.forEach(({ code }) => {
     const cards = [...new JSDOM(fs.readFileSync(path.join(ROOT, 'v2', code, 'index.html'), 'utf8')).window.document.querySelectorAll('#lists .app')].map((el) => el.dataset.name);
-    assert.deepStrictEqual(about(open(code)), cards.filter((n) => stores.includes(n)), code);
+    /* Two apps in one question: it is where the first of them is. */
+    const want = has(code).sort((a, b) => Math.min(...a.map((n) => cards.indexOf(n))) - Math.min(...b.map((n) => cards.indexOf(n))));
+    assert.deepStrictEqual(about(open(code)), want.map((x) => x.join('|')), code);
   });
   /* With the figures of the moment: Split Pacer Pro first of the week, then only the most used. */
   const row = (total, week, users) => ({ total_downloads: total, installs_7_days: week, users_7_days: users, launch_date_iso: '2025-01-16' });
   const P = 'Pacer Data Field', S = 'Split Pacer Pro', T = 'Tracker Data Field', L = 'Live Time Predictor';
   const soon = () => new Promise((r) => setTimeout(r, 5));
+  /* Only these two have figures that change place below; the others are where the figures put them. */
+  const two = (p) => about(p).filter((n) => n === P || n === S);
   const good = { [L]: row(1729, 4, 194), [P]: row(882, 1, 39), [T]: row(722, 1, 36), [S]: row(140, 30, 60) };
   const most = { [L]: row(1729, 4, 194), [P]: row(882, 1, 39), [T]: row(1000, 1, 36), [S]: row(140, 3, 60) };
   const calmer = { ...good, [S]: row(140, 1, 60) };
@@ -169,27 +289,34 @@ test('the questions come in the order of their apps on the site, and follow the 
     const p = open('pt', { figures });
     assert.match(p.w.asked, /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/);
     await soon();
-    assert.deepStrictEqual(about(p), want);
+    assert.deepStrictEqual(two(p), want);
     assert.deepStrictEqual(JSON.parse(p.w.sessionStorage.getItem('v2_metrics')).rows, figures, 'kept for the next page');
     /* The questions still open one at a time after they moved. */
     p.d.querySelectorAll('.q summary')[0].click();
     p.d.querySelectorAll('.q summary')[1].click();
-    assert.deepStrictEqual([...p.d.querySelectorAll('.q')].map((q) => q.open), [false, true]);
+    assert.deepStrictEqual([...p.d.querySelectorAll('.q')].map((q) => q.open), [...p.d.querySelectorAll('.q')].map((_, i) => i === 1));
   }
+  /* In English they are in groups: each one moves inside its own, and nothing else moves. */
+  const grouped = open('en', { figures: calmer }), under = (p) => [...p.d.querySelectorAll('.group')].map((g) => [g.id, [...g.querySelectorAll('.q > article')].map((a) => a.id)]);
+  const before = under(grouped);
+  await soon();
+  assert.deepStrictEqual(under(grouped).map(([g, list]) => [g, [...list].sort()]), before.map(([g, list]) => [g, [...list].sort()]));
+  assert.deepStrictEqual(under(grouped)[0], ['apps', GENERAL.IDS]);
+  assert.deepStrictEqual(two(grouped), [P, S]);
   /* Nothing moves under somebody who is already reading or pressing. */
   const reading = open('en', { figures: good, hash: '#pacer' }), scrolled = open('en', { figures: good });
   scrolled.w.dispatchEvent(new scrolled.w.Event('scroll'));
   await soon();
-  [reading, scrolled].forEach((p) => assert.deepStrictEqual(about(p), [P, S]));
+  [reading, scrolled].forEach((p) => assert.deepStrictEqual(about(p), about(open('en'))));
   /* Figures the visit already has are used at once, without asking again. */
   const again = open('en', { kept: { at: Date.now(), rows: good }, hash: '#pacer' });
-  assert.deepStrictEqual([about(again), again.w.asked, again.$('.q[open]').dataset.about], [[S, P], undefined, P]);
+  assert.deepStrictEqual([two(again), again.w.asked, again.$('.q[open]').dataset.about], [[S, P], undefined, P]);
   /* Old ones are not, and a service that is down or answers something else changes nothing. */
   for (const o of [{ kept: { at: Date.now() - 11 * 60e3, rows: good } }, {}, { figures: {} }, { figures: { error: 'x' } }]) {
     const p = open('en', o);
     assert(p.w.asked);
     await soon();
-    assert.deepStrictEqual(about(p), [P, S]);
+    assert.deepStrictEqual(about(p), about(open('en')));
     if (!o.kept) assert.strictEqual(p.w.sessionStorage.getItem('v2_metrics'), null);
   }
 });
@@ -297,6 +424,21 @@ test('the numbers explain themselves one by one until someone picks one', () => 
   assert.deepStrictEqual([...new Set([...box.querySelectorAll('.watch .on')].map((e) => e.dataset.cell))], ['need']);
 });
 
+test('an explanation of several numbers lights all of them, and each number has one', () => {
+  const p = open('en');
+  Object.entries(QUESTIONS).forEach(([q, { app }]) => {
+    const box = p.$('#' + q + '-parts'), own = [...box.querySelectorAll('.watch [data-cell], .follower [data-cell]')].map((e) => e.dataset.cell);
+    const lit = [...box.querySelectorAll('button[data-part]')].flatMap((b) => {
+      b.click();
+      const on = [...new Set([...box.querySelectorAll('[data-cell].on')].map((e) => e.dataset.cell))];
+      assert.deepStrictEqual(on.sort(), b.dataset.part.split(' ').sort(), q);
+      return on;
+    });
+    assert.deepStrictEqual([...lit].sort(), [...new Set(own)].sort(), q + ': a number is explained twice or not at all');
+    assert(Object.values(app.cells ? Object.keys(app.cells) : app.about).every((c) => c.split(' ').every((x) => lit.includes(x))), q);
+  });
+});
+
 test('nothing starts by itself for who asked for less movement', () => {
   const p = open('en', { calm: true });
   p.d.querySelectorAll('.race, .parts, [data-scenes]').forEach((e) => p.see(e));
@@ -311,13 +453,24 @@ test('nothing starts by itself for who asked for less movement', () => {
 test('the two store buttons go where the ones of the home page go, and are counted like them', () => {
   const site = new JSDOM(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')).window.document;
   const { trialHours } = JSON.parse(fs.readFileSync(path.join(ROOT, 'v2/config.json'), 'utf8'));
-  Object.entries(QUESTIONS).forEach(([q, { store }]) => {
-    const home = (method) => site.querySelector(`.card[data-name="${store}"] [data-method="${method}"]`).href;
+  Object.entries(QUESTIONS).filter(([, { premium }]) => !premium).forEach(([q, { store, free }]) => {
+    const home = (which) => site.querySelector(`.card[data-name="${store}"] ${which}`);
     const p = open('en'), gets = [...p.d.querySelectorAll('#' + q + ' .get')];
-    assert.deepStrictEqual(gets.map((a) => a.href), [home('kiezelpay'), home('garmin-pay')]);
-    assert(gets[0].textContent.includes(trialHours) && !p.$('#' + q + ' .gets').textContent.includes('{'));
+    /* The free one has a single page in the store, and nothing to try or to pay. */
+    assert.strictEqual(!!free, !home('[data-method]'), store);
+    assert.deepStrictEqual(gets.map((a) => a.href), (free ? ['.ciq-badge'] : ['[data-method="kiezelpay"]', '[data-method="garmin-pay"]']).map((x) => home(x).href));
+    assert(!!free !== gets[0].textContent.includes(trialHours) && !p.$('#' + q + ' .gets').textContent.includes('{'));
     gets.forEach((a) => a.dispatchEvent(new p.w.Event('click')));
     assert.deepStrictEqual(JSON.parse(JSON.stringify(p.w.sent)), gets.map((a) => ['event', 'ciq_click', { app_name: store, ciq_url: a.href }]));
+  });
+  /* Route Silhouette: the free app, then the two of the premium. */
+  Object.entries(QUESTIONS).filter(([, { premium }]) => premium).forEach(([q, { store, premium }]) => {
+    const want = [[store, '.ciq-badge'], [premium, '[data-method="kiezelpay"]'], [premium, '[data-method="garmin-pay"]']].map(([app, which]) => [app, site.querySelector(`.card[data-name="${app}"] ${which}`).href]);
+    const p = open('en'), gets = [...p.d.querySelectorAll('#' + q + ' .get')];
+    assert.deepStrictEqual(gets.map((a) => [a.dataset.app, a.href]), want);
+    assert(gets[1].textContent.includes(trialHours));
+    gets.forEach((a) => a.dispatchEvent(new p.w.Event('click')));
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(p.w.sent)), want.map(([app, url]) => ['event', 'ciq_click', { app_name: app, ciq_url: url }]));
   });
 });
 
@@ -332,28 +485,138 @@ test('/faq/ sends each visitor to a language the FAQ has, and keeps the question
 
 /* He has nobody to read 28 languages, so this keeps the drawings honest: each word in them is
    a word of the app or of the watch in that language, never a translation of ours. */
-test('the drawings only show words that the app and the watch really show', () => {
-  /* Also what Split Pacer Pro writes with no words: "3km -> 6km", "3km | 14:45 | -0:15" and "--". */
-  const NUMBER = /^([+-]?[\d:.]+( ?km|\/km)?|\d+km -> \d+km|\d+km \| [\d:]+ \| [+-][\d:]+|--)$/;
-  languages.forEach(({ code }) => Object.keys(QUESTIONS).filter((q) => text[code][q]).forEach((q) => {
-    const p = open(code), real = [...Object.values(names.app(q, code)), ...names.menus(code), 'Connect IQ'];
+test('the question that compares the data fields comes before them, and leads to each one', async () => {
+  const first = (p) => p.d.querySelector('.q[data-kind=data]').nextElementSibling.dataset.about;
+  const data = Object.values(QUESTIONS).filter((q) => WHICH.APPS.some((k) => QUESTIONS[k] === q)).map((q) => q.store);
+  for (const { code } of languages.filter((l) => text[l.code][WHICH.KEY])) {
+    const p = open(code), items = [...p.d.querySelectorAll('.which li')];
+    assert(data.includes(first(p)) && p.d.querySelector('.q[data-kind]').previousElementSibling.matches('.kind'), code);
+    assert.deepStrictEqual(items.map((li) => li.querySelector('a').getAttribute('href').slice(1)), WHICH.APPS);
+    assert.deepStrictEqual([...WHICH.APPS].sort(), Object.keys(text[code][WHICH.KEY].apps).sort(), code + ' compares other apps');
+    items.forEach((li, i) => {
+      const Q = QUESTIONS[WHICH.APPS[i]];
+      assert(Q.store.startsWith(li.querySelector('h4').firstChild.textContent.trim()), code);
+      assert.strictEqual(!!li.querySelector('.free'), !!Q.free);
+    });
+    /* Its links open the other answers, and it moves with the apps. */
+    p.w.location.hash = '#tracker';
+    await new Promise((r) => setTimeout(r, 5));
+    assert.strictEqual(p.d.querySelector('.q[open] article').id, 'tracker');
+    const moved = open(code, { kept: { at: Date.now(), rows: { 'Tracker Data Field': { total_downloads: 9e4, installs_7_days: 9e3, users_7_days: 9e3, launch_date_iso: '2025-01-16' } } } });
+    assert.strictEqual(first(moved), 'Tracker Data Field');
+  }
+});
+
+/* The questions about every app: what they say of the apps comes from the list of the site. */
+test('the questions about every app name the right apps, and lead to their settings and to the policy', () => {
+  const list = site2.apps, short = (n) => n.replace(' Data Field', '');
+  languages.filter((l) => text[l.code].general).forEach(({ code }) => {
+    const p = open(code), box = (id) => p.d.getElementById(id), says = box('purchase-and-trial').textContent + box('trial-or-not').textContent;
+    assert.deepStrictEqual(Object.keys(text[code].general), GENERAL.IDS, code);
+    list.filter((a) => a.links.free).forEach((a) => assert(says.includes(short(a.name)), code + ' does not say that ' + a.name + ' is free'));
+    GENERAL.OFFLINE.forEach((n) => assert(list.some((a) => a.name === n) && box('internet').textContent.includes(short(n)), n));
+    assert.strictEqual(box('usage-data').querySelector('.read').getAttribute('href'), '/privacy_policy/' + code + '/');
+    const every = [...p.d.querySelectorAll('.settings')].map((s) => '#' + s.id);
+    assert.deepStrictEqual([...box('look-and-options').querySelectorAll('.chips a')].map((a) => a.getAttribute('href')).sort(), every.sort());
+    /* His rule: no prices, and neither way of paying is the better one. */
+    assert(!/[$€£]\s?\d|\bprice/i.test(p.d.querySelector('main').textContent), code);
+    assert(!/\{\w+\}|\]\(/.test(p.d.querySelector('main').textContent), code + ' has a text that was not filled');
+  });
+});
+
+test('every setting of an app is explained, by the name the app gives it', () => {
+  /* What is not a setting, and what a setting may be. */
+  const other = /^(name|avg|now|time|pace|speed|eachMinutes)$|^(is|see):/;
+  const plain = (x) => x.replace(/\s+/g, ' ').trim();
+  languages.filter((l) => text[l.code].settings).forEach(({ code }) => {
+    const p = open(code), T = text[code].settings;
+    assert.deepStrictEqual(Object.keys(QUESTIONS).filter((q) => text[code][q]), Object.keys(QUESTIONS).filter((q) => p.$('#' + q + '-settings')));
+    Object.keys(QUESTIONS).filter((q) => text[code][q]).flatMap((q) => (QUESTIONS[q].premium ? [q, 'premium-' + q] : [q])).forEach((q) => {
+      const box = p.d.getElementById(q + '-settings'), words = names.app(q, code), face = q.startsWith('football') || q.includes('route');
+      const told = [...box.querySelectorAll('.named b, h4')].map((el) => plain(el.textContent));
+      /* The second target and the ones after it are the first one again; the three fields of a face are not. */
+      const all = Object.keys(words).filter((k) => !other.test(k) && !/^(?!field).*[2-9]$/.test(k)).map((k) => plain(called(words[k])));
+      assert.deepStrictEqual([...told].sort(), all.sort(), code + ' ' + q);
+      told.forEach((t) => assert(t && !/[=:]$|^=/.test(t), t));
+      /* The pieces of the screen: numbers, words of the app and the message someone typed. */
+      box.querySelectorAll('.lcd span').forEach((el) => {
+        const t = el.textContent, real = [words.avg, words.now, words.time + ' | ' + T.drink, 'Track Id: 7K2QX', 'HAR 1–0 OAK', 'HARBOR 1–0 OAKVALE', '5:40 ' + words['see:pm']];
+        assert(/^[\d:.]+( ?km| kph| km\/h| ?\/km| mi)?$/.test(t) || real.includes(t), code + ' ' + q + ' shows "' + t + '"');
+      });
+    });
+    /* They are the last links at the top of the answer. */
+    Object.entries(QUESTIONS).filter(([q]) => text[code][q]).forEach(([q, { premium }]) => {
+      const want = ['#' + q + '-settings', premium && '#premium-' + q + '-settings'].filter(Boolean);
+      assert.deepStrictEqual([...p.d.querySelectorAll('#' + q + ' .jump a')].slice(-want.length).map((a) => a.getAttribute('href')), want);
+    });
+    /* Every text is used, and no app keeps one of a setting it does not have. */
+    Object.keys(T).filter((k) => SETTINGS[k]).forEach((q) => Object.keys(T[q]).forEach((k) => assert(['title', 'intro', 'note'].includes(k) || SETTINGS[q].some((x) => x.k === k), q + ' has no setting "' + k + '"')));
+    Object.keys(T.same).forEach((k) => assert(Object.keys(SETTINGS).some((q) => SETTINGS[q].some((x) => x.k === k) && !(T[q] || {})[k]), 'nobody uses same.' + k));
+  });
+});
+
+test('the drawings only show words that the app and the watch really show', async () => {
+  /* Also what the apps write with no words: "3km -> 6km", "3km | 14:45 | -0:15", "--", "21.1km",
+     "152 bpm", and what the reader types in the settings, digit by digit. */
+  const NUMBER = /^([+-]?[\d:.]+( ?km|\/km| km\/h| bpm)?|\d+km -> \d+km|\d+km \| [\d:]+ \| [+-][\d:]+|--)$/;
+  /* What these two write in English in every language, or on a page of this site. */
+  const more = {
+    'live-time-predictor': () => ['Pace'],
+    tracker: (code) => {
+      const page = names.follower(code), track = '7K2QX';
+      return [...Object.values(page), 'Track Id: ' + track, 'apps.mmendelson.com/tracker', 'apps.mmendelson .com/tracker ' + track, 'apps.mmendelson', '.com/tracker', ...[1, 2, 3, 4, 5].map((n) => track.slice(0, n)),
+        ...[Tracker.FIRST, 3, Tracker.STILL].flatMap((km) => { const t = Tracker.view(km, 0, { ...page, lang: languages.find((l) => l.code === code).tag }).text; return [t.day, t.clock, t.next, t.status]; })];
+    },
+    /* The teams, the league, the ground and the players are made up; the rest is the app's. */
+    'football-matches': (code) => {
+      const w = names.app('football-matches', code), join = (...x) => x.join(' · ');
+      return [...Object.values(names.pairing(code)), 'Harbor', 'Lakeside', 'Northgate', 'Oakvale', 'HARBOR', 'OAKVALE', 'RIVERTON', 'CITY LEAGUE', 'HARBOR PARK', 'apps.mmendelson.com/fm-pair', ...[1, 2, 3, 4, 5].map((n) => 'ZA8MG'.slice(0, n)), '•', "86'", '2–1', '50%',
+        join(w['see:saturday'], '14 ' + w['see:month']), join('CITY LEAGUE', '14 ' + w['see:month']), join(w['see:today'], '16:00'), join(w['see:tomorrow'], '20:30'), join('CITY LEAGUE', w['see:second']), w['see:goal'] + " Costa 81'"];
+    },
+    /* The free app writes in English in every language, and so does its page. Premium cuts its lines itself. */
+    'route-silhouette': (code) => [...ROUTE_WORDS, ...names.app('premium-route-silhouette', code)['see:visit'].split('\\n'), ...[1, 2, 3, 4].map((n) => 'K7P2'.slice(0, n))]
+  };
+  const ROUTE_WORDS = ['Sat - 26 Dec 2026', 'Pace', 'Time', 'Wait for pair code...', '(up to 5 minutes)', 'Please visit', 'mmendelson.com/pair', 'and enter the code below', 'to pair your device.',
+    'strava.com', 'mmendelson.com', 'Pair Watch', 'Watch code:', 'Next', 'Strava', 'Authorize', 'Paired Successfully', 'No data'];
+  const bare = (t) => t.replace(/\s/g, '');
+  const check = (p, code, q, real) => {
     const words = [...p.d.querySelectorAll('#' + q + ' svg[role="img"]')].flatMap((svg) => {
       /* A long name takes more than one line: the lines of one label count as one. */
       const menus = [...svg.querySelectorAll('.menu, .label')];
       return [...menus.map((g) => [...g.querySelectorAll('text')].map((t) => t.textContent).join(' ')), ...[...svg.querySelectorAll('text')].filter((t) => !t.closest('.menu, .label')).map((t) => t.textContent)];
     });
-    assert(words.length > 40, code + ' has only ' + words.length + ' words');
-    words.filter(Boolean).forEach((w) => assert(NUMBER.test(w) || real.includes(w), code + ' shows "' + w + '", and neither the app nor the watch does'));
+    assert(words.length > 40, code + ' ' + q + ' has only ' + words.length + ' words');
+    /* Only the page of the Tracker writes the decimals of each language. */
+    words.filter(Boolean).forEach((w) => assert(NUMBER.test(q === 'tracker' ? w.replace(',', '.') : w) || real.some((r) => r && bare(r) === bare(w)), code + ' ' + q + ' shows "' + w + '", and neither the app nor the watch does'));
+  };
+  /* Nothing here changes the page, so one is enough for all the questions of a language. */
+  for (const { code } of languages) {
+   const p = open(code);
+   Object.keys(QUESTIONS).filter((q) => text[code][q]).forEach((q) => {
+    check(p, code, q, [...Object.values(names.app(q, code)), ...(names.faces(code) || []), ...names.menus(code), 'Connect IQ', ...(more[q] ? more[q](code) : [])]);
     const { avg, now } = names.app(q, code), own = p.$('#' + q + ' .parts').textContent;
     if (avg) assert(own.includes(avg) && own.includes(now), code + ' explains the pace with words that are not on the screen');
-  }));
+   });
+   /* The questions about every app show the same screens, and what the watch writes over an app that needs an update. */
+   if (text[code].general) ['not-showing', 'look-and-options'].forEach((q) => {
+    const route = names.app('route-silhouette', code), color = (k) => route.route + ' ' + route['is:' + k];
+    check(p, code, q, [...Object.values(route), color('red'), color('white'), ...Object.values(names.app('pacer', code)), ...names.faces(code), ...names.menus(code), 'Connect IQ', 'IQ!', ...ROUTE_WORDS]);
+   });
+   closeAll();
+   await pause();
+  }
 });
 
 (async () => {
   let bad = 0;
-  for (const [name, fn] of tests) {
+  const [part, parts] = (process.argv[2] || '1/1').split('/').map(Number);
+  const mine = tests.filter((t, i) => i % parts === part - 1);
+  for (const [name, fn] of mine) {
     try { await fn(); console.log('ok   ' + name); } catch (e) { bad++; console.log('FAIL ' + name + '\n     ' + (e.message || e).split('\n').slice(0, 12).join('\n     ')); }
+    closeAll();
+    /* Lets go of the pages of this test before the next one opens its own. */
+    await pause();
   }
-  console.log(bad ? bad + ' of ' + tests.length + ' failed' : 'all ' + tests.length + ' passed');
+  console.log(bad ? bad + ' of ' + mine.length + ' failed' : 'all ' + mine.length + ' passed');
   process.exit(bad ? 1 : 0);
 })();

@@ -293,10 +293,11 @@ languages. Event: `pair_click`, with `app_name` (`none` from the search) and
 
 Since 2026-12-26, the same three links in A, B and C, always in the language of the page:
 
-- **"How to use it"** (`.help-link`) on the cards of the Pacer Data Field and Split Pacer
-  Pro, below the store badges, straight to the question of that app. B and C show it in
-  the details, where the pairing link also is: `v2/assets/core.js` reads it from the card,
-  so there is nothing to set there;
+- **"How to use it"** (`.help-link`) on the card of every app with a question of its own in
+  the FAQ (the six data fields, Football Matches, Route Silhouette and its Premium), below
+  the store badges, straight to that question. B and C show it in the details, where the
+  pairing link also is: `v2/assets/core.js` reads it from the card, so there is nothing to
+  set there. `v2/build/test.js` fails when an app with a question has no link;
 - **"FAQ"** (`.foot-faq`) in the footer, to the whole page.
 
 In `index.html` they point to `/faq/en/`, and `scripts/gen-index-pages.js` puts the
@@ -306,8 +307,18 @@ than the store badges on purpose. Event: `faq_click`, with `app_name` (`none` fr
 footer) and `location` (`card` or `footer`).
 
 For a store description, use the address without a language, which picks it by itself:
-<https://apps.mmendelson.com/faq/#pacer> and
-<https://apps.mmendelson.com/faq/#split-pacer-pro>.
+
+| App | Address |
+|---|---|
+| Live Time Predictor | <https://apps.mmendelson.com/faq/#live-time-predictor> |
+| Pacer | <https://apps.mmendelson.com/faq/#pacer> |
+| Tracker | <https://apps.mmendelson.com/faq/#tracker> |
+| Live Predictor Premium | <https://apps.mmendelson.com/faq/#live-predictor-premium> |
+| Split Pacer Pro | <https://apps.mmendelson.com/faq/#split-pacer-pro> |
+| Live Pace Speed Calculator | <https://apps.mmendelson.com/faq/#live-pace-speed-calculator> |
+| Football Matches | <https://apps.mmendelson.com/faq/#football-matches> |
+| Route Silhouette and Premium Route Silhouette | <https://apps.mmendelson.com/faq/#route-silhouette> |
+| Any other app | <https://apps.mmendelson.com/faq/> |
 
 ## Structured data
 
@@ -331,7 +342,13 @@ on-page data exists (never invent them — it violates schema policy).
 
 Answers for people who use the apps, with drawings that move. Each question has an address of its own (`https://apps.mmendelson.com/faq/en/#pacer`), to send to a user or to put in a store description; `/faq/#pacer` picks the language by itself.
 
-Two questions so far, both in the 28 languages of the site: "How do I use the Pacer Data Field?" (`#pacer`) and "How do I use Split Pacer Pro?" (`#split-pacer-pro`). A new question starts in English only, and goes to the other languages after the owner validates it. Open since 2026-12-26: search engines may list it, the 28 pages are in `sitemap.xml`, and the site links to it ("Links to the FAQ" above).
+The questions come in three groups, with a link to each one at the top of the page:
+
+- **All apps:** what is the same for every app. `#not-showing`, `#look-and-options`, `#trial-or-not`, `#purchase-and-trial`, `#internet`, `#usage-data`, always in this order;
+- **Watch faces:** `#route-silhouette` (the free one and Premium in one answer, because they are set up the same way) and `#football-matches`;
+- **Data fields:** `#which-data-field`, and one for each data field: `#live-time-predictor`, `#pacer`, `#tracker`, `#live-predictor-premium`, `#split-pacer-pro`, `#live-pace-speed-calculator`.
+
+The address of each one is its key in `QUESTIONS`, in `build.js`; the ones about every app have theirs in `IDS`, in `general.js`. A new question may start in English only, until the owner validates it: `build.js` leaves it out of a language that does not have it yet, and says which ones lack it. Open since 2026-12-26: search engines may list it, the 28 pages are in `sitemap.xml`, and the site links to it ("Links to the FAQ" above).
 
 It draws no version of the ABC test and looks the same to everyone. It only counts a store opened here for the version the visitor came from ("The ABC test" above, "The FAQ is part of the visit").
 
@@ -344,8 +361,18 @@ It draws no version of the ABC test and looks the same to everyone. It only coun
 | `faq/build/app-strings.json` | The app's own words, copied from its source by `app-strings.js`. **Do not edit by hand** |
 | `faq/build/drawings.js` | The drawings: watch, phone, runner, and the screen of the Pacer. No words in it |
 | `faq/build/split-drawings.js` | The screen and the settings of Split Pacer Pro |
+| `faq/build/live-drawings.js` | The screens and the settings of the three with a grid of targets: Live Time Predictor, Live Predictor Premium and Live Pace Speed Calculator |
+| `faq/build/tracker-drawings.js` | The page the followers of the Tracker see, and its steps |
+| `faq/build/football-drawings.js` | The screens of Football Matches, its page to pick the teams and its steps |
+| `faq/build/route-drawings.js` | The screens of Route Silhouette and of Premium, the map, and the steps |
+| `faq/build/route-sections.js` | The two parts only Route Silhouette has: "Free or Premium?" and what to do when the route does not show up |
+| `faq/build/general.js` | The questions about every app, and `OFFLINE`, the apps that do not ask for the internet |
+| `faq/build/kiezel.js` | The screen with the code of Kiezel Pay, shown at the end of the free trial |
+| `faq/build/settings.js` | "What each setting does", the last part of each answer: the settings of each app in its own order, what each one comes set to and how it looks on the watch |
+| `faq/build/compare.js` | "Which data field should I use?", the six side by side |
+| `faq/build/settings-drawing.js` | The settings on the phone, a long list that scrolls as it is filled in |
 | `faq/build/build.js` | Puts the page together and writes `faq/index.html`, `faq/{lang}/index.html` and `faq/assets/family.css`. **Do not edit those by hand** |
-| `faq/assets/pacer.js`, `split.js` | The numbers of each example, with the same sums as the data field |
+| `faq/assets/pacer.js`, `split.js`, `live.js`, `tracker.js`, `match.js`, `route.js` | The numbers of each example, with the same sums as the app. A page only loads the ones its questions need |
 | `faq/assets/faq.js`, `faq.css` | Movement and layout |
 | `faq/build/test.js` | Checks without a browser |
 | `faq/build/check.html` | Checks in a browser, on phone and desktop sizes |
@@ -357,29 +384,42 @@ After any change:
 node faq/build/build.js && NODE_PATH=/tmp/scratch/node_modules node faq/build/test.js
 ```
 
+The 28 pages are big, so the tests take about a minute. `test.js 1/4` runs only the first of
+four parts, and the four can run side by side.
+
 Then open <https://apps.mmendelson.com/faq/build/check.html> once it is live. It opens every language at 15 widths, from 280 to 1280 px, and lists what is cut, sticks out, does not fit or is too small to read, with every question closed and with each one open. Then it opens and closes them one after the other, and drags the runner while paused and lists what lost its words or kept moving. With `?view=320,360,412&lang=en&at=pacer-goal` it shows the page at those widths, side by side. With `&ref=claude/some-branch` it does the same with a branch, before it is live.
 
 The bar, the footer, the cookie notice, the analytics and the store links are read from `index.html`, `assets/css/visual.css` and `privacy_policy/en/`, and the hours of the free trial from `v2/config.json`. After changing one of those there, run `build.js` again; `test.js` says when the FAQ is out of date.
 
 **How the drawings move.** Each drawing is one SVG with scenes. `data-scenes` on its `<figure>` has the time of each scene; `data-on` says in which scenes a part shows, `data-move` where it goes, `data-lit` when a name of the path lights up. A drawing only moves while it is on the screen, and each one has a pause button. The page is written in the scene that explains the most (`data-still`), so it is complete without JavaScript and for visitors who asked their phone for less movement.
 
-**The order of the questions** is the order of their apps on the site, by the rule of versions B and C (`v2/README.md`, "Tags and order of the cards"): watch faces, then data fields, and an app without a question is skipped. Nothing is chosen by hand. `build.js` writes the order of the last known figures, read from `/v2/en/`, and `faq.js` works it out again with the figures of the moment, from the same service and the same rule (`v2/assets/core.js`). Figures that come late move a question only while nobody scrolled, pressed or opened anything; if they do not come, the last known order stays. So the FAQ is built after `/v2/`: `node v2/build/build.js && node faq/build/build.js`.
+**The order of the questions**, inside the watch faces and inside the data fields, is the order of their apps on the site, by the rule of versions B and C (`v2/README.md`, "Tags and order of the cards"), and an app without a question is skipped. An answer about two apps goes where the first of them is. Nothing is chosen by hand, except the questions about every app, which stay first and in their own order. `build.js` writes the order of the last known figures, read from `/v2/en/`, and `faq.js` works it out again with the figures of the moment, from the same service and the same rule (`v2/assets/core.js`). Figures that come late move a question only while nobody scrolled, pressed or opened anything; if they do not come, the last known order stays. So the FAQ is built after `/v2/`: `node v2/build/build.js && node faq/build/build.js`.
 
 **Store buttons.** A paid app has two, always together and in this order: "Try it free" goes to the listing with the free trial (`kiezelpay` in `index.html`) and "Buy now" to the one paid through Garmin (`garmin-pay`). The app is the same in both, and the page says that either one will do. No prices. The names are the ones of the home page, read from `try` and `gpay` in `v2/build/strings.js`.
 
 **Drawing rules.** Whole watch always, never cut. No Garmin logo or artwork. What the screen shows comes from the source of the data field, not from memory: names from its `strings.xml`, sums from its view.
 
-**Colors of the screen.** Green and red mean what they mean on the watch. In Split Pacer Pro the pace turns red only when it is too slow for the goal, and "--" shows only when the goal is out of reach. The finish is the one of version 107: done in time, it shows the pace of the goal and stays green. (Version 106 shows "--" and red at every finish.) `test.js` checks every 10 meters of the example.
+**Colors of the screen.** Green and red mean what they mean on the watch. In Split Pacer Pro the pace turns red only when it is too slow for the goal, and "--" shows only when the goal is out of reach. In the other data fields: Live Time Predictor and Live Predictor Premium show a distance in green once it is behind, and the pace in green when it is faster than the average, in red when it is slower and in the color of the rest when it is the same; Live Pace Speed Calculator shows a goal in white when the pace of the moment is enough, red when it is not, and green once it is reached. The finish of Split Pacer Pro is the one of version 107: done in time, it shows the pace of the goal and stays green. (Version 106 shows "--" and red at every finish.) `test.js` checks every 10 meters of the example.
 
-**Words inside a drawing.** Only what the app and the watch really write in that language. The Pacer and Split Pacer Pro have 5 languages (English, French, German, Portuguese, Russian); in the other 23 they write in English, so the drawing does too. Split Pacer Pro is read from the edition with the free trial: the one paid through Garmin also has Dutch and Spanish, and words some settings in another way. The menus of the watch come from Garmin's manuals. A name that no source confirms is a picture (the runner for Run, the runner and a gear for Run Settings, a circle with a 1 for one field). `test.js` fails when a drawing has any other word.
+**Words inside a drawing.** Only what the app and the watch really write in that language. The data fields have 5 languages (English, French, German, Portuguese, Russian; Live Time Predictor only English and Portuguese, and its word "Pace" is English in both); in the others they write in English, so the drawing does too. The Tracker is the exception: what its followers see is `/tracker/`, a page of this site in the 28 languages, and the drawing takes its words from there. Split Pacer Pro also has Dutch and Spanish. Its words are read from the edition with the free trial, because the two editions word some settings in different ways; the Dutch and the Spanish ones come from the one paid through Garmin. The menus of the watch come from Garmin's manuals. A name that no source confirms is a picture (the runner for Run, the runner and a gear for Run Settings, a circle with a 1 for one field). `test.js` fails when a drawing has any other word.
 
 When the app gets a new language or changes a word:
 
 ```sh
-node faq/build/app-strings.js <pacer or split-pacer-pro> <source of the app> && node faq/build/build.js
+node faq/build/app-strings.js <key of the question> <source of the app> && node faq/build/build.js
 ```
 
 A language that is new in the app also needs its line in `APP`, in `names.js`.
+
+**The settings of an app.** Every setting has its line, in the order of the app and by the name the app gives it (`app-strings.json`), so people can go from one screen to the other. `SETTINGS` in `settings.js` has the order, what each one comes set to and a small piece of the screen where it helps; `settings` in `text/<lang>.js` has what it does, with `same` for what two apps or more have in common. It says what the setting is meant to do. When the app gains or loses a setting, change `IDS` in `app-strings.js`, run it, and `test.js` says what is missing. The values it comes with are in `properties.xml` of the app; when the two editions differ, the text says both.
+
+**Which data field to use.** One question compares the six by what someone wants to know during the activity (when will I finish, how fast do I need to go, can others follow me). It comes right before the first data field, wherever the figures put it. A new data field goes in one of the `GROUPS` of `compare.js`, with two short sentences in the texts: what it does and when to use it. All of them are treated alike: the free one says it is free, and none is pushed.
+
+**What the FAQ says is how the apps are meant to work**, as plain fact. It never says that something is being fixed or is still to come. When the code does something else, the code is what changes: report it, and write the answer for the right behavior.
+
+**The questions about every app.** Read the source again before changing one of them, because most of what they say is not ours: Garmin's and Kiezel Pay's own help pages (refunds, ways to pay, codes, installing again), the manifests of the apps (which ones ask for the internet: `OFFLINE`) and `/privacy_policy/` (usage data, where the FAQ only sums it up and sends people there). The two ways to pay are treated alike, with no prices, and "Garmin Pay" is explained once, because it is also the name of the wallet on the watch.
+
+**Links and names inside a text.** `[words](#pacer-settings)` goes to a part of this page and `[words](https://...)` out of it. `{name}` is filled in by `build.js` with a word of the app, of the site or of the settings (`{try}`, `{gpay}`, `{h}`, `{page}`, `{free}`), so it is never typed twice. A name that does not exist stops the build.
 
 **Texts.** Nobody reviews the 28 languages after us, so write each one as a runner of that country would say it, not word by word from the English, and read it again later without the English beside it. Use the names of the Garmin menus in that language for "activity" and "data screen", talk to the reader in the same way (formal or not) as the rest of the site does, and never make the trial sound like it ends in a charge. The field works in any activity with distance: the example is a run, the text is not only for runners.
 
@@ -387,9 +427,11 @@ A language that is new in the app also needs its line in `APP`, in `names.js`.
 
 English always comes first, and the owner validates it before any other language is written. `build.js` allows that: a language without the new block leaves the question out of its page, and `build.js` says which ones still lack it.
 
+A question about every app needs only its texts, in `general` of the texts, and its key in `general.js`. For one about an app:
+
 1. In `faq/build/text/en.js`, add a block next to `pacer` with the title and the texts. What is the same for every app (the words of the store buttons, the path on the watch, the colored arc) is read from `pacer`.
-2. Draw what is new. The watch, the phone, the menu and the pressed button of `drawings.js` are ready to use. For another data field, make a file like `split-drawings.js` (its screen, its settings, the shape of each number) and one like `split.js` in `faq/assets/` (its sums, taken from the view of the app, and the moments of its example).
-3. Add the app to `IDS` in `faq/build/app-strings.js` and run it, so the drawings use the app's own words.
+2. Draw what is new. The watch, the phone, the menu and the pressed button of `drawings.js` are ready to use. For another data field, make a file like `split-drawings.js`, and for a watch face one like `football-drawings.js` (its screen, its settings, the shape of each number; `about` says when one explanation is about several numbers) and one like `split.js` in `faq/assets/` (its sums, taken from the view of the app, and the moments of its example).
+3. Add the app to `IDS` in `faq/build/app-strings.js`, with every setting it has, and run it, so the page uses the app's own words. Then list the settings in `settings.js` and say what each one does in `settings`, in the texts.
 4. In `faq/build/build.js`, add the question to `QUESTIONS`. Its key becomes the address (`#key`). Its place on the page comes by itself, from the figures of its app.
 5. Add its checks to `faq/build/test.js`.
 6. Keep the English on a branch, look at it with `check.html?lang=en&view=400,1280&ref=claude/some-branch`, send the owner that link and wait. The FAQ is open, so what is published is seen by everyone. What he asks to change is changed in English only.

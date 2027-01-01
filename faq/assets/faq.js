@@ -82,7 +82,7 @@
 
   /* ---------- the race ---------- */
 
-  /* data-sums says whose race it is: the numbers come from Pacer (pacer.js) or Split (split.js). */
+  /* data-sums says whose race it is: the name of what pacer.js, split.js, live.js or tracker.js makes. */
   each(document.querySelectorAll('.race'), function (race) {
     var app = window[race.dataset.sums], PARTS = app.MOMENTS;
     var svg = race.querySelector('.watch'), slider = race.querySelector('input'), track = race.querySelector('.track');
@@ -96,11 +96,13 @@
       for (name in v.text) put(name, v.text[name]);
       for (name in v.set) for (a in v.set[name]) k[name].setAttribute(a, v.set[name][a]);
       for (name in v.off) k[name].classList.toggle('off', v.off[name]);
-      put('bpm', String(h.bpm));
-      a = h.angle * Math.PI / 180;
-      k.bubble.setAttribute('transform', 'translate(' + (94.5 * Math.cos(a)).toFixed(2) + ' ' + (-94.5 * Math.sin(a)).toFixed(2) + ')');
-      k.bubble.firstElementChild.setAttribute('fill', P.BRIGHT[h.zone]);
-      each(svg.querySelectorAll('[data-zone]'), function (z, i) { z.setAttribute('stroke', i === h.zone ? P.BRIGHT[i] : P.DIM[i]); });
+      if (h) {  /* the arc of the heart rate, in the apps that have it */
+        put('bpm', String(h.bpm));
+        a = h.angle * Math.PI / 180;
+        k.bubble.setAttribute('transform', 'translate(' + (94.5 * Math.cos(a)).toFixed(2) + ' ' + (-94.5 * Math.sin(a)).toFixed(2) + ')');
+        k.bubble.firstElementChild.setAttribute('fill', P.BRIGHT[h.zone]);
+        each(svg.querySelectorAll('[data-zone]'), function (z, i) { z.setAttribute('stroke', i === h.zone ? P.BRIGHT[i] : P.DIM[i]); });
+      }
       if (last.part !== part) {
         last.part = part;
         each(lines, function (line, i) { line.classList.toggle('off', i !== part); });
@@ -156,9 +158,10 @@
     function pick(n) {
       if (n === chosen) return;
       chosen = n;
+      var about = buttons[n].dataset.part.split(' ');
       svg.classList.add('picked');
       each(buttons, function (b, i) { b.setAttribute('aria-pressed', i === n); });
-      each(svg.querySelectorAll('[data-cell]'), function (c) { c.classList.toggle('on', c.dataset.cell === buttons[n].dataset.part); });
+      each(svg.querySelectorAll('[data-cell]'), function (c) { c.classList.toggle('on', about.indexOf(c.dataset.cell) >= 0); });
     }
     /* Side by side, it goes through the numbers by itself until someone picks one. */
     var p = player(box, function (ms) {
@@ -233,10 +236,21 @@
     for (k in F.snapshot) all[k] = Object.assign({}, F.snapshot[k], { last_week: null, last_users: null });
     var m = window.V2Core.model(F.apps, Object.assign(all, rows), F.config, Date.now());
     var names = m.watch.concat(m.data).map(function (a) { return a.name; });
-    var now = Array.prototype.slice.call(document.querySelectorAll('.q'));
-    var next = now.slice().sort(function (a, b) { return names.indexOf(a.dataset.about) - names.indexOf(b.dataset.about); });
-    if (next.every(function (q, i) { return q === now[i]; })) return;
+    /* The question about a whole kind of app comes right before the first app of that kind. One
+       about two apps goes where the first of them is, and one about every app stays put. */
+    var place = function (q) {
+      if (q.dataset.kind) return names.indexOf(m[q.dataset.kind][0].name) - 0.5;
+      return Math.min.apply(null, q.dataset.about.split('|').map(function (name) { return names.indexOf(name); }));
+    };
+    var now = Array.prototype.slice.call(document.querySelectorAll('.q[data-about], .q[data-kind]'));
+    var next = now.slice().sort(function (a, b) { return place(a) - place(b); });
+    /* Each one stays in its group: the watch faces, the data fields. */
+    var groups = now.map(function (q) { return q.parentNode; }).filter(function (g, i, all) { return all.indexOf(g) === i; });
     var move = function () { next.forEach(function (q) { q.parentNode.appendChild(q); }); };
+    if (groups.every(function (g) {
+      var inside = function (q) { return q.parentNode === g; }, was = now.filter(inside);
+      return next.filter(inside).every(function (q, i) { return q === was[i]; });
+    })) return;
     if (document.startViewTransition && !calm && document.readyState === 'complete') document.startViewTransition(move); else move();
   }
   function figures() {

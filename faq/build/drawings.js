@@ -90,8 +90,10 @@ ${heart}${rings}</g>`;
 const BUTTONS = { light: 213, menu: 180, down: 147, start: -33, back: 33 };
 let count = 0;
 const newPage = () => { count = 0; };
+/* A name for what a drawing refers to, never the same twice on a page. */
+const fresh = () => 'w' + (++count);
 function watch(screen, opts = {}) {
-  const id = 'w' + (++count), strap = opts.strap || 46, end = 126 + strap;
+  const id = fresh(), strap = opts.strap || 46, end = 126 + strap;
   const band = (s) => `<path d="M-60 ${s * 92}L-53 ${s * (end - 12)}Q-52 ${s * end}-40 ${s * end}H40Q52 ${s * end} 53 ${s * (end - 12)}L60 ${s * 92}Z" fill="url(#${id}s)"/>
 <path d="M-46 ${s * 120}L-42 ${s * (end - 9)}M46 ${s * 120}L42 ${s * (end - 9)}" stroke="#7fb0ff" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>`;
   const holes = (strap < 40 ? [0.5] : [0.35, 0.68]).map((f) => `<rect x="-6" y="${(130 + (strap - 8) * f).toFixed(1)}" width="12" height="5" rx="2.5" fill="#0d1a2e"/>`).join('');
@@ -119,10 +121,10 @@ const svg = (box, label, body, cls = '') => `<svg viewBox="${box}"${cls ? ` clas
 
 /* What changes from one app to the other: the screen, the moment of the example that the
    still drawings show, the shape of each number on the screen and the lines between them,
-   the icon, and how large the watch is in the steps. */
+   whether it has the arc of the heart rate, the icon, and how large the watch is in the steps. */
 const PACER = {
   sums: Pacer, field, km: Pacer.STILL, cells: CELLS, lines: `M-${X}-54H${X}M-${R} 0H${R}M-${X} 54H${X}M0-54V54`,
-  icon: '/img/pacer.jpeg', size: 0.74, strap: 50
+  arc: true, icon: '/img/pacer.jpeg', size: 0.74, strap: 50
 };
 
 function raceWatch(S) {
@@ -132,10 +134,10 @@ function partsWatch(S) {
   return svg('-150 -152 300 304', S.parts.alt, watch(S.app.field(S, S.app.km, { heart: true, rings: true }), { strap: 24 }), 'watch');
 }
 
-/* The small map beside each explanation: where on the screen that number is. */
+/* The small map beside each explanation: where on the screen that number is, or those. */
 function map(S, k) {
   const arc = `<path class="here-arc" d="${arcPath(240, -60, 100)}"/>`;
-  return `<svg class="map" viewBox="-116 -116 232 232" aria-hidden="true">${k === 'hr' ? '' : `<path class="here" d="${S.app.cells[k]}"/>`}<circle r="${R}"/><path d="${S.app.lines}"/>${k === 'hr' ? arc : ''}</svg>`;
+  return `<svg class="map" viewBox="-116 -116 232 232" aria-hidden="true">${k === 'hr' ? '' : k.split(' ').map((c) => `<path class="here" d="${S.app.cells[c]}"/>`).join('')}<circle r="${R}"/><path d="${S.app.lines}"/>${k === 'hr' ? arc : ''}</svg>`;
 }
 
 /* ---------- the runner: the stick man of the app's own icon ---------- */
@@ -165,7 +167,11 @@ const BOX = '0 0 320 270';
 const small = (x, y, k, body) => `<g transform="translate(${x} ${y}) scale(${k})">${body}</g>`;
 const say = (x, y, size, text, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" ${SANS}${extra}>${esc(text)}</text>`;
 const tick = (x, y, k, color) => `<path d="M${x - 9 * k} ${y}l${6.5 * k} ${6.5 * k}L${x + 10 * k} ${y - 7 * k}" fill="none" stroke="${color}" stroke-width="${3.6 * k}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const phone = (x, y, w, h, body) => `<g class="fit" transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="20" fill="#2b2f34" stroke="#6b737c" stroke-width="1.5"/><rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="15" fill="#f4f5f7"/><rect x="${w / 2 - 16}" y="11" width="32" height="6" rx="3" fill="#2b2f34"/>${body}</g>`;
+const phone = (x, y, w, h, body, page = '#f4f5f7') => `<g class="fit" transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="20" fill="#2b2f34" stroke="#6b737c" stroke-width="1.5"/><rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="15" fill="${page}"/><rect x="${w / 2 - 16}" y="11" width="32" height="6" rx="3" fill="#2b2f34"/>${body}</g>`;
+
+/* A text in one line if it fits, or in the two closest in size. */
+const cutsOf = (text) => [...text].map((c, i) => (c === ' ' ? [text.slice(0, i), text.slice(i + 1)] : null)).filter(Boolean);
+const halves = (text, most) => (width(text) <= most ? [text] : cutsOf(text).sort((a, b) => Math.max(...a.map(width)) - Math.max(...b.map(width)))[0] || [text]);
 
 /* 1. The app goes from the phone to the watch. */
 function install(S) {
@@ -173,10 +179,13 @@ function install(S) {
   const icon = (x, y, w) => `<image href="${S.app.icon}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
   const button = (fill, body) => `<g class="fit"><rect x="16" y="150" width="108" height="34" rx="17" fill="${fill}"/>${body}</g>`;
   const arrow = '<path d="M70 157V173M62.5 166.5L70 174L77.5 166.5M61 178.5H79" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  /* A long name takes two lines. */
+  const [one, two] = halves(S.names.name, 124 / 14);
+  const title = `<g class="label">${(two ? [[114, one], [130, two]] : [[122, one]]).map(([y, text]) => say(70, y, 14, text, ' text-anchor="middle" font-weight="600" fill="#15171a"')).join('')}</g>`;
   const left = phone(10, 14, 140, 242, `
 ${icon(38, 34, 64)}
-${say(70, 122, 14, S.names.name, ' text-anchor="middle" font-weight="600" fill="#15171a"')}
-<path d="M34 136H106" stroke="#c9ced4" stroke-width="5" stroke-linecap="round"/>
+${title}
+<path d="M34 ${two ? 140 : 136}H106" stroke="#c9ced4" stroke-width="5" stroke-linecap="round"/>
 ${on('0-1', still, button(BLUE, arrow))}
 ${on('2', still, button('#c9d9f5', '<rect class="fillup" x="16" y="150" width="108" height="34" rx="17" fill="#3b82f6"/>'))}
 ${on('3', still, button('#dff3e4', tick(70, 167, 1, '#17692f')))}
@@ -219,7 +228,7 @@ ${row(y[3], A.seconds, '13', value(y[3] + 24, [['0-14', '0']]) + caret('13', y[3
 
 /* 3. The menus of the watch, down to Pacer. A long name gets smaller, and then two lines. */
 function lines(text) {
-  const cuts = [...text].map((c, i) => (c === ' ' ? [text.slice(0, i), text.slice(i + 1)] : null)).filter(Boolean);
+  const cuts = cutsOf(text);
   const size = (list) => Math.min(26, 190 / Math.max(...list.map(width)));
   if (size([text]) >= 20 || !cuts.length) return word(0, 0, size([text]).toFixed(1), text);
   const two = cuts.sort((a, b) => size(b) - size(a))[0], s = Math.min(22, size(two));
@@ -253,7 +262,7 @@ const other = `<g ${FACE} fill="#fff"><path d="M-${X}-36H${X}M-${X} 36H${X}" str
 <path d="M-40-81c-6-9-20-2-13 8l13 13l13-13c7-10-7-17-13-8Z" fill="#E53935"/>${word(16, -70, 38, '152')}${word(0, 0, 50, '3:07')}${word(0, 68, 32, '0.60 km')}</g>`;
 function go(S) {
   const still = 2;
-  const screens = moved([[0, 0, 0], [2, 0, -216]], still, other + `<g transform="translate(0 216)">${field(S, 0.62)}</g>`);
+  const screens = moved([[0, 0, 0], [2, 0, -216]], still, other + `<g transform="translate(0 216)">${S.app.field(S, 0.62)}</g>`);
   return {
     still, times: [1500, 800, 3000],
     body: small(160, 135, S.app.size, watch(screens, { strap: S.app.strap, over: press('down', '1', still) }))
@@ -270,5 +279,5 @@ function step(k, S) {
 module.exports = {
   PACER, raceWatch, partsWatch, map, runner, arch, step, inside, esc, newPage, time: Pacer.time,
   /* for the drawings of the other apps */
-  parts: { R, BLUE, FACE, on, moved, width, word, cell, ringsOf, arcOf, watch, press, small, say, phone, other, STEPS }
+  parts: { R, BLUE, FACE, on, moved, width, word, cell, ringsOf, arcOf, watch, press, small, say, phone, other, STEPS, svg, tick, halves, lines, arcPath, fresh }
 };
