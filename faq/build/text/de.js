@@ -12,7 +12,7 @@ module.exports = {
     'not-showing': {
       title: 'Ich habe eine App installiert, aber sie erscheint nicht auf der Uhr. Was tun?',
       has: 'Zifferblätter, Datenfelder und das „IQ!“ auf dem Display',
-      intro: 'Mit dem Installieren ist sie noch nicht auf dem Display. Zuerst muss die App auf deine Uhr kommen, und dann wählst du, wo du sie benutzt.',
+      intro: 'Nach dem Installieren siehst du sie noch nicht auf dem Display. Zuerst muss die App auf deine Uhr kommen, und dann wählst du, wo du sie benutzt.',
       cards: {
         sync: {
           title: 'Ist sie auf der Uhr angekommen?',
@@ -93,7 +93,7 @@ module.exports = {
         over: ['Meine Uhr zeigt einen Code von kzl.io', 'Deine {h} kostenlosen Stunden sind vorbei. Wenn du die App behalten möchtest, öffne [kzl.io/code](https://kzl.io/code), gib den Code von deiner Uhr ein und bezahle dort. Lass die Uhr mit dem Handy verbunden, dann schaltet sich die App innerhalb von 5 Minuten von selbst frei. Du willst sie nicht? Entferne sie einfach. Es wird nie automatisch etwas abgebucht.'],
         expired: ['Der Code funktioniert nicht', 'Jeder Code gilt eine Stunde. Starte die Uhr neu, um einen neuen zu bekommen, und prüfe, ob du den eingegeben hast, der gerade auf dem Display steht.'],
         other: ['Ich möchte lieber anders bezahlen', 'Installiere die App noch einmal über den anderen Button im Store und entferne die erste. Hier findest du [beide Wege im Vergleich](#trial-or-not).'],
-        paid: ['Ich habe schon bezahlt, und die Uhr fragt trotzdem', 'Öffne [kzl.io/unlock](https://kzl.io/unlock) und gib den Code von deiner Uhr und die E-Mail-Adresse ein, die du beim Bezahlen angegeben hast. Es muss dieselbe Adresse sein. War es ein App-Paket (Bundle)? So [schaltest du die Apps daraus frei](#bundle).'],
+        paid: ['Ich habe schon bezahlt, aber die Uhr will immer noch einen Code', 'Öffne [kzl.io/unlock](https://kzl.io/unlock) und gib den Code von deiner Uhr und die E-Mail-Adresse ein, die du beim Bezahlen angegeben hast. Es muss dieselbe Adresse sein. War es ein App-Paket (Bundle)? So [schaltest du die Apps daraus frei](#bundle).'],
         none: ['Ich habe im Store bezahlt und keinen Code bekommen', 'Du brauchst keinen. Mit „{gpay}“ ist die App schon freigeschaltet. Wenn Route Silhouette oder Football Matches einen Code zeigt, geht es nicht ums Bezahlen: Damit [verbindest du Strava](#route-silhouette-strava) oder [wählst deine Teams](#football-matches-teams).'],
         receipt: ['Ich brauche einen früheren Kauf oder den Beleg dazu', 'Bei Kiezel Pay findest du ihn auf [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Bei Garmin öffnest du die Connect IQ App, tippst auf dein Profilbild und dann auf <b>Einkäufe</b>.'],
         back: ['Ich möchte mein Geld zurück', 'Bei Kiezel Pay schreibst du innerhalb von 30 Tagen an [den Support](https://kiezelpay.com/contact). Bei Garmin hast du 48 Stunden: Wähle unter <b>Einkäufe</b> die App, dann <b>Problem melden</b> und <b>Erstattung anfordern</b>.'],
@@ -140,8 +140,8 @@ module.exports = {
       has: 'Wofür sie es braucht, und welche ohne auskommen',
       intro: 'Weil sie etwas braucht, das nicht auf deiner Uhr ist. Die Verbindung läuft über dein Handy, und es gibt nur drei Gründe.',
       list: {
-        license: ['Für deine Lizenz', 'Alle Apps, die du über „{try}“ installierst, brauchen das Internet, um die Testzeit zu zählen und sich nach dem Bezahlen freizuschalten.'],
-        data: ['Um dir etwas von außen zu holen', 'Deine Strecke von Strava, den Spielstand oder die nächste Tide auf einem Zifferblatt. Tracker zeigt damit deine Aktivität den Leuten, die dir folgen.'],
+        license: ['Für deine Lizenz', 'Alle Apps, die du über „{try}“ installierst, brauchen das Internet, um die Testzeit zu messen und sich nach dem Bezahlen freizuschalten.'],
+        data: ['Um dir etwas aus dem Netz zu holen', 'Deine Strecke von Strava, den Spielstand oder das nächste Hoch- oder Niedrigwasser auf einem Zifferblatt. Tracker zeigt deine Aktivität über das Internet den Leuten, die dir folgen.'],
         usage: ['Um ein paar Nutzungsdaten zu senden', 'Zum Beispiel, auf welcher Uhr die App läuft. Hier steht, [was erfasst wird](#usage-data).'],
         offline: ['Manche fragen gar nicht erst danach', 'Über „{gpay}“ sind das {offline}.']
       }
@@ -205,7 +205,7 @@ module.exports = {
       need: ['Das nötige Tempo', 'Von hier bis ins Ziel. An diesen Wert hältst du dich.'],
       gap: ['Vorsprung oder Rückstand', 'Der erwartete Abstand zu deiner Zielzeit am Ende. Grün mit − heißt Vorsprung, Rot mit + heißt Rückstand.'],
       time: ['Zeit', 'Deine Zeit bis jetzt.'],
-      hr: ['Der farbige Bogen', 'Deine Herzfrequenz mit dem jeweiligen Bereich, auf den meisten runden Uhren mit Farbdisplay. Du kannst ihn in den Einstellungen ausschalten.']
+      hr: ['Der farbige Bogen', 'Deine Herzfrequenz mit dem jeweiligen Bereich, auf den meisten runden Uhren mit Farbdisplay. Du kannst den Bogen in den Einstellungen ausschalten.']
     }
   },
   'split-pacer-pro': {
@@ -267,7 +267,7 @@ module.exports = {
       eta: ['Deine Zeit am Zwischenziel', 'Deine Gesamtzeit bei der Ankunft dort, wenn du dein Durchschnittstempo hältst.'],
       time: ['Zeit', 'Deine Zeit bis jetzt.'],
       dist: ['Distanz', 'So weit bist du schon. Der Balken füllt sich bis zum Ende des Abschnitts.'],
-      hr: ['Der farbige Bogen', 'Deine Herzfrequenz mit dem jeweiligen Bereich, auf runden Uhren mit Farbdisplay. Du kannst ihn in den Einstellungen ausschalten.'],
+      hr: ['Der farbige Bogen', 'Deine Herzfrequenz mit dem jeweiligen Bereich, auf runden Uhren mit Farbdisplay. Du kannst den Bogen in den Einstellungen ausschalten.'],
       finish: ['Das Ziel', 'Links die Distanz und das Tempo, das du bis dahin brauchst. Rechts dein erwarteter Vorsprung oder Rückstand und deine Endzeit. Nach dem letzten Zwischenziel rückt das Ziel in den Mittelpunkt.'],
       note: 'Manche Uhren, zum Beispiel solche ohne Farbdisplay, zeigen weniger Zahlen. Achte dort einfach auf das Vorzeichen: − heißt Vorsprung, + heißt Rückstand.'
     }
@@ -299,7 +299,7 @@ module.exports = {
       distances: {
         title: 'Distanzen wählen',
         text: 'Eingestellt sind 5, 10, 15, 21,1 und 42,2 km. Wenn dir das passt, überspring diesen Schritt. Zum Ändern öffnest du Live Time Predictor auf dem Handy in der Connect IQ App und tippst auf <b>Einstellungen</b>. Wähle, wie viele Distanzen du auf dem Display haben möchtest, höchstens 5, und gib jede in Metern ein.',
-        note: 'Dazu gibt es bis zu 3 Hinweise: Nach einer bestimmten Zeit oder Distanz vibriert die Uhr und zeigt den Text, den du geschrieben hast, zum Beispiel eine Erinnerung ans Trinken.',
+        note: 'Du kannst auch bis zu 3 Hinweise einstellen: In dem Abstand, den du in Minuten oder Metern festlegst, vibriert die Uhr und zeigt den Text, den du geschrieben hast, zum Beispiel eine Erinnerung ans Trinken.',
         alt: 'Die Einstellungen auf dem Handy: 5 Distanzen auf dem Display, nämlich 5000, 10000, 15000, 21097 und 42195 Meter.'
       },
       add: {
@@ -413,7 +413,7 @@ module.exports = {
       targets: {
         title: 'Ziele wählen',
         text: 'Öffne Live Predictor Premium auf dem Handy in der Connect IQ App und tippe auf <b>Einstellungen</b>. Wähle, wie viele Ziele du möchtest, und gib dann jede Distanz in Metern ein. Lieber eine Zeit? Schalte die Option über dieser Distanz ein und gib Stunden, Minuten und Sekunden ein.',
-        note: 'Auf manchen Uhren sind höchstens 3 Ziele möglich. Die meisten haben außerdem bis zu 3 Hinweise: Nach einer bestimmten Zeit oder Distanz vibriert die Uhr und zeigt den Text, den du geschrieben hast, zum Beispiel eine Erinnerung ans Trinken. Dort kannst du auch von Tempo auf Geschwindigkeit umstellen.',
+        note: 'Auf manchen Uhren sind höchstens 3 Ziele möglich. Die meisten haben außerdem bis zu 3 Hinweise: In dem Abstand, den du in Minuten oder Metern festlegst, vibriert die Uhr und zeigt den Text, den du geschrieben hast, zum Beispiel eine Erinnerung ans Trinken. Dort kannst du auch von Tempo auf Geschwindigkeit umstellen.',
         alt: 'Die Einstellungen auf dem Handy: 3 Ziele, nämlich 5000 Meter, 30 Minuten und 10000 Meter.'
       },
       add: {
@@ -451,7 +451,7 @@ module.exports = {
         'Du ziehst auf 4:50 an. Das reicht jetzt für alle drei, und sie werden weiß.',
         '5 km in 25:40. Das erste Ziel wird grün, mit deiner Zeit.',
         'Mit 5:06 pro km schaffst du die 52:00. Für die 50:00 reicht es nicht.',
-        'Die 50 Minuten sind bei 9,77 km um. Dieses Ziel endet rot.',
+        'Die 50 Minuten sind bei 9,77 km um. Dieses Ziel bleibt rot.',
         'Das andere ist noch drin.',
         '10 km in 51:10. Zwei von drei Zielen geschafft.'
       ]
@@ -571,7 +571,7 @@ module.exports = {
       ]],
       premium: ['Premium', [
         'Drei Layouts, mit oder ohne Bild im Hintergrund.',
-        'Mehr Anzeigen: Herzfrequenz, Akku, Schritte, die nächste Tide und weitere Werte deines Tages.',
+        'Mehr Anzeigen: Herzfrequenz, Akku, Schritte, das nächste Hoch- oder Niedrigwasser und weitere Werte deines Tages.',
         'Du wählst, welche Aktivität auf dem Display bleibt und was du davon siehst.'
       ]],
       note: 'Es sind zwei getrennte Apps. Wenn du von einer zur anderen wechselst, hol dir in der neuen einen Code und verbinde Strava noch einmal.'
@@ -624,7 +624,7 @@ module.exports = {
         hour: ['Ist schon eine Stunde vergangen?', 'Meist sind es ein paar Minuten, aber so lange kann es dauern.'],
         activity: ['Folgt Premium deinen Aktivitäten?', 'In den Einstellungen muss <b>{activity}</b> auf <b>{latest}</b> stehen. Sonst bleibt die Aktivität, die du ausgewählt hast.'],
         code: ['Steht auf der Uhr ein Code mit 4 Zeichen?', 'Dann ist Strava nicht verbunden. Öffne {page}, gib den Code ein, der gerade auf dem Display steht, und lass bei Strava die Häkchen gesetzt.'],
-        stopped: ['Hat es funktioniert und dann aufgehört?', 'Öffne {page} und tippe auf <b>Reconnect with Strava</b>. Dafür brauchst du keinen Code. Zeigt die Uhr einen neuen, gib ihn dort ein.'],
+        stopped: ['Ging es vorher und jetzt nicht mehr?', 'Öffne {page} und tippe auf <b>Reconnect with Strava</b>. Dafür brauchst du keinen Code. Zeigt die Uhr einen neuen, gib ihn dort ein.'],
         kzl: ['Will die Uhr einen Code von kzl.io?', 'Das ist ein anderer Code: Deine kostenlose Testzeit für Premium ist vorbei. Hier steht, [wie du Fragen zu Kauf und Testversion klärst](#purchase-and-trial).'],
         help: ['Immer noch nichts?', 'Schreib mir. Tippe auf der Seite der App im Connect IQ Store auf <b>Problem melden</b> und schreib dazu, welche Uhr du hast.']
       }
@@ -648,7 +648,7 @@ module.exports = {
       pacer: ['Eine Distanz und eine Zielzeit. Du siehst das Tempo, das du ab hier brauchst, und deinen Vorsprung oder Rückstand.', 'du ein einziges Ziel hast: in einer bestimmten Zeit ankommen.'],
       'split-pacer-pro': ['Eine Zielzeit und bis zu 4 Zwischenziele unterwegs, jedes mit eigener Zeit oder eigenem Tempo.', 'sich dein Tempo unterwegs ändert, wie auf einer hügeligen Strecke, oder wenn du für jeden Teil einen Plan hast.'],
       'live-pace-speed-calculator': ['Bis zu 5 Ziele nebeneinander, jedes mit dem Tempo, das es verlangt. Du siehst auf einen Blick, für welche du schnell genug bist.', 'du mehr als ein Ziel im Kopf hast, etwa eine sichere Zeit und eine Traumzeit.'],
-      tracker: ['Eine Seite, auf der alle mit deinem Code deine Distanz, deine Zeit und dein Tempo sehen, alle 5 Minuten neu.', 'Familie und Freunde deine Aktivität aus der Ferne verfolgen möchten.']
+      tracker: ['Eine Seite, auf der alle mit deinem Code deine Distanz, deine Zeit und dein Tempo sehen, alle 5 Minuten aktualisiert.', 'Familie und Freunde deine Aktivität aus der Ferne verfolgen möchten.']
     },
     notes: { finish: 'Live Predictor Premium kann alles, was Live Time Predictor kann. Du brauchst also nur eins von beiden.' }
   },
@@ -665,46 +665,46 @@ module.exports = {
       invert: 'Schwarz auf Weiß statt Weiß auf Schwarz.',
       heart: 'Ein farbiger Bogen am Rand des Displays, mit deiner Herzfrequenz und dem jeweiligen Bereich. Es gibt ihn nur auf runden Farbdisplays.',
       window: 'Dein aktuelles Tempo ist der Durchschnitt der letzten Sekunden, und hier legst du fest, wie viele das sind. Mit mehr Sekunden ist es ruhiger, mit weniger reagiert es schneller.',
-      rotate: 'Für den Fall, dass du mehr Ziele hast, als aufs Display passen. Wenn alle sichtbaren geschafft sind, macht das erste Platz für das nächste auf deiner Liste.',
+      rotate: 'Nützlich, wenn du mehr Ziele hast, als aufs Display passen. Wenn alle sichtbaren geschafft sind, macht das erste Platz für das nächste auf deiner Liste.',
       count: 'Wie viele du gleichzeitig siehst. Mit weniger werden die Zahlen größer.',
-      alert: 'Die Uhr vibriert und zeigt ab und zu einen Text, zum Beispiel als Erinnerung ans Trinken. Bis zu 3 davon sind möglich.',
+      alert: 'Die Uhr vibriert und zeigt regelmäßig einen Text, zum Beispiel als Erinnerung ans Trinken. Bis zu 3 davon sind möglich.',
       message: 'Was der Hinweis sagt. Er erscheint neben dem Wort {time}, also fass dich kurz.',
       each: 'Ob die nächste Zahl Minuten oder Meter zählt.',
       every: 'Wie oft der Hinweis wiederkommt. Bei Minuten heißt 15 alle 15 Minuten. Bei Metern heißt 5000 alle 5 km.',
       lasts: 'Wie viele Sekunden der Text auf dem Display bleibt.'
     },
     pacer: {
-      distance: 'Wie weit du willst, in Metern. 10 km sind 10000.',
+      distance: 'Deine Distanz, in Metern. 10 km sind 10000.',
       time: 'Deine Zielzeit. Für 50 Minuten sind das 0, 50 und 0.',
       swap: 'Dein Durchschnittstempo und dein aktuelles Tempo wechseln sich auf dem Display ab. Hier legst du fest, wie viele Sekunden jedes bleibt.',
       summary: 'Wenn du die Aktivität speicherst, behält Garmin Connect dein Ziel, deine Endzeit und dein Durchschnittstempo dabei.',
-      laps: 'Für den Fall, dass deine Uhr und die Schilder an der Strecke nicht übereinstimmen. Drück beim Vorbeilaufen an einem Schild die Lap-Taste, und deine Distanz springt auf die nächste volle Runde. Schalte die automatischen Runden in der Aktivität aus, sonst machen sie dasselbe.',
-      near: 'Ist das auch eingeschaltet, bringt dich die Lap-Taste zur nächstgelegenen vollen Runde, nach oben oder nach unten. Das hilft, wenn die Uhr schneller zählt als die Schilder.',
+      laps: 'Nützlich, wenn deine Uhr und die Schilder an der Strecke nicht übereinstimmen. Drück die Lap-Taste, wenn du an einem Schild vorbeikommst, und deine Distanz springt auf die nächste volle Runde. Schalte die automatischen Runden in der Aktivität aus, sonst machen sie dasselbe.',
+      near: 'Ist das auch eingeschaltet, bringt dich die Lap-Taste zur nächstgelegenen vollen Runde, nach oben oder nach unten. Das hilft, wenn die Uhr den Schildern etwas voraus ist.',
       lap: 'Wie weit die Schilder auseinander sind. 1000 heißt eins pro Kilometer.',
       countdown: 'Zeigt die Zeit, die bis zu deiner Zielzeit bleibt, statt der restlichen Distanz.',
       note: 'Manche Uhren haben weniger Einstellungen. Die ältesten haben nur die Distanz und die Zeit.'
     },
     'split-pacer-pro': {
-      distance: 'Wie weit du willst, in Metern. 10 km sind 10000.',
+      distance: 'Deine Distanz, in Metern. 10 km sind 10000.',
       usePace: 'Wie du dein Endziel eingibst. Aus: über die Zeit darunter. Ein: über das Tempo.',
-      time: 'Deine Zielzeit, wenn du nach Zeit gehst. Für 50 Minuten sind das 0, 50 und 0.',
-      pace: 'Dein Durchschnittstempo pro Kilometer vom Start bis ins Ziel, wenn du nach Tempo gehst.',
+      time: 'Deine Zielzeit, wenn dein Ziel eine Zeit ist. Für 50 Minuten sind das 0, 50 und 0.',
+      pace: 'Dein Durchschnittstempo pro Kilometer vom Start bis ins Ziel, wenn dein Ziel ein Tempo ist.',
       count: 'Wie viele Zwischenziele du auf dem Weg ins Ziel möchtest. Mit 0 gibt es nur das Ziel. Auf manchen Uhren sind höchstens 2 möglich.',
       split: 'Wie weit das Zwischenziel vom Start entfernt ist, in Metern. Fang mit dem nächsten an.',
       splitUsePace: 'Wie du dieses Zwischenziel eingibst. Aus: als Zeit. Ein: als Tempo.',
       splitGoal: 'Wann du dort sein möchtest, immer ab dem Start gerechnet: eine Zeit oder ein Durchschnittstempo. Es zählt nur, was du darüber gewählt hast.'
     },
     'live-time-predictor': {
-      record: 'Garmin Connect bekommt zu jeder Prognose ein Diagramm, von Anfang bis Ende. Schalte das ein, um nur deine Endzeiten zu behalten.',
+      record: 'Garmin Connect speichert zu jeder Prognose ein Diagramm, von Anfang bis Ende. Schalte das ein, um nur deine Endzeiten zu behalten.',
       distance: 'Für welche Distanz du deine Endzeit wissen möchtest, in Metern. 10 km sind 10000. Du brauchst nicht alle 5? Lass die übrigen, wie sie sind.',
-      rotate: 'Für den Fall, dass du mehr Distanzen hast, als aufs Display passen. Wenn alle sichtbaren geschafft sind, macht die erste Platz für die nächste auf deiner Liste.'
+      rotate: 'Nützlich, wenn du mehr Distanzen hast, als aufs Display passen. Wenn alle sichtbaren geschafft sind, macht die erste Platz für die nächste auf deiner Liste.'
     },
     tracker: {
       id: 'Der Code, den du teilst, derselbe wie auf deiner Uhr. Steht dort <b>undefined</b>, öffne einmal eine Aktivität mit Tracker und komm dann zurück.',
       newId: 'Deine nächste Aktivität bekommt eine neue Track ID. Danach schaltet sich die Option von selbst aus, damit die neue bleibt.'
     },
     'live-predictor-premium': {
-      record: 'Garmin Connect bekommt zu jeder Prognose ein Diagramm, von Anfang bis Ende. Schalte das ein, um nur deine Endergebnisse zu behalten.',
+      record: 'Garmin Connect speichert zu jeder Prognose ein Diagramm, von Anfang bis Ende. Schalte das ein, um nur deine Endergebnisse zu behalten.',
       useTime: 'Was dieses Ziel ist. Aus: eine Distanz, und du siehst, wann du dort bist. Ein: eine Zeit, und du siehst, wie weit du kommst.',
       distance: 'Das Ziel, wenn es eine Distanz ist. Sie wird in Metern eingegeben, 10 km sind also 10000.',
       time: 'Das Ziel, wenn es eine Zeit ist. Für eine halbe Stunde sind das 0, 30 und 0.',
@@ -712,7 +712,7 @@ module.exports = {
       after: 'Wie viele Sekunden vergehen, bis die Diagramme in Garmin Connect beginnen. Eingestellt sind 10 oder 60, je nachdem, welchen Button du im Store benutzt hast.',
       mode: 'Was du als dein Tempo siehst: deinen Durchschnitt ({avg}), dein aktuelles Tempo ({now}) oder beide im Wechsel.',
       swap: 'Wie viele Sekunden jedes bleibt, wenn sich beide abwechseln.',
-      noTotal: 'Garmin Connect bekommt auch ein Diagramm mit deiner Zeit und Distanz zusammen. Schalte das ein, um es wegzulassen.',
+      noTotal: 'Garmin Connect speichert auch ein Diagramm mit deiner Zeit und Distanz zusammen. Schalte das ein, um es wegzulassen.',
       nothing: 'Nichts geht an Garmin Connect. Auf der Uhr funktioniert alles wie gewohnt.',
       note: 'Manche Uhren haben weniger Einstellungen: höchstens 3 Ziele und keine Hinweise.'
     },
@@ -725,7 +725,7 @@ module.exports = {
       seconds: 'Zeigt die Sekunden neben der Uhrzeit, solange du hinschaust.',
       format: 'So wie auf deiner Uhr eingestellt, oder immer 24 Stunden oder AM und PM.',
       previous: 'Das letzte Ergebnis bleibt auf dem Display, über dem nächsten Spiel.',
-      sides: 'Die zwei Werte unter dem Datum. Zur Wahl stehen Schritte, Kalorien, das Wetter, die nächste Tide und andere. Die Liste hängt davon ab, was deine Uhr misst.',
+      sides: 'Die zwei Werte unter dem Datum. Zur Wahl stehen Schritte, Kalorien, das Wetter, das nächste Hoch- oder Niedrigwasser und andere. Die Liste hängt davon ab, was deine Uhr misst.',
       note: 'Kleinere Displays haben weniger Platz. Deshalb fehlen auf manchen Uhren die vollen Namen oder das vorige Spiel.'
     },
     'route-silhouette': {
@@ -743,7 +743,7 @@ module.exports = {
       layout: 'Wie das Display aufgeteilt ist.',
       activity: 'Welche Aktivität du siehst. Immer die neueste, dauerhaft die, die jetzt da ist, oder eine, die du über einen Link auswählst.',
       link: 'Die Adresse der Aktivität, die du ausgewählt hast, für die Option darüber. Füge den Link zu einer deiner eigenen Strava-Aktivitäten ein. Das geht nur auf dem Handy.',
-      fields: 'Was jede Zahl neben der Strecke zeigt. Sie kann zur Aktivität gehören, wie Distanz, Tempo und Zeit, oder zu deinem Tag, wie Schritte, Herzfrequenz und die nächste Tide.',
+      fields: 'Was jede Zahl neben der Strecke zeigt. Sie kann zur Aktivität gehören, wie Distanz, Tempo und Zeit, oder zu deinem Tag, wie Schritte, Herzfrequenz und das nächste Hoch- oder Niedrigwasser.',
       bottom: 'Die drei Zahlen ganz unten, aus derselben Liste. Wähle <b>{none}</b>, um eine wegzulassen.',
       separators: 'Die feinen Linien zwischen den Teilen des Displays.',
       show: 'Was du überall dort siehst, wo <b>{paceSpeed}</b> steht.',
@@ -760,7 +760,7 @@ module.exports = {
     'live-pace-speed-calculator': {
       count: 'Wie viele Ziele du gleichzeitig siehst. Mit weniger werden die Zahlen größer. Eingestellt sind 3 oder 5, je nachdem, welchen Button du im Store benutzt hast.',
       goal: 'Ein Ziel ist eine Distanz in Metern und die Zeit, in der du sie schaffen möchtest.',
-      rotate: 'Für den Fall, dass du mehr Ziele hast, als aufs Display passen. Wenn alle sichtbaren abgeschlossen sind, macht das erste Platz für das nächste auf deiner Liste.',
+      rotate: 'Nützlich, wenn du mehr Ziele hast, als aufs Display passen. Wenn alle sichtbaren abgeschlossen sind, macht das erste Platz für das nächste auf deiner Liste.',
       window: 'Dein aktuelles Tempo ist der Durchschnitt der letzten Sekunden, und hier legst du fest, wie viele das sind. Es entscheidet, ob ein Ziel weiß oder rot ist. Mit mehr Sekunden ist es ruhiger, mit weniger reagiert es schneller.',
       swap: 'Wie viele Sekunden jedes bleibt, wenn sich zwei abwechseln: dein Durchschnittstempo und dein aktuelles Tempo, oder die Distanz und die Zeit eines Ziels.'
     }

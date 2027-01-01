@@ -12,7 +12,7 @@ module.exports = {
     'not-showing': {
       title: 'Instalei uma aplicação, mas não aparece no relógio. O que faço?',
       has: 'Mostradores, campos de dados e o “IQ!” no ecrã',
-      intro: 'Instalar não basta para a ver no ecrã. Primeiro, a aplicação tem de chegar ao relógio; depois, escolhe onde a quer usar.',
+      intro: 'Instalar a aplicação não basta para a ver no ecrã. Primeiro, tem de chegar ao relógio; depois, pode escolher onde a quer usar.',
       cards: {
         sync: {
           title: 'Chegou ao relógio?',
@@ -34,14 +34,14 @@ module.exports = {
         },
         iq: {
           title: 'Aparece “IQ!”',
-          text: 'A Garmin mostra isto quando o relógio está à espera de uma atualização ou quando algo correu mal com a aplicação. Atualize o relógio. Se continuar lá, remova a aplicação na aplicação Connect IQ, sincronize, instale-a de novo e sincronize mais uma vez.',
+          text: 'A Garmin mostra isto quando o relógio está à espera de uma atualização ou quando algo correu mal com a aplicação. Atualize o relógio. Se continuar lá, remova-a na aplicação Connect IQ, sincronize, instale-a de novo e sincronize mais uma vez.',
           note: 'Voltou a acontecer? Diga-me: na página da aplicação, na loja Connect IQ, use a opção para comunicar um problema e indique qual é o seu relógio.',
           alt: 'O relógio mostra IQ!. Depois de uma atualização, o mostrador aparece.'
         }
       },
       list: {
         empty: ['Aparece, mas sem percurso ou sem jogo', 'Ainda falta ligar o relógio ao Strava ou escolher as suas equipas. Veja [o que fazer no Route Silhouette](#route-silhouette-trouble) e [no Football Matches](#football-matches-code).'],
-        asks: ['Aparece, mas pede um código do kzl.io', 'O teste grátis terminou. Veja [como resolver uma compra ou um teste grátis](#purchase-and-trial).']
+        asks: ['Aparece, mas pede um código do kzl.io', 'O teste grátis terminou. Veja [como resolver um problema com a compra ou o teste grátis](#purchase-and-trial).']
       }
     },
     'look-and-options': {
@@ -82,20 +82,20 @@ module.exports = {
       },
       notes: [
         'Garmin Pay é também o nome da carteira que serve para pagar nas lojas por aproximação. Não precisa dela no relógio para comprar uma aplicação.',
-        'Ainda tem dúvidas? Escolha o que lhe der mais jeito: a aplicação é a mesma. Se o seu relógio não estiver numa das páginas, experimente a outra. E, se já comprou, veja [como resolver uma compra ou um teste grátis](#purchase-and-trial).'
+        'Ainda tem dúvidas? Escolha o que lhe der mais jeito: a aplicação é a mesma. Se o seu relógio não estiver numa das páginas, experimente a outra. E, se já comprou, veja [como resolver um problema com a compra ou o teste grátis](#purchase-and-trial).'
       ]
     },
     'purchase-and-trial': {
-      title: 'Como resolvo uma compra ou um teste grátis?',
+      title: 'Como resolvo um problema com a compra ou o teste grátis?',
       has: 'Códigos, pagamentos, recibos e reembolsos',
       intro: 'Procure o que lhe está a acontecer. Algumas respostas dependem do botão que usou na loja: “{try}” é com o Kiezel Pay e “{gpay}” é com a Garmin.',
       list: {
         over: ['O relógio mostra um código do kzl.io', 'As suas {h} horas grátis terminaram. Para ficar com a aplicação, abra [kzl.io/code](https://kzl.io/code), escreva o código que está no relógio e pague aí. Mantenha o relógio ligado ao telemóvel, e a aplicação desbloqueia-se sozinha em 5 minutos, no máximo. Não a quer? Basta removê-la. Nunca lhe é cobrado nada automaticamente.'],
         expired: ['O código não funciona', 'Cada código dura uma hora. Reinicie o relógio para receber um novo e confirme que escreveu o que está agora no ecrã.'],
         other: ['Prefiro pagar da outra forma', 'Instale de novo a aplicação com o outro botão da loja e remova a primeira. Veja aqui [a comparação entre os dois](#trial-or-not).'],
-        paid: ['Já paguei, e continua a pedir', 'Abra [kzl.io/unlock](https://kzl.io/unlock) e escreva o código que está no relógio e o e-mail que usou para pagar. Tem de ser o mesmo e-mail. Foi um pacote de aplicações (bundle)? Veja [como desbloquear as aplicações do pacote](#bundle).'],
+        paid: ['Já paguei, mas o relógio continua a pedir um código', 'Abra [kzl.io/unlock](https://kzl.io/unlock) e escreva o código que está no relógio e o e-mail que usou para pagar. Tem de ser o mesmo e-mail. Foi um pacote de aplicações (bundle)? Veja [como desbloquear as aplicações do pacote](#bundle).'],
         none: ['Paguei na loja e não recebi nenhum código', 'Não precisa de código. Com “{gpay}”, a aplicação já vem desbloqueada. Se for o Route Silhouette ou o Football Matches a mostrar um código, não tem que ver com o pagamento: serve para [ligar o Strava](#route-silhouette-strava) ou para [escolher as suas equipas](#football-matches-teams).'],
-        receipt: ['Preciso de uma compra antiga ou do recibo', 'Com o Kiezel Pay, está em [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Com a Garmin, abra a aplicação Connect IQ, toque na sua fotografia de perfil e abra o histórico de compras.'],
+        receipt: ['Quero ver uma compra antiga ou o recibo', 'Com o Kiezel Pay, está em [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Com a Garmin, abra a aplicação Connect IQ, toque na sua fotografia de perfil e abra o histórico de compras.'],
         back: ['Quero o meu dinheiro de volta', 'Com o Kiezel Pay, escreva para [o apoio deles](https://kiezelpay.com/contact) no prazo de 30 dias. Com a Garmin, tem 48 horas: no histórico de compras da aplicação Connect IQ, escolha a aplicação, comunique um problema e peça o reembolso.'],
         free: ['Que aplicações são grátis?', '{free}. Não têm nada para desbloquear.']
       }
@@ -122,7 +122,7 @@ module.exports = {
         },
         open: {
           title: 'Espere que a aplicação desbloqueie',
-          text: 'Demora, no máximo, 5 minutos. Mantenha o relógio ligado ao telemóvel e o telemóvel ligado à internet.',
+          text: 'Demora, no máximo, 5 minutos. Mantenha o relógio ligado ao telemóvel e o telemóvel ligado à Internet.',
           note: 'O código ainda lá está? Se for um campo de dados, saia da atividade e volte a abri-la.',
           alt: 'O código sai do ecrã do relógio, e a aplicação volta.'
         }
@@ -140,8 +140,8 @@ module.exports = {
       has: 'Para que serve e quais não precisam dela',
       intro: 'Porque precisa de algo que não está no relógio. A ligação passa pelo telemóvel, e só há três motivos.',
       list: {
-        license: ['Para tratar da sua licença', 'Todas as aplicações instaladas com “{try}” precisam dela, para contar o teste grátis e para se desbloquearem quando paga.'],
-        data: ['Para lhe trazer algo de fora', 'O seu percurso do Strava, o resultado de um jogo ou a próxima maré num mostrador. O Tracker usa-a para mostrar a sua atividade a quem a acompanha.'],
+        license: ['Para tratar da sua licença', 'Todas as aplicações instaladas com “{try}” precisam dela, para contar o tempo do teste grátis e para se desbloquearem quando paga.'],
+        data: ['Para ir buscar algo à Internet', 'O seu percurso do Strava, o resultado de um jogo ou a próxima maré alta ou baixa num mostrador. O Tracker usa a Internet para mostrar a sua atividade a quem a acompanha.'],
         usage: ['Para enviar um pequeno registo de utilização', 'Coisas como o modelo de relógio em que a aplicação está. Veja [o que é recolhido](#usage-data).'],
         offline: ['Algumas nem sequer a pedem', 'Com “{gpay}”, são estas: {offline}.']
       }
@@ -200,7 +200,7 @@ module.exports = {
       title: 'O que mostra cada número',
       alt: 'O ecrã do Pacer ao quilómetro 5 do exemplo.',
       dist: ['Distância', 'O que já percorreu.'],
-      own: ['O seu ritmo', 'Alterna entre o seu ritmo médio ({avg}) e o deste momento ({now}).'],
+      own: ['O seu ritmo', 'Alterna entre o seu ritmo médio ({avg}) e o atual ({now}).'],
       left: ['O que falta', 'A distância que resta e o seu tempo final, se mantiver o ritmo médio.'],
       need: ['O ritmo necessário', 'Daqui até ao fim. É este que deve seguir.'],
       gap: ['À frente ou atrás', 'Quanto tempo antes ou depois do objetivo deverá terminar. Verde com − quer dizer à frente; vermelho com +, atrás.'],
@@ -299,7 +299,7 @@ module.exports = {
       distances: {
         title: 'Escolha as distâncias',
         text: 'De origem, vem com 5, 10, 15, 21,1 e 42,2 km. Se é isso que quer, salte este passo. Para as mudar, abra o Live Time Predictor na aplicação Connect IQ, no telemóvel, e toque em <b>Definições</b>. Escolha quantas quer no ecrã, até 5, e escreva cada uma em metros.',
-        note: 'Também há até 3 alertas: de tantos em tantos minutos ou metros, o relógio vibra e mostra a mensagem que escreveu, por exemplo, um lembrete para beber água.',
+        note: 'Também pode criar até 3 alertas: de tantos em tantos minutos ou metros, o relógio vibra e mostra a mensagem que escreveu, por exemplo, um lembrete para beber água.',
         alt: 'As definições no telemóvel: 5 distâncias no ecrã, de 5000, 10000, 15000, 21097 e 42195 metros.'
       },
       add: {
@@ -329,15 +329,15 @@ module.exports = {
     intro: 'A família e os amigos acompanham a sua atividade a partir de qualquer lugar, em qualquer telemóvel ou computador. Não precisam de aplicação nem de conta, só de uma página e do seu Track ID.',
     sports: 'Não serve só para correr. O Tracker funciona em qualquer atividade que meça a distância, como andar de bicicleta, caminhar ou fazer trilhos.',
     race: {
-      label: 'Exemplo: o que os seus fãs veem enquanto corre 10 km',
-      alt: 'Um telemóvel com a página que os seus fãs abrem, aos 4,81 km do exemplo: 25:00, ritmo médio de 5:11 por km, estado “A gravar” e a próxima atualização dentro de 5:00.',
+      label: 'Exemplo: o que a família e os amigos veem enquanto corre 10 km',
+      alt: 'Um telemóvel com a página que a família e os amigos abrem, aos 4,81 km do exemplo: 25:00, ritmo médio de 5:11 por km, estado “A gravar” e a próxima atualização dentro de 5:00.',
       says: [
         'Começa. A cada 5 minutos, o relógio envia os seus números.',
         'A primeira atualização: 0,95 km em 5:00.',
         'Continua, e a página faz a contagem decrescente até à próxima.',
-        'Aos 25 minutos, os seus fãs veem 4,81 km a 5:11 por km.',
+        'Aos 25 minutos, a família e os amigos veem 4,81 km a 5:11 por km.',
         'Não têm de fazer nada. Os números mudam sozinhos.',
-        'Feito: 10 km em 50:30. Os seus fãs também já sabem.'
+        'Feito: 10 km em 50:30. A família e os amigos também já sabem.'
       ]
     },
     steps: {
@@ -355,12 +355,12 @@ module.exports = {
       },
       share: {
         title: 'Partilhe o seu Track ID',
-        text: 'Abra a atividade e percorra os ecrãs até ao do Tracker. O código que lá está é o seu Track ID. Envie-o aos seus fãs, com o endereço <b>apps.mmendelson.com/tracker</b>. É sempre o mesmo em todas as atividades, por isso só faz isto uma vez.',
+        text: 'Abra a atividade e percorra os ecrãs até ao do Tracker. O código que lá está é o seu Track ID. Envie-o a quem quiser, com o endereço <b>apps.mmendelson.com/tracker</b>. É sempre o mesmo em todas as atividades, por isso só faz isto uma vez.',
         note: 'Quer um novo? No telemóvel, abra o Tracker na aplicação Connect IQ, toque em Definições e ligue a opção para gerar um novo Track ID. A sua próxima atividade recebe-o, e a opção desliga-se sozinha, para que o novo se mantenha.',
         alt: 'O relógio mostra Track Id: 7K2QX. O código segue para um amigo numa mensagem, com o endereço da página.'
       },
       follow: {
-        title: 'Os seus fãs escrevem-no na página',
+        title: 'A família e os amigos escrevem-no na página',
         text: 'Abrem a página, escrevem o seu Track ID e tocam em <b>{track}</b>. É só isso. A partir daí, a página atualiza-se sozinha a cada 5 minutos.',
         note: 'Quando inicia uma atividade, os primeiros números podem demorar até 10 minutos a aparecer.',
         alt: 'Na página, um amigo escreve 7K2QX e toca em “Acompanhar”. Os números da atividade chegam e mudam a cada 5 minutos.'
@@ -368,12 +368,12 @@ module.exports = {
       go: {
         title: 'Comece',
         text: 'Inicie a atividade e leve o telemóvel consigo, ligado ao relógio e à Internet. É o telemóvel que envia os seus números.',
-        note: 'No fim, espere cerca de 5 minutos entre parar e guardar, para os seus fãs receberem os números finais. Podem vê-los durante 24 horas, no máximo.',
+        note: 'No fim, espere cerca de 5 minutos entre parar e guardar, para a família e os amigos receberem os números finais. Podem vê-los durante 24 horas, no máximo.',
         alt: 'O relógio passa de outro ecrã de dados para o que tem o Track ID.'
       }
     },
     parts: {
-      title: 'O que os seus fãs veem',
+      title: 'O que a família e os amigos veem',
       alt: 'Os números da página aos 4,81 km do exemplo.',
       next: ['Próxima atualização', 'Quanto falta para a página trazer sozinha novos números.'],
       clock: ['Hora no relógio', 'Quando o relógio enviou estes números. Se estiver noutro fuso horário, é a sua hora, não a deles.'],
@@ -388,7 +388,7 @@ module.exports = {
   },
   'live-predictor-premium': {
     title: 'Como utilizar o Live Predictor Premium?',
-    intro: 'Escolha até 5 objetivos, cada um uma distância ou um tempo. O ecrã mostra o seu tempo em cada distância e até onde chega em cada tempo, com base no que fez até agora.',
+    intro: 'Escolha até 5 objetivos. Cada um pode ser uma distância ou um tempo. O ecrã mostra o seu tempo em cada distância e até onde chega em cada tempo, com base no que fez até agora.',
     sports: 'Não serve só para correr. O Live Predictor Premium funciona em qualquer atividade que meça a distância, como andar de bicicleta, caminhar ou fazer trilhos, e mostra o ritmo ou a velocidade no ecrã.',
     race: {
       label: 'Exemplo: 5 km, 30 minutos e 10 km na mesma corrida',
@@ -432,7 +432,7 @@ module.exports = {
       title: 'O que mostra cada número',
       alt: 'O ecrã do Live Predictor Premium aos 5,4 km do exemplo.',
       dist: ['Distância', 'O que já percorreu.'],
-      own: ['O seu ritmo', 'A sua média ({avg}). Verde quando, neste momento, vai mais depressa do que ela; vermelho quando vai mais devagar. Nas definições, pode pôr aqui o ritmo deste momento ({now}) ou os dois à vez.'],
+      own: ['O seu ritmo', 'A sua média ({avg}). Verde quando, neste momento, vai mais depressa do que ela; vermelho quando vai mais devagar. Nas definições, pode pôr aqui o ritmo atual ({now}) ou os dois à vez.'],
       reached: ['Um objetivo já alcançado', 'Fica verde, e o seu resultado mantém-se no ecrã.'],
       byTime: ['Um tempo por alcançar', 'Até onde chega nesse tempo, se mantiver o ritmo médio.'],
       byDistance: ['Uma distância por alcançar', 'O seu tempo nessa distância, se mantiver o ritmo médio.'],
@@ -451,7 +451,7 @@ module.exports = {
         'Acelera para 4:50. Agora chega para todos, e ficam brancos.',
         '5 km em 25:40. O primeiro objetivo fica verde, com o seu tempo.',
         'A 5:06 por km, consegue os 52:00. Para os 50:00, não chega.',
-        'Os 50 minutos esgotam-se aos 9,77 km. Esse objetivo termina a vermelho.',
+        'Os 50 minutos esgotam-se aos 9,77 km. Esse objetivo continua a vermelho.',
         'O outro continua ao seu alcance.',
         '10 km em 51:10. Dois objetivos em três.'
       ]
@@ -485,7 +485,7 @@ module.exports = {
       title: 'O que mostra cada número',
       alt: 'O ecrã do Live Pace Speed Calculator aos 7 km do exemplo.',
       dist: ['Distância', 'O que já percorreu.'],
-      own: ['O seu ritmo', 'Alterna entre a sua média ({avg}) e o ritmo deste momento ({now}). Vermelho quando vai mais devagar do que a sua média.'],
+      own: ['O seu ritmo', 'Alterna entre a sua média ({avg}) e o ritmo atual ({now}). Vermelho quando vai mais devagar do que a sua média.'],
       reached: ['Um objetivo já alcançado', 'Fica verde e mostra o seu tempo.'],
       enough: ['Um objetivo a branco', 'O ritmo que exige daqui para a frente. Branco quer dizer que, neste momento, vai suficientemente depressa. A linha de cima alterna entre a distância e o tempo do objetivo.'],
       faster: ['Um objetivo a vermelho', 'Precisa de ir mais depressa do que vai agora. Se o tempo se esgotar antes de lá chegar, fica vermelho e mostra até onde chegou.'],
@@ -501,7 +501,7 @@ module.exports = {
       alt: 'Um relógio com o mostrador Football Matches às 17:40: Harbor 2–1 Oakvale, em direto, minuto 86, último golo de Costa.',
       slider: 'Tempo',
       says: [
-        'Antes do jogo, vê quem joga a seguir e quando.',
+        'Antes do jogo, vê quem joga e quando.',
         'Meia hora antes, começa a contagem decrescente.',
         'Pontapé de saída. Vê o minuto, o resultado e quem marcou.',
         'Intervalo.',
@@ -571,7 +571,7 @@ module.exports = {
       ]],
       premium: ['Premium', [
         'Três disposições, com ou sem imagem de fundo.',
-        'Mais para mostrar: frequência cardíaca, bateria, passos, a próxima maré e outros números do seu dia.',
+        'Mais para mostrar: frequência cardíaca, bateria, passos, a próxima maré alta ou baixa e outros números do seu dia.',
         'Escolhe que atividade fica no ecrã e o que quer ver dela.'
       ]],
       note: 'São duas aplicações separadas. Se passar de uma para a outra, obtenha um código e volte a ligar o Strava na nova.'
@@ -625,7 +625,7 @@ module.exports = {
         activity: ['No Premium, está definido para seguir as suas atividades?', 'Nas definições, <b>{activity}</b> tem de estar em <b>{latest}</b>. Se não estiver, fica na que escolheu.'],
         code: ['Há um código com 4 caracteres no relógio?', 'Então, o Strava não está ligado. Abra {page}, escreva o código que está agora no ecrã e deixe as caixas marcadas no Strava.'],
         stopped: ['Funcionava e deixou de funcionar?', 'Abra {page} e toque em <b>Reconnect with Strava</b>. Para isso, não precisa de código. Se o relógio mostrar um novo, escreva-o aí.'],
-        kzl: ['Pede um código do kzl.io?', 'Esse é outro código: o seu teste grátis do Premium terminou. Veja [como resolver uma compra ou um teste grátis](#purchase-and-trial).'],
+        kzl: ['Pede um código do kzl.io?', 'Esse é outro código: o seu teste grátis do Premium terminou. Veja [como resolver um problema com a compra ou o teste grátis](#purchase-and-trial).'],
         help: ['Ainda nada?', 'Escreva-me. Na página da aplicação, na loja Connect IQ, use a opção para comunicar um problema e indique qual é o seu relógio.']
       }
     }
@@ -644,11 +644,11 @@ module.exports = {
     },
     apps: {
       'live-time-predictor': ['O seu tempo final em até 5 distâncias ao mesmo tempo, se mantiver o ritmo médio.', 'não tem um tempo em mente e só quer ver onde chega com o ritmo de hoje.'],
-      'live-predictor-premium': ['O mesmo e, além disso, até onde chega num tempo definido. Também pode mostrar a velocidade e o ritmo deste momento.', 'o seu objetivo é um tempo, como um teste de 12 minutos ou uma hora de bicicleta, ou quer esses extras.'],
+      'live-predictor-premium': ['O mesmo e, além disso, até onde chega num tempo definido. Também pode mostrar a velocidade e o ritmo atual.', 'o seu objetivo é um tempo, como um teste de 12 minutos ou uma hora de bicicleta, ou quer esses extras.'],
       pacer: ['Uma distância e um tempo a cumprir. Mostra o ritmo de que precisa a partir daqui e quanto vai à frente ou atrás.', 'tem um só objetivo: terminar em determinado tempo.'],
       'split-pacer-pro': ['Um objetivo para a meta e até 4 parciais pelo caminho, cada uma com o seu tempo ou ritmo.', 'o seu ritmo muda pelo caminho, como num percurso com subidas, ou tem um plano para cada parte.'],
       'live-pace-speed-calculator': ['Até 5 objetivos lado a lado, com o ritmo que cada um exige. Vê num instante para quais vai suficientemente depressa.', 'tem mais do que um objetivo em mente, como um tempo seguro e outro de sonho.'],
-      tracker: ['Uma página onde qualquer pessoa com o seu código vê a distância, o tempo e o ritmo, a cada 5 minutos.', 'a família e os amigos querem acompanhar a sua atividade à distância.']
+      tracker: ['Uma página onde qualquer pessoa com o seu código vê a distância, o tempo e o ritmo, atualizados a cada 5 minutos.', 'a família e os amigos querem acompanhar a sua atividade à distância.']
     },
     notes: { finish: 'O Live Predictor Premium faz tudo o que o Live Time Predictor faz, por isso só precisa de um dos dois.' }
   },
@@ -664,8 +664,8 @@ module.exports = {
       unit: 'Como o relógio mostra a que velocidade vai.',
       invert: 'Preto sobre branco, em vez de branco sobre preto.',
       heart: 'Um arco colorido à volta do ecrã, com a sua frequência cardíaca e a zona em que está. Só existe nos ecrãs redondos a cores.',
-      window: 'O ritmo deste momento é a média dos últimos segundos, e aqui escolhe quantos. Com mais segundos, fica mais estável; com menos, reage mais depressa.',
-      rotate: 'Para quando tem mais objetivos do que os que cabem no ecrã. Depois de cumprir todos os que vê, o primeiro dá lugar ao seguinte da sua lista.',
+      window: 'O ritmo atual é a média dos últimos segundos, e aqui escolhe quantos. Com mais segundos, fica mais estável; com menos, reage mais depressa.',
+      rotate: 'Útil quando tem mais objetivos do que os que cabem no ecrã. Depois de cumprir todos os que vê, o primeiro dá lugar ao seguinte da sua lista.',
       count: 'Quantos vê ao mesmo tempo. Com menos, os números ficam maiores.',
       alert: 'O relógio vibra e mostra uma mensagem de tempos a tempos, por exemplo, como lembrete para beber água. Pode ter até 3.',
       message: 'O que o alerta diz. Aparece ao lado da palavra {time}, por isso escreva pouco.',
@@ -676,10 +676,10 @@ module.exports = {
     pacer: {
       distance: 'Que distância vai fazer, em metros. 10 km são 10000.',
       time: 'O tempo que quer fazer. Para 50 minutos, é 0, 50 e 0.',
-      swap: 'O ritmo médio e o deste momento alternam no ecrã. Aqui escolhe quantos segundos fica cada um.',
+      swap: 'O ritmo médio e o atual alternam no ecrã. Aqui escolhe quantos segundos fica cada um.',
       summary: 'Quando guarda a atividade, o Garmin Connect fica com o seu objetivo, o tempo final e o ritmo médio.',
-      laps: 'Para quando o relógio e as placas do percurso não coincidem. Prima o botão Lap ao passar por uma placa, e a distância sobe para a volta completa seguinte. Desligue as voltas automáticas na atividade, porque fazem o mesmo.',
-      near: 'Com esta também ligada, o botão Lap passa para a volta completa mais próxima, para cima ou para baixo. Ajuda quando o relógio lá chega antes da placa.',
+      laps: 'Útil quando o relógio e as placas do percurso não coincidem. Prima o botão Lap ao passar por uma placa, e a distância sobe para a volta completa seguinte. Desligue as voltas automáticas na atividade, porque fazem o mesmo.',
+      near: 'Com esta opção também ligada, o botão Lap passa para a volta completa mais próxima, para cima ou para baixo. Ajuda quando o relógio vai um pouco à frente das placas.',
       lap: 'A distância entre as placas. 1000 é uma por quilómetro.',
       countdown: 'Mostra o tempo que falta até ao seu objetivo, em vez da distância que falta.',
       note: 'Alguns relógios têm menos definições. Os mais antigos só têm a distância e o tempo.'
@@ -687,32 +687,32 @@ module.exports = {
     'split-pacer-pro': {
       distance: 'Que distância vai fazer, em metros. 10 km são 10000.',
       usePace: 'Como define o objetivo para a meta. Desligado, é o tempo que está abaixo. Ligado, é o ritmo.',
-      time: 'O tempo que quer fazer, quando escolhe o tempo. Para 50 minutos, é 0, 50 e 0.',
-      pace: 'O seu ritmo médio por quilómetro, da partida à meta, quando escolhe o ritmo.',
+      time: 'O tempo que quer fazer, quando o objetivo é um tempo. Para 50 minutos, é 0, 50 e 0.',
+      pace: 'O seu ritmo médio por quilómetro, da partida à meta, quando o objetivo é um ritmo.',
       count: 'Quantas parciais quer até à meta. Com 0, há só a meta. Em alguns relógios, o máximo é 2.',
       split: 'A que distância da partida fica a parcial, em metros. Comece pela mais próxima.',
       splitUsePace: 'Como define o objetivo desta parcial. Desligado, é um tempo. Ligado, é um ritmo.',
       splitGoal: 'Quando quer lá chegar, sempre a contar da partida: um tempo ou um ritmo médio. Só conta o que escolheu acima.'
     },
     'live-time-predictor': {
-      record: 'O Garmin Connect recebe um gráfico de cada previsão, do início ao fim. Ligue esta opção para guardar só os seus tempos finais.',
+      record: 'O Garmin Connect guarda um gráfico de cada previsão, do início ao fim. Ligue esta opção para guardar só os seus tempos finais.',
       distance: 'A distância em que quer saber o seu tempo final, em metros. 10 km são 10000. Não usa as 5? Deixe as outras como estão.',
-      rotate: 'Para quando tem mais distâncias do que as que cabem no ecrã. Depois de completar todas as que vê, a primeira dá lugar à seguinte da sua lista.'
+      rotate: 'Útil quando tem mais distâncias do que as que cabem no ecrã. Depois de completar todas as que vê, a primeira dá lugar à seguinte da sua lista.'
     },
     tracker: {
       id: 'O código que partilha, o mesmo que vê no relógio. Se disser <b>undefined</b>, abra uma vez uma atividade com o Tracker e volte aqui.',
       newId: 'A sua próxima atividade recebe um novo Track ID. Depois, esta opção desliga-se sozinha, para que o novo se mantenha.'
     },
     'live-predictor-premium': {
-      record: 'O Garmin Connect recebe um gráfico de cada previsão, do início ao fim. Ligue esta opção para guardar só os seus resultados finais.',
+      record: 'O Garmin Connect guarda um gráfico de cada previsão, do início ao fim. Ligue esta opção para guardar só os seus resultados finais.',
       useTime: 'O que é este objetivo. Desligado, é uma distância, e vê quando lá chega. Ligado, é um tempo, e vê até onde chega.',
       distance: 'O objetivo, quando é uma distância. É em metros: 10 km são 10000.',
       time: 'O objetivo, quando é um tempo. Para meia hora, é 0, 30 e 0.',
-      window: 'O ritmo deste momento é a média dos últimos segundos, e aqui escolhe quantos. É o que deixa o seu ritmo a verde ou a vermelho. Com mais segundos, fica mais estável; com menos, reage mais depressa.',
+      window: 'O ritmo atual é a média dos últimos segundos, e aqui escolhe quantos. É o que deixa o seu ritmo a verde ou a vermelho. Com mais segundos, fica mais estável; com menos, reage mais depressa.',
       after: 'Quantos segundos passam até começarem os gráficos no Garmin Connect. De origem, vem com 10 ou 60, consoante o botão que usou na loja.',
-      mode: 'O que vê como o seu ritmo: a média ({avg}), o deste momento ({now}) ou os dois à vez.',
+      mode: 'O que vê como o seu ritmo: a média ({avg}), o atual ({now}) ou os dois à vez.',
       swap: 'Quando os dois alternam, quantos segundos fica cada um.',
-      noTotal: 'O Garmin Connect recebe também um gráfico do tempo e da distância juntos. Ligue esta opção para o deixar de fora.',
+      noTotal: 'O Garmin Connect guarda também um gráfico do tempo e da distância juntos. Ligue esta opção para o deixar de fora.',
       nothing: 'Nada segue para o Garmin Connect. No relógio, tudo funciona da mesma forma.',
       note: 'Alguns relógios têm menos definições: até 3 objetivos e sem alertas.'
     },
@@ -725,7 +725,7 @@ module.exports = {
       seconds: 'Mostra os segundos ao lado da hora, enquanto está a olhar para o relógio.',
       format: 'O formato que o relógio usa, ou sempre 24 horas, ou sempre AM e PM.',
       previous: 'O último resultado fica no ecrã, por cima do próximo jogo.',
-      sides: 'Os dois números por baixo da data. Escolha passos, calorias, o tempo que faz, a próxima maré e outros. A lista depende do que o seu relógio mede.',
+      sides: 'Os dois números por baixo da data. Escolha passos, calorias, o tempo que faz, a próxima maré alta ou baixa e outros. A lista depende do que o seu relógio mede.',
       note: 'Os ecrãs mais pequenos têm menos espaço, por isso alguns relógios não têm os nomes completos ou o jogo anterior.'
     },
     'route-silhouette': {
@@ -743,7 +743,7 @@ module.exports = {
       layout: 'Como o ecrã está organizado.',
       activity: 'Que atividade vê. Siga sempre a mais recente, fique na que está lá agora ou mostre uma que escolha com um link.',
       link: 'O endereço da atividade que escolheu, para a opção acima. Cole o link de uma das suas próprias atividades do Strava. Só se pode fazer no telemóvel.',
-      fields: 'O que mostra cada número ao lado do percurso. Pode ser sobre a atividade, como a distância, o ritmo e o tempo, ou sobre o seu dia, como os passos, a frequência cardíaca e a próxima maré.',
+      fields: 'O que mostra cada número ao lado do percurso. Pode ser sobre a atividade, como a distância, o ritmo e o tempo, ou sobre o seu dia, como os passos, a frequência cardíaca e a próxima maré alta ou baixa.',
       bottom: 'Os três números em baixo, da mesma lista. Escolha <b>{none}</b> para deixar um de fora.',
       separators: 'As linhas finas entre as partes do ecrã.',
       show: 'Qual dos dois vê onde diz <b>{paceSpeed}</b>.',
@@ -760,9 +760,9 @@ module.exports = {
     'live-pace-speed-calculator': {
       count: 'Quantos objetivos vê ao mesmo tempo. Com menos, os números ficam maiores. De origem, vem com 3 ou 5, consoante o botão que usou na loja.',
       goal: 'Um objetivo é uma distância, em metros, e o tempo em que a quer fazer.',
-      rotate: 'Para quando tem mais objetivos do que os que cabem no ecrã. Quando todos os que vê estiverem concluídos, o primeiro dá lugar ao seguinte da sua lista.',
-      window: 'O ritmo deste momento é a média dos últimos segundos, e aqui escolhe quantos. É o que deixa um objetivo a branco ou a vermelho. Com mais segundos, fica mais estável; com menos, reage mais depressa.',
-      swap: 'Quantos segundos fica cada um quando dois alternam: o ritmo médio e o deste momento, ou a distância e o tempo de um objetivo.'
+      rotate: 'Útil quando tem mais objetivos do que os que cabem no ecrã. Quando todos os que vê estiverem concluídos, o primeiro dá lugar ao seguinte da sua lista.',
+      window: 'O ritmo atual é a média dos últimos segundos, e aqui escolhe quantos. É o que deixa um objetivo a branco ou a vermelho. Com mais segundos, fica mais estável; com menos, reage mais depressa.',
+      swap: 'Quantos segundos fica cada um quando dois alternam: o ritmo médio e o atual, ou a distância e o tempo de um objetivo.'
     }
   }
 };

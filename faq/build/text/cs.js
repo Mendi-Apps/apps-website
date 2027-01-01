@@ -141,7 +141,7 @@ module.exports = {
       intro: 'Protože potřebuje něco, co v hodinkách není. Spojení jde přes telefon a důvody jsou jen tři.',
       list: {
         license: ['Aby se postarala o licenci', 'Potřebuje ho každá aplikace nainstalovaná přes „{try}“, aby mohla odpočítávat zkušební dobu a po zaplacení se odemknout.'],
-        data: ['Aby něco získala zvenčí', 'Vaši trasu ze Stravy, skóre zápasu nebo příští příliv na ciferníku. Tracker díky němu ukazuje vaši aktivitu lidem, kteří vás sledují.'],
+        data: ['Aby něco získala zvenčí', 'Vaši trasu ze Stravy, skóre zápasu nebo příští příliv na ciferníku. Tracker přes internet ukazuje vaši aktivitu lidem, kteří vás sledují.'],
         usage: ['Aby odeslala krátký záznam o používání', 'Třeba na jakých hodinkách aplikace běží. Podívejte se, [co se shromažďuje](#usage-data).'],
         offline: ['Některé o něj ani nežádají', 'S tlačítkem „{gpay}“ jsou to {offline}.']
       }
@@ -274,13 +274,13 @@ module.exports = {
   },
   'live-time-predictor': {
     title: 'Jak se používá Live Time Predictor?',
-    intro: 'Ukazuje váš výsledný čas až na 5 vzdálenostech najednou, ještě než tam doběhnete. Padne dnes rekord? Uvidíte, jak se blíží.',
+    intro: 'Ukazuje váš výsledný čas pro až 5 vzdáleností najednou, ještě než tam doběhnete. Padne dnes rekord? Uvidíte, jak se blíží.',
     sports: 'Nejen na běh. Live Time Predictor funguje u každé aktivity, která měří vzdálenost, třeba na kole, při chůzi nebo na túře.',
     race: {
       label: 'Příklad: běh na 10 km s osobním rekordem 52:00',
       alt: 'Hodinky s Live Time Predictor na 6. km, v čase 31:30. 5 km je zeleně, za 26:30. Odhaduje 52:30 na 10 km, 1:18:45 na 15 km, 1:50:45 na 21,1 km a 3:41:31 na 42,2 km.',
       says: [
-        'Začínáte zvolna. Když to tak půjde dál, dáte 10 km asi za 55 minut.',
+        'Začínáte zvolna. Když to tak půjde dál, 10 km zvládnete asi za 55 minut.',
         'Zrychlíte na 5:00 na km a všechny odhady začnou klesat.',
         '5 km za 26:30. Zezelená a váš čas tam zůstane.',
         'Odhad na 10 km dál klesá. Už je pod 53 minutami.',
@@ -394,7 +394,7 @@ module.exports = {
       label: 'Příklad: 5 km, 30 minut a 10 km v jednom běhu',
       alt: 'Hodinky s Live Predictor Premium na 5,4 km, v čase 28:06. 5 km je zeleně, za 26:10. Odhaduje 5,77 km za 30 minut a 52:02 na 10 km.',
       says: [
-        'Začínáte zvolna. Když to tak půjde dál, dáte 10 km asi za 53 minut.',
+        'Začínáte zvolna. Když to tak půjde dál, 10 km zvládnete asi za 53 minut.',
         'Zrychlíte na 4:50 na km a všechny tři se zlepší.',
         'První cíl: 5 km za 26:10. Zezelená a zůstane tam.',
         'Další je čas. Kam se dostanete za 30 minut?',
@@ -451,7 +451,7 @@ module.exports = {
         'Zrychlíte na 4:50. To už stačí na všechny a zbělají.',
         '5 km za 25:40. První cíl zezelená i s vaším časem.',
         'S tempem 5:06 na km stihnete 52:00. Na 50:00 to nestačí.',
-        '50 minut uplyne na 9,77 km. Tenhle cíl skončí červeně.',
+        '50 minut uplyne na 9,77 km. Tenhle cíl zůstane červený.',
         'Druhý máte pořád na dosah.',
         '10 km za 51:10. Dva cíle ze tří.'
       ]
@@ -550,7 +550,7 @@ module.exports = {
   },
   'route-silhouette': {
     title: 'Jak se používá Route Silhouette?',
-    intro: 'Vydejte se běhat, na kole nebo na túru a obrys vaší trasy se objeví na ciferníku i se vzdáleností, tempem a časem. Přijde ze Stravy, sám od sebe.',
+    intro: 'Vyrazte si zaběhat, na kolo nebo na túru, a obrys vaší trasy se objeví na ciferníku i se vzdáleností, tempem a časem. Přijde ze Stravy, sám od sebe.',
     also: 'Jsou dvě verze, jedna zdarma a jedna Premium. Nastavují se stejně, takže tato odpověď platí pro obě.',
     race: {
       label: 'Příklad: od aktivity k ciferníku',
@@ -632,7 +632,7 @@ module.exports = {
   },
   'which-data-field': {
     title: 'Které datové pole mám použít?',
-    has: 'K čemu se hodí které, hezky vedle sebe',
+    has: 'K čemu se hodí které, přehledně vedle sebe',
     intro: 'Začněte tím, co chcete při aktivitě vědět. Všechna fungují všude, kde se měří vzdálenost, nejen při běhu.',
     free: 'Zdarma',
     when: 'Hodí se, když',
@@ -643,7 +643,7 @@ module.exports = {
       fans: 'Můžou mě ostatní sledovat?'
     },
     apps: {
-      'live-time-predictor': ['Váš výsledný čas až na 5 vzdálenostech najednou, pokud udržíte průměrné tempo.', 'nemáte v hlavě konkrétní čas a chcete jen vidět, kam vás dnešní tempo dovede.'],
+      'live-time-predictor': ['Váš výsledný čas pro až 5 vzdáleností najednou, pokud udržíte průměrné tempo.', 'nemáte v hlavě konkrétní čas a chcete jen vidět, kam vás dnešní tempo dovede.'],
       'live-predictor-premium': ['Totéž a navíc i to, kam se dostanete za daný čas. Umí ukázat i rychlost a tempo právě teď.', 'je vaším cílem čas, třeba 12minutový test nebo hodina na kole, nebo chcete tyto funkce navíc.'],
       pacer: ['Jedna vzdálenost a jeden cílový čas. Ukazuje tempo, které od této chvíle potřebujete, a jaký máte náskok nebo ztrátu.', 'máte jeden cíl: být v cíli v určitém čase.'],
       'split-pacer-pro': ['Konečný cíl a až 4 mezičasy na trase, každý s vlastním časem nebo tempem.', 'se vaše tempo cestou mění, třeba na kopcovité trase, nebo máte plán pro každý úsek.'],
@@ -721,12 +721,12 @@ module.exports = {
       competition: 'Liga nebo pohár, u příštího zápasu i u toho, který se právě hraje.',
       venue: 'Stadion příštího zápasu, pokud je známý.',
       kickoff: 'Kdy začíná váš příští zápas.',
-      teams: 'Celá jména týmů. Vypněte to, pokud chcete vidět jen tři písmena.',
+      teams: 'Celé názvy týmů. Vypněte to, pokud chcete vidět jen tři písmena.',
       seconds: 'Ukazuje sekundy vedle času, když se na hodinky díváte.',
       format: 'Formát nastavený v hodinkách, nebo vždy 24 hodin, nebo vždy AM a PM.',
       previous: 'Poslední výsledek zůstane na obrazovce, nad příštím zápasem.',
       sides: 'Dvě čísla pod datem. Vyberte si kroky, kalorie, počasí, příští příliv a další. Seznam závisí na tom, co vaše hodinky měří.',
-      note: 'Na menších displejích je méně místa, takže na některých hodinkách nejsou celá jména nebo předchozí zápas.'
+      note: 'Na menších displejích je méně místa, takže na některých hodinkách nejsou celé názvy nebo předchozí zápas.'
     },
     'route-silhouette': {
       title: 'K čemu slouží jednotlivá nastavení verze zdarma',

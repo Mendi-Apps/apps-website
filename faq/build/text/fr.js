@@ -28,7 +28,7 @@ module.exports = {
         },
         field: {
           title: 'Un champ de données : donnez-lui un écran',
-          text: 'Ce n’est pas une application que l’on ouvre. Il vit dans une activité, sur un écran que vous ajoutez. Avec Pacer, par exemple :',
+          text: 'Ce n’est pas une application que l’on ouvre. Il s’affiche pendant une activité, sur un écran que vous ajoutez. Avec Pacer, par exemple :',
           note: 'Garmin permet d’utiliser jusqu’à 2 champs de données Connect IQ à la fois.',
           alt: 'Sur la montre : maintenez MENU enfoncé, ouvrez les réglages d’une activité, ajoutez un écran de données à 1 champ et choisissez Pacer.'
         },
@@ -41,7 +41,7 @@ module.exports = {
       },
       list: {
         empty: ['Le cadran est là, mais sans parcours ou sans match', 'Il reste à connecter votre montre à Strava, ou à choisir vos équipes. Voyez [que faire dans Route Silhouette](#route-silhouette-trouble) et [dans Football Matches](#football-matches-code).'],
-        asks: ['L’application est là, mais elle demande un code de kzl.io', 'L’essai gratuit est terminé. Voyez [comment régler un achat ou un essai gratuit](#purchase-and-trial).']
+        asks: ['L’application est là, mais elle demande un code de kzl.io', 'L’essai gratuit est terminé. Voyez [comment résoudre un problème d’achat ou d’essai gratuit](#purchase-and-trial).']
       }
     },
     'look-and-options': {
@@ -82,20 +82,20 @@ module.exports = {
       },
       notes: [
         'Garmin Pay est aussi le nom du portefeuille qui sert à payer sans contact dans les magasins. Vous n’en avez pas besoin sur votre montre pour acheter une application.',
-        'Vous hésitez encore ? Prenez ce qui vous arrange : l’application est la même. Si votre montre n’est pas sur l’une des pages, essayez l’autre. Et si vous avez déjà acheté l’application, voyez [comment régler un achat ou un essai gratuit](#purchase-and-trial).'
+        'Vous hésitez encore ? Prenez ce qui vous arrange : l’application est la même. Si votre montre n’est pas sur l’une des pages, essayez l’autre. Et si vous avez déjà acheté l’application, voyez [comment résoudre un problème d’achat ou d’essai gratuit](#purchase-and-trial).'
       ]
     },
     'purchase-and-trial': {
-      title: 'Comment régler un achat ou un essai gratuit ?',
+      title: 'Comment résoudre un problème d’achat ou d’essai gratuit ?',
       has: 'Codes, paiements, reçus et remboursements',
       intro: 'Cherchez ce qui vous arrive. Certaines réponses dépendent du bouton que vous avez utilisé dans la boutique : « {try} » passe par Kiezel Pay, et « {gpay} » par Garmin.',
       list: {
         over: ['Ma montre affiche un code de kzl.io', 'Vos {h} heures gratuites sont écoulées. Pour garder l’application, ouvrez [kzl.io/code](https://kzl.io/code), saisissez le code affiché sur votre montre et payez là. Gardez la montre connectée au téléphone : elle se déverrouille toute seule en 5 minutes au plus. Vous n’en voulez pas ? Supprimez simplement l’application. Rien n’est jamais débité automatiquement.'],
         expired: ['Le code ne fonctionne pas', 'Chaque code est valable une heure. Redémarrez votre montre pour en obtenir un nouveau, et vérifiez que vous avez saisi celui qui est à l’écran en ce moment.'],
         other: ['Je préfère payer de l’autre façon', 'Réinstallez l’application avec l’autre bouton de la boutique, et supprimez la première. Voici [la comparaison des deux](#trial-or-not).'],
-        paid: ['J’ai déjà payé, et elle demande encore un code', 'Ouvrez [kzl.io/unlock](https://kzl.io/unlock) et saisissez le code affiché sur votre montre et l’adresse e-mail utilisée pour payer. Ce doit être la même adresse. C’était un lot d’applications (bundle) ? Voyez [comment déverrouiller celles du lot](#bundle).'],
+        paid: ['J’ai déjà payé, mais la montre demande encore un code', 'Ouvrez [kzl.io/unlock](https://kzl.io/unlock) et saisissez le code affiché sur votre montre et l’adresse e-mail utilisée pour payer. Ce doit être la même adresse. C’était un lot d’applications (bundle) ? Voyez [comment déverrouiller celles du lot](#bundle).'],
         none: ['J’ai payé dans la boutique et je n’ai reçu aucun code', 'Vous n’en avez pas besoin. Avec « {gpay} », l’application est déjà déverrouillée. Si c’est Route Silhouette ou Football Matches qui affiche un code, cela n’a rien à voir avec le paiement : il sert à [connecter Strava](#route-silhouette-strava) ou à [choisir vos équipes](#football-matches-teams).'],
-        receipt: ['Il me faut un ancien achat ou son reçu', 'Avec Kiezel Pay, c’est sur [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Avec Garmin, ouvrez l’application Connect IQ, touchez votre photo de profil, puis allez dans l’historique des achats.'],
+        receipt: ['Je cherche un ancien achat ou son reçu', 'Avec Kiezel Pay, c’est sur [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Avec Garmin, ouvrez l’application Connect IQ, touchez votre photo de profil, puis allez dans l’historique des achats.'],
         back: ['Je veux un remboursement', 'Avec Kiezel Pay, écrivez à [leur assistance](https://kiezelpay.com/contact) dans les 30 jours. Avec Garmin, vous avez 48 heures : dans l’historique des achats de l’application Connect IQ, choisissez l’application, signalez un problème et demandez un remboursement.'],
         free: ['Quelles applications sont gratuites ?', '{free}. Il n’y a rien à déverrouiller.']
       }
@@ -140,8 +140,8 @@ module.exports = {
       has: 'À quoi il sert, et lesquelles s’en passent',
       intro: 'Parce qu’elle a besoin de quelque chose qui n’est pas sur votre montre. La connexion passe par votre téléphone, et il n’y a que trois raisons.',
       list: {
-        license: ['Pour gérer votre licence', 'Toutes les applications installées avec « {try} » en ont besoin, pour décompter l’essai gratuit et se déverrouiller quand vous payez.'],
-        data: ['Pour aller chercher quelque chose à l’extérieur', 'Votre parcours depuis Strava, le score d’un match ou la prochaine marée sur un cadran. Tracker s’en sert pour montrer votre activité à ceux qui vous suivent.'],
+        license: ['Pour gérer votre licence', 'Toutes les applications installées avec « {try} » en ont besoin, pour mesurer la durée de l’essai gratuit et se déverrouiller quand vous payez.'],
+        data: ['Pour aller chercher quelque chose sur Internet', 'Votre parcours depuis Strava, le score d’un match ou la prochaine marée haute ou basse sur un cadran. Tracker utilise Internet pour montrer votre activité à ceux qui vous suivent.'],
         usage: ['Pour envoyer un petit relevé d’utilisation', 'Par exemple, sur quelle montre se trouve l’application. Voyez [ce qui est collecté](#usage-data).'],
         offline: ['Certaines ne le demandent même pas', 'Avec « {gpay} », ce sont {offline}.']
       }
@@ -299,7 +299,7 @@ module.exports = {
       distances: {
         title: 'Choisissez vos distances',
         text: 'Au départ, ce sont 5, 10, 15, 21,1 et 42,2 km. Si cela vous convient, sautez cette étape. Pour les changer, ouvrez Live Time Predictor dans l’application Connect IQ de votre téléphone et touchez <b>Paramètres</b>. Choisissez combien vous en voulez à l’écran, jusqu’à 5, et saisissez chacune en mètres.',
-        note: 'Il y a aussi jusqu’à 3 alertes : à intervalles réguliers, en minutes ou en mètres, votre montre vibre et affiche le message que vous avez écrit, par exemple un rappel pour boire.',
+        note: 'Vous pouvez aussi régler jusqu’à 3 alertes : à intervalles réguliers, en minutes ou en mètres, votre montre vibre et affiche le message que vous avez écrit, par exemple un rappel pour boire.',
         alt: 'Les paramètres sur le téléphone : 5 distances à l’écran, de 5000, 10000, 15000, 21097 et 42195 mètres.'
       },
       add: {
@@ -451,7 +451,7 @@ module.exports = {
         'Vous accélérez à 4:50. Cela suffit maintenant pour les trois, et ils passent au blanc.',
         '5 km en 25:40. Le premier objectif passe au vert, avec votre temps.',
         'À 5:06 au km, vous tenez les 52:00. Pour les 50:00, cela ne suffit pas.',
-        'Les 50 minutes s’achèvent à 9,77 km. Cet objectif finit en rouge.',
+        'Les 50 minutes s’achèvent à 9,77 km. Cet objectif reste en rouge.',
         'L’autre est toujours jouable.',
         '10 km en 51:10. Deux objectifs sur trois.'
       ]
@@ -550,7 +550,7 @@ module.exports = {
   },
   'route-silhouette': {
     title: 'Comment utiliser Route Silhouette ?',
-    intro: 'Partez courir, rouler ou randonner, et le dessin de votre parcours s’affiche sur le cadran de votre montre, avec sa distance, son allure et son temps. Il vient de Strava, tout seul.',
+    intro: 'Allez courir, faire du vélo ou randonner, et le dessin de votre parcours s’affiche sur le cadran de votre montre, avec sa distance, son allure et son temps. Il vient de Strava, tout seul.',
     also: 'Il existe deux versions, une gratuite et Premium. Elles se configurent de la même façon : cette réponse vaut donc pour les deux.',
     race: {
       label: 'Exemple : de votre activité au cadran de votre montre',
@@ -571,7 +571,7 @@ module.exports = {
       ]],
       premium: ['Premium', [
         'Trois dispositions, avec ou sans image en arrière-plan.',
-        'Plus de données : fréquence cardiaque, batterie, pas, prochaine marée et d’autres chiffres de votre journée.',
+        'Plus de données : fréquence cardiaque, batterie, pas, prochaine marée haute ou basse et d’autres chiffres de votre journée.',
         'Vous choisissez quelle activité reste à l’écran, et ce que vous en voyez.'
       ]],
       note: 'Ce sont deux applications distinctes. Si vous passez de l’une à l’autre, demandez un code et connectez de nouveau Strava dans la nouvelle.'
@@ -620,12 +620,12 @@ module.exports = {
       intro: 'Suivez les points un par un, en commençant par le plus simple.',
       list: {
         map: ['L’activité est-elle sur Strava, avec une carte ?', 'C’est là que votre montre la prend. Une activité sans carte, comme sur un tapis de course, n’a pas de parcours : la montre garde donc la dernière qui en avait un.'],
-        phone: ['Votre téléphone est-il à proximité ?', 'Votre montre cherche le parcours en passant par le téléphone, et seulement quand Route Silhouette est le cadran affiché. Vérifiez que la montre est connectée et que le téléphone a Internet.'],
+        phone: ['Votre téléphone est-il à proximité ?', 'Votre montre cherche le parcours en passant par le téléphone, et seulement quand Route Silhouette est le cadran affiché. Vérifiez que la montre est connectée et que le téléphone a accès à Internet.'],
         hour: ['Cela fait-il déjà une heure ?', 'Il faut en général quelques minutes, mais cela peut aller jusque-là.'],
         activity: ['Avec Premium, est-il réglé pour suivre vos activités ?', 'Dans les paramètres, <b>{activity}</b> doit être sur <b>{latest}</b>. Sinon, il reste sur l’activité que vous avez choisie.'],
         code: ['La montre affiche-t-elle un code à 4 caractères ?', 'Alors Strava n’est pas connecté. Ouvrez {page}, saisissez le code qui est à l’écran en ce moment, et laissez les cases cochées dans Strava.'],
-        stopped: ['Cela marchait, puis plus rien ?', 'Ouvrez {page} et touchez <b>Reconnect with Strava</b>. Il ne faut pas de code pour cela. Si votre montre en affiche un nouveau, saisissez-le là.'],
-        kzl: ['Demande-t-il un code de kzl.io ?', 'C’est un autre code : votre essai gratuit de Premium est terminé. Voyez [comment régler un achat ou un essai gratuit](#purchase-and-trial).'],
+        stopped: ['Cela marchait avant, mais plus maintenant ?', 'Ouvrez {page} et touchez <b>Reconnect with Strava</b>. Il ne faut pas de code pour cela. Si votre montre en affiche un nouveau, saisissez-le là.'],
+        kzl: ['Demande-t-il un code de kzl.io ?', 'C’est un autre code : votre essai gratuit de Premium est terminé. Voyez [comment résoudre un problème d’achat ou d’essai gratuit](#purchase-and-trial).'],
         help: ['Toujours rien ?', 'Écrivez-moi. Sur la page de l’application dans la boutique Connect IQ, signalez un problème et indiquez quelle montre vous avez.']
       }
     }
@@ -648,7 +648,7 @@ module.exports = {
       pacer: ['Une distance et un temps visé. Il affiche l’allure à tenir à partir de là, et votre avance ou votre retard.', 'vous avez un seul objectif : finir dans un temps précis.'],
       'split-pacer-pro': ['Un objectif pour l’arrivée et jusqu’à 4 points de passage en route, chacun avec son temps ou son allure.', 'votre allure change en route, comme sur un parcours vallonné, ou vous avez un plan pour chaque partie.'],
       'live-pace-speed-calculator': ['Jusqu’à 5 objectifs côte à côte, avec l’allure que demande chacun. Vous voyez d’un coup d’œil pour lesquels vous allez assez vite.', 'vous avez plusieurs objectifs en tête, comme un temps sûr et un temps de rêve.'],
-      tracker: ['Une page où toute personne qui a votre code voit votre distance, votre temps et votre allure, toutes les 5 minutes.', 'votre famille et vos amis veulent suivre votre activité à distance.']
+      tracker: ['Une page où toute personne qui a votre code voit votre distance, votre temps et votre allure, mis à jour toutes les 5 minutes.', 'votre famille et vos amis veulent suivre votre activité à distance.']
     },
     notes: { finish: 'Live Predictor Premium fait tout ce que fait Live Time Predictor : un seul des deux suffit.' }
   },
@@ -661,13 +661,13 @@ module.exports = {
     upTo: { 3: 'Pareil pour 2 et 3.', 4: 'Pareil pour 2, 3 et 4.', 5: 'Pareil pour 2, 3, 4 et 5.' },
     drink: 'Boire',
     same: {
-      unit: 'La façon dont votre montre affiche votre rythme de progression.',
+      unit: 'La façon dont votre montre indique à quelle vitesse vous avancez.',
       invert: 'Noir sur blanc, au lieu de blanc sur noir.',
       heart: 'Un arc coloré autour de l’écran, avec votre fréquence cardiaque et sa zone. Seuls les écrans ronds en couleur l’ont.',
       window: 'Votre allure du moment est la moyenne des dernières secondes, et c’est ici que vous choisissez combien. Avec plus de secondes, elle est plus stable ; avec moins, elle réagit plus vite.',
-      rotate: 'Quand vous avez plus de cibles que l’écran ne peut en montrer. Une fois toutes les cibles visibles atteintes, la première laisse sa place à la suivante de votre liste.',
+      rotate: 'Utile quand vous avez plus de cibles que l’écran ne peut en montrer. Une fois toutes les cibles visibles atteintes, la première laisse sa place à la suivante de votre liste.',
       count: 'Combien vous en voyez en même temps. Avec moins, les chiffres sont plus grands.',
-      alert: 'Votre montre vibre et affiche un message de temps en temps, par exemple pour vous rappeler de boire. Vous pouvez en avoir jusqu’à 3.',
+      alert: 'Votre montre vibre et affiche un message à intervalles réguliers, par exemple pour vous rappeler de boire. Vous pouvez en avoir jusqu’à 3.',
       message: 'Ce que dit l’alerte. Elle s’affiche à côté du mot {time} : faites court.',
       each: 'Si le nombre suivant compte des minutes ou des mètres.',
       every: 'À quelle fréquence l’alerte revient. En minutes, 15 veut dire toutes les 15 minutes. En mètres, 5000 veut dire tous les 5 km.',
@@ -678,8 +678,8 @@ module.exports = {
       time: 'Votre temps visé. Pour 50 minutes, c’est 0, 50 et 0.',
       swap: 'Votre allure moyenne et celle du moment s’affichent en alternance. Voici combien de secondes chacune reste.',
       summary: 'Quand vous enregistrez l’activité, Garmin Connect garde avec elle votre objectif, votre temps final et votre allure moyenne.',
-      laps: 'Quand votre montre et les panneaux du parcours ne sont pas d’accord. Appuyez sur le bouton Lap en passant devant un panneau, et votre distance avance jusqu’au prochain tour complet. Désactivez les tours automatiques dans l’activité, sinon ils font la même chose.',
-      near: 'Avec cette option aussi, le bouton Lap vous amène au tour complet le plus proche, en avant ou en arrière. Utile quand votre montre arrive avant le panneau.',
+      laps: 'Utile quand votre montre et les panneaux du parcours ne sont pas d’accord. Appuyez sur le bouton Lap en passant devant un panneau, et votre distance avance jusqu’au prochain tour complet. Désactivez les tours automatiques dans l’activité, sinon ils font la même chose.',
+      near: 'Avec cette option aussi, le bouton Lap vous amène au tour complet le plus proche, en avant ou en arrière. Utile quand votre montre a un peu d’avance sur les panneaux.',
       lap: 'La distance entre les panneaux. 1000, c’est un par kilomètre.',
       countdown: 'Affiche le temps qui reste jusqu’à votre temps visé, au lieu de la distance restante.',
       note: 'Certaines montres ont moins de réglages. Les plus anciennes n’ont que la distance et le temps.'
@@ -687,24 +687,24 @@ module.exports = {
     'split-pacer-pro': {
       distance: 'La distance à parcourir, en mètres. 10 km, c’est 10000.',
       usePace: 'La façon de fixer votre objectif pour l’arrivée. Désactivé, c’est le temps ci-dessous. Activé, c’est l’allure.',
-      time: 'Votre temps visé, si vous passez par le temps. Pour 50 minutes, c’est 0, 50 et 0.',
-      pace: 'Votre allure moyenne au kilomètre, du départ à l’arrivée, si vous passez par l’allure.',
+      time: 'Votre temps visé, si votre objectif est un temps. Pour 50 minutes, c’est 0, 50 et 0.',
+      pace: 'Votre allure moyenne au kilomètre, du départ à l’arrivée, si votre objectif est une allure.',
       count: 'Combien de points de passage vous voulez avant l’arrivée. Avec 0, il n’y a que l’arrivée. Sur certaines montres, c’est 2 au plus.',
       split: 'À quelle distance du départ se trouve le point de passage, en mètres. Commencez par le plus proche.',
       splitUsePace: 'La façon de fixer l’objectif de ce point de passage. Désactivé, c’est un temps. Activé, c’est une allure.',
       splitGoal: 'Quand vous voulez y être, toujours compté depuis le départ : un temps ou une allure moyenne. Seul compte celui que vous avez choisi au-dessus.'
     },
     'live-time-predictor': {
-      record: 'Garmin Connect reçoit un graphique de chaque prévision, du début à la fin. Activez cette option pour ne garder que vos temps finaux.',
+      record: 'Garmin Connect enregistre un graphique de chaque prévision, du début à la fin. Activez cette option pour ne garder que vos temps finaux.',
       distance: 'La distance dont vous voulez connaître le temps final, en mètres. 10 km, c’est 10000. Vous n’utilisez pas les 5 ? Laissez les autres telles quelles.',
-      rotate: 'Quand vous avez plus de distances que l’écran ne peut en montrer. Une fois toutes les distances visibles parcourues, la première laisse sa place à la suivante de votre liste.'
+      rotate: 'Utile quand vous avez plus de distances que l’écran ne peut en montrer. Une fois toutes les distances visibles parcourues, la première laisse sa place à la suivante de votre liste.'
     },
     tracker: {
       id: 'Le code que vous partagez, le même que sur votre montre. S’il est écrit <b>undefined</b>, ouvrez une fois une activité avec Tracker, puis revenez ici.',
       newId: 'Votre prochaine activité reçoit un nouveau Track ID. Ensuite, l’option se désactive toute seule, pour que le nouveau reste.'
     },
     'live-predictor-premium': {
-      record: 'Garmin Connect reçoit un graphique de chaque prévision, du début à la fin. Activez cette option pour ne garder que vos résultats finaux.',
+      record: 'Garmin Connect enregistre un graphique de chaque prévision, du début à la fin. Activez cette option pour ne garder que vos résultats finaux.',
       useTime: 'Ce qu’est cette cible. Désactivé, c’est une distance, et vous voyez quand vous y serez. Activé, c’est un temps, et vous voyez jusqu’où vous irez.',
       distance: 'La cible, quand c’est une distance. Elle se saisit en mètres : 10 km, c’est donc 10000.',
       time: 'La cible, quand c’est un temps. Pour une demi-heure, c’est 0, 30 et 0.',
@@ -712,7 +712,7 @@ module.exports = {
       after: 'Combien de secondes passent avant que les graphiques de Garmin Connect ne commencent. Au départ, c’est 10 ou 60, selon le bouton que vous avez utilisé dans la boutique.',
       mode: 'Ce qui s’affiche comme votre allure : votre moyenne ({avg}), votre allure du moment ({now}), ou les deux en alternance.',
       swap: 'Quand les deux alternent, combien de secondes chacune reste.',
-      noTotal: 'Garmin Connect reçoit aussi un graphique avec votre temps et votre distance ensemble. Activez cette option pour ne pas l’avoir.',
+      noTotal: 'Garmin Connect enregistre aussi un graphique avec votre temps et votre distance ensemble. Activez cette option pour ne pas l’avoir.',
       nothing: 'Rien ne part vers Garmin Connect. Sur votre montre, tout fonctionne pareil.',
       note: 'Certaines montres ont moins de réglages : jusqu’à 3 cibles, et pas d’alertes.'
     },
@@ -725,7 +725,7 @@ module.exports = {
       seconds: 'Affiche les secondes à côté de l’heure, tant que vous la regardez.',
       format: 'Suivre ce qu’utilise votre montre, ou toujours afficher 24 heures ou AM et PM.',
       previous: 'Le dernier résultat reste à l’écran, au-dessus du prochain match.',
-      sides: 'Les deux chiffres sous la date. Choisissez les pas, les calories, la météo, la prochaine marée et d’autres. La liste dépend de ce que mesure votre montre.',
+      sides: 'Les deux chiffres sous la date. Choisissez les pas, les calories, la météo, la prochaine marée haute ou basse et d’autres. La liste dépend de ce que mesure votre montre.',
       note: 'Les petits écrans ont moins de place : certaines montres n’ont donc pas les noms complets ou le match précédent.'
     },
     'route-silhouette': {
@@ -743,7 +743,7 @@ module.exports = {
       layout: 'La façon dont l’écran est organisé.',
       activity: 'L’activité affichée. Suivez toujours la dernière, gardez celle qui est là en ce moment, ou affichez celle de votre choix grâce à un lien.',
       link: 'L’adresse de l’activité choisie, pour l’option ci-dessus. Collez le lien d’une de vos propres activités Strava. Cela ne se fait que depuis le téléphone.',
-      fields: 'Ce que montre chaque chiffre à côté du parcours. Il peut porter sur l’activité, comme la distance, l’allure et le temps, ou sur votre journée, comme les pas, la fréquence cardiaque et la prochaine marée.',
+      fields: 'Ce que montre chaque chiffre à côté du parcours. Il peut porter sur l’activité, comme la distance, l’allure et le temps, ou sur votre journée, comme les pas, la fréquence cardiaque et la prochaine marée haute ou basse.',
       bottom: 'Les trois chiffres du bas, dans la même liste. Choisissez <b>{none}</b> pour en retirer un.',
       separators: 'Les fines lignes entre les parties de l’écran.',
       show: 'Laquelle s’affiche partout où il est écrit <b>{paceSpeed}</b>.',
@@ -760,7 +760,7 @@ module.exports = {
     'live-pace-speed-calculator': {
       count: 'Combien d’objectifs vous voyez en même temps. Avec moins, les chiffres sont plus grands. Au départ, c’est 3 ou 5, selon le bouton que vous avez utilisé dans la boutique.',
       goal: 'Un objectif, c’est une distance, en mètres, et le temps dans lequel vous voulez la faire.',
-      rotate: 'Quand vous avez plus d’objectifs que l’écran ne peut en montrer. Une fois tous les objectifs visibles terminés, le premier laisse sa place au suivant de votre liste.',
+      rotate: 'Utile quand vous avez plus d’objectifs que l’écran ne peut en montrer. Une fois tous les objectifs visibles terminés, le premier laisse sa place au suivant de votre liste.',
       window: 'Votre allure du moment est la moyenne des dernières secondes, et c’est ici que vous choisissez combien. C’est elle qui fait passer un objectif au blanc ou au rouge. Avec plus de secondes, elle est plus stable ; avec moins, elle réagit plus vite.',
       swap: 'Combien de secondes chacun reste quand deux s’affichent en alternance : votre allure moyenne et celle du moment, ou la distance et le temps d’un objectif.'
     }
