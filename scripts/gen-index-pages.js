@@ -388,7 +388,8 @@ for (const [lang, t] of Object.entries(T)) {
     .replace(H1, (all, open, close) => open + esc(V2.T[lang][title]) + close)
     .replace(STYLES, () => `<style>${css}</style>`)
     // The links to the FAQ open it in the language of the page.
-    .replace(/href="\/faq\/en\//g, `href="/faq/${lang}/`);
+    .replace(/href="\/faq\/en\//g, `href="/faq/${lang}/`)
+    .replace(/href="\/fm-pair\/\?lang=en"/g, `href="/fm-pair/?lang=${lang}"`);
 
   const dir = path.join(ROOT, lang);
   fs.mkdirSync(dir, { recursive: true });

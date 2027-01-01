@@ -247,6 +247,17 @@ nav a:hover {
   font-size: 18px;
 }
 
+/* As wide as the search box, with its padding. */
+#search-none > p,
+#search-none .pairing {
+  box-sizing: border-box;
+  width: calc(90% + 24px);
+  max-width: 524px;
+  margin: 14px auto 0;
+  font-size: 15px;
+  text-align: start;
+}
+
 /* ===========================
    DROPDOWN
 =========================== */
@@ -331,15 +342,105 @@ nav a:hover {
   margin-top: 4px;
 }
 
-#search-none p {
-  max-width: 500px;
-  margin: 12px auto 0;
-  font-size: 15px;
+/* ===========================
+   PAIRING SHORTCUT
+   What the search answers to who has a code on the watch. One look in the three versions
+   of the home page: v2/build/build.js copies this part.
+=========================== */
+
+.pairing {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 10px;
+  text-align: start;
 }
 
-#search-none .pair-link {
+.pairing[hidden],
+.pairing [hidden] {
+  display: none;
+}
+
+.pairing p {
+  grid-column: 1 / -1;
+  margin: 0;
   color: var(--fg);
   font-size: 15px;
+  line-height: 1.4;
+}
+
+.pairing a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 68px;
+  padding: 9px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background: var(--accent-dim);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.pairing a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pairing img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.pairing span {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.pairing b,
+.pairing small {
+  display: block;
+  line-height: 1.35;
+}
+
+.pairing b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pairing small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* The blue button at the end of the line. */
+.pairing a::after {
+  content: '';
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+
+[dir="rtl"] .pairing a::after {
+  transform: scaleX(-1);
+}
+
+/* A small phone with a large zoom: the words need the room. */
+@media (max-width: 300px) {
+  .pairing a::after {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .pairing a:hover::after {
+    filter: brightness(1.12);
+  }
 }
 
 /* ===========================

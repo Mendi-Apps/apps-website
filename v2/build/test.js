@@ -55,6 +55,7 @@ async function open(lang, o = {}) {
     return Promise.reject(new Error('unexpected ' + url));
   };
   w.requestIdleCallback = (f) => setTimeout(f, 0);
+  w.eval(fs.readFileSync(path.join(V2, '..', 'assets/js/pairing.js'), 'utf8'));
   w.eval(asset('core.js'));
   w.eval(asset('v2.js'));
   await wait(30);
@@ -200,7 +201,7 @@ test('every event has a name of its own, and says which design it came from', as
     p.click('.lang-btn');
     p.click('.lang-option[href="/he/"]');
     const ev = p.events(), names = new Set(ev.map((e) => e[0])), of = (n) => ev.filter((e) => e[0] === pre + n).map((e) => e[1]);
-    assert.deepStrictEqual([...names].sort(), ['app_open', 'ciq_click', 'contact_click', 'language_change', 'link_click', 'page_view', 'search', 'show_more', 'site_switch_click', 'tab_click', 'version_click'].map((n) => pre + n));
+    assert.deepStrictEqual([...names].sort(), ['app_open', 'ciq_click', 'contact_click', 'language_change', 'link_click', 'page_view', 'pair_view', 'search', 'show_more', 'site_switch_click', 'tab_click', 'version_click'].map((n) => pre + n));
     assert(currentEvents.size > 12, 'the names of the current site were not read');
     names.forEach((n) => assert(!currentEvents.has(n), n));
     const clicks = of('ciq_click'), m = apps.find((a) => a.name === 'Meridian');
@@ -506,7 +507,7 @@ test('search finds by name, text, section and free, in the language of the page'
   const p = await open('pt', { cookies: NO });
   p.type('xyzw');
   assert.strictEqual(p.shown().length, 0);
-  assert.strictEqual(p.d.getElementById('none-text').textContent, 'Nenhum app com “xyzw”.');
+  assert.strictEqual(p.d.getElementById('none').textContent, 'Nenhum app com “xyzw”.');
   p.click('#none-clear');
   assert.strictEqual(p.shown().length, 20);
 });
@@ -610,14 +611,15 @@ test('nothing in the first screen can push the launch past the edge', () => {
   assert(/\.hero\{[^}]*grid-template-columns:minmax\(0,1fr\)/.test(asset('v2.css')));
 });
 
-test('the pairing link: in the details of two apps, and in a search that finds nothing', async () => {
-  const PAIR = 'https://api.mmendelson.com/pair';
+/* Which words bring which link is in scripts/test-pairing.js. */
+test('the pairing links: in the details of two apps, and in the search', async () => {
+  const PAIR = 'https://api.mmendelson.com/pair', TEAMS = 'https://apps.mmendelson.com/fm-pair/?lang=pt';
   assert.deepStrictEqual(apps.filter((a) => a.pair).map((a) => a.name).sort(), ['Premium Route Silhouette', 'Route Silhouette']);
   for (const { code } of languages) {
-    const { S } = stringsFor(code), links = [...new JSDOM(files[code + '/index.html']).window.document.querySelectorAll('[data-pair]')];
-    assert.deepStrictEqual(links.filter((a) => a.closest('#none')).map((a) => [a.href, a.textContent]), [[PAIR, S.pair]], code);
-    assert.deepStrictEqual(links.filter((a) => !a.closest('#none')).map((a) => [a.href, a.textContent, !!a.closest('.links[hidden]'), a.closest('.app').dataset.name]).sort((x, y) => (x[3] < y[3] ? -1 : 1)), ['Premium Route Silhouette', 'Route Silhouette'].map((n) => [PAIR, S.pair, true, n]), code);
-    if (code !== 'en') assert(S.pair !== stringsFor('en').S.pair && S.pair_hint !== stringsFor('en').S.pair_hint, code);
+    const { S } = stringsFor(code), links = [...new JSDOM(files[code + '/index.html'], { url: 'https://apps.mmendelson.com/' + code + '/' }).window.document.querySelectorAll('[data-pair]')];
+    assert.deepStrictEqual(links.filter((a) => a.closest('#pairing[hidden]')).map((a) => [a.href, a.querySelector('small').textContent]), [[PAIR, 'Route Silhouette'], ['https://apps.mmendelson.com/fm-pair/?lang=' + code, 'Football Matches']], code);
+    assert.deepStrictEqual(links.filter((a) => !a.closest('#pairing')).map((a) => [a.href, a.textContent, !!a.closest('.links[hidden]'), a.closest('.app').dataset.name]).sort((x, y) => (x[3] < y[3] ? -1 : 1)), ['Premium Route Silhouette', 'Route Silhouette'].map((n) => [PAIR, S.pair, true, n]), code);
+    if (code !== 'en') assert(S.pair !== stringsFor('en').S.pair, code);
   }
   const p = await open('pt', { cookies: YES });
   for (const [name, n] of [['Football Matches', 0], ['Premium Route Silhouette', 1]]) {
@@ -626,11 +628,27 @@ test('the pairing link: in the details of two apps, and in a search that finds n
     if (n) p.click('#sheet [data-pair]');
     p.click('#sheet-close');
   }
-  for (const q of ['6dpg', 'pair device']) { p.type(q); assert(!p.d.getElementById('none').hidden, q); }
-  p.click('#none [data-pair]');
-  assert.deepStrictEqual(p.events().filter((e) => e[0] === 'v2b_pair_click').map((e) => e[1]), [
-    { link_url: PAIR, link_domain: 'api.mmendelson.com', content_id: 'Premium Route Silhouette', link_id: 'sheet' },
-    { link_url: PAIR, link_domain: 'api.mmendelson.com', link_id: 'search' }]);
+  /* What shows: the links, the apps, and whether the page says that it found none. */
+  const sees = (q) => { p.type(q); return [[...p.d.querySelectorAll('#pairing:not([hidden]) a:not([hidden])')].map((a) => a.href), p.shown().sort(), !p.d.getElementById('none').hidden, !p.d.getElementById('none-clear').hidden]; };
+  const TWO = ['Premium Route Silhouette', 'Route Silhouette'];
+  assert.deepStrictEqual(sees('sunwell'), [[], ['Sunwell'], false, false]);
+  assert.deepStrictEqual(sees('strava'), [[PAIR], TWO, false, false]);
+  assert.deepStrictEqual(sees('strav a'), [[PAIR], TWO, false, false]);
+  assert.deepStrictEqual(sees('strab'), [[PAIR], TWO, false, false]);
+  assert.deepStrictEqual(sees('futebol'), [[TEAMS], ['Football Matches'], false, false]);
+  assert.deepStrictEqual(sees('ab3cd'), [[TEAMS], [], false, true]);
+  assert.deepStrictEqual(sees('pair device'), [[PAIR, TEAMS], [], false, true]);
+  assert.deepStrictEqual(sees('xyzwk'), [[PAIR, TEAMS], [], true, true]);
+  assert.deepStrictEqual(sees(''), [[], apps.map((a) => a.name).sort(), false, false]);
+  /* The text is never in these events: it may be a code. */
+  sees('7k2m');
+  p.click('#pairing a:not([hidden])');
+  const sent = p.events().filter((e) => /pair/.test(e[0]));
+  assert.deepStrictEqual(sent, [
+    ['v2b_pair_click', { link_url: PAIR, link_domain: 'api.mmendelson.com', content_id: 'Premium Route Silhouette', link_id: 'sheet', content_type: 'strava' }],
+    ['v2b_pair_view', { content_type: 'strava', method: 'code', link_id: 'search' }],
+    ['v2b_pair_click', { link_url: PAIR, link_domain: 'api.mmendelson.com', link_id: 'search', content_type: 'strava', method: 'code' }]]);
+  assert(!JSON.stringify(sent).includes('7k2m'));
   assert.deepStrictEqual(p.errors, []);
 });
 

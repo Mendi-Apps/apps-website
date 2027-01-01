@@ -83,7 +83,7 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     if (!img.naturalWidth) found.push('did not load');
     else if (!/contain|scale-down/.test(own.objectFit) && Math.abs(r.width / r.height / (img.naturalWidth / img.naturalHeight) - 1) > 0.01) found.push('trimmed or stretched to fit its box');
 
-    var card = img.closest('.launch, .app, .top-app, .sheet'), round = img.classList.contains('watch');
+    var card = img.closest('.launch, .app, .top-app, .sheet, .pairing a'), round = img.classList.contains('watch');
     var walk = d.createTreeWalker(card, 4), range = d.createRange(), over = [];
     while (walk.nextNode()) if (walk.currentNode.data.trim()) { range.selectNodeContents(walk.currentNode); over.push.apply(over, Array.from(range.getClientRects())); }
     card.querySelectorAll('.tag, .cta, .buy, .round').forEach(function (e) { over.push(e.getBoundingClientRect()); });
@@ -154,6 +154,10 @@ td,th{padding:4px 14px 4px 0;border-top:1px solid #333;text-align:start}
     await loaded(); /* numbers that came late draw the list again */
     if (all(d).filter(function (i) { return i.closest('.app') && i.getClientRects().length; }).length < 2) throw new Error('the search for "route" did not find its two apps in ' + lang);
     measure(f, lang, 'search', function (d) { return all(d).filter(function (i) { return i.closest('.app'); }); });
+    /* The pairing shortcuts, with the two pictures at once. */
+    q.value = 'code'; q.dispatchEvent(new w.Event('input', { bubbles: true }));
+    await loaded();
+    measure(f, lang, 'pairing', function (d) { return Array.from(d.querySelectorAll('#pairing:not([hidden]) img')); });
     q.value = ''; q.dispatchEvent(new w.Event('input', { bubbles: true }));
     await wait(300);
 

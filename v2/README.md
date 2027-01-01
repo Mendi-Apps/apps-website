@@ -73,11 +73,11 @@ here on purpose (owner, 2026-12-25: the descriptions must be the same on both
 sites). How to write one: README.md at the root, "The description". After changing
 one there, rebuild here, or this design keeps the old text.
 
-**Pairing link.** The page that connects a watch to Strava is linked in the sheet
-of the apps that use it and in a search with no result. It comes from the
-`.pair-link` of the app's card on the current site; nothing to set here. Typing
-"strava" in the search finds those apps, whatever their descriptions say (`searchText`
-in `core.js`).
+**Pairing.** The pages where the code of the watch is typed (Strava, Football Matches) show
+right under the search, by the same rules and with the same links as the current site: the
+build copies them from `/{lang}/index.html`, and `assets/js/pairing.js` at the root says when
+each one shows. Nothing to set here: README.md at the root, "Watch pairing link". The sheet
+of the apps that use Strava also has the link, from the `.pair-link` of the app's card.
 
 ## Choices in config.json
 
@@ -178,7 +178,8 @@ page opened in some other way) nothing is counted.
 | `section_view` | a list reached the middle of the screen, once per page | `content_type` |
 | `search` | stopped typing for 1.2 s | `search_term`, `results` |
 | `faq_click` | opened the FAQ | `link_url`, `link_domain`, `content_id` (app, only from the details), `link_id` (`sheet`, `footer`) |
-| `pair_click` | opened the page that connects the watch to Strava | `link_url`, `link_domain`, `content_id` (app, only from the details), `link_id` (`sheet`, `search`) |
+| `pair_view` | the search showed the way to a pairing page, once per page for each reason | `content_type` (`strava`, `football_matches`), `method` (`name`, `word`, `code`, `nothing`), `link_id` (`search`) |
+| `pair_click` | opened a pairing page | `link_url`, `link_domain`, `content_type` (`strava`, `football_matches`), `content_id` (app, only from the details), `method` (why it showed, only from the search), `link_id` (`sheet`, `search`) |
 | `language_change` | picked a language | `to_lang`, `method` (`globe`) |
 | `site_switch_click` | went to Home or Run | `to_site` (`home`, `run`), `location` (`header`, `footer`) |
 | `link_click` | any other link | `link_url`, `link_domain` |

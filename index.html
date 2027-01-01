@@ -180,7 +180,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/visual.css?v=37" />
+<link rel="stylesheet" href="/assets/css/visual.css?v=38" />
 <style>
 .header-subtitle-row{display:flex;align-items:center;justify-content:center;gap:8px;}
 .header-subtitle-row p{margin:0;}
@@ -629,9 +629,14 @@
 <div class="search-container">
   <input type="text" id="search" data-i18n="searchPlaceholder" placeholder="Search apps…">
   <div id="search-none" role="status">
-    <p hidden><span data-i18n="searchNone">No app with that name.</span> <span data-i18n="pairHint">Did Route Silhouette show a code on your watch?</span>
-    <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Connect your watch to Strava</a></p>
-  </div>
+<p hidden data-i18n="searchNone">No app with that name.</p>
+<!-- For who has a code on the watch. When each link shows: assets/js/pairing.js. v2/build/build.js copies this block. -->
+<div class="pairing" id="pairing" hidden>
+<p data-i18n="pairHint">Code on your watch? Enter it here:</p>
+<a href="https://api.mmendelson.com/pair" data-pair data-place="search"><img src="/img/route-silhouette.png" alt="" width="48" height="48" loading="lazy"/><span><b data-i18n="pairLink">Connect your watch to Strava</b> <small>Route Silhouette</small></span></a>
+<a href="/fm-pair/?lang=en" data-pair data-place="search"><img src="/img/football-matches.png" alt="" width="48" height="48" loading="lazy"/><span><b data-i18n="pairTeams">Pick your teams</b> <small>Football Matches</small></span></a>
+</div>
+</div>
 </div>
 
 <!-- ================= FEATURED ================= -->
@@ -1402,10 +1407,11 @@
   </div>
 </div>
 
-<script src="/assets/js/i18n.js?v=7"></script>
-<script src="/assets/js/script.js?v=14"></script>
+<script src="/assets/js/i18n.js?v=8"></script>
+<script src="/assets/js/pairing.js?v=1"></script>
+<script src="/assets/js/script.js?v=15"></script>
 <script src="/assets/js/consent.js?v=4"></script>
-<script src="/assets/js/ab.js?v=6"></script>
+<script src="/assets/js/ab.js?v=7"></script>
 
 <script>
 (async function() {
