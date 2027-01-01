@@ -582,6 +582,32 @@ test('the questions about every app name the right apps, and lead to their setti
   });
 });
 
+/* His rule: who wants to reach us presses Contact Developer. "Report a Problem", right beside it
+   in the store, complains to Garmin, so no text may send anyone there, in any words. And what
+   Garmin solves with the buyer is not explained here. */
+const REPORT = {
+  en: /report\S* (a|the) problem/, cs: /nahl[áa]\S* problém/, da: /rapporter\S* (et )?problem/, de: /problem\S* (zu )?meld|meld\S* (ein|das) problem/,
+  el: /(αναφ[οέ]ρ|δηλώσ)\S* (το |ένα )?πρόβλημα|αναφορά\S* προβλ/, es: /(inform\S* de|report\S*|notific\S*) (un|el) problema/, fi: /ongelma\S* ilmoit|ilmoit\S* ongelma/,
+  fr: /signal\S* (un|le) problème/, he: /דו?ו?[חי]\S* על (ה)?בעיה/, hr: /prijav\S* problem/, hu: /hibabejelent|probléma bejelent|jelents\S* be a problém/,
+  id: /lapor\S* masalah/, it: /segnala\S* (un|il) problema/, ja: /問題(を|の)報告/, ko: /문제(를)? ?(신고|보고)/, ms: /lapor\S* masalah/,
+  nb: /rapporter\S* (et )?problem/, nl: /probleem (te )?meld|(meld|rapporteer)\S* een probleem/, pl: /zg[łl]\S* problem/, 'pt-pt': /(relat|report|comuni)\S* (um|o) problema/,
+  pt: /(relat|report|comuni)\S* (um|o) problema/, ru: /сообщ\S* о проблем/, sk: /nahl[áa]\S* problém/, sl: /prijav\S* težav/, sv: /rapporter\S* (ett )?problem/,
+  th: /รายงานปัญหา/, 'zh-cn': /报告(一个)?问题/, 'zh-tw': /(回報|報告)(一個)?問題/
+};
+test('people are sent to Contact Developer, and never to Report a Problem', () => {
+  languages.forEach(({ code }) => {
+    const p = open(code), button = names.contact(code), box = (id) => p.d.getElementById(id);
+    ['not-showing', 'route-silhouette'].forEach((id) => assert.strictEqual([...box(id).querySelectorAll('b')].filter((b) => b.textContent === button).length, 1, code + ', ' + id + ' does not name the button ' + button));
+    const says = [p.d.body.textContent, ...[...p.d.querySelectorAll('[aria-label], [alt], [title]')].map((e) => ['aria-label', 'alt', 'title'].map((a) => e.getAttribute(a)).join(' '))].join(' ').replace(/\s+/g, ' ').toLowerCase();
+    const found = REPORT[code].exec(says);
+    assert(!found, code + ' sends people to Garmin: ' + (found && says.slice(Math.max(0, found.index - 60), found.index + 60)));
+    /* No receipts, and a refund only says who to ask and until when. */
+    const list = text[code].general['purchase-and-trial'].list;
+    assert.deepStrictEqual(Object.keys(list), ['over', 'expired', 'other', 'paid', 'none', 'back', 'free'], code);
+    assert(/48/.test(list.back[1]) && !/<b>/.test(list.back[1]), code + ' explains how Garmin gives the money back');
+  });
+});
+
 test('the answer about an app never calls it by the name of another app', () => {
   const title = Object.fromEntries(Object.keys(QUESTIONS).map((q) => [q, stores(q).map((n) => n.replace(' Data Field', ''))]));
   /* The longest names first, so that "Split Pacer Pro" is not read as "Pacer". Hungarian may end it in "Pró". */

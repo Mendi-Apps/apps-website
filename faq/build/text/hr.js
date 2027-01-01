@@ -35,7 +35,7 @@ module.exports = {
         iq: {
           title: 'Piše „IQ!”',
           text: 'Garmin to prikazuje kad sat čeka ažuriranje ili kad u aplikaciji nešto pođe po zlu. Ažurirajte sat. Ako natpis ne nestane, uklonite aplikaciju u aplikaciji Connect IQ, sinkronizirajte, ponovno je instalirajte i sinkronizirajte još jednom.',
-          note: 'Natpis se vratio? Javite mi: na stranici aplikacije u trgovini Connect IQ odaberite mogućnost prijave problema i napišite koji sat imate.',
+          note: 'Natpis se vratio? Javite mi: na stranici aplikacije u trgovini Connect IQ dodirnite <b>{contact}</b> i napišite koji sat imate.',
           alt: 'Na satu piše IQ!. Nakon ažuriranja pojavljuje se brojčanik.'
         }
       },
@@ -87,7 +87,7 @@ module.exports = {
     },
     'purchase-and-trial': {
       title: 'Kako riješiti problem s kupnjom ili besplatnom probom?',
-      has: 'Kodovi, plaćanja, računi i povrati novca',
+      has: 'Kodovi, plaćanja i povrati novca',
       intro: 'Pronađite što se vama događa. Neki odgovori ovise o gumbu koji ste upotrijebili u trgovini: „{try}” znači Kiezel Pay, a „{gpay}” znači Garmin.',
       list: {
         over: ['Sat prikazuje kod s kzl.io', 'Vaša {h} besplatna sata su istekla. Ako želite zadržati aplikaciju, otvorite [kzl.io/code](https://kzl.io/code), upišite kod sa sata i ondje platite. Neka sat ostane povezan s telefonom i aplikacija će se sama otključati u roku od 5 minuta. Ne želite je? Samo je uklonite. Nikad vam se ništa ne naplaćuje automatski.'],
@@ -95,8 +95,7 @@ module.exports = {
         other: ['Radije ću platiti na drugi način', 'Ponovno instalirajte aplikaciju drugim gumbom u trgovini, a prvu uklonite. Ovdje je [usporedba oba načina](#trial-or-not).'],
         paid: ['Već je plaćeno, a i dalje traži kod', 'Otvorite [kzl.io/unlock](https://kzl.io/unlock) i upišite kod sa sata i adresu e-pošte kojom ste platili. Mora biti ista adresa. Je li to bio paket aplikacija (bundle)? Pogledajte [kako otključati aplikacije iz paketa](#bundle).'],
         none: ['Plaćeno je u trgovini, a koda nema', 'Ne treba vam. S gumbom „{gpay}” aplikacija dolazi otključana. Ako kod prikazuje Route Silhouette ili Football Matches, to nema veze s plaćanjem: služi za [povezivanje sa Stravom](#route-silhouette-strava) ili za [odabir momčadi](#football-matches-teams).'],
-        receipt: ['Trebam staru kupnju ili račun za nju', 'Kod Kiezel Paya je na [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Kod Garmina otvorite aplikaciju Connect IQ, dodirnite svoju profilnu sliku i otvorite povijest kupnji.'],
-        back: ['Želim povrat novca', 'Kod Kiezel Paya pišite [njihovoj podršci](https://kiezelpay.com/contact) u roku od 30 dana. Kod Garmina imate 48 sati: u povijesti kupnji u aplikaciji Connect IQ odaberite aplikaciju, prijavite problem i zatražite povrat novca.'],
+        back: ['Želim povrat novca', 'Kod Kiezel Paya pišite [njihovoj podršci](https://kiezelpay.com/contact) u roku od 30 dana. Kod Garmina zatražite povrat novca izravno od Garmina, u roku od 48 sati.'],
         free: ['Koje su aplikacije besplatne?', '{free}. Kod njih nema ničega za otključavanje.']
       }
     },
@@ -131,7 +130,7 @@ module.exports = {
         each: ['Moram li to napraviti sa svakom aplikacijom?', 'Da, sa svakom jednom, kad to zatraži. Adresa e-pošte uvijek je ista, a kod je onaj koji prikazuje ta aplikacija. Ako vaš paket uključuje i aplikacije koje ću tek objaviti, s njima je isto.'],
         none: ['Jedna od aplikacija ne prikazuje kod', 'Onda ne trebate ništa napraviti. Ili joj besplatna proba još traje ili je već otključana.'],
         expired: ['Stranica ne prihvaća kod', 'Svaki kod vrijedi jedan sat. Ponovno pokrenite sat da dobijete novi.'],
-        email: ['Stranica kaže da kupnje nema', 'Provjerite je li to adresa na koju je stigao račun za paket i je li ova aplikacija u njemu. Ako je sve u redu, pišite [podršci Kiezel Paya](https://kiezelpay.com/contact).'],
+        email: ['Stranica kaže da kupnje nema', 'Provjerite je li to adresa kojom ste kupili paket i je li ova aplikacija u njemu. Ako je sve u redu, pišite [podršci Kiezel Paya](https://kiezelpay.com/contact).'],
         store: ['Trgovina traži plaćanje prije instalacije', 'To je verzija „{gpay}”, koja se plaća Garminu. Vaš je paket od Kiezel Paya: instalirajte aplikaciju gumbom „{try}”.']
       }
     },
@@ -626,7 +625,7 @@ module.exports = {
         code: ['Je li na satu kod od 4 znaka?', 'Onda Strava nije povezana. Otvorite {page}, upišite kod koji je sada na zaslonu i na Stravi ostavite okvire označene.'],
         stopped: ['Radilo je, a onda je prestalo?', 'Otvorite {page} i dodirnite <b>Reconnect with Strava</b>. Za to vam ne treba kod. Ako sat prikaže novi, upišite ga ondje.'],
         kzl: ['Traži kod s kzl.io?', 'To je drugi kod: besplatna proba verzije Premium je završila. Pogledajte [kako riješiti problem s kupnjom ili besplatnom probom](#purchase-and-trial).'],
-        help: ['I dalje ništa?', 'Pišite mi. Na stranici aplikacije u trgovini Connect IQ odaberite mogućnost prijave problema i napišite koji sat imate.']
+        help: ['I dalje ništa?', 'Pišite mi. Na stranici aplikacije u trgovini Connect IQ dodirnite <b>{contact}</b> i napišite koji sat imate.']
       }
     }
   },

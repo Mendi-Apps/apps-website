@@ -35,7 +35,7 @@ module.exports = {
         iq: {
           title: 'Näytöllä lukee ”IQ!”',
           text: 'Garmin näyttää tämän, kun kello odottaa päivitystä tai kun sovelluksessa meni jokin vikaan. Päivitä kello. Jos merkki näkyy yhä, poista sovellus Connect IQ -sovelluksessa, synkronoi, asenna se uudelleen ja synkronoi vielä kerran.',
-          note: 'Tuliko se takaisin? Kerro minulle: valitse sovelluksen sivulla Connect IQ -kaupassa ongelman ilmoittaminen ja kirjoita, mikä kello sinulla on.',
+          note: 'Tuliko se takaisin? Kerro minulle: valitse sovelluksen sivulla Connect IQ -kaupassa <b>{contact}</b> ja kirjoita, mikä kello sinulla on.',
           alt: 'Kello näyttää merkin IQ!. Päivityksen jälkeen kellotaulu on paikallaan.'
         }
       },
@@ -87,7 +87,7 @@ module.exports = {
     },
     'purchase-and-trial': {
       title: 'Miten ratkaisen oston tai ilmaisen kokeilun ongelmat?',
-      has: 'Koodit, maksut, kuitit ja hyvitykset',
+      has: 'Koodit, maksut ja hyvitykset',
       intro: 'Etsi alta kohta, joka vastaa tilannettasi. Jotkin vastaukset riippuvat siitä, kumpaa kaupan painiketta käytit: ”{try}” toimii Kiezel Payn kautta ja ”{gpay}” Garminin kautta.',
       list: {
         over: ['Kello näyttää koodin osoitteesta kzl.io', 'Ilmaiset {h} tuntiasi ovat kuluneet. Jos haluat pitää sovelluksen, avaa [kzl.io/code](https://kzl.io/code), kirjoita kellossa näkyvä koodi ja maksa siellä. Pidä kello yhteydessä puhelimeen, niin lukitus avautuu itsestään 5 minuutin kuluessa. Etkö halua sovellusta? Poista se vain. Sinulta ei koskaan veloiteta mitään automaattisesti.'],
@@ -95,8 +95,7 @@ module.exports = {
         other: ['Haluan mieluummin maksaa toisella tavalla', 'Asenna sovellus uudelleen toisella kaupan painikkeella ja poista ensimmäinen. Tässä voit [vertailla niitä](#trial-or-not).'],
         paid: ['Olen jo maksanut, mutta koodia pyydetään yhä', 'Avaa [kzl.io/unlock](https://kzl.io/unlock) ja kirjoita kellossa näkyvä koodi ja sähköpostiosoite, jota käytit maksaessasi. Osoitteen täytyy olla sama. Oliko se sovelluspaketti (bundle)? Katso, [miten avaat paketin sovellusten lukituksen](#bundle).'],
         none: ['Maksoin kaupassa enkä saanut koodia', 'Et tarvitse sellaista. Painikkeella ”{gpay}” sovelluksen lukitus on auki alusta asti. Jos koodia näyttää Route Silhouette tai Football Matches, kyse ei ole maksamisesta: koodilla [yhdistät Stravan](#route-silhouette-strava) tai [valitset joukkueesi](#football-matches-teams).'],
-        receipt: ['Etsin vanhaa ostosta tai sen kuittia', 'Kiezel Payssa se löytyy osoitteesta [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Garminilla avaa Connect IQ -sovellus ja napauta profiilikuvaasi ja sitten ostohistoriaa.'],
-        back: ['Haluan rahani takaisin', 'Kiezel Payssa kirjoita [heidän tukeensa](https://kiezelpay.com/contact) 30 päivän kuluessa. Garminilla aikaa on 48 tuntia: etsi sovellus Connect IQ -sovelluksen ostohistoriasta, ilmoita ongelmasta ja pyydä rahat takaisin.'],
+        back: ['Haluan rahani takaisin', 'Kiezel Payssa kirjoita [heidän tukeensa](https://kiezelpay.com/contact) 30 päivän kuluessa. Jos maksoit Garminille, pyydä hyvitystä Garminilta 48 tunnin kuluessa.'],
         free: ['Mitkä sovellukset ovat ilmaisia?', '{free}. Niissä ei ole lukitusta.']
       }
     },
@@ -131,7 +130,7 @@ module.exports = {
         each: ['Pitääkö tämä tehdä jokaiselle sovellukselle?', 'Kyllä, kerran jokaiselle, kun se sitä pyytää. Sähköpostiosoite on aina sama, ja koodi on se, jonka kyseinen sovellus näyttää. Jos pakettiisi kuuluvat myös sovellukset, jotka julkaisen myöhemmin, niiden kanssa toimitaan samoin.'],
         none: ['Yksi sovelluksista ei näytä koodia', 'Silloin sinun ei tarvitse tehdä mitään. Joko sen ilmainen kokeilu on vielä kesken tai lukitus on jo avattu.'],
         expired: ['Sivu ei hyväksy koodia', 'Jokainen koodi on voimassa tunnin. Käynnistä kello uudelleen, niin saat uuden.'],
-        email: ['Sivun mukaan en ole ostanut sovellusta', 'Tarkista, että osoite on se, johon paketin kuitti tuli, ja että tämä sovellus kuuluu pakettiin. Jos kaikki on kunnossa, kirjoita [Kiezel Payn tukeen](https://kiezelpay.com/contact).'],
+        email: ['Sivun mukaan en ole ostanut sovellusta', 'Tarkista, että osoite on se, jolla ostit paketin, ja että tämä sovellus kuuluu pakettiin. Jos kaikki on kunnossa, kirjoita [Kiezel Payn tukeen](https://kiezelpay.com/contact).'],
         store: ['Kauppa vaatii maksua ennen asennusta', 'Se on ”{gpay}”-versio, joka maksetaan Garminille. Sinun pakettisi on Kiezel Paysta: asenna sovellus painikkeella ”{try}”.']
       }
     },
@@ -626,7 +625,7 @@ module.exports = {
         code: ['Näkyykö kellossa 4-merkkinen koodi?', 'Silloin Stravaa ei ole yhdistetty. Avaa {page}, kirjoita koodi, joka näkyy näytöllä nyt, ja jätä Stravassa ruudut valituiksi.'],
         stopped: ['Toimiko se ensin ja lakkasi sitten?', 'Avaa {page} ja napauta <b>Reconnect with Strava</b>. Et tarvitse siihen koodia. Jos kello näyttää uuden, kirjoita se sinne.'],
         kzl: ['Pyytääkö se koodia osoitteesta kzl.io?', 'Se on eri koodi: Premiumin ilmainen kokeilusi on päättynyt. Katso, [miten oston tai kokeilun ongelmat ratkaistaan](#purchase-and-trial).'],
-        help: ['Eikö vieläkään?', 'Kirjoita minulle. Valitse sovelluksen sivulla Connect IQ -kaupassa ongelman ilmoittaminen ja kirjoita, mikä kello sinulla on.']
+        help: ['Eikö vieläkään?', 'Kirjoita minulle. Valitse sovelluksen sivulla Connect IQ -kaupassa <b>{contact}</b> ja kirjoita, mikä kello sinulla on.']
       }
     }
   },

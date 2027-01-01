@@ -35,7 +35,7 @@ module.exports = {
         iq: {
           title: 'Auf der Uhr steht „IQ!“',
           text: 'Das zeigt Garmin, wenn deine Uhr auf ein Update wartet oder wenn in der App etwas schiefgegangen ist. Aktualisiere deine Uhr. Steht es dann immer noch da, entferne die App in der Connect IQ App, synchronisiere, installiere sie neu und synchronisiere noch einmal.',
-          note: 'Ist es wieder da? Sag mir Bescheid: Tippe auf der Seite der App im Connect IQ Store auf <b>Problem melden</b> und schreib dazu, welche Uhr du hast.',
+          note: 'Ist es wieder da? Sag mir Bescheid: Tippe auf der Seite der App im Connect IQ Store auf <b>{contact}</b> und schreib dazu, welche Uhr du hast.',
           alt: 'Auf der Uhr steht IQ!. Nach einem Update ist das Zifferblatt da.'
         }
       },
@@ -87,7 +87,7 @@ module.exports = {
     },
     'purchase-and-trial': {
       title: 'Wie kläre ich Fragen zu Kauf und Testversion?',
-      has: 'Codes, Zahlungen, Belege und Erstattungen',
+      has: 'Codes, Zahlungen und Erstattungen',
       intro: 'Such dir aus, was auf dich zutrifft. Manche Antworten hängen davon ab, welchen Button du im Store benutzt hast: „{try}“ läuft über Kiezel Pay, „{gpay}“ über Garmin.',
       list: {
         over: ['Meine Uhr zeigt einen Code von kzl.io', 'Deine {h} kostenlosen Stunden sind vorbei. Wenn du die App behalten möchtest, öffne [kzl.io/code](https://kzl.io/code), gib den Code von deiner Uhr ein und bezahle dort. Lass die Uhr mit dem Handy verbunden, dann schaltet sich die App innerhalb von 5 Minuten von selbst frei. Du willst sie nicht? Entferne sie einfach. Es wird nie automatisch etwas abgebucht.'],
@@ -95,8 +95,7 @@ module.exports = {
         other: ['Ich möchte lieber anders bezahlen', 'Installiere die App noch einmal über den anderen Button im Store und entferne die erste. Hier findest du [beide Wege im Vergleich](#trial-or-not).'],
         paid: ['Ich habe schon bezahlt, aber die Uhr will immer noch einen Code', 'Öffne [kzl.io/unlock](https://kzl.io/unlock) und gib den Code von deiner Uhr und die E-Mail-Adresse ein, die du beim Bezahlen angegeben hast. Es muss dieselbe Adresse sein. War es ein App-Paket (Bundle)? So [schaltest du die Apps daraus frei](#bundle).'],
         none: ['Ich habe im Store bezahlt und keinen Code bekommen', 'Du brauchst keinen. Mit „{gpay}“ ist die App schon freigeschaltet. Wenn Route Silhouette oder Football Matches einen Code zeigt, geht es nicht ums Bezahlen: Damit [verbindest du Strava](#route-silhouette-strava) oder [wählst deine Teams](#football-matches-teams).'],
-        receipt: ['Ich brauche einen früheren Kauf oder den Beleg dazu', 'Bei Kiezel Pay findest du ihn auf [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Bei Garmin öffnest du die Connect IQ App, tippst auf dein Profilbild und dann auf <b>Einkäufe</b>.'],
-        back: ['Ich möchte mein Geld zurück', 'Bei Kiezel Pay schreibst du innerhalb von 30 Tagen an [den Support](https://kiezelpay.com/contact). Bei Garmin hast du 48 Stunden: Wähle unter <b>Einkäufe</b> die App, dann <b>Problem melden</b> und <b>Erstattung anfordern</b>.'],
+        back: ['Ich möchte mein Geld zurück', 'Bei Kiezel Pay schreibst du innerhalb von 30 Tagen an [den Support](https://kiezelpay.com/contact). Bei Garmin wendest du dich innerhalb von 48 Stunden direkt an Garmin.'],
         free: ['Welche Apps sind kostenlos?', '{free}. Da gibt es nichts freizuschalten.']
       }
     },
@@ -131,7 +130,7 @@ module.exports = {
         each: ['Muss ich das bei jeder App machen?', 'Ja, bei jeder einmal, sobald sie danach fragt. Die E-Mail-Adresse ist immer dieselbe, und der Code ist der, den diese App zeigt. Wenn dein Paket auch die Apps umfasst, die ich später veröffentliche, geht es bei ihnen genauso.'],
         none: ['Eine der Apps zeigt keinen Code', 'Dann musst du nichts tun. Entweder läuft ihre Testzeit noch, oder sie ist schon freigeschaltet.'],
         expired: ['Die Seite nimmt den Code nicht an', 'Jeder Code gilt eine Stunde. Starte die Uhr neu, dann bekommst du einen neuen.'],
-        email: ['Die Seite sagt, ich hätte nichts gekauft', 'Prüfe, ob es die E-Mail-Adresse ist, an die der Beleg für das Paket ging, und ob diese App zum Paket gehört. Wenn alles stimmt, schreib an den [Support von Kiezel Pay](https://kiezelpay.com/contact).'],
+        email: ['Die Seite sagt, ich hätte nichts gekauft', 'Prüfe, ob es die E-Mail-Adresse ist, mit der du das Paket gekauft hast, und ob diese App zum Paket gehört. Wenn alles stimmt, schreib an den [Support von Kiezel Pay](https://kiezelpay.com/contact).'],
         store: ['Im Store soll ich vor dem Installieren bezahlen', 'Das ist die Version „{gpay}“, die du bei Garmin bezahlst. Dein Paket ist von Kiezel Pay: Installiere die App über den Button „{try}“.']
       }
     },
@@ -626,7 +625,7 @@ module.exports = {
         code: ['Steht auf der Uhr ein Code mit 4 Zeichen?', 'Dann ist Strava nicht verbunden. Öffne {page}, gib den Code ein, der gerade auf dem Display steht, und lass bei Strava die Häkchen gesetzt.'],
         stopped: ['Ging es vorher und jetzt nicht mehr?', 'Öffne {page} und tippe auf <b>Reconnect with Strava</b>. Dafür brauchst du keinen Code. Zeigt die Uhr einen neuen, gib ihn dort ein.'],
         kzl: ['Will die Uhr einen Code von kzl.io?', 'Das ist ein anderer Code: Deine kostenlose Testzeit für Premium ist vorbei. Hier steht, [wie du Fragen zu Kauf und Testversion klärst](#purchase-and-trial).'],
-        help: ['Immer noch nichts?', 'Schreib mir. Tippe auf der Seite der App im Connect IQ Store auf <b>Problem melden</b> und schreib dazu, welche Uhr du hast.']
+        help: ['Immer noch nichts?', 'Schreib mir. Tippe auf der Seite der App im Connect IQ Store auf <b>{contact}</b> und schreib dazu, welche Uhr du hast.']
       }
     }
   },

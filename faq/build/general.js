@@ -8,6 +8,7 @@ const ROUTE = require('./route-drawings.js');
 const kiezel = require('./kiezel.js');
 const { settings, times } = require('./settings-drawing.js');
 const { shot } = require('./settings.js');
+const names = require('./names.js');
 const { BLUE, FACE, on, word, watch, press, small, tick, lines } = D.parts;
 
 /* The Garmin editions that do not ask for the internet: their manifest.xml has no
@@ -18,7 +19,7 @@ const SIGNS = {
   'not-showing': '<rect x="5.500" y="6" width="13" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M10.200 10.600a1.900 1.900 0 1 1 2.500 1.800c-.5.2-.7.5-.7.900M12 15.300v.1"/>',
   'look-and-options': '<path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="2.600"/><circle cx="10" cy="17" r="2.600"/>',
   'trial-or-not': '<path d="M12 21v-7L5.500 6.500M12 14l6.500-7.500M5 11V6h5M19 11V6h-5"/>',
-  'purchase-and-trial': '<path d="M6 3h12v18l-2-1.600l-2 1.600l-2-1.600l-2 1.600l-2-1.600l-2 1.600ZM9.500 8h5M9.500 12h5"/>',
+  'purchase-and-trial': '<rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18M6.500 14.500h4"/>',
   bundle: '<path d="M12 2.800l8 4.600v9.200l-8 4.600l-8-4.600V7.400ZM4 7.400l8 4.600l8-4.600M12 12v9.200M8 5.100l8 4.600"/>',
   internet: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.600 4 3.600 14 0 18M12 3c-3.600 4-3.600 14 0 18"/>',
   'usage-data': '<path d="M12 3l7.500 3v5.500c0 4.800-3 7.900-7.500 9.500c-4.500-1.600-7.500-4.700-7.500-9.500V6ZM8.800 12l2.400 2.400l4-4.300"/>'
@@ -86,7 +87,8 @@ function questions(kit) {
   const all = (names) => new Intl.ListFormat(kit.lang.tag, { type: 'conjunction' }).format(names.map(named));
   const tokens = {
     h: trialHours, try: button('try'), gpay: button('gpay'),
-    free: all(apps.filter((a) => a.links.free).map((a) => a.name)), offline: all(OFFLINE)
+    free: all(apps.filter((a) => a.links.free).map((a) => a.name)), offline: all(OFFLINE),
+    contact: names.contact(kit.lang.code)
   };
   const say = (s) => links(keep(s.replace(/\{(\w+)\}/g, (_, k) => { if (!tokens[k]) throw new Error('general: no word for {' + k + '}'); return esc(String(tokens[k])); })));
   const note = (s) => (s ? `<p class="note">${say(s)}</p>\n` : '');
