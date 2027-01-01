@@ -4,6 +4,10 @@
      (mkdir -p /tmp/scratch && cd /tmp/scratch && npm install jsdom)
      NODE_PATH=/tmp/scratch/node_modules node faq/build/test.js
 
+   It takes minutes. In four parts at the same time it takes a quarter of that:
+
+     for p in 1 2 3 4; do NODE_PATH=/tmp/scratch/node_modules node faq/build/test.js $p/4 & done; wait
+
    What only a browser can tell (nothing cut, nothing too small, on every phone) is
    measured by faq/build/check.html. */
 'use strict';
@@ -30,11 +34,16 @@ const asset = (f) => fs.readFileSync(path.join(FAQ, 'assets', f), 'utf8');
 const core = fs.readFileSync(path.join(ROOT, 'v2/assets/core.js'), 'utf8');
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
+/* The pages that are open. Each test closes its own, or the memory runs out with 28 languages. */
+const opened = [];
+const closeAll = () => opened.splice(0).forEach((w) => w.close());
+const pause = () => new Promise((r) => setImmediate(r));
 
 /* Opens a page with a clock of its own: run(ms) lets that much time go by. */
 function open(lang, o = {}) {
   const html = files[lang + '/index.html'].replace(/<script(?![^>]*json)[\s\S]*?<\/script>/g, '');
   const w = new JSDOM(html, { runScripts: 'outside-only', url: 'https://apps.mmendelson.com/faq/' + lang + '/' + (o.hash || '') }).window;
+  opened.push(w);
   let queue = [], now = 0, seen;
   w.matchMedia = (q) => ({ matches: /reduced-motion/.test(q) ? !!o.calm : !!o.narrow });
   w.IntersectionObserver = function (f) { seen = f; this.observe = () => {}; };
@@ -546,7 +555,7 @@ test('every setting of an app is explained, by the name the app gives it', () =>
   });
 });
 
-test('the drawings only show words that the app and the watch really show', () => {
+test('the drawings only show words that the app and the watch really show', async () => {
   /* Also what the apps write with no words: "3km -> 6km", "3km | 14:45 | -0:15", "--", "21.1km",
      "152 bpm", and what the reader types in the settings, digit by digit. */
   const NUMBER = /^([+-]?[\d:.]+( ?km|\/km| km\/h| bpm)?|\d+km -> \d+km|\d+km \| [\d:]+ \| [+-][\d:]+|--)$/;
@@ -570,8 +579,8 @@ test('the drawings only show words that the app and the watch really show', () =
   const ROUTE_WORDS = ['Sat - 26 Dec 2026', 'Pace', 'Time', 'Wait for pair code...', '(up to 5 minutes)', 'Please visit', 'mmendelson.com/pair', 'and enter the code below', 'to pair your device.',
     'strava.com', 'mmendelson.com', 'Pair Watch', 'Watch code:', 'Next', 'Strava', 'Authorize', 'Paired Successfully', 'No data'];
   const bare = (t) => t.replace(/\s/g, '');
-  const check = (code, q, real) => {
-    const p = open(code), words = [...p.d.querySelectorAll('#' + q + ' svg[role="img"]')].flatMap((svg) => {
+  const check = (p, code, q, real) => {
+    const words = [...p.d.querySelectorAll('#' + q + ' svg[role="img"]')].flatMap((svg) => {
       /* A long name takes more than one line: the lines of one label count as one. */
       const menus = [...svg.querySelectorAll('.menu, .label')];
       return [...menus.map((g) => [...g.querySelectorAll('text')].map((t) => t.textContent).join(' ')), ...[...svg.querySelectorAll('text')].filter((t) => !t.closest('.menu, .label')).map((t) => t.textContent)];
@@ -579,25 +588,35 @@ test('the drawings only show words that the app and the watch really show', () =
     assert(words.length > 40, code + ' ' + q + ' has only ' + words.length + ' words');
     /* Only the page of the Tracker writes the decimals of each language. */
     words.filter(Boolean).forEach((w) => assert(NUMBER.test(q === 'tracker' ? w.replace(',', '.') : w) || real.some((r) => r && bare(r) === bare(w)), code + ' ' + q + ' shows "' + w + '", and neither the app nor the watch does'));
-    return p;
   };
-  languages.forEach(({ code }) => Object.keys(QUESTIONS).filter((q) => text[code][q]).forEach((q) => {
-    const p = check(code, q, [...Object.values(names.app(q, code)), ...(names.faces(code) || []), ...names.menus(code), 'Connect IQ', ...(more[q] ? more[q](code) : [])]);
+  /* Nothing here changes the page, so one is enough for all the questions of a language. */
+  for (const { code } of languages) {
+   const p = open(code);
+   Object.keys(QUESTIONS).filter((q) => text[code][q]).forEach((q) => {
+    check(p, code, q, [...Object.values(names.app(q, code)), ...(names.faces(code) || []), ...names.menus(code), 'Connect IQ', ...(more[q] ? more[q](code) : [])]);
     const { avg, now } = names.app(q, code), own = p.$('#' + q + ' .parts').textContent;
     if (avg) assert(own.includes(avg) && own.includes(now), code + ' explains the pace with words that are not on the screen');
-  }));
-  /* The questions about every app show the same screens, and what the watch writes over an app that needs an update. */
-  languages.filter((l) => text[l.code].general).forEach(({ code }) => ['not-showing', 'look-and-options'].forEach((q) => {
+   });
+   /* The questions about every app show the same screens, and what the watch writes over an app that needs an update. */
+   if (text[code].general) ['not-showing', 'look-and-options'].forEach((q) => {
     const route = names.app('route-silhouette', code), color = (k) => route.route + ' ' + route['is:' + k];
-    check(code, q, [...Object.values(route), color('red'), color('white'), ...Object.values(names.app('pacer', code)), ...names.faces(code), ...names.menus(code), 'Connect IQ', 'IQ!', ...ROUTE_WORDS]);
-  }));
+    check(p, code, q, [...Object.values(route), color('red'), color('white'), ...Object.values(names.app('pacer', code)), ...names.faces(code), ...names.menus(code), 'Connect IQ', 'IQ!', ...ROUTE_WORDS]);
+   });
+   closeAll();
+   await pause();
+  }
 });
 
 (async () => {
   let bad = 0;
-  for (const [name, fn] of tests) {
+  const [part, parts] = (process.argv[2] || '1/1').split('/').map(Number);
+  const mine = tests.filter((t, i) => i % parts === part - 1);
+  for (const [name, fn] of mine) {
     try { await fn(); console.log('ok   ' + name); } catch (e) { bad++; console.log('FAIL ' + name + '\n     ' + (e.message || e).split('\n').slice(0, 12).join('\n     ')); }
+    closeAll();
+    /* Lets go of the pages of this test before the next one opens its own. */
+    await pause();
   }
-  console.log(bad ? bad + ' of ' + tests.length + ' failed' : 'all ' + tests.length + ' passed');
+  console.log(bad ? bad + ' of ' + mine.length + ' failed' : 'all ' + mine.length + ' passed');
   process.exit(bad ? 1 : 0);
 })();
