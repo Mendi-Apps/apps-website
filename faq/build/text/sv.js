@@ -141,7 +141,7 @@ module.exports = {
       intro: 'För att den behöver något som inte finns på klockan. Anslutningen går via telefonen, och det finns bara tre skäl.',
       list: {
         license: ['För att sköta din licens', 'Alla appar som är installerade med ”{try}” behöver det för att räkna ner testperioden och låsas upp när du betalar.'],
-        data: ['För att hämta något åt dig utifrån', 'Din rutt från Strava, ställningen i en match eller nästa tidvatten på en urtavla. Tracker använder det för att visa din aktivitet för dem som följer dig.'],
+        data: ['För att hämta något åt dig från nätet', 'Din rutt från Strava, ställningen i en match eller nästa hög- eller lågvatten på en urtavla. Tracker använder internet för att visa din aktivitet för dem som följer dig.'],
         usage: ['För att skicka lite information om användningen', 'Till exempel vilken klocka appen finns på. Se [vad som samlas in](#usage-data).'],
         offline: ['Vissa ber inte om det alls', 'Med ”{gpay}” är det {offline}.']
       }
@@ -155,7 +155,7 @@ module.exports = {
   },
   pacer: {
     title: 'Hur använder jag Pacer Data Field?',
-    intro: 'Ange din distans och din måltid, så visar Pacer vilket tempo du behöver hålla för att klara det. Gick du ut för lugnt? Tempot räknas om direkt.',
+    intro: 'Ange din distans och ditt tidsmål, så visar Pacer vilket tempo du behöver hålla för att klara det. Gick du ut för lugnt? Tempot räknas om direkt.',
     sports: 'Inte bara för löpning. Pacer fungerar i alla aktiviteter som mäter distans, till exempel cykling, promenader eller vandring, med tempo eller hastighet på skärmen.',
     race: {
       label: 'Exempel: 10 km löpning på 50:00',
@@ -163,10 +163,10 @@ module.exports = {
       says: [
         'Du börjar lugnt, i 5:12 per km.',
         'Halvvägs på 26:00. Med 4:48 per km härifrån klarar du det fortfarande.',
-        'Du ökar till 4:40 och knappar in på måltiden.',
+        'Du ökar till 4:40 och knappar in på tidsmålet.',
         'Nu är det grönt: du ligger rätt till igen.',
-        'Fortsätt så, så går du i mål under din måltid.',
-        'Klar på 49:20, 40 sekunder under måltiden. Resultatet stannar kvar på skärmen.'
+        'Fortsätt så, så slår du ditt tidsmål.',
+        'Klar på 49:20, 40 sekunder snabbare än målet. Resultatet stannar kvar på skärmen.'
       ]
     },
     steps: {
@@ -203,7 +203,7 @@ module.exports = {
       own: ['Ditt tempo', 'Växlar mellan ditt snittempo ({avg}) och ditt tempo just nu ({now}).'],
       left: ['Kvar', 'Distansen som återstår, och din sluttid om du håller snittempot.'],
       need: ['Tempot du behöver', 'Härifrån till mål. Det är det här du ska följa.'],
-      gap: ['Före eller efter', 'Hur långt före eller efter din måltid du väntas gå i mål. Grönt med − betyder före, rött med + betyder efter.'],
+      gap: ['Före eller efter', 'Hur långt före eller efter ditt tidsmål du väntas gå i mål. Grönt med − betyder före, rött med + betyder efter.'],
       time: ['Tid', 'Din tid hittills.'],
       hr: ['Den färgade bågen', 'Din puls och vilken zon den ligger i, på de flesta runda klockor med färgskärm. Du kan stänga av bågen i inställningarna.']
     }
@@ -220,9 +220,9 @@ module.exports = {
         'Första delmålet, 15 sekunder före. Nästa dyker upp av sig självt.',
         'I uppförsbacken går det långsammare, 5:25. Försprånget tar slut och du hamnar efter.',
         'Uppe på krönet, 1 minut efter. Nu behöver du hålla 4:45 per km ända in i mål.',
-        'Nedför springer du i 4:40 och knappar in på måltiden.',
+        'Nedför springer du i 4:40 och knappar in på tidsmålet.',
         'Nu är det grönt: du ligger rätt till igen.',
-        'Klar på 49:40, 20 sekunder under måltiden. Resultatet stannar kvar på skärmen.'
+        'Klar på 49:40, 20 sekunder snabbare än målet. Resultatet stannar kvar på skärmen.'
       ]
     },
     steps: {
@@ -299,7 +299,7 @@ module.exports = {
       distances: {
         title: 'Välj dina distanser',
         text: 'Från början är det 5, 10, 15, 21,1 och 42,2 km. Är det de du vill ha hoppar du över det här steget. För att ändra dem öppnar du Live Time Predictor i Connect IQ-appen på telefonen och trycker på <b>Inställningar</b>. Välj hur många du vill ha på skärmen, högst 5, och skriv var och en i meter.',
-        note: 'Det finns också upp till 3 påminnelser: med så många minuter eller meter emellan som du väljer vibrerar klockan och visar meddelandet du har skrivit, till exempel en påminnelse om att dricka.',
+        note: 'Du kan också ha upp till 3 påminnelser: med så många minuter eller meter emellan som du väljer vibrerar klockan och visar meddelandet du har skrivit, till exempel en påminnelse om att dricka.',
         alt: 'Inställningarna på telefonen: 5 distanser på skärmen, på 5000, 10000, 15000, 21097 och 42195 meter.'
       },
       add: {
@@ -451,7 +451,7 @@ module.exports = {
         'Du ökar till 4:50. Nu räcker det till alla, och de blir vita.',
         '5 km på 25:40. Det första målet blir grönt och visar din tid.',
         'I 5:06 per km klarar du 52:00. Till 50:00 räcker det inte.',
-        'De 50 minuterna är slut vid 9,77 km. Det målet slutar i rött.',
+        'De 50 minuterna är slut vid 9,77 km. Det målet förblir rött.',
         'Det andra går fortfarande att nå.',
         '10 km på 51:10. Två mål av tre.'
       ]
@@ -571,7 +571,7 @@ module.exports = {
       ]],
       premium: ['Premium', [
         'Tre layouter, med eller utan bild i bakgrunden.',
-        'Mer att visa: puls, batteri, steg, nästa tidvatten och andra siffror från din dag.',
+        'Mer att visa: puls, batteri, steg, nästa hög- eller lågvatten och andra siffror från din dag.',
         'Du väljer vilken aktivitet som ligger kvar på skärmen och vad du ser av den.'
       ]],
       note: 'Det är två olika appar. Byter du från den ena till den andra behöver du hämta en kod och koppla Strava igen i den nya.'
@@ -624,7 +624,7 @@ module.exports = {
         hour: ['Har det gått en timme?', 'Det tar oftast några minuter, men det kan ta så lång tid.'],
         activity: ['Är Premium inställt på att följa dina aktiviteter?', 'I inställningarna måste <b>{activity}</b> stå på <b>{latest}</b>. Annars ligger den kvar på den du har valt.'],
         code: ['Står det en kod med 4 tecken på klockan?', 'Då är Strava inte kopplat. Öppna {page}, skriv koden som står på skärmen nu och låt rutorna vara ikryssade i Strava.'],
-        stopped: ['Fungerade det och slutade sedan?', 'Öppna {page} och tryck på <b>Reconnect with Strava</b>. Du behöver ingen kod för det. Visar klockan en ny skriver du in den där.'],
+        stopped: ['Fungerade det förut men inte nu?', 'Öppna {page} och tryck på <b>Reconnect with Strava</b>. Du behöver ingen kod för det. Visar klockan en ny skriver du in den där.'],
         kzl: ['Ber den om en kod från kzl.io?', 'Det är en annan kod: din kostnadsfria testperiod med Premium är slut. Se [hur du reder ut ett köp eller en testperiod](#purchase-and-trial).'],
         help: ['Fortfarande ingenting?', 'Skriv till mig. Välj alternativet för att rapportera ett problem på appens sida i Connect IQ-butiken och skriv vilken klocka du har.']
       }
@@ -632,7 +632,7 @@ module.exports = {
   },
   'which-data-field': {
     title: 'Vilket datafält ska jag använda?',
-    has: 'Vad vart och ett är till för, sida vid sida',
+    has: 'Vad vart och ett är bra för, sida vid sida',
     intro: 'Utgå från vad du vill veta under aktiviteten. Alla fungerar i allt som mäter distans, inte bara löpning.',
     free: 'Gratis',
     when: 'Använd det när',
@@ -643,12 +643,12 @@ module.exports = {
       fans: 'Kan andra följa mig?'
     },
     apps: {
-      'live-time-predictor': ['Din sluttid på upp till 5 distanser på samma gång, om du håller ditt snittempo.', 'du inte har någon måltid utan bara vill se vart dagens tempo tar dig.'],
+      'live-time-predictor': ['Din sluttid på upp till 5 distanser på samma gång, om du håller ditt snittempo.', 'du inte har något tidsmål utan bara vill se vart dagens tempo tar dig.'],
       'live-predictor-premium': ['Samma sak, och även hur långt du kommer på en viss tid. Det kan visa hastighet och ditt tempo just nu.', 'ditt mål är en tid, till exempel ett 12-minuterstest eller en timmes cykling, eller om du vill ha de extra möjligheterna.'],
-      pacer: ['En distans och en måltid. Det visar vilket tempo du behöver hålla härifrån och hur långt före eller efter du ligger.', 'du har ett enda mål: att gå i mål på en viss tid.'],
+      pacer: ['En distans och ett tidsmål. Det visar vilket tempo du behöver hålla härifrån och hur långt före eller efter du ligger.', 'du har ett enda mål: att gå i mål på en viss tid.'],
       'split-pacer-pro': ['Ett slutmål och upp till 4 delmål på vägen, vart och ett med sin egen tid eller sitt eget tempo.', 'ditt tempo ändras längs vägen, till exempel på en kuperad bana, eller du har en plan för varje del.'],
       'live-pace-speed-calculator': ['Upp till 5 mål sida vid sida, med tempot som vart och ett kräver. Du ser direkt vilka du är tillräckligt snabb för.', 'du har mer än ett mål i sikte, till exempel en säker tid och en drömtid.'],
-      tracker: ['En webbsida där alla som har din kod ser din distans, tid och ditt tempo, var 5:e minut.', 'familj och vänner vill följa din aktivitet på avstånd.']
+      tracker: ['En webbsida där alla som har din kod ser din distans, din tid och ditt tempo, uppdaterat var 5:e minut.', 'familj och vänner vill följa din aktivitet på avstånd.']
     },
     notes: { finish: 'Live Predictor Premium gör allt som Live Time Predictor gör, så du behöver bara ett av de två.' }
   },
@@ -665,7 +665,7 @@ module.exports = {
       invert: 'Svart på vitt i stället för vitt på svart.',
       heart: 'En färgad båge runt skärmen, med din puls och vilken zon den ligger i. Bara runda färgskärmar har den.',
       window: 'Ditt tempo just nu är genomsnittet av de senaste sekunderna, och här väljer du hur många. Fler sekunder gör det jämnare, färre får det att reagera snabbare.',
-      rotate: 'För när du har fler mål än vad som får plats på skärmen. När du har klarat alla du ser lämnar det första plats åt nästa på din lista.',
+      rotate: 'Bra när du har fler mål än vad som får plats på skärmen. När du har klarat alla du ser lämnar det första plats åt nästa på din lista.',
       count: 'Hur många du ser samtidigt. Med färre blir siffrorna större.',
       alert: 'Klockan vibrerar och visar ett meddelande med jämna mellanrum, till exempel för att påminna dig om att dricka. Du kan ha upp till 3.',
       message: 'Det som står i påminnelsen. Det visas bredvid ordet {time}, så håll det kort.',
@@ -675,36 +675,36 @@ module.exports = {
     },
     pacer: {
       distance: 'Hur långt du ska, i meter. 10 km är 10000.',
-      time: 'Din måltid. För 50 minuter är det 0, 50 och 0.',
+      time: 'Ditt tidsmål. För 50 minuter är det 0, 50 och 0.',
       swap: 'Ditt snittempo och ditt tempo just nu växlar på skärmen. Här väljer du hur många sekunder vart och ett visas.',
       summary: 'När du sparar aktiviteten sparar Garmin Connect även ditt mål, din sluttid och ditt snittempo.',
-      laps: 'För när klockan och skyltarna längs banan inte stämmer överens. Tryck på Lap-knappen när du passerar en skylt, så går distansen upp till nästa hela varv. Stäng av automatiska varv i aktiviteten, annars gör de samma sak.',
-      near: 'När även den här är på går Lap-knappen till närmaste hela varv, uppåt eller nedåt. Det hjälper när klockan är framme före skylten.',
+      laps: 'Bra när klockan och skyltarna längs banan inte stämmer överens. Tryck på Lap-knappen när du passerar en skylt, så avrundas distansen upp till nästa hela varv. Stäng av automatiska varv i aktiviteten, annars gör de samma sak.',
+      near: 'När även den här är på avrundar Lap-knappen till närmaste hela varv, uppåt eller nedåt. Det hjälper när klockans distans ligger lite före skyltarna.',
       lap: 'Hur långt det är mellan skyltarna. 1000 är en varje kilometer.',
-      countdown: 'Visar hur lång tid det är kvar till din måltid, i stället för distansen som är kvar.',
+      countdown: 'Visar hur lång tid det är kvar till ditt tidsmål, i stället för distansen som är kvar.',
       note: 'Vissa klockor har färre inställningar. De äldsta har bara distansen och tiden.'
     },
     'split-pacer-pro': {
       distance: 'Hur långt du ska, i meter. 10 km är 10000.',
       usePace: 'Hur du anger slutmålet. Av: tiden nedan gäller. På: tempot gäller.',
-      time: 'Din måltid, när du går på tid. För 50 minuter är det 0, 50 och 0.',
-      pace: 'Ditt snittempo per kilometer från start till mål, när du går på tempo.',
+      time: 'Din sluttid, när målet är en tid. För 50 minuter är det 0, 50 och 0.',
+      pace: 'Ditt snittempo per kilometer från start till mål, när målet är ett tempo.',
       count: 'Hur många delmål du vill ha på vägen till målet. Med 0 finns bara slutmålet. Vissa klockor klarar högst 2.',
       split: 'Hur långt från starten delmålet ligger, i meter. Lägg det närmaste först.',
       splitUsePace: 'Hur du anger det här delmålet. Av: det är en tid. På: det är ett tempo.',
       splitGoal: 'När du vill vara där, alltid räknat från starten: en tid eller ett snittempo. Bara det du valde ovanför gäller.'
     },
     'live-time-predictor': {
-      record: 'Garmin Connect får ett diagram över varje prognos, från start till mål. Slå på det här för att bara spara dina sluttider.',
-      distance: 'Var du vill veta din sluttid, i meter. 10 km är 10000. Använder du inte alla 5? Låt de andra vara som de är.',
-      rotate: 'För när du har fler distanser än vad som får plats på skärmen. När du har klarat alla du ser lämnar den första plats åt nästa på din lista.'
+      record: 'Garmin Connect sparar ett diagram över varje prognos, från start till mål. Slå på det här för att bara spara dina sluttider.',
+      distance: 'Vid vilken distans du vill veta din sluttid, i meter. 10 km är 10000. Använder du inte alla 5? Låt de andra vara som de är.',
+      rotate: 'Bra när du har fler distanser än vad som får plats på skärmen. När du har klarat alla du ser lämnar den första plats åt nästa på din lista.'
     },
     tracker: {
       id: 'Koden som du delar, samma som du ser på klockan. Står det <b>undefined</b> öppnar du en aktivitet med Tracker en gång och kommer tillbaka hit.',
       newId: 'Din nästa aktivitet får ett nytt Track ID. Sedan stängs inställningen av av sig själv, så du behåller det nya.'
     },
     'live-predictor-premium': {
-      record: 'Garmin Connect får ett diagram över varje prognos, från start till mål. Slå på det här för att bara spara dina slutresultat.',
+      record: 'Garmin Connect sparar ett diagram över varje prognos, från start till mål. Slå på det här för att bara spara dina slutresultat.',
       useTime: 'Vad det här målet är. Av: det är en distans, och du ser när du är framme. På: det är en tid, och du ser hur långt du kommer.',
       distance: 'Målet, när det är en distans. Det anges i meter, så 10 km är 10000.',
       time: 'Målet, när det är en tid. För en halvtimme är det 0, 30 och 0.',
@@ -712,7 +712,7 @@ module.exports = {
       after: 'Hur många sekunder det dröjer innan diagrammen i Garmin Connect börjar. Från början är det 10 eller 60, beroende på vilken knapp du använde till butiken.',
       mode: 'Vad du ser som ditt tempo: ditt genomsnitt ({avg}), ditt tempo just nu ({now}) eller båda växelvis.',
       swap: 'När båda visas växelvis, hur många sekunder vart och ett visas.',
-      noTotal: 'Garmin Connect får också ett diagram med din tid och distans tillsammans. Slå på det här för att utelämna det.',
+      noTotal: 'Garmin Connect sparar också ett diagram med din tid och distans tillsammans. Slå på det här för att utelämna det.',
       nothing: 'Ingenting skickas till Garmin Connect. På klockan fungerar allt som vanligt.',
       note: 'Vissa klockor har färre inställningar: upp till 3 mål och inga påminnelser.'
     },
@@ -725,7 +725,7 @@ module.exports = {
       seconds: 'Visar sekunderna bredvid klockslaget, så länge du tittar på klockan.',
       format: 'Följ det som klockan använder, eller visa alltid 24 timmar eller AM och PM.',
       previous: 'Det senaste resultatet ligger kvar på skärmen, ovanför nästa match.',
-      sides: 'De två siffrorna under datumet. Välj steg, kalorier, väder, nästa tidvatten och annat. Listan beror på vad din klocka mäter.',
+      sides: 'De två siffrorna under datumet. Välj steg, kalorier, väder, nästa hög- eller lågvatten och annat. Listan beror på vad din klocka mäter.',
       note: 'Mindre skärmar har mindre plats, så vissa klockor har inte de fullständiga namnen eller den förra matchen.'
     },
     'route-silhouette': {
@@ -743,7 +743,7 @@ module.exports = {
       layout: 'Hur skärmen är upplagd.',
       activity: 'Vilken aktivitet du ser. Alltid den senaste, den som finns där nu eller en som du väljer med en länk.',
       link: 'Adressen till aktiviteten du har valt, för alternativet ovan. Klistra in länken till en av dina egna Strava-aktiviteter. Det går bara på telefonen.',
-      fields: 'Vad varje siffra bredvid rutten visar. Det kan handla om aktiviteten, som distans, tempo och tid, eller om din dag, som steg, puls och nästa tidvatten.',
+      fields: 'Vad varje siffra bredvid rutten visar. Det kan handla om aktiviteten, som distans, tempo och tid, eller om din dag, som steg, puls och nästa hög- eller lågvatten.',
       bottom: 'De tre siffrorna längst ner, från samma lista. Välj <b>{none}</b> för att utelämna en av dem.',
       separators: 'De tunna linjerna mellan skärmens delar.',
       show: 'Vilken av dem du ser där det står <b>{paceSpeed}</b>.',
@@ -760,7 +760,7 @@ module.exports = {
     'live-pace-speed-calculator': {
       count: 'Hur många mål du ser samtidigt. Med färre blir siffrorna större. Från början är det 3 eller 5, beroende på vilken knapp du använde till butiken.',
       goal: 'Ett mål är en distans i meter och tiden du vill klara den på.',
-      rotate: 'För när du har fler mål än vad som får plats på skärmen. När du är klar med alla du ser lämnar det första plats åt nästa på din lista.',
+      rotate: 'Bra när du har fler mål än vad som får plats på skärmen. När du är klar med alla du ser lämnar det första plats åt nästa på din lista.',
       window: 'Ditt tempo just nu är genomsnittet av de senaste sekunderna, och här väljer du hur många. Det avgör om ett mål blir vitt eller rött. Fler sekunder gör det jämnare, färre får det att reagera snabbare.',
       swap: 'Hur många sekunder var och en visas när två växlar: ditt snittempo och ditt tempo just nu eller ett måls distans och tid.'
     }

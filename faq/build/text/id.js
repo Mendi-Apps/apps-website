@@ -27,7 +27,7 @@ module.exports = {
           alt: 'Di jam tangan: tahan MENU, buka “Tampilan Jam”, gulir ke Route Silhouette, lalu pilih “Terapkan”.'
         },
         field: {
-          title: 'Bidang data: beri layar',
+          title: 'Bidang data: tambahkan ke layar',
           text: 'Bidang data bukan aplikasi yang Anda buka sendiri. Tempatnya di dalam aktivitas, di layar yang Anda tambahkan. Contohnya dengan Pacer:',
           note: 'Garmin mengizinkan hingga 2 bidang data Connect IQ sekaligus.',
           alt: 'Di jam tangan: tahan MENU, buka pengaturan sebuah aktivitas, tambahkan layar data dengan 1 bidang, lalu pilih Pacer.'
@@ -76,9 +76,9 @@ module.exports = {
         trial: ['Uji coba gratis', '{h} jam. Setelah itu, Anda yang memutuskan.', 'Tidak ada. Anda membayar, dan aplikasinya jadi milik Anda.'],
         where: ['Tempat membayar', 'Di [kzl.io/code](https://kzl.io/code), lewat ponsel atau komputer. Masukkan kode yang muncul di jam tangan Anda.', 'Langsung di toko Connect IQ, dengan akun Garmin Anda.'],
         ways: ['Cara membayar', 'Kartu dan PayPal, serta cara lain yang tergantung negara Anda. Pilihannya lebih banyak di sini.', 'Visa, Mastercard, American Express, dan Discover, di negara tempat Garmin menjual aplikasi.'],
-        memory: ['Jam tangan dengan memori kecil', 'Di dalam aplikasi ada juga bagian yang mengurus lisensi Anda, dan itu memakan memori. Karena itu, di jam tangan ini aplikasinya bisa sedikit lebih sederhana, atau tidak tersedia dengan cara ini.', 'Lisensi diurus oleh toko, jadi seluruh memori bisa dipakai aplikasi. Karena itu aplikasinya tersedia di beberapa jam tangan lebih banyak.'],
+        memory: ['Jam tangan dengan memori kecil', 'Di dalam aplikasi ada juga bagian yang mengurus lisensi Anda, dan itu memakan memori. Karena itu, di jam tangan ini aplikasinya bisa sedikit lebih sederhana, atau tidak tersedia dengan cara ini.', 'Lisensi diurus oleh toko, jadi seluruh memori bisa dipakai aplikasi. Karena itu, jam tangan yang didukung sedikit lebih banyak.'],
         again: ['Memasang lagi', 'Anda tidak membayar dua kali. Buka kuncinya di [kzl.io/unlock](https://kzl.io/unlock), dengan email yang Anda pakai saat membayar.', 'Anda tidak membayar dua kali. Berlaku di semua jam tangan yang kompatibel di akun Garmin Anda.'],
-        back: ['Uang kembali', 'Dalam 30 hari, lewat [layanan bantuan Kiezel Pay](https://kiezelpay.com/contact).', 'Dalam 48 jam, di aplikasi Connect IQ.']
+        back: ['Pengembalian uang', 'Dalam 30 hari, lewat [layanan bantuan Kiezel Pay](https://kiezelpay.com/contact).', 'Dalam 48 jam, di aplikasi Connect IQ.']
       },
       notes: [
         'Garmin Pay juga nama dompet digital untuk membayar di toko dengan menempelkan jam tangan. Anda tidak perlu mengaktifkannya di jam tangan untuk membeli aplikasi.',
@@ -90,11 +90,11 @@ module.exports = {
       has: 'Kode, pembayaran, tanda terima, dan pengembalian uang',
       intro: 'Cari yang sesuai dengan masalah Anda. Beberapa jawaban tergantung pada tombol toko yang Anda pakai: “{try}” berarti lewat Kiezel Pay, dan “{gpay}” berarti lewat Garmin.',
       list: {
-        over: ['Jam tangan saya menampilkan kode dari kzl.io', 'Masa gratis {h} jam Anda sudah habis. Untuk terus memakai aplikasinya, buka [kzl.io/code](https://kzl.io/code), masukkan kode dari jam tangan, lalu bayar di sana. Pastikan jam tangan tetap terhubung ke ponsel, dan aplikasinya terbuka sendiri dalam 5 menit. Tidak jadi? Hapus saja aplikasinya. Tidak pernah ada penagihan otomatis.'],
+        over: ['Jam tangan saya menampilkan kode dari kzl.io', 'Masa gratis {h} jam Anda sudah habis. Untuk terus memakai aplikasinya, buka [kzl.io/code](https://kzl.io/code), masukkan kode dari jam tangan, lalu bayar di sana. Pastikan jam tangan tetap terhubung ke ponsel, dan kuncinya terbuka sendiri dalam 5 menit. Tidak jadi? Hapus saja aplikasinya. Tidak pernah ada penagihan otomatis.'],
         expired: ['Kodenya tidak berfungsi', 'Setiap kode berlaku satu jam. Mulai ulang jam tangan untuk mendapat kode baru, dan pastikan Anda memasukkan kode yang sedang tampil di layar.'],
         other: ['Saya ingin membayar dengan cara yang satunya', 'Pasang lagi aplikasinya dengan tombol toko yang satunya, lalu hapus yang pertama. Lihat [perbandingan keduanya](#trial-or-not).'],
         paid: ['Saya sudah membayar, tetapi masih diminta kode', 'Buka [kzl.io/unlock](https://kzl.io/unlock), lalu masukkan kode dari jam tangan dan email yang Anda pakai saat membayar. Emailnya harus sama. Yang Anda beli paket aplikasi (bundle)? Lihat [cara membuka kunci aplikasi di dalamnya](#bundle).'],
-        none: ['Saya membayar di toko, tetapi tidak mendapat kode', 'Anda tidak memerlukan kode. Dengan “{gpay}”, aplikasinya sudah terbuka sejak awal. Jika yang menampilkan kode adalah Route Silhouette atau Football Matches, itu bukan soal pembayaran: kodenya untuk [menghubungkan Strava](#route-silhouette-strava) atau [memilih tim Anda](#football-matches-teams).'],
+        none: ['Saya membayar di toko, tetapi tidak mendapat kode', 'Anda tidak memerlukan kode. Dengan “{gpay}”, aplikasinya tidak terkunci sejak awal. Jika yang menampilkan kode adalah Route Silhouette atau Football Matches, itu bukan soal pembayaran: kodenya untuk [menghubungkan Strava](#route-silhouette-strava) atau [memilih tim Anda](#football-matches-teams).'],
         receipt: ['Saya mencari pembelian lama atau tanda terimanya', 'Dengan Kiezel Pay, ada di [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Dengan Garmin, buka aplikasi Connect IQ, ketuk foto profil Anda, lalu buka riwayat pembelian.'],
         back: ['Saya ingin uang saya kembali', 'Dengan Kiezel Pay, hubungi [layanan bantuannya](https://kiezelpay.com/contact) dalam 30 hari. Dengan Garmin, batasnya 48 jam: di riwayat pembelian pada aplikasi Connect IQ, pilih aplikasinya, laporkan masalah, lalu minta pengembalian uang.'],
         free: ['Aplikasi mana yang gratis?', '{free}. Tidak ada yang perlu dibuka kuncinya.']
@@ -121,7 +121,7 @@ module.exports = {
           alt: 'Di ponsel, email dan kode sudah terisi, dan sebuah jari mengetuk Unlock.'
         },
         open: {
-          title: 'Tunggu sampai aplikasinya terbuka',
+          title: 'Tunggu sampai kuncinya terbuka',
           text: 'Paling lama 5 menit. Pastikan jam tangan tetap terhubung ke ponsel, dan ponsel ke internet.',
           note: 'Kodenya masih ada? Jika itu bidang data, keluar dari aktivitas lalu buka lagi.',
           alt: 'Kode hilang dari layar jam tangan, dan aplikasinya kembali.'
@@ -141,7 +141,7 @@ module.exports = {
       intro: 'Karena aplikasi memerlukan sesuatu yang tidak ada di jam tangan Anda. Koneksinya lewat ponsel, dan alasannya hanya tiga.',
       list: {
         license: ['Untuk mengurus lisensi Anda', 'Semua aplikasi yang dipasang dengan “{try}” memerlukannya, untuk menghitung masa uji coba dan untuk membuka kunci saat Anda membayar.'],
-        data: ['Untuk mengambil informasi dari luar', 'Misalnya rute Anda dari Strava, skor pertandingan, atau pasang surut berikutnya di tampilan jam. Tracker memakainya untuk menunjukkan aktivitas Anda kepada orang yang mengikuti Anda.'],
+        data: ['Untuk mengambil informasi dari luar', 'Misalnya rute Anda dari Strava, skor pertandingan, atau waktu pasang surut berikutnya di tampilan jam. Tracker memakai internet untuk menunjukkan aktivitas Anda kepada orang yang mengikuti Anda.'],
         usage: ['Untuk mengirim sedikit catatan penggunaan', 'Misalnya di jam tangan apa aplikasinya terpasang. Lihat [apa saja yang dikumpulkan](#usage-data).'],
         offline: ['Ada yang sama sekali tidak memintanya', 'Dengan “{gpay}”, aplikasinya adalah {offline}.']
       }
@@ -274,7 +274,7 @@ module.exports = {
   },
   'live-time-predictor': {
     title: 'Bagaimana cara menggunakan Live Time Predictor?',
-    intro: 'Menampilkan waktu akhir Anda untuk hingga 5 jarak sekaligus, saat Anda masih di tengah jalan. Bakal pecah rekor hari ini? Anda sudah bisa melihat tandanya dari jauh.',
+    intro: 'Menampilkan waktu akhir Anda untuk maksimal 5 jarak sekaligus, saat Anda masih di tengah jalan. Akankah rekor Anda pecah hari ini? Tandanya sudah terlihat sejak awal.',
     sports: 'Bukan hanya untuk lari. Live Time Predictor bisa dipakai di semua aktivitas yang mengukur jarak, seperti bersepeda, jalan kaki, atau mendaki.',
     race: {
       label: 'Contoh: lari 10 km, dengan rekor pribadi 52:00',
@@ -299,7 +299,7 @@ module.exports = {
       distances: {
         title: 'Pilih jarak Anda',
         text: 'Bawaannya 5, 10, 15, 21,1, dan 42,2 km. Jika sudah sesuai, lewati langkah ini. Untuk mengubahnya, buka Live Time Predictor di aplikasi Connect IQ di ponsel, lalu ketuk <b>Pengaturan</b>. Pilih berapa jarak yang tampil di layar, maksimal 5, lalu isi masing-masing dalam meter.',
-        note: 'Ada juga hingga 3 pengingat. Setiap sekian menit atau meter, jam tangan bergetar dan menampilkan pesan yang Anda tulis, misalnya pengingat untuk minum.',
+        note: 'Anda juga bisa mengatur hingga 3 pengingat. Setiap sekian menit atau meter, jam tangan bergetar dan menampilkan pesan yang Anda tulis, misalnya pengingat untuk minum.',
         alt: 'Pengaturan di ponsel: 5 jarak di layar, yaitu 5000, 10000, 15000, 21097, dan 42195 meter.'
       },
       add: {
@@ -334,7 +334,7 @@ module.exports = {
       says: [
         'Anda mulai. Setiap 5 menit, jam tangan mengirim angka-angka Anda.',
         'Pembaruan pertama: 0,95 km dalam 5:00.',
-        'Anda terus berjalan, dan halaman menghitung mundur ke pembaruan berikutnya.',
+        'Anda terus berlari, dan halaman menghitung mundur ke pembaruan berikutnya.',
         'Setelah 25 menit, pengikut Anda melihat 4,81 km dengan 5:11 per km.',
         'Mereka tidak perlu melakukan apa pun. Angkanya berubah sendiri.',
         'Selesai: 10 km dalam 50:30. Pengikut Anda juga langsung tahu.'
@@ -398,7 +398,7 @@ module.exports = {
         'Anda mempercepat ke 4:50 per km, dan ketiganya membaik.',
         'Target pertama: 5 km dalam 26:10. Warnanya berubah hijau dan tetap di sana.',
         'Target berikutnya berupa waktu. Seberapa jauh Anda sampai dalam 30 menit?',
-        '5,79 km. Yang ini juga selesai.',
+        '5,79 km. Yang ini juga tercapai.',
         'Tinggal 10 km, dan waktunya terus turun.',
         '10 km dalam 50:20. Ketiga hasilnya tetap ada di layar.'
       ]
@@ -413,7 +413,7 @@ module.exports = {
       targets: {
         title: 'Pilih target Anda',
         text: 'Di ponsel, buka Live Predictor Premium di aplikasi Connect IQ, lalu ketuk <b>Pengaturan</b>. Pilih jumlah target yang Anda inginkan, lalu isi setiap jarak dalam meter. Lebih suka waktu? Aktifkan sakelar di atas jarak itu, lalu isi jam, menit, dan detiknya.',
-        note: 'Beberapa jam tangan maksimal 3 target. Sebagian besar juga punya hingga 3 pengingat: Setiap sekian menit atau meter, jam tangan bergetar dan menampilkan pesan yang Anda tulis, misalnya pengingat untuk minum. Di sana Anda juga bisa mengganti pace dengan kecepatan.',
+        note: 'Beberapa jam tangan maksimal 3 target. Di sebagian besar jam tangan, Anda juga bisa mengatur hingga 3 pengingat. Setiap sekian menit atau meter, jam tangan bergetar dan menampilkan pesan yang Anda tulis, misalnya pengingat untuk minum. Di sana Anda juga bisa mengganti pace dengan kecepatan.',
         alt: 'Pengaturan di ponsel: 3 target, yaitu 5000 meter, 30 menit, dan 10000 meter.'
       },
       add: {
@@ -451,7 +451,7 @@ module.exports = {
         'Anda mempercepat ke 4:50. Sekarang sudah cukup untuk semuanya, dan warnanya berubah putih.',
         '5 km dalam 25:40. Target pertama berubah hijau, dengan waktu Anda.',
         'Dengan 5:06 per km, 52:00 masih bisa dicapai. Untuk 50:00, belum cukup.',
-        'Waktu 50 menit habis di km 9,77. Target itu berakhir merah.',
+        'Waktu 50 menit habis di km 9,77. Target itu tetap merah.',
         'Yang satunya masih bisa dikejar.',
         '10 km dalam 51:10. Dua dari tiga target tercapai.'
       ]
@@ -571,7 +571,7 @@ module.exports = {
       ]],
       premium: ['Premium', [
         'Tiga tata letak, dengan atau tanpa gambar latar.',
-        'Lebih banyak yang bisa ditampilkan: detak jantung, baterai, langkah, pasang surut berikutnya, dan angka lain dari hari Anda.',
+        'Lebih banyak yang bisa ditampilkan: detak jantung, baterai, langkah, waktu pasang surut berikutnya, dan angka lain dari hari Anda.',
         'Anda memilih aktivitas mana yang tetap di layar, dan apa saja yang tampil darinya.'
       ]],
       note: 'Keduanya aplikasi terpisah. Jika berpindah dari satu ke yang lain, ambil kode dan hubungkan Strava lagi di aplikasi yang baru.'
@@ -643,7 +643,7 @@ module.exports = {
       fans: 'Bisakah orang lain mengikuti saya?'
     },
     apps: {
-      'live-time-predictor': ['Waktu akhir Anda untuk hingga 5 jarak sekaligus, jika pace rata-rata dipertahankan.', 'Anda tidak punya target waktu, dan hanya ingin tahu hasil apa yang bisa dicapai dengan pace hari ini.'],
+      'live-time-predictor': ['Waktu akhir Anda untuk maksimal 5 jarak sekaligus, jika pace rata-rata dipertahankan.', 'Anda tidak punya target waktu, dan hanya ingin tahu hasil apa yang bisa dicapai dengan pace hari ini.'],
       'live-predictor-premium': ['Sama, ditambah seberapa jauh Anda sampai dalam waktu tertentu. Bisa juga menampilkan kecepatan dan pace saat ini.', 'target Anda berupa waktu, misalnya tes lari 12 menit atau bersepeda satu jam, atau Anda ingin fitur tambahan itu.'],
       pacer: ['Satu jarak dan satu target waktu. Menampilkan pace yang dibutuhkan mulai dari sini, dan seberapa jauh Anda unggul atau tertinggal.', 'Anda punya satu target: selesai dalam waktu tertentu.'],
       'split-pacer-pro': ['Satu target untuk finis dan hingga 4 target antara di sepanjang rute, masing-masing dengan waktu atau pace sendiri.', 'pace Anda berubah di sepanjang rute, misalnya karena banyak tanjakan, atau Anda punya rencana untuk setiap bagian.'],
@@ -665,7 +665,7 @@ module.exports = {
       invert: 'Hitam di atas putih, bukan putih di atas hitam.',
       heart: 'Busur berwarna di sekeliling layar, dengan detak jantung Anda dan zonanya. Hanya ada di layar bulat berwarna.',
       window: 'Pace saat ini adalah rata-rata dari beberapa detik terakhir, dan di sini Anda menentukan berapa detik. Makin banyak detik, angkanya makin stabil. Makin sedikit, makin cepat berubah.',
-      rotate: 'Untuk saat target Anda lebih banyak daripada yang muat di layar. Setelah semua yang terlihat selesai, yang pertama memberi tempat untuk target berikutnya di daftar.',
+      rotate: 'Berguna saat target Anda lebih banyak daripada yang muat di layar. Setelah semua yang terlihat selesai, yang pertama memberi tempat untuk target berikutnya di daftar.',
       count: 'Berapa banyak yang tampil sekaligus. Makin sedikit, angkanya makin besar.',
       alert: 'Jam tangan bergetar dan menampilkan pesan secara berkala, misalnya untuk mengingatkan Anda minum. Maksimal 3.',
       message: 'Isi pengingatnya. Muncul di samping kata {time}, jadi tulis yang singkat.',
@@ -678,11 +678,11 @@ module.exports = {
       time: 'Target waktu Anda. Untuk 50 menit, isi 0, 50, dan 0.',
       swap: 'Pace rata-rata dan pace saat ini bergantian tampil di layar. Di sini Anda menentukan berapa detik masing-masing.',
       summary: 'Saat Anda menyimpan aktivitas, Garmin Connect ikut menyimpan target, waktu akhir, dan pace rata-rata Anda.',
-      laps: 'Untuk saat jam tangan dan papan jarak di rute tidak cocok. Tekan tombol Lap saat melewati papan, dan jarak Anda naik ke lap penuh berikutnya. Matikan lap otomatis di aktivitas, karena lap otomatis juga berefek sama.',
-      near: 'Jika ini juga aktif, tombol Lap membawa Anda ke lap penuh terdekat, naik atau turun. Berguna jika jam tangan sampai lebih dulu daripada papannya.',
+      laps: 'Berguna saat jarak di jam tangan dan papan jarak di rute tidak cocok. Tekan tombol Lap saat melewati papan, dan jarak Anda naik ke lap penuh berikutnya. Matikan lap otomatis di aktivitas, karena efeknya sama.',
+      near: 'Jika ini juga aktif, tombol Lap membawa Anda ke lap penuh terdekat, naik atau turun. Berguna jika jarak di jam tangan mendahului papannya.',
       lap: 'Jarak antara papan yang satu dan berikutnya. 1000 berarti satu papan setiap kilometer.',
       countdown: 'Menampilkan sisa waktu sampai target waktu Anda, bukan sisa jarak.',
-      note: 'Beberapa jam tangan punya lebih sedikit pengaturan. Yang paling lama hanya punya jarak dan waktu.'
+      note: 'Beberapa jam tangan punya lebih sedikit pengaturan. Model yang paling lama hanya punya jarak dan waktu.'
     },
     'split-pacer-pro': {
       distance: 'Seberapa jauh jarak yang akan Anda tempuh, dalam meter. 10 km ditulis 10000.',
@@ -695,16 +695,16 @@ module.exports = {
       splitGoal: 'Kapan Anda ingin tiba di sana, selalu dihitung dari start: waktu atau pace rata-rata. Yang berlaku hanya yang Anda pilih di atas.'
     },
     'live-time-predictor': {
-      record: 'Garmin Connect mendapat grafik setiap perkiraan, dari awal sampai akhir. Aktifkan ini untuk hanya menyimpan waktu akhir.',
+      record: 'Garmin Connect menyimpan grafik setiap perkiraan, dari awal sampai akhir. Aktifkan ini untuk hanya menyimpan waktu akhir.',
       distance: 'Jarak yang ingin Anda ketahui waktu akhirnya, dalam meter. 10 km ditulis 10000. Tidak memakai kelima-limanya? Biarkan saja yang lain.',
-      rotate: 'Untuk saat jarak Anda lebih banyak daripada yang muat di layar. Setelah semua yang terlihat selesai, yang pertama memberi tempat untuk jarak berikutnya di daftar.'
+      rotate: 'Berguna saat jarak Anda lebih banyak daripada yang muat di layar. Setelah semua yang terlihat selesai, yang pertama memberi tempat untuk jarak berikutnya di daftar.'
     },
     tracker: {
       id: 'Kode yang Anda bagikan, sama dengan yang tampil di jam tangan. Jika tertulis <b>undefined</b>, buka dulu aktivitas dengan Tracker satu kali, lalu kembali ke sini.',
       newId: 'Aktivitas berikutnya mendapat Track ID baru. Setelah itu opsi ini mati sendiri, jadi Track ID baru itu tetap dipakai.'
     },
     'live-predictor-premium': {
-      record: 'Garmin Connect mendapat grafik setiap perkiraan, dari awal sampai akhir. Aktifkan ini untuk hanya menyimpan hasil akhir.',
+      record: 'Garmin Connect menyimpan grafik setiap perkiraan, dari awal sampai akhir. Aktifkan ini untuk hanya menyimpan hasil akhir.',
       useTime: 'Jenis target ini. Jika nonaktif, berupa jarak, dan Anda melihat kapan akan tiba. Jika aktif, berupa waktu, dan Anda melihat seberapa jauh akan sampai.',
       distance: 'Targetnya, jika berupa jarak. Diisi dalam meter, jadi 10 km ditulis 10000.',
       time: 'Targetnya, jika berupa waktu. Untuk setengah jam, isi 0, 30, dan 0.',
@@ -712,7 +712,7 @@ module.exports = {
       after: 'Berapa detik berlalu sebelum grafik di Garmin Connect dimulai. Nilai awalnya 10 atau 60, tergantung tombol toko yang Anda pakai.',
       mode: 'Yang ditampilkan sebagai pace Anda: rata-rata ({avg}), pace saat ini ({now}), atau keduanya bergantian.',
       swap: 'Jika keduanya bergantian, berapa detik masing-masing tampil.',
-      noTotal: 'Garmin Connect juga mendapat grafik yang menggabungkan waktu dan jarak Anda. Aktifkan ini jika tidak menginginkannya.',
+      noTotal: 'Garmin Connect juga menyimpan grafik yang menggabungkan waktu dan jarak Anda. Aktifkan ini jika tidak menginginkannya.',
       nothing: 'Tidak ada yang dikirim ke Garmin Connect. Di jam tangan, semuanya tetap sama.',
       note: 'Beberapa jam tangan punya lebih sedikit pengaturan: maksimal 3 target, dan tanpa pengingat.'
     },
@@ -725,7 +725,7 @@ module.exports = {
       seconds: 'Menampilkan detik di samping waktu, selama Anda melihat layarnya.',
       format: 'Mengikuti yang dipakai jam tangan, atau selalu format 24 jam, atau selalu AM dan PM.',
       previous: 'Hasil terakhir tetap ada di layar, di atas pertandingan berikutnya.',
-      sides: 'Dua angka di bawah tanggal. Pilih langkah, kalori, cuaca, pasang surut berikutnya, dan lainnya. Daftarnya tergantung pada apa yang bisa diukur jam tangan Anda.',
+      sides: 'Dua angka di bawah tanggal. Pilih langkah, kalori, cuaca, waktu pasang surut berikutnya, dan lainnya. Daftarnya tergantung pada apa yang bisa diukur jam tangan Anda.',
       note: 'Layar kecil punya lebih sedikit ruang, jadi di beberapa jam tangan tidak ada nama lengkap tim atau pertandingan sebelumnya.'
     },
     'route-silhouette': {
@@ -743,7 +743,7 @@ module.exports = {
       layout: 'Susunan layarnya.',
       activity: 'Aktivitas mana yang tampil. Ikuti yang terbaru, tetap di yang sekarang, atau tampilkan yang Anda pilih lewat tautan.',
       link: 'Alamat aktivitas yang Anda pilih, untuk opsi di atas. Tempelkan tautan salah satu aktivitas Strava Anda sendiri. Ini hanya bisa dilakukan di ponsel.',
-      fields: 'Apa yang ditampilkan setiap angka di samping rute. Bisa tentang aktivitas, seperti jarak, pace, dan waktu, atau tentang hari Anda, seperti langkah, detak jantung, dan pasang surut berikutnya.',
+      fields: 'Apa yang ditampilkan setiap angka di samping rute. Bisa tentang aktivitas, seperti jarak, pace, dan waktu, atau tentang hari Anda, seperti langkah, detak jantung, dan waktu pasang surut berikutnya.',
       bottom: 'Tiga angka di bagian bawah, dari daftar yang sama. Pilih <b>{none}</b> untuk mengosongkannya.',
       separators: 'Garis tipis di antara bagian-bagian layar.',
       show: 'Yang mana yang tampil di setiap tempat bertuliskan <b>{paceSpeed}</b>.',
@@ -760,7 +760,7 @@ module.exports = {
     'live-pace-speed-calculator': {
       count: 'Berapa target yang tampil sekaligus. Makin sedikit, angkanya makin besar. Nilai awalnya 3 atau 5, tergantung tombol toko yang Anda pakai.',
       goal: 'Satu target terdiri dari jarak, dalam meter, dan waktu yang ingin Anda capai.',
-      rotate: 'Untuk saat target Anda lebih banyak daripada yang muat di layar. Setelah semua yang terlihat berakhir, yang pertama memberi tempat untuk target berikutnya di daftar.',
+      rotate: 'Berguna saat target Anda lebih banyak daripada yang muat di layar. Setelah semua yang terlihat berakhir, yang pertama memberi tempat untuk target berikutnya di daftar.',
       window: 'Pace saat ini adalah rata-rata dari beberapa detik terakhir, dan di sini Anda menentukan berapa detik. Inilah yang membuat target berwarna putih atau merah. Makin banyak detik, angkanya makin stabil. Makin sedikit, makin cepat berubah.',
       swap: 'Berapa detik masing-masing tampil saat dua hal bergantian: pace rata-rata dan pace saat ini, atau jarak dan waktu sebuah target.'
     }

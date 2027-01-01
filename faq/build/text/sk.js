@@ -129,7 +129,7 @@ module.exports = {
       },
       list: {
         each: ['Musím to urobiť pri každej aplikácii?', 'Áno, pri každej raz, keď si to vypýta. E-mail je vždy rovnaký a kód je ten, ktorý ukazuje daná aplikácia. Ak váš balíček zahŕňa aj aplikácie, ktoré ešte len vydám, pri nich je to rovnaké.'],
-        none: ['Jedna z aplikácií žiadny kód neukazuje', 'Potom netreba robiť nič. Buď jej ešte beží bezplatné skúšobné obdobie, alebo už je odomknutá.'],
+        none: ['Jedna z aplikácií žiadny kód neukazuje', 'V tom prípade netreba robiť nič. Buď jej ešte beží bezplatné skúšobné obdobie, alebo už je odomknutá.'],
         expired: ['Stránka kód neprijme', 'Každý kód platí hodinu. Reštartujte hodinky a dostanete nový.'],
         email: ['Stránka tvrdí, že nemám nič kúpené', 'Skontrolujte, či je to e-mail, na ktorý prišla účtenka za balíček, a či táto aplikácia do balíčka patrí. Ak všetko sedí, napíšte [podpore Kiezel Pay](https://kiezelpay.com/contact).'],
         store: ['Obchod pýta platbu ešte pred inštaláciou', 'To je verzia „{gpay}“, ktorá sa platí Garminu. Váš balíček je od Kiezel Pay: nainštalujte aplikáciu tlačidlom „{try}“.']
@@ -141,7 +141,7 @@ module.exports = {
       intro: 'Pretože potrebuje niečo, čo v hodinkách nie je. Spojenie ide cez telefón a dôvody sú len tri.',
       list: {
         license: ['Aby sa postarala o licenciu', 'Potrebuje ho každá aplikácia nainštalovaná cez „{try}“, aby mohla odpočítavať skúšobné obdobie a po zaplatení sa odomknúť.'],
-        data: ['Aby niečo získala zvonka', 'Vašu trasu zo Stravy, skóre zápasu alebo najbližší príliv na ciferníku. Tracker vďaka nemu ukazuje vašu aktivitu ľuďom, ktorí vás sledujú.'],
+        data: ['Aby niečo získala zvonka', 'Vašu trasu zo Stravy, skóre zápasu alebo najbližší príliv na ciferníku. Tracker cez internet ukazuje vašu aktivitu ľuďom, ktorí vás sledujú.'],
         usage: ['Aby odoslala krátky záznam o používaní', 'Napríklad na akých hodinkách aplikácia beží. Pozrite si, [čo sa zhromažďuje](#usage-data).'],
         offline: ['Niektoré oň ani nežiadajú', 'S tlačidlom „{gpay}“ sú to {offline}.']
       }
@@ -274,13 +274,13 @@ module.exports = {
   },
   'live-time-predictor': {
     title: 'Ako sa používa Live Time Predictor?',
-    intro: 'Ukazuje váš výsledný čas až na 5 vzdialenostiach naraz, ešte skôr, než tam dorazíte. Padne dnes rekord? Uvidíte, ako sa blíži.',
+    intro: 'Ukazuje váš výsledný čas pre až 5 vzdialeností naraz, ešte skôr, než tam dorazíte. Padne dnes rekord? Uvidíte, ako sa blíži.',
     sports: 'Nielen na beh. Live Time Predictor funguje pri každej aktivite, ktorá meria vzdialenosť, napríklad na bicykli, pri chôdzi alebo na túre.',
     race: {
       label: 'Príklad: beh na 10 km s osobným rekordom 52:00',
       alt: 'Hodinky s Live Time Predictor na 6. km, v čase 31:30. 5 km je zelenou, za 26:30. Odhaduje 52:30 na 10 km, 1:18:45 na 15 km, 1:50:45 na 21,1 km a 3:41:31 na 42,2 km.',
       says: [
-        'Začínate zľahka. Ak to tak pôjde ďalej, dáte 10 km asi za 55 minút.',
+        'Začínate zľahka. Ak to tak pôjde ďalej, 10 km zvládnete asi za 55 minút.',
         'Zrýchlite na 5:00 na km a všetky odhady začnú klesať.',
         '5 km za 26:30. Zozelenie a váš čas tam zostane.',
         'Odhad na 10 km ďalej klesá. Už je pod 53 minútami.',
@@ -299,7 +299,7 @@ module.exports = {
       distances: {
         title: 'Vyberte si vzdialenosti',
         text: 'Na začiatku je nastavených 5, 10, 15, 21,1 a 42,2 km. Ak vám to vyhovuje, tento krok preskočte. Ak ich chcete zmeniť, otvorte v telefóne Live Time Predictor v aplikácii Connect IQ a ťuknite na <b>Nastavenia</b>. Zvoľte, koľko ich má byť na obrazovke, najviac 5, a každú zadajte v metroch.',
-        note: 'Môžete si nastaviť aj najviac 3 upozornenia: vždy po určitom počte minút alebo metrov hodinky zavibrujú a ukážu vašu správu, napríklad pripomienku, aby ste sa napili.',
+        note: 'Môžete si nastaviť aj upozornenia, najviac 3: vždy po určitom počte minút alebo metrov hodinky zavibrujú a ukážu vašu správu, napríklad pripomienku, aby ste sa napili.',
         alt: 'Nastavenia v telefóne: 5 vzdialeností na obrazovke, teda 5000, 10000, 15000, 21097 a 42195 metrov.'
       },
       add: {
@@ -375,7 +375,7 @@ module.exports = {
     parts: {
       title: 'Čo vidia vaši fanúšikovia',
       alt: 'Čísla na stránke na 4,81 km z príkladu.',
-      next: ['Ďalšia aktualizácia', 'O koľko stránka sama ukáže nové čísla.'],
+      next: ['Ďalšia aktualizácia', 'O aký čas stránka sama ukáže nové čísla.'],
       clock: ['Čas na hodinkách', 'Kedy hodinky tieto čísla odoslali. Ak ste v inom časovom pásme, je to váš čas, nie ich.'],
       elapsed: ['Uplynutý čas', 'Ako dlho už ste na ceste, bez prestávok.'],
       pace: ['Tempo a rýchlosť', 'Váš priemer od štartu.'],
@@ -394,7 +394,7 @@ module.exports = {
       label: 'Príklad: 5 km, 30 minút a 10 km v jednom behu',
       alt: 'Hodinky s Live Predictor Premium na 5,4 km, v čase 28:06. 5 km je zelenou, za 26:10. Odhaduje 5,77 km za 30 minút a 52:02 na 10 km.',
       says: [
-        'Začínate zľahka. Ak to tak pôjde ďalej, dáte 10 km asi za 53 minút.',
+        'Začínate zľahka. Ak to tak pôjde ďalej, 10 km zvládnete asi za 53 minút.',
         'Zrýchlite na 4:50 na km a všetky tri sa zlepšia.',
         'Prvý cieľ: 5 km za 26:10. Zozelenie a zostane tam.',
         'Ďalší je čas. Kam sa dostanete za 30 minút?',
@@ -413,7 +413,7 @@ module.exports = {
       targets: {
         title: 'Vyberte si ciele',
         text: 'V telefóne otvorte Live Predictor Premium v aplikácii Connect IQ a ťuknite na <b>Nastavenia</b>. Zvoľte, koľko cieľov chcete, a každú vzdialenosť zadajte v metroch. Chcete radšej čas? Zapnite prepínač nad danou vzdialenosťou a zadajte hodiny, minúty a sekundy.',
-        note: 'Niektoré hodinky zvládnu najviac 3 ciele. Väčšina má aj najviac 3 upozornenia: vždy po určitom počte minút alebo metrov hodinky zavibrujú a ukážu vašu správu, napríklad pripomienku, aby ste sa napili. Môžete tam aj prepnúť z tempa na rýchlosť.',
+        note: 'Niektoré hodinky zvládnu najviac 3 ciele. Väčšina má aj upozornenia, najviac 3: vždy po určitom počte minút alebo metrov hodinky zavibrujú a ukážu vašu správu, napríklad pripomienku, aby ste sa napili. Môžete tam aj prepnúť z tempa na rýchlosť.',
         alt: 'Nastavenia v telefóne: 3 ciele, teda 5000 metrov, 30 minút a 10000 metrov.'
       },
       add: {
@@ -451,7 +451,7 @@ module.exports = {
         'Zrýchlite na 4:50. To už stačí na všetky a zbelejú.',
         '5 km za 25:40. Prvý cieľ zozelenie aj s vaším časom.',
         'S tempom 5:06 na km stihnete 52:00. Na 50:00 to nestačí.',
-        '50 minút uplynie na 9,77 km. Tento cieľ sa skončí červenou.',
+        '50 minút uplynie na 9,77 km. Tento cieľ zostane červený.',
         'Druhý máte stále na dosah.',
         '10 km za 51:10. Dva ciele z troch.'
       ]
@@ -623,7 +623,7 @@ module.exports = {
         phone: ['Je telefón poblízku?', 'Hodinky hľadajú trasu cez telefón, a to len vtedy, keď je Route Silhouette zvolený ako ciferník. Skontrolujte, či sú hodinky pripojené a telefón online.'],
         hour: ['Uplynula už hodina?', 'Obvykle je to pár minút, ale môže to trvať aj takto dlho.'],
         activity: ['Máte v Premium nastavenú najnovšiu aktivitu?', 'V nastaveniach musí byť pri <b>{activity}</b> zvolené <b>{latest}</b>. Inak na obrazovke zostane tá, ktorú ste vybrali.'],
-        code: ['Je na hodinkách kód so 4 znakmi?', 'Potom Strava nie je prepojená. Otvorte {page}, zadajte kód, ktorý je práve teraz na obrazovke, a v Strave nechajte políčka označené.'],
+        code: ['Je na hodinkách kód so 4 znakmi?', 'V tom prípade Strava nie je prepojená. Otvorte {page}, zadajte kód, ktorý je práve teraz na obrazovke, a v Strave nechajte políčka označené.'],
         stopped: ['Fungovalo to a prestalo?', 'Otvorte {page} a ťuknite na <b>Reconnect with Strava</b>. Kód na to nepotrebujete. Ak hodinky ukážu nový, zadajte ho tam.'],
         kzl: ['Chce to kód z kzl.io?', 'To je iný kód: skončilo sa bezplatné skúšobné obdobie verzie Premium. Pozrite si, [ako vyriešiť nákup alebo skúšobné obdobie](#purchase-and-trial).'],
         help: ['Stále nič?', 'Napíšte mi. Na stránke aplikácie v obchode Connect IQ zvoľte možnosť nahlásiť problém a uveďte, aké máte hodinky.']
@@ -632,7 +632,7 @@ module.exports = {
   },
   'which-data-field': {
     title: 'Ktoré dátové pole mám použiť?',
-    has: 'Na čo sa hodí ktoré, pekne vedľa seba',
+    has: 'Na čo sa hodí ktoré, prehľadne vedľa seba',
     intro: 'Začnite tým, čo chcete počas aktivity vedieť. Všetky fungujú všade, kde sa meria vzdialenosť, nielen pri behu.',
     free: 'Zadarmo',
     when: 'Hodí sa, keď',
@@ -643,9 +643,9 @@ module.exports = {
       fans: 'Môžu ma ostatní sledovať?'
     },
     apps: {
-      'live-time-predictor': ['Váš výsledný čas až na 5 vzdialenostiach naraz, ak udržíte priemerné tempo.', 'nemáte v hlave konkrétny čas a chcete len vidieť, kam vás dnešné tempo dovedie.'],
+      'live-time-predictor': ['Váš výsledný čas pre až 5 vzdialeností naraz, ak udržíte priemerné tempo.', 'nemáte v hlave konkrétny čas a chcete len vidieť, kam vás dnešné tempo dovedie.'],
       'live-predictor-premium': ['To isté a navyše aj to, kam sa dostanete za daný čas. Vie ukázať aj rýchlosť a tempo práve teraz.', 'je vaším cieľom čas, napríklad 12-minútový test alebo hodina na bicykli, alebo chcete tieto funkcie navyše.'],
-      pacer: ['Jedna vzdialenosť a jeden cieľový čas. Ukazuje tempo, ktoré odteraz potrebujete, a aký máte náskok alebo stratu.', 'máte jeden cieľ: dôjsť v určitom čase.'],
+      pacer: ['Jedna vzdialenosť a jeden cieľový čas. Ukazuje tempo, ktoré odteraz potrebujete, a aký máte náskok alebo stratu.', 'máte jeden cieľ: prísť do cieľa v určitom čase.'],
       'split-pacer-pro': ['Konečný cieľ a až 4 medzičasy na trase, každý s vlastným časom alebo tempom.', 'sa vaše tempo cestou mení, napríklad na kopcovitej trase, alebo máte plán na každý úsek.'],
       'live-pace-speed-calculator': ['Až 5 cieľov vedľa seba, každý s tempom, ktoré vyžaduje. Hneď vidíte, na ktoré ste dosť rýchli.', 'máte v hlave viac než jeden cieľ, napríklad istý čas a vysnívaný čas.'],
       tracker: ['Stránka, na ktorej každý, kto má váš kód, vidí vašu vzdialenosť, čas a tempo, každých 5 minút.', 'chcú rodina a priatelia sledovať vašu aktivitu na diaľku.']
@@ -721,12 +721,12 @@ module.exports = {
       competition: 'Liga alebo pohár, pri najbližšom zápase aj pri tom, ktorý sa práve hrá.',
       venue: 'Štadión najbližšieho zápasu, ak je známy.',
       kickoff: 'Kedy sa začína váš najbližší zápas.',
-      teams: 'Celé mená tímov. Vypnite to, ak chcete vidieť len tri písmená.',
+      teams: 'Celé názvy tímov. Vypnite to, ak chcete vidieť len tri písmená.',
       seconds: 'Ukazuje sekundy vedľa času, keď sa na hodinky pozeráte.',
       format: 'Formát nastavený v hodinkách, vždy 24 hodín alebo vždy AM a PM.',
       previous: 'Posledný výsledok zostane na obrazovke, nad najbližším zápasom.',
       sides: 'Dve čísla pod dátumom. Vyberte si kroky, kalórie, počasie, najbližší príliv a ďalšie. Zoznam závisí od toho, čo vaše hodinky merajú.',
-      note: 'Na menších displejoch je menej miesta, takže na niektorých hodinkách nie sú celé mená alebo predchádzajúci zápas.'
+      note: 'Na menších displejoch je menej miesta, takže na niektorých hodinkách nie sú celé názvy alebo predchádzajúci zápas.'
     },
     'route-silhouette': {
       title: 'Na čo slúžia jednotlivé nastavenia verzie zadarmo',

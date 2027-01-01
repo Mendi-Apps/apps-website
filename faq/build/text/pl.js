@@ -141,7 +141,7 @@ module.exports = {
       intro: 'Bo potrzebuje czegoś, czego nie ma na zegarku. Połączenie idzie przez telefon, a powody są tylko trzy.',
       list: {
         license: ['Żeby obsłużyć licencję', 'Potrzebuje go każda aplikacja zainstalowana przyciskiem „{try}”, żeby odliczać okres próbny i odblokować się po zapłaceniu.'],
-        data: ['Żeby pobrać coś z zewnątrz', 'Twoją trasę ze Stravy, wynik meczu albo następny pływ na tarczy zegarka. Tracker używa go, żeby pokazać twoją aktywność osobom, które cię śledzą.'],
+        data: ['Żeby pobrać coś z zewnątrz', 'Twoją trasę ze Stravy, wynik meczu albo najbliższy przypływ lub odpływ na tarczy zegarka. Tracker używa go, żeby pokazać twoją aktywność osobom, które cię śledzą.'],
         usage: ['Żeby wysłać krótką informację o użyciu', 'Na przykład, na jakim modelu zegarka działa aplikacja. Zobacz, [co jest zbierane](#usage-data).'],
         offline: ['Niektóre w ogóle o niego nie proszą', 'Z przyciskiem „{gpay}” są to {offline}.']
       }
@@ -274,7 +274,7 @@ module.exports = {
   },
   'live-time-predictor': {
     title: 'Jak używać Live Time Predictor?',
-    intro: 'Pokazuje twój czas końcowy na nawet 5 dystansach naraz, jeszcze zanim dotrzesz na metę. Czy to dzień na rekord? Zobaczysz, jak się zbliża.',
+    intro: 'Pokazuje twój czas końcowy na maksymalnie 5 dystansach naraz, jeszcze zanim dotrzesz na metę. Czy to dzień na rekord? Zobaczysz, jak się zbliża.',
     sports: 'Nie tylko do biegania. Live Time Predictor działa w każdej aktywności, która mierzy dystans, na przykład podczas jazdy na rowerze, marszu czy wędrówki.',
     race: {
       label: 'Przykład: bieg na 10 km, z rekordem życiowym 52:00',
@@ -304,14 +304,14 @@ module.exports = {
       },
       add: {
         title: 'Daj mu osobny ekran',
-        text: 'Na zegarku wybierz aktywność, na przykład Bieg, i dodaj ekran danych tylko dla Live Time Predictora, z jednym polem:',
+        text: 'Na zegarku wybierz aktywność, na przykład Bieg, i dodaj ekran danych tylko dla Live Time Predictor, z jednym polem:',
         note: 'Zrób to samo w każdej aktywności, w której chcesz go używać. Nazwy różnią się trochę w zależności od zegarka. W Instinct 2 wybierz układ z dwoma polami.',
         alt: 'Menu zegarka, jedno po drugim, aż do Live Time Predictor.'
       },
       go: {
         title: 'Ruszaj',
         text: 'Rozpocznij aktywność i przewiń do ekranu Live Time Predictor. Prognozy będą z tobą do samego końca.',
-        alt: 'Zegarek przechodzi z innego ekranu danych na ekran Live Time Predictora.'
+        alt: 'Zegarek przechodzi z innego ekranu danych na ekran Live Time Predictor.'
       }
     },
     parts: {
@@ -418,14 +418,14 @@ module.exports = {
       },
       add: {
         title: 'Daj mu osobny ekran',
-        text: 'Na zegarku wybierz aktywność, na przykład Bieg, i dodaj ekran danych tylko dla Live Predictor Premiuma, z jednym polem:',
+        text: 'Na zegarku wybierz aktywność, na przykład Bieg, i dodaj ekran danych tylko dla Live Predictor Premium, z jednym polem:',
         note: 'Zrób to samo w każdej aktywności, w której chcesz go używać. Nazwy różnią się trochę w zależności od zegarka. W Instinct 2 wybierz układ z dwoma polami.',
         alt: 'Menu zegarka, jedno po drugim, aż do Live Predictor Premium.'
       },
       go: {
         title: 'Ruszaj',
         text: 'Rozpocznij aktywność i przewiń do ekranu Live Predictor Premium. Prognozy będą z tobą do samego końca.',
-        alt: 'Zegarek przechodzi z innego ekranu danych na ekran Live Predictor Premiuma.'
+        alt: 'Zegarek przechodzi z innego ekranu danych na ekran Live Predictor Premium.'
       }
     },
     parts: {
@@ -451,7 +451,7 @@ module.exports = {
         'Przyspieszasz do 4:50. Teraz to wystarcza na wszystkie i robią się białe.',
         '5 km w 25:40. Pierwszy cel robi się zielony, z twoim czasem.',
         'Po 5:06 na km zdążysz w 52:00. Na 50:00 to za mało.',
-        '50 minut mija na 9,77 km. Ten cel kończy się na czerwono.',
+        '50 minut mija na 9,77 km. Ten cel zostaje czerwony.',
         'Drugi jest nadal w zasięgu.',
         '10 km w 51:10. Dwa cele z trzech.'
       ]
@@ -471,14 +471,14 @@ module.exports = {
       },
       add: {
         title: 'Daj mu osobny ekran',
-        text: 'Na zegarku wybierz aktywność, na przykład Bieg, i dodaj ekran danych tylko dla Live Pace Speed Calculatora, z jednym polem:',
+        text: 'Na zegarku wybierz aktywność, na przykład Bieg, i dodaj ekran danych tylko dla Live Pace Speed Calculator, z jednym polem:',
         note: 'Zrób to samo w każdej aktywności, w której chcesz go używać. Nazwy różnią się trochę w zależności od zegarka. W Instinct 2 wybierz układ z dwoma polami.',
         alt: 'Menu zegarka, jedno po drugim, aż do Live Pace Speed Calculator.'
       },
       go: {
         title: 'Ruszaj',
         text: 'Rozpocznij aktywność, przewiń do ekranu Live Pace Speed Calculator i trzymaj tempo tego celu, na którym ci zależy.',
-        alt: 'Zegarek przechodzi z innego ekranu danych na ekran Live Pace Speed Calculatora.'
+        alt: 'Zegarek przechodzi z innego ekranu danych na ekran Live Pace Speed Calculator.'
       }
     },
     parts: {
@@ -550,7 +550,7 @@ module.exports = {
   },
   'route-silhouette': {
     title: 'Jak używać Route Silhouette?',
-    intro: 'Idź pobiegać, pojeździć na rowerze albo na wędrówkę, a rysunek trasy pojawi się na tarczy zegarka razem z dystansem, tempem i czasem. Przychodzi ze Stravy, sam.',
+    intro: 'Idź pobiegać, pojeździć na rowerze albo na wędrówkę, a rysunek trasy pojawi się na tarczy zegarka razem z dystansem, tempem i czasem. Trafia tam sam, prosto ze Stravy.',
     also: 'Są dwie wersje, darmowa i Premium. Konfiguruje się je tak samo, więc ta odpowiedź dotyczy obu.',
     race: {
       label: 'Przykład: od aktywności do tarczy zegarka',
@@ -571,7 +571,7 @@ module.exports = {
       ]],
       premium: ['Premium', [
         'Trzy układy, ze zdjęciem w tle albo bez.',
-        'Więcej do pokazania: tętno, bateria, kroki, następny pływ i inne liczby z twojego dnia.',
+        'Więcej do pokazania: tętno, bateria, kroki, najbliższy przypływ lub odpływ i inne liczby z twojego dnia.',
         'Wybierasz, która aktywność zostaje na ekranie i co chcesz o niej widzieć.'
       ]],
       note: 'To dwie osobne aplikacje. Jeśli przechodzisz z jednej na drugą, odbierz w nowej kod i połącz Stravę ponownie.'
@@ -643,7 +643,7 @@ module.exports = {
       fans: 'Czy inni mogą mnie śledzić?'
     },
     apps: {
-      'live-time-predictor': ['Twój czas końcowy na nawet 5 dystansach naraz, jeśli utrzymasz średnie tempo.', 'nie masz na myśli konkretnego czasu i chcesz tylko zobaczyć, dokąd prowadzi dzisiejsze tempo.'],
+      'live-time-predictor': ['Twój czas końcowy na maksymalnie 5 dystansach naraz, jeśli utrzymasz średnie tempo.', 'nie masz na myśli konkretnego czasu i chcesz tylko zobaczyć, dokąd prowadzi dzisiejsze tempo.'],
       'live-predictor-premium': ['To samo, a do tego, jak daleko dotrzesz w ustalonym czasie. Może też pokazywać prędkość i tempo chwilowe.', 'twoim celem jest czas, na przykład test 12-minutowy albo godzina na rowerze, albo zależy ci na tych dodatkach.'],
       pacer: ['Jeden dystans i jeden czas do osiągnięcia. Pokazuje, jakiego tempa potrzebujesz od tego miejsca i jaką masz przewagę albo stratę.', 'masz jeden cel: dotrzeć na metę w określonym czasie.'],
       'split-pacer-pro': ['Cel na metę i do 4 międzyczasów po drodze, każdy z własnym czasem albo tempem.', 'twoje tempo zmienia się po drodze, na przykład na pagórkowatej trasie, albo masz plan na każdy odcinek.'],
@@ -654,8 +654,8 @@ module.exports = {
   },
   settings: {
     title: 'Do czego służy każda opcja',
-    intro: 'W telefonie otwórz {name} w aplikacji Connect IQ i dotknij opcji <b>Ustawienia</b>. Tutaj są w tej samej kolejności, z wartościami ustawionymi na początku. Zmiana zadziała, gdy następnym razem otworzysz aktywność na zegarku.',
-    faceIntro: 'W telefonie otwórz {name} w aplikacji Connect IQ i dotknij opcji <b>Ustawienia</b>. Na większości zegarków możesz je zmienić także tam: przytrzymaj MENU, wybierz <b>{face}</b>, naciśnij START, a potem <b>{customize}</b>. Tutaj są w tej samej kolejności, z wartościami ustawionymi na początku.',
+    intro: 'W telefonie otwórz {name} w aplikacji Connect IQ i dotknij opcji <b>Ustawienia</b>. Tutaj są w tej samej kolejności, z wartościami domyślnymi. Zmiana zadziała, gdy następnym razem otworzysz aktywność na zegarku.',
+    faceIntro: 'W telefonie otwórz {name} w aplikacji Connect IQ i dotknij opcji <b>Ustawienia</b>. Na większości zegarków możesz je zmienić także tam: przytrzymaj MENU, wybierz <b>{face}</b>, naciśnij START, a potem <b>{customize}</b>. Tutaj są w tej samej kolejności, z wartościami domyślnymi.',
     on: 'Wł.',
     off: 'Wył.',
     upTo: { 3: 'Tak samo dla 2 i 3.', 4: 'Tak samo dla 2, 3 i 4.', 5: 'Tak samo dla 2, 3, 4 i 5.' },
@@ -678,7 +678,7 @@ module.exports = {
       time: 'Czas, jaki chcesz osiągnąć. Dla 50 minut to 0, 50 i 0.',
       swap: 'Średnie i chwilowe tempo pojawiają się na ekranie na zmianę. Tutaj wybierasz, ile sekund zostaje każde z nich.',
       summary: 'Gdy zapisujesz aktywność, Garmin Connect zachowuje razem z nią twój cel, czas końcowy i średnie tempo.',
-      laps: 'Na wypadek, gdy zegarek i oznaczenia na trasie się rozjeżdżają. Naciśnij przycisk Lap, mijając oznaczenie, a dystans zaokrągli się w górę do pełnego okrążenia. Wyłącz w aktywności automatyczne okrążenia, bo robią to samo.',
+      laps: 'Na wypadek, gdy zegarek i oznaczenia na trasie się nie zgadzają. Naciśnij przycisk Lap, mijając oznaczenie, a dystans zaokrągli się w górę do pełnego okrążenia. Wyłącz w aktywności automatyczne okrążenia, bo robią to samo.',
       near: 'Gdy włączysz też to, przycisk Lap przechodzi do najbliższego pełnego okrążenia, w górę albo w dół. Pomaga, gdy zegarek dociera tam przed oznaczeniem.',
       lap: 'Odległość między oznaczeniami. 1000 to jedno na kilometr.',
       countdown: 'Pokazuje czas pozostały do celu zamiast pozostałego dystansu.',
@@ -725,7 +725,7 @@ module.exports = {
       seconds: 'Pokazuje sekundy obok godziny, gdy patrzysz na zegarek.',
       format: 'Format ustawiony na zegarku, zawsze 24 godziny albo zawsze AM i PM.',
       previous: 'Ostatni wynik zostaje na ekranie, nad następnym meczem.',
-      sides: 'Dwie liczby pod datą. Wybierz kroki, kalorie, pogodę, następny pływ i inne. Lista zależy od tego, co mierzy twój zegarek.',
+      sides: 'Dwie liczby pod datą. Wybierz kroki, kalorie, pogodę, najbliższy przypływ lub odpływ i inne. Lista zależy od tego, co mierzy twój zegarek.',
       note: 'Na mniejszych ekranach jest mniej miejsca, więc niektóre zegarki nie mają pełnych nazw albo poprzedniego meczu.'
     },
     'route-silhouette': {
@@ -743,7 +743,7 @@ module.exports = {
       layout: 'Jak rozmieszczony jest ekran.',
       activity: 'Którą aktywność widzisz. Zawsze najnowszą, tę, która jest tam teraz, albo wybraną przez ciebie za pomocą linku.',
       link: 'Adres wybranej aktywności, do opcji powyżej. Wklej link do jednej ze swoich aktywności w Stravie. Da się to zrobić tylko w telefonie.',
-      fields: 'Co pokazuje każda liczba obok trasy. Może dotyczyć aktywności, jak dystans, tempo i czas, albo twojego dnia, jak kroki, tętno i następny pływ.',
+      fields: 'Co pokazuje każda liczba obok trasy. Może dotyczyć aktywności, jak dystans, tempo i czas, albo twojego dnia, jak kroki, tętno i najbliższy przypływ lub odpływ.',
       bottom: 'Trzy liczby na dole, z tej samej listy. Wybierz <b>{none}</b>, żeby jedną pominąć.',
       separators: 'Cienkie linie między częściami ekranu.',
       show: 'Które z nich widzisz tam, gdzie jest <b>{paceSpeed}</b>.',

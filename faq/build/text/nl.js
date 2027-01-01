@@ -93,7 +93,7 @@ module.exports = {
         over: ['Op mijn horloge staat een code van kzl.io', 'Je {h} gratis uren zijn voorbij. Wil je de app houden, open dan [kzl.io/code](https://kzl.io/code), vul de code van je horloge in en betaal daar. Houd je horloge verbonden met je telefoon, dan wordt de app binnen 5 minuten vanzelf ontgrendeld. Wil je hem niet? Verwijder hem dan gewoon. Er wordt nooit automatisch iets afgeschreven.'],
         expired: ['De code werkt niet', 'Elke code is een uur geldig. Start je horloge opnieuw op voor een nieuwe, en kijk of je de code hebt ingevuld die nu op het scherm staat.'],
         other: ['Ik betaal liever op de andere manier', 'Installeer de app opnieuw met de andere knop in de winkel en verwijder de eerste. Hier zie je [de twee manieren naast elkaar](#trial-or-not).'],
-        paid: ['Ik heb al betaald, en hij vraagt er nog steeds om', 'Open [kzl.io/unlock](https://kzl.io/unlock) en vul de code van je horloge in, met het e-mailadres waarmee je hebt betaald. Het moet precies hetzelfde adres zijn. Was het een bundel apps (bundle)? Lees [hoe je de apps eruit ontgrendelt](#bundle).'],
+        paid: ['Ik heb al betaald, maar hij vraagt nog steeds om een code', 'Open [kzl.io/unlock](https://kzl.io/unlock) en vul de code van je horloge in, met het e-mailadres waarmee je hebt betaald. Het moet precies hetzelfde adres zijn. Was het een bundel apps (bundle)? Lees [hoe je de apps eruit ontgrendelt](#bundle).'],
         none: ['Ik heb in de winkel betaald en geen code gekregen', 'Die heb je niet nodig. Met ‘{gpay}’ is de app meteen ontgrendeld. Laat Route Silhouette of Football Matches een code zien, dan gaat het niet om betalen: daarmee [verbind je Strava](#route-silhouette-strava) of [kies je je teams](#football-matches-teams).'],
         receipt: ['Ik zoek een eerdere aankoop of de bon ervan', 'Bij Kiezel Pay vind je die op [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Bij Garmin open je de Connect IQ-app, tik je op je profielfoto en open je je aankoopgeschiedenis.'],
         back: ['Ik wil mijn geld terug', 'Bij Kiezel Pay schrijf je binnen 30 dagen naar [hun klantenservice](https://kiezelpay.com/contact). Bij Garmin heb je 48 uur: kies de app in je aankoopgeschiedenis, meld een probleem en vraag je geld terug.'],
@@ -141,7 +141,7 @@ module.exports = {
       intro: 'Omdat hij iets nodig heeft wat niet op je horloge staat. De verbinding loopt via je telefoon, en er zijn maar drie redenen.',
       list: {
         license: ['Om je licentie te regelen', 'Elke app die je met ‘{try}’ installeert, heeft het nodig om de proefperiode bij te houden en zichzelf te ontgrendelen als je betaalt.'],
-        data: ['Om iets van buiten op te halen', 'Je route uit Strava, de stand van een wedstrijd of het volgende getij op een wijzerplaat. Tracker laat er je activiteit mee zien aan wie jou volgt.'],
+        data: ['Om iets van internet op te halen', 'Je route uit Strava, de stand van een wedstrijd of het volgende hoog- of laagwater op een wijzerplaat. Tracker laat via internet je activiteit zien aan wie jou volgt.'],
         usage: ['Om een paar gebruiksgegevens te sturen', 'Bijvoorbeeld op welk horloge de app staat. Lees [wat er wordt verzameld](#usage-data).'],
         offline: ['Sommige vragen er helemaal niet om', 'Met ‘{gpay}’ zijn dat {offline}.']
       }
@@ -299,7 +299,7 @@ module.exports = {
       distances: {
         title: 'Kies je afstanden',
         text: 'Standaard staan 5, 10, 15, 21,1 en 42,2 km ingesteld. Is dat wat je wilt, sla deze stap dan over. Wil je ze veranderen, open dan Live Time Predictor op je telefoon in de Connect IQ-app en tik op <b>Instellingen</b>. Kies hoeveel afstanden je op het scherm wilt, maximaal 5, en vul elke afstand in meters in.',
-        note: 'Er zijn ook maximaal 3 meldingen: om de zoveel minuten of meters trilt je horloge en zie je het bericht dat je zelf hebt geschreven, bijvoorbeeld een herinnering om te drinken.',
+        note: 'Je kunt ook maximaal 3 meldingen instellen: om de zoveel minuten of meters trilt je horloge en zie je het bericht dat je zelf hebt geschreven, bijvoorbeeld een herinnering om te drinken.',
         alt: 'De instellingen op de telefoon: 5 afstanden op het scherm, van 5000, 10000, 15000, 21097 en 42195 meter.'
       },
       add: {
@@ -451,7 +451,7 @@ module.exports = {
         'Je versnelt naar 4:50. Nu is het genoeg voor alle drie, en ze worden wit.',
         '5 km in 25:40. Het eerste doel wordt groen, met jouw tijd.',
         'Met 5:06 per km haal je de 52:00. Voor de 50:00 is het niet genoeg.',
-        'De 50 minuten zijn om op 9,77 km. Dat doel eindigt in het rood.',
+        'De 50 minuten zijn om op 9,77 km. Dat doel blijft rood.',
         'Het andere kan nog.',
         '10 km in 51:10. Twee van de drie doelen gehaald.'
       ]
@@ -571,7 +571,7 @@ module.exports = {
       ]],
       premium: ['Premium', [
         'Drie indelingen, met of zonder afbeelding op de achtergrond.',
-        'Meer om te tonen: hartslag, batterij, stappen, het volgende getij en andere cijfers van je dag.',
+        'Meer om te tonen: hartslag, batterij, stappen, het volgende hoog- of laagwater en andere cijfers van je dag.',
         'Jij kiest welke activiteit op het scherm blijft en wat je ervan ziet.'
       ]],
       note: 'Het zijn twee aparte apps. Stap je over van de ene naar de andere, haal dan in de nieuwe een code op en verbind Strava opnieuw.'
@@ -639,7 +639,7 @@ module.exports = {
     how: 'Zo gebruik je het',
     groups: {
       finish: 'Wanneer ben ik er?',
-      pace: 'Hoe snel moet ik?',
+      pace: 'Hoe snel moet ik gaan?',
       fans: 'Kunnen anderen mij volgen?'
     },
     apps: {
@@ -665,9 +665,9 @@ module.exports = {
       invert: 'Zwart op wit, in plaats van wit op zwart.',
       heart: 'Een gekleurde boog langs de rand van het scherm, met je hartslag en de zone waarin die zit. Alleen ronde kleurenschermen hebben hem.',
       window: 'Je tempo van dit moment is het gemiddelde van de laatste seconden, en hier kies je hoeveel dat er zijn. Met meer seconden is het rustiger, met minder reageert het sneller.',
-      rotate: 'Voor als je meer doelen hebt dan er op het scherm passen. Heb je alle doelen gehaald die je ziet, dan maakt het eerste plaats voor het volgende op je lijst.',
+      rotate: 'Handig als je meer doelen hebt dan er op het scherm passen. Heb je alle doelen gehaald die je ziet, dan maakt het eerste plaats voor het volgende op je lijst.',
       count: 'Hoeveel je er tegelijk ziet. Met minder worden de cijfers groter.',
-      alert: 'Je horloge trilt en toont af en toe een bericht, bijvoorbeeld om je eraan te herinneren te drinken. Je kunt er maximaal 3 instellen.',
+      alert: 'Je horloge trilt en toont regelmatig een bericht, bijvoorbeeld om je eraan te herinneren te drinken. Je kunt er maximaal 3 instellen.',
       message: 'Wat er in de melding staat. Die verschijnt naast het woord {time}, dus houd het kort.',
       each: 'Of het volgende getal minuten of meters telt.',
       every: 'Hoe vaak de melding terugkomt. In minuten betekent 15 elke 15 minuten. In meters betekent 5000 elke 5 km.',
@@ -678,8 +678,8 @@ module.exports = {
       time: 'Je streeftijd. Voor 50 minuten vul je 0, 50 en 0 in.',
       swap: 'Je gemiddelde tempo en je tempo van dit moment wisselen elkaar af op het scherm. Hier kies je hoeveel seconden elk blijft staan.',
       summary: 'Als je de activiteit opslaat, bewaart Garmin Connect je doel, je eindtijd en je gemiddelde tempo erbij.',
-      laps: 'Voor als je horloge en de borden langs het parcours niet overeenkomen. Druk op de Lap-knop als je een bord passeert, en je afstand springt naar de volgende volle ronde. Zet automatische ronden uit in de activiteit, want die doen hetzelfde.',
-      near: 'Staat dit ook aan, dan brengt de Lap-knop je naar de dichtstbijzijnde volle ronde, naar boven of naar beneden. Dat helpt als je horloge er eerder is dan het bord.',
+      laps: 'Handig als je horloge en de borden langs het parcours niet overeenkomen. Druk op de Lap-knop als je een bord passeert, en je afstand springt naar de volgende volle ronde. Zet automatische ronden uit in de activiteit, want die doen hetzelfde.',
+      near: 'Staat dit ook aan, dan brengt de Lap-knop je naar de dichtstbijzijnde volle ronde, naar boven of naar beneden. Dat helpt als je horloge iets voorloopt op de borden.',
       lap: 'Hoe ver de borden uit elkaar staan. 1000 betekent elke kilometer een bord.',
       countdown: 'Toont de tijd die er nog over is tot je streeftijd, in plaats van de resterende afstand.',
       note: 'Sommige horloges hebben minder instellingen. De oudste hebben alleen de afstand en de tijd.'
@@ -695,16 +695,16 @@ module.exports = {
       splitGoal: 'Wanneer je daar wilt zijn, altijd geteld vanaf de start: een tijd of een gemiddeld tempo. Alleen wat je hierboven hebt gekozen, telt.'
     },
     'live-time-predictor': {
-      record: 'Garmin Connect krijgt van elke voorspelling een grafiek, van start tot finish. Zet dit aan om alleen je eindtijden te bewaren.',
+      record: 'Garmin Connect bewaart van elke voorspelling een grafiek, van start tot finish. Zet dit aan om alleen je eindtijden te bewaren.',
       distance: 'De afstand waarvan je je eindtijd wilt weten, in meters. 10 km is 10000. Gebruik je ze niet alle 5? Laat de andere zoals ze zijn.',
-      rotate: 'Voor als je meer afstanden hebt dan er op het scherm passen. Heb je alle afstanden gehaald die je ziet, dan maakt de eerste plaats voor de volgende op je lijst.'
+      rotate: 'Handig als je meer afstanden hebt dan er op het scherm passen. Heb je alle afstanden gehaald die je ziet, dan maakt de eerste plaats voor de volgende op je lijst.'
     },
     tracker: {
       id: 'De code die je deelt, dezelfde als op je horloge. Staat er <b>undefined</b>, open dan één keer een activiteit met Tracker en kom terug.',
       newId: 'Je volgende activiteit krijgt een nieuwe Track ID. Daarna gaat deze optie vanzelf uit, zodat de nieuwe blijft.'
     },
     'live-predictor-premium': {
-      record: 'Garmin Connect krijgt van elke voorspelling een grafiek, van start tot finish. Zet dit aan om alleen je eindresultaten te bewaren.',
+      record: 'Garmin Connect bewaart van elke voorspelling een grafiek, van start tot finish. Zet dit aan om alleen je eindresultaten te bewaren.',
       useTime: 'Wat voor doel dit is. Uit: een afstand, en je ziet wanneer je er bent. Aan: een tijd, en je ziet hoe ver je komt.',
       distance: 'Het doel, als het een afstand is. Die vul je in meters in, dus 10 km is 10000.',
       time: 'Het doel, als het een tijd is. Voor een half uur vul je 0, 30 en 0 in.',
@@ -712,7 +712,7 @@ module.exports = {
       after: 'Hoeveel seconden het duurt voordat de grafieken in Garmin Connect beginnen. Standaard is dat 10 of 60, afhankelijk van de knop die je in de winkel hebt gebruikt.',
       mode: 'Wat je als je tempo ziet: je gemiddelde ({avg}), je tempo van dit moment ({now}) of beide om de beurt.',
       swap: 'Hoeveel seconden elk blijft staan als ze elkaar afwisselen.',
-      noTotal: 'Garmin Connect krijgt ook een grafiek met je tijd en afstand samen. Zet dit aan om die weg te laten.',
+      noTotal: 'Garmin Connect bewaart ook een grafiek met je tijd en afstand samen. Zet dit aan om die weg te laten.',
       nothing: 'Er gaat niets naar Garmin Connect. Op je horloge werkt alles hetzelfde.',
       note: 'Sommige horloges hebben minder instellingen: maximaal 3 doelen en geen meldingen.'
     },
@@ -725,7 +725,7 @@ module.exports = {
       seconds: 'Toont de seconden naast de tijd, zolang je kijkt.',
       format: 'Volg wat je horloge gebruikt, of toon altijd 24 uur of AM en PM.',
       previous: 'De laatste uitslag blijft op het scherm, boven de volgende wedstrijd.',
-      sides: 'De twee cijfers onder de datum. Kies stappen, calorieën, het weer, het volgende getij en meer. De lijst hangt af van wat je horloge meet.',
+      sides: 'De twee cijfers onder de datum. Kies stappen, calorieën, het weer, het volgende hoog- of laagwater en meer. De lijst hangt af van wat je horloge meet.',
       note: 'Kleinere schermen hebben minder ruimte, dus sommige horloges hebben de volledige namen of de vorige wedstrijd niet.'
     },
     'route-silhouette': {
@@ -743,7 +743,7 @@ module.exports = {
       layout: 'Hoe het scherm is ingedeeld.',
       activity: 'Welke activiteit je ziet. Volg altijd de laatste, blijf bij de activiteit die er nu staat, of toon er een die je met een link kiest.',
       link: 'Het adres van de activiteit die je hebt gekozen, voor de optie hierboven. Plak de link van een van je eigen activiteiten op Strava. Dit kan alleen op de telefoon.',
-      fields: 'Wat elk cijfer naast de route toont. Het kan over de activiteit gaan, zoals afstand, tempo en tijd, of over je dag, zoals stappen, hartslag en het volgende getij.',
+      fields: 'Wat elk cijfer naast de route toont. Het kan over de activiteit gaan, zoals afstand, tempo en tijd, of over je dag, zoals stappen, hartslag en het volgende hoog- of laagwater.',
       bottom: 'De drie cijfers onderaan, uit dezelfde lijst. Kies <b>{none}</b> om er een weg te laten.',
       separators: 'De dunne lijnen tussen de delen van het scherm.',
       show: 'Welke van de twee je ziet waar <b>{paceSpeed}</b> staat.',
@@ -760,7 +760,7 @@ module.exports = {
     'live-pace-speed-calculator': {
       count: 'Hoeveel doelen je tegelijk ziet. Met minder worden de cijfers groter. Standaard is dat 3 of 5, afhankelijk van de knop die je in de winkel hebt gebruikt.',
       goal: 'Een doel is een afstand in meters en de tijd waarin je die wilt afleggen.',
-      rotate: 'Voor als je meer doelen hebt dan er op het scherm passen. Zijn alle doelen die je ziet afgerond, dan maakt het eerste plaats voor het volgende op je lijst.',
+      rotate: 'Handig als je meer doelen hebt dan er op het scherm passen. Zijn alle doelen die je ziet afgerond, dan maakt het eerste plaats voor het volgende op je lijst.',
       window: 'Je tempo van dit moment is het gemiddelde van de laatste seconden, en hier kies je hoeveel dat er zijn. Dit bepaalt of een doel wit of rood is. Met meer seconden is het rustiger, met minder reageert het sneller.',
       swap: 'Hoeveel seconden elk blijft staan als twee elkaar afwisselen: je gemiddelde tempo en je tempo van dit moment, of de afstand en de tijd van een doel.'
     }
