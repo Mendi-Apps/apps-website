@@ -186,7 +186,7 @@
 </header>
 
 <main>
-  <p class="meta">Terakhir diperbarui: 22 Desember 2026</p>
+  <p class="meta">Terakhir diperbarui: 1 Januari 2027</p>
 
   <div class="intro"><p style="margin:0;">Kebijakan Privasi ini berlaku untuk <strong>semua aplikasi Garmin Connect IQ</strong> yang diterbitkan oleh M. Mendelson — baik bidang data maupun tampilan jam, termasuk aplikasi apa pun yang dirilis di masa mendatang (“Aplikasi”). Kebijakan ini menjelaskan informasi penggunaan apa yang dikumpulkan Aplikasi, alasannya, dan pilihan yang Anda miliki.</p></div>
 
@@ -222,33 +222,38 @@
   <p>Beberapa tampilan jam dapat menunjukkan waktu pasang atau surut berikutnya. Selama item itu ada di tampilan jam, jam tangan mengirimkan posisi perkiraan, dibulatkan ke 0,05 derajat (sekitar 5 km), ke layanan pasang surut yang dioperasikan Pengembang di Google Apps Script, yang membalas dengan waktu pasang surut untuk wilayah tersebut. Posisi dikirim lagi ketika Anda telah berpindah beberapa kilometer, dan selain itu setiap satu hingga tiga hari. Aplikasi tidak menambahkan apa pun lagi ke permintaan itu: tanpa nama, tanpa akun, dan tanpa pengenal perangkat.</p>
   <p>Posisi hanya digunakan untuk menghitung pasang surut. Saya tidak mencatatnya: agar dapat menjawab lebih cepat, layanan menyimpan data pasang surut untuk setiap posisi yang dibulatkan hingga enam jam, tanpa keterangan apa pun tentang siapa yang meminta. Seperti pada setiap koneksi internet, server Google menerima alamat IP asal permintaan; alamat itu tidak diteruskan ke layanan pasang surut, dan saya tidak mencatatnya. Untuk berhenti mengirimkan posisi Anda, pilih item lain sebagai ganti pasang surut, atau hapus instalasi Aplikasi.</p>
 
-  <h2>5. Anda tidak dapat diidentifikasi secara pribadi</h2>
-  <p>Aplikasi tidak meminta atau mengumpulkan nama, alamat email, nomor telepon, atau login akun apa pun milik Anda, dan informasi di atas tidak dikaitkan dengan identitas Anda di Garmin Connect atau akun lainnya. Pengenal perangkat adalah nilai yang disediakan Garmin yang hanya membedakan satu perangkat dari perangkat lain agar catatan penggunaan dapat dihitung dan duplikatnya dihapus — itu bukan nama Anda dan tidak digunakan untuk mengetahui siapa Anda. Karena itu, informasi yang dikumpulkan Aplikasi tidak dapat, dengan sendirinya, mengidentifikasi Anda sebagai orang tertentu yang bernama. Satu-satunya pengecualian adalah fitur pelacakan langsung opsional yang dijelaskan di bagian 3: catatan yang secara aktif Anda pilih untuk dibagikan di sana dapat menyertakan data lokasi, dan siapa pun yang memiliki Track ID Anda dapat melihatnya — itulah tujuan fitur tersebut. Pasang surut berikutnya (bagian 4) juga menggunakan lokasi Anda, tetapi hanya posisi perkiraan, yang dikirim tanpa apa pun yang menunjukkan siapa Anda.</p>
+  <h2>5. Rute Anda dari Strava (Route Silhouette)</h2>
+  <p>Route Silhouette dan Premium Route Silhouette menampilkan rute aktivitas Strava terbaru Anda, sehingga Anda perlu menghubungkan akun Strava Anda. Anda masuk dan memberi izin di halaman milik Strava sendiri, tempat Anda juga memilih apakah aktivitas pribadi akan disertakan. Saya tidak pernah melihat kata sandi Anda.</p>
+  <p>Setelah itu, server yang saya operasikan di Render dan Supabase menyimpan ID atlet Strava Anda, kunci akses yang diterbitkan Strava, kaitan dengan jam tangan Anda, dan aktivitas terbaru Anda: judul, olahraga, tanggal, jarak, waktu, dan gambar rutenya. Gambar itu hanya berupa garis, tanpa peta dan tanpa koordinat, dan siapa pun yang memiliki alamat webnya dapat membukanya. Di Premium, server juga membaca aktivitas yang Anda pilih untuk ditampilkan.</p>
+  <p>Data ini hanya digunakan untuk menampilkan rute Anda di jam tangan Anda. Saya tidak menjual atau membagikannya. Untuk menghapusnya, cabut akses Aplikasi di pengaturan Strava Anda atau kirim email kepada saya. Data ini juga dihapus setelah 30 hari tanpa satu pun jam tangan Anda meminta rute. Yang tersisa adalah kaitan dengan jam tangan dan versi ID atlet Anda yang telah diacak, agar Anda dapat terhubung kembali tanpa kode baru. Strava juga dapat mengumpulkan dan menggunakan data tentang penggunaan layanannya oleh Aplikasi, sesuai dengan Kebijakan Privasinya sendiri.</p>
 
-  <h2>6. Cara informasi digunakan</h2>
+  <h2>6. Anda tidak dapat diidentifikasi secara pribadi</h2>
+  <p>Aplikasi tidak meminta atau mengumpulkan nama, alamat email, nomor telepon, atau login akun apa pun milik Anda, dan informasi di atas tidak dikaitkan dengan identitas Anda di Garmin Connect atau akun lainnya. Pengenal perangkat adalah nilai yang disediakan Garmin yang hanya membedakan satu perangkat dari perangkat lain agar catatan penggunaan dapat dihitung dan duplikatnya dihapus — itu bukan nama Anda dan tidak digunakan untuk mengetahui siapa Anda. Karena itu, informasi yang dikumpulkan Aplikasi tidak dapat, dengan sendirinya, mengidentifikasi Anda sebagai orang tertentu yang bernama. Salah satu pengecualian adalah fitur pelacakan langsung opsional yang dijelaskan di bagian 3: catatan yang secara aktif Anda pilih untuk dibagikan di sana dapat menyertakan data lokasi, dan siapa pun yang memiliki Track ID Anda dapat melihatnya — itulah tujuan fitur tersebut. Pasang surut berikutnya (bagian 4) juga menggunakan lokasi Anda, tetapi hanya posisi perkiraan, yang dikirim tanpa apa pun yang menunjukkan siapa Anda. Route Silhouette adalah pengecualian lain: jika Anda menghubungkan Strava (bagian 5), jam tangan Anda terkait dengan akun Strava Anda.</p>
+
+  <h2>7. Cara informasi digunakan</h2>
   <ul>
     <li>Untuk memahami perangkat, bahasa, dan jenis aktivitas apa yang digunakan dengan Aplikasi.</li>
     <li>Untuk memperbaiki bug, memprioritaskan penyempurnaan, dan menghasilkan statistik penggunaan agregat.</li>
   </ul>
   <p>Saya <strong>tidak</strong> menjual informasi pribadi Anda, dan saya <strong>tidak</strong> menggunakannya untuk iklan atau untuk membangun profil iklan.</p>
 
-  <h2>7. Retensi &amp; keamanan data</h2>
+  <h2>8. Retensi &amp; keamanan data</h2>
   <p>Informasi penggunaan dikirim melalui koneksi terenkripsi (HTTPS) dan hanya disimpan selama diperlukan untuk menjalankan Aplikasi dan menghasilkan statistik, setelah itu dihapus atau disimpan dalam bentuk agregat. Tidak ada metode pengiriman atau penyimpanan yang 100% aman, tetapi saya mengambil langkah-langkah yang wajar untuk melindungi informasi terbatas yang dikumpulkan.</p>
 
-  <h2>8. Privasi anak-anak</h2>
+  <h2>9. Privasi anak-anak</h2>
   <p>Aplikasi adalah alat kebugaran untuk umum dan tidak ditujukan untuk anak-anak. Saya tidak dengan sengaja mengumpulkan informasi pribadi dari anak-anak di bawah usia yang disyaratkan oleh hukum setempat. Jika Anda yakin seorang anak telah memberikan informasi tersebut, hubungi saya dan saya akan menghapusnya.</p>
 
-  <h2>9. Hak &amp; pilihan Anda</h2>
+  <h2>10. Hak &amp; pilihan Anda</h2>
   <ul>
     <li>Data usia dan jenis kelamin berasal dari profil Garmin Anda; Anda dapat mengedit atau mengosongkan kolom tersebut di Garmin Connect kapan saja.</li>
     <li>Anda dapat mencopot pemasangan Aplikasi kapan saja agar berhenti berjalan dan mengirim informasi penggunaan apa pun; pelacakan langsung hanya mengirim data selama Anda secara aktif menggunakan Tracker Data Field dengan Track ID.</li>
     <li>Bergantung pada tempat tinggal Anda, Anda mungkin berhak menanyakan — tanpa biaya — informasi apa yang dikaitkan dengan perangkat Anda, serta mengakses, memperbaiki, atau meminta penghapusannya. Atas permintaan, saya akan menghapus semua yang terkait dengan perangkat atau Track ID Anda dan menghentikan pemrosesan lebih lanjut. Kirim email kepada saya di alamat di bawah.</li>
   </ul>
 
-  <h2>10. Perubahan pada kebijakan ini</h2>
+  <h2>11. Perubahan pada kebijakan ini</h2>
   <p>Saya dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Tanggal “Terakhir diperbarui” di bagian atas menunjukkan versi terbaru. Perubahan penting akan ditampilkan di halaman ini.</p>
 
-  <h2>11. Kontak</h2>
+  <h2>12. Kontak</h2>
   <p>Pertanyaan, permintaan, atau kekhawatiran tentang kebijakan ini atau data Anda:<br /> <a href="mailto:apps@mmendelson.com">apps@mmendelson.com</a></p>
   <h2>Analitik situs web & cookie</h2>
   <p>Situs web ini adalah bagian dari keluarga mmendelson.com — mmendelson.com, apps.mmendelson.com, dan run.mmendelson.com — dan ketiganya berbagi satu pengukuran Google Analytics, sehingga kunjungan yang berpindah di antara ketiganya dihitung sebagai satu perjalanan, bukan tiga kunjungan yang tidak berkaitan. Google Analytics mencatat penggunaan secara agregat: tampilan halaman, klik, dan peristiwa serupa, serta negara, wilayah, kota, bahasa, browser, sistem operasi, dan jenis perangkat yang disimpulkan Google dari permintaan. Penyimpanan analitik (cookie) dinonaktifkan secara default dan hanya diaktifkan jika Anda menerimanya melalui banner cookie. Menerima juga mengaktifkan Google Signals, yang menambahkan perkiraan Google sendiri tentang kelompok usia, jenis kelamin, dan minat bagi pengunjung yang masuk ke Akun Google dengan Personalisasi Iklan aktif — ini adalah perkiraan yang dibuat Google, bukan sesuatu yang pernah Anda berikan kepada situs ini; perkiraan tersebut hanya dilaporkan secara agregat, dan Google menahannya sepenuhnya jika jumlahnya terlalu kecil untuk tetap anonim. Menolak membuat analitik tetap tanpa cookie: hanya hitungan agregat, tanpa data demografis, tanpa cookie. Anda dapat mengubah pilihan kapan saja melalui tautan "Cookies" di footer ketiga situs mana pun. Tidak ada informasi identitas pribadi yang dikumpulkan melalui analitik situs web, dan analitik ini terpisah dari data aplikasi Garmin yang dijelaskan di atas.</p>
