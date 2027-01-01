@@ -24,6 +24,7 @@ const V2 = path.join(__dirname, '..');
 const ROOT = path.join(V2, '..');
 const Core = require('../assets/core.js');
 const { KEYS, T, SECTIONS } = require('./strings.js');
+const icons = require('../../scripts/check-favicons.js');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const must = (ok, msg) => { if (!ok) throw new Error('build.js: ' + msg); return ok; };
 const { esc, icon } = Core;
@@ -187,9 +188,7 @@ ${META}
 ${enter}
 ${describe(lang.code)}
 <meta name="theme-color" content="#111111">
-<link rel="icon" href="/assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+${icons.LINES.join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${fonts}">
@@ -253,6 +252,7 @@ ${META}
 ${enter}
 <title>Garmin Apps – M. Mendelson</title>
 <link rel="canonical" href="https://apps.mmendelson.com/">
+${icons.LINES.join('\n')}
 </head>
 <body><noscript><a href="/en/">Garmin Apps</a></noscript></body>
 </html>
@@ -298,6 +298,7 @@ if (require.main === module) {
       fs.writeFileSync(path.join(V2, f), html);
     }
     console.log(`v2: ${languages.length} languages, ${apps.length} apps`);
+    icons.check();
   })().catch((e) => { console.error(e.message || e); process.exit(1); });
 }
 

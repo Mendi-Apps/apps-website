@@ -360,7 +360,7 @@ test('time: only with the page in sight and somebody there', async () => {
     delete p.d.visibilityState;
     p.pass(35, true);
     assert.deepStrictEqual(at().pop(), 120);
-    assert.strictEqual(p.ab('time')[0].content_id, '5');
+    assert.strictEqual(p.ab('time')[0].content_id, '5s');   // text: the report drops a content_id of digits only
   });
 });
 
@@ -491,7 +491,7 @@ test('opening the store: app, kind, place and address, the same on the three ver
       links.forEach((css) => p.click(p.d.querySelector(css).firstElementChild || css));
     }
     const s = p.ab('store');
-    seen[v] = s.map((q) => [q.content_id, q.method, q.link_url, q.link_domain, q.level]);
+    seen[v] = s.map((q) => [q.content_id, q.method, q.link_url, q.link_domain, q.content_type]);
     assert.deepStrictEqual(s.map((q) => q.opens), [1, 2, 3]);
     assert.strictEqual(s[2].link_id, v === 'C' ? 'details' : 'list');
     assert.strictEqual(p.ab('click').filter((q) => q.content_type === 'store').length, 3);
@@ -625,7 +625,7 @@ test('the store opened from the FAQ counts for the version the visitor came from
     const f = faq(left);
     assert.strictEqual(f.draw().at, left.now, 'reading an answer keeps the visit');
     f.open('kiezelpay'); f.open('garmin-pay');
-    const first = { content_group: v, group_id: TEST_ID, character: 'after_c', content_id: 'Split Pacer Pro', method: 'kiezelpay', link_id: 'faq', link_url: 'https://apps.garmin.com/apps/c3be19e9-b06e-482c-96b4-bbbc576288b2', link_domain: 'apps.garmin.com', level: '31-60', percent_scrolled: 50, seconds: 41, clicks: 2, opens: 1 };
+    const first = { content_group: v, group_id: TEST_ID, character: 'after_c', content_id: 'Split Pacer Pro', method: 'kiezelpay', link_id: 'faq', link_url: 'https://apps.garmin.com/apps/c3be19e9-b06e-482c-96b4-bbbc576288b2', link_domain: 'apps.garmin.com', content_type: '31-60', percent_scrolled: 50, seconds: 41, clicks: 2, opens: 1 };
     assert.deepStrictEqual(JSON.parse(JSON.stringify(f.ab('store')[0])), first);
     assert.deepStrictEqual(f.ab('store').map((q) => [q.method, q.opens]), [['kiezelpay', 1], ['garmin_pay', 2]]);
     assert.deepStrictEqual(f.ab('convert'), [f.ab('store')[0]]);
