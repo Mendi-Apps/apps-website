@@ -73,7 +73,10 @@ a{color:#9cc2ff}
     f.srcdoc = html;
     stage.append(f);
     await loaded;
-    await f.contentDocument.fonts.ready;
+    /* A font only comes when a word on the screen needs it. All of them come here first, so that nothing is measured in another one. */
+    const fonts = f.contentDocument.fonts, words = f.contentDocument.body.textContent;
+    await Promise.all([...new Set([...fonts].map((x) => x.weight + ' 12px ' + x.family))].map((x) => fonts.load(x, words)));
+    await fonts.ready;
     return f;
   }
 
@@ -116,8 +119,7 @@ a{color:#9cc2ff}
   }
 
   const top = (e) => e.getBoundingClientRect().top;
-  /* A font only comes when a word needs it, so the first answer that opens may still be waiting for it. */
-  const press = async (question) => { question.firstElementChild.click(); await wait(400); await question.ownerDocument.fonts.ready; };
+  const press = (question) => { question.firstElementChild.click(); return wait(400); };
 
   /* Every question closed, and then each one open. */
   async function measureAll(f) {

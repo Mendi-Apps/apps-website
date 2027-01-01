@@ -41,7 +41,7 @@ module.exports = {
       },
       list: {
         empty: ['Ott van, de útvonal vagy meccs nélkül', 'Az órát még össze kell kapcsolni a Stravával vagy a csapataival. Nézze meg, [mit tegyen a Route Silhouette esetében](#route-silhouette-trouble), és [mit a Football Matches esetében](#football-matches-code).'],
-        asks: ['Ott van, de egy kzl.io-kódot kér', 'Lejárt az ingyenes próbaidő. Nézze meg, [hogyan intézheti a vásárlást vagy a próbaidőt](#purchase-and-trial).']
+        asks: ['Ott van, de egy kzl.io-kódot kér', 'Lejárt az ingyenes próbaidő. Nézze meg, [mit tehet, ha gondja van a vásárlással vagy a próbaidővel](#purchase-and-trial).']
       }
     },
     'look-and-options': {
@@ -82,11 +82,11 @@ module.exports = {
       },
       notes: [
         'A Garmin Pay annak a tárcának is a neve, amellyel az üzletekben az órával lehet fizetni. Alkalmazás vásárlásához nincs szükség rá az órán.',
-        'Még mindig bizonytalan? Válassza azt, amelyik kényelmesebb: az alkalmazás ugyanaz. Ha az órája nem szerepel az egyik oldalon, próbálja meg a másikat. Ha pedig már megvette, nézze meg, [hogyan intézheti a vásárlást vagy a próbaidőt](#purchase-and-trial).'
+        'Még mindig bizonytalan? Válassza azt, amelyik kényelmesebb: az alkalmazás ugyanaz. Ha az órája nem szerepel az egyik oldalon, próbálja meg a másikat. Ha pedig már megvette, nézze meg, [mit tehet, ha gondja van a vásárlással vagy a próbaidővel](#purchase-and-trial).'
       ]
     },
     'purchase-and-trial': {
-      title: 'Hogyan intézhetem a vásárlást vagy az ingyenes próbaidőt?',
+      title: 'Mit tegyek, ha gondom van a vásárlással vagy az ingyenes próbaidővel?',
       has: 'Kódok, fizetések, bizonylatok és visszatérítések',
       intro: 'Keresse meg, mi történik Önnel. Néhány válasz attól függ, melyik gombot használta az áruházhoz: a „{try}” a Kiezel Payt, a „{gpay}” a Garmint jelenti.',
       list: {
@@ -625,7 +625,7 @@ module.exports = {
         activity: ['A Premium be van állítva a tevékenységei követésére?', 'A beállításokban ennél: <b>{activity}</b>, ez legyen kiválasztva: <b>{latest}</b>. Különben az marad a képernyőn, amelyet kiválasztott.'],
         code: ['4 karakteres kód látszik az órán?', 'Akkor a Strava nincs összekapcsolva. Nyissa meg ezt az oldalt: {page}, írja be a képernyőn most látható kódot, és hagyja bejelölve a négyzeteket a Straván.'],
         stopped: ['Működött, aztán abbamaradt?', 'Nyissa meg ezt az oldalt: {page}, és koppintson a <b>Reconnect with Strava</b> gombra. Ehhez nem kell kód. Ha az óra újat mutat, írja be ott.'],
-        kzl: ['kzl.io-kódot kér?', 'Az egy másik kód: lejárt a Premium ingyenes próbaideje. Nézze meg, [hogyan intézheti a vásárlást vagy a próbaidőt](#purchase-and-trial).'],
+        kzl: ['kzl.io-kódot kér?', 'Az egy másik kód: lejárt a Premium ingyenes próbaideje. Nézze meg, [mit tehet, ha gondja van a vásárlással vagy a próbaidővel](#purchase-and-trial).'],
         help: ['Még mindig semmi?', 'Írjon nekem. Az alkalmazás oldalán, a Connect IQ áruházban válassza a hibabejelentés lehetőséget, és írja meg, milyen órája van.']
       }
     }

@@ -41,7 +41,7 @@ module.exports = {
       },
       list: {
         empty: ['Den er der, men uden rute eller kamp', 'Uret mangler at blive forbundet med Strava eller med dine hold. Se, [hvad du gør i Route Silhouette](#route-silhouette-trouble) og [i Football Matches](#football-matches-code).'],
-        asks: ['Den er der, men beder om en kode fra kzl.io', 'Den gratis prøveperiode er slut. Se, [hvordan du får styr på et køb eller en gratis prøveperiode](#purchase-and-trial).']
+        asks: ['Den er der, men beder om en kode fra kzl.io', 'Den gratis prøveperiode er slut. Se, [hvordan du løser et problem med et køb eller en gratis prøveperiode](#purchase-and-trial).']
       }
     },
     'look-and-options': {
@@ -82,11 +82,11 @@ module.exports = {
       },
       notes: [
         'Garmin Pay er også navnet på den tegnebog, du bruger til at betale kontaktløst i butikker. Du behøver den ikke på uret for at købe en app.',
-        'Stadig i tvivl? Tag den, der passer dig bedst: Appen er den samme. Er dit ur ikke med på den ene side, så prøv den anden. Og har du allerede købt den, så se, [hvordan du får styr på et køb eller en gratis prøveperiode](#purchase-and-trial).'
+        'Stadig i tvivl? Tag den, der passer dig bedst: Appen er den samme. Er dit ur ikke med på den ene side, så prøv den anden. Og har du allerede købt den, så se, [hvordan du løser et problem med et køb eller en gratis prøveperiode](#purchase-and-trial).'
       ]
     },
     'purchase-and-trial': {
-      title: 'Hvordan får jeg styr på et køb eller en gratis prøveperiode?',
+      title: 'Hvordan løser jeg et problem med et køb eller en gratis prøveperiode?',
       has: 'Koder, betalinger, kvitteringer og refusion',
       intro: 'Find det, der passer på dig. Nogle svar afhænger af, hvilken knap du brugte til butikken: ”{try}” er med Kiezel Pay, og ”{gpay}” er med Garmin.',
       list: {
@@ -625,7 +625,7 @@ module.exports = {
         activity: ['Er Premium sat til at følge dine aktiviteter?', 'I indstillingerne skal <b>{activity}</b> stå på <b>{latest}</b>. Ellers bliver den på den, du har valgt.'],
         code: ['Står der en kode på 4 tegn på uret?', 'Så er Strava ikke forbundet. Åbn {page}, skriv den kode, der står på skærmen nu, og lad felterne være markeret i Strava.'],
         stopped: ['Virkede det før, men ikke nu?', 'Åbn {page}, og tryk på <b>Reconnect with Strava</b>. Det kræver ingen kode. Viser uret en ny, så skriv den der.'],
-        kzl: ['Beder den om en kode fra kzl.io?', 'Det er en anden kode: Den gratis prøveperiode med Premium er slut. Se, [hvordan du får styr på et køb eller en gratis prøveperiode](#purchase-and-trial).'],
+        kzl: ['Beder den om en kode fra kzl.io?', 'Det er en anden kode: Den gratis prøveperiode med Premium er slut. Se, [hvordan du løser et problem med et køb eller en gratis prøveperiode](#purchase-and-trial).'],
         help: ['Stadig ingenting?', 'Skriv til mig. Vælg muligheden for at rapportere et problem på appens side i Connect IQ-butikken, og skriv, hvilket ur du har.']
       }
     }

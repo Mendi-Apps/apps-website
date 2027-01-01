@@ -41,7 +41,7 @@ module.exports = {
       },
       list: {
         empty: ['Je tam, a brez poti ali brez tekme', 'Uro je treba še povezati s Stravo ali z vašimi ekipami. Oglejte si, [kaj storiti pri Route Silhouette](#route-silhouette-trouble) in [pri Football Matches](#football-matches-code).'],
-        asks: ['Je tam, a zahteva kodo s kzl.io', 'Brezplačni preizkus se je končal. Oglejte si, [kako urediti nakup ali brezplačni preizkus](#purchase-and-trial).']
+        asks: ['Je tam, a zahteva kodo s kzl.io', 'Brezplačni preizkus se je končal. Oglejte si, [kako rešiti težavo z nakupom ali brezplačnim preizkusom](#purchase-and-trial).']
       }
     },
     'look-and-options': {
@@ -82,11 +82,11 @@ module.exports = {
       },
       notes: [
         'Garmin Pay je tudi ime denarnice, s katero v trgovinah plačujete z uro. Za nakup aplikacije je na uri ne potrebujete.',
-        'Še vedno oklevate? Izberite, kar vam bolj ustreza: aplikacija je ista. Če vaše ure na eni od strani ni, poskusite drugo. Če pa ste aplikacijo že kupili, si oglejte, [kako urediti nakup ali brezplačni preizkus](#purchase-and-trial).'
+        'Še vedno oklevate? Izberite, kar vam bolj ustreza: aplikacija je ista. Če vaše ure na eni od strani ni, poskusite drugo. Če pa ste aplikacijo že kupili, si oglejte, [kako rešiti težavo z nakupom ali brezplačnim preizkusom](#purchase-and-trial).'
       ]
     },
     'purchase-and-trial': {
-      title: 'Kako uredim nakup ali brezplačni preizkus?',
+      title: 'Kako rešim težavo z nakupom ali brezplačnim preizkusom?',
       has: 'Kode, plačila, potrdila in vračila',
       intro: 'Poiščite, kaj se vam dogaja. Nekateri odgovori so odvisni od gumba, ki ste ga uporabili v trgovini: »{try}« pomeni Kiezel Pay, »{gpay}« pa Garmin.',
       list: {
@@ -625,7 +625,7 @@ module.exports = {
         activity: ['Ali Premium sledi vašim dejavnostim?', 'V nastavitvah mora biti pri <b>{activity}</b> izbrano <b>{latest}</b>. Sicer na zaslonu ostane tista, ki ste jo izbrali.'],
         code: ['Je na uri koda s 4 znaki?', 'Potem Strava ni povezana. Odprite {page}, vnesite kodo, ki je zdaj na zaslonu, v Stravi pa polja pustite označena.'],
         stopped: ['Je delovalo in nato prenehalo?', 'Odprite {page} in tapnite <b>Reconnect with Strava</b>. Kode za to ne potrebujete. Če ura pokaže novo, jo vnesite tam.'],
-        kzl: ['Zahteva kodo s kzl.io?', 'To je druga koda: brezplačni preizkus različice Premium se je končal. Oglejte si, [kako urediti nakup ali brezplačni preizkus](#purchase-and-trial).'],
+        kzl: ['Zahteva kodo s kzl.io?', 'To je druga koda: brezplačni preizkus različice Premium se je končal. Oglejte si, [kako rešiti težavo z nakupom ali brezplačnim preizkusom](#purchase-and-trial).'],
         help: ['Še vedno nič?', 'Pišite mi. Na strani aplikacije v trgovini Connect IQ izberite možnost za prijavo težave in napišite, katero uro imate.']
       }
     }

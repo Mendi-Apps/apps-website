@@ -48,7 +48,7 @@ module.exports = {
       },
       list: {
         empty: ['It’s there, but with no route or no match', 'Your watch still has to be connected to Strava, or to your teams. See [what to do in Route Silhouette](#route-silhouette-trouble) and [in Football Matches](#football-matches-code).'],
-        asks: ['It’s there, but it asks for a code from kzl.io', 'The free trial is over. See [how to sort out a purchase or a free trial](#purchase-and-trial).']
+        asks: ['It’s there, but it asks for a code from kzl.io', 'The free trial is over. See [how to fix a problem with a purchase or a free trial](#purchase-and-trial).']
       }
     },
     'look-and-options': {
@@ -89,11 +89,11 @@ module.exports = {
       },
       notes: [
         'Garmin Pay is also the name of the wallet you use to tap and pay in shops. You don’t need it on your watch to buy an app.',
-        'Still not sure? Take the one that suits you: the app is the same. If your watch isn’t on one of the pages, try the other. And if you’ve already bought it, see [how to sort out a purchase or a free trial](#purchase-and-trial).'
+        'Still not sure? Take the one that suits you: the app is the same. If your watch isn’t on one of the pages, try the other. And if you’ve already bought it, see [how to fix a problem with a purchase or a free trial](#purchase-and-trial).'
       ]
     },
     'purchase-and-trial': {
-      title: 'How do I sort out a purchase or a free trial?',
+      title: 'How do I fix a problem with a purchase or a free trial?',
       has: 'Codes, payments, receipts and refunds',
       intro: 'Find what’s happening to you. Some answers depend on the button you used in the store: “{try}” is with Kiezel Pay, and “{gpay}” is with Garmin.',
       list: {
@@ -648,7 +648,7 @@ module.exports = {
         activity: ['On Premium, is it set to follow your activities?', 'In the settings, <b>{activity}</b> has to be on <b>{latest}</b>. Otherwise it stays on the one you chose.'],
         code: ['Is there a code with 4 characters on the watch?', 'Then Strava isn’t connected. Open {page}, type the code that’s on the screen now, and leave the boxes ticked in Strava.'],
         stopped: ['Was it working, and then it stopped?', 'Open {page} and tap <b>Reconnect with Strava</b>. You don’t need a code for that. If your watch shows a new one, type it there.'],
-        kzl: ['Does it ask for a code from kzl.io?', 'That’s another code: your free trial of Premium is over. See [how to sort out a purchase or a free trial](#purchase-and-trial).'],
+        kzl: ['Does it ask for a code from kzl.io?', 'That’s another code: your free trial of Premium is over. See [how to fix a problem with a purchase or a free trial](#purchase-and-trial).'],
         help: ['Still nothing?', 'Write to me. On the app’s page in the Connect IQ store, tap <b>Report a Problem</b>, and say which watch you have.']
       }
     }
