@@ -136,7 +136,8 @@ html[data-ab] body:not(.filtering) .app.later{display:none}
 .app.data [data-slot=tag]{grid-column:2;margin-bottom:6px}
 .app.data .col{grid-column:2;display:flex;flex-direction:column;gap:4px}
 .app.data .text{font-size:15px;line-height:20px;text-wrap:pretty}
-.none-found{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-block:24px}
+.answer>*{margin-bottom:18px}
+.answer>.ghost{padding-inline:18px}
 .pair,.help{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .pair:hover,.help:hover{color:var(--accent)}
 

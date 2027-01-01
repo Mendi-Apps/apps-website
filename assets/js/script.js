@@ -2,16 +2,17 @@
    SEARCH
 ========================================================== */
 document.getElementById('search').addEventListener('input', e => {
-  const q = e.target.value.toLowerCase();
-  let found = 0;
-  document.querySelectorAll('.card').forEach(c => {
-    const match = c.dataset.name.toLowerCase().includes(q);
-    c.style.display = match ? '' : 'none';
-    if (match) found++;
+  const q = e.target.value.trim().toLowerCase();
+  const cards = [...document.querySelectorAll('.card')];
+  const names = cards.map(c => c.dataset.name);
+  const found = names.filter(n => n.toLowerCase().includes(q));
+  /* People look for the pairing page in here, or type the code their watch shows:
+     pairing.js says when its links show. Strava and football also bring their apps. */
+  const pairing = Pairing.show(document.getElementById('pairing'), q, names, found.length);
+  cards.forEach(c => {
+    c.style.display = found.concat(pairing.apps).includes(c.dataset.name) ? '' : 'none';
   });
-  /* People type the code their watch shows in here, so a search that finds no
-     app also says where that code goes. */
-  document.querySelector('#search-none p').hidden = found > 0;
+  document.querySelector('#search-none > p').hidden = found.length > 0 || pairing.sure;
 });
 
 /* ==========================================================
@@ -954,16 +955,23 @@ document.querySelectorAll(".ciq-badge").forEach(badge => {
   });
 });
 
-/* ========== 3b. TRACK: Click on "Connect your watch to Strava" ==========
+/* ========== 3b. TRACK: The pairing links, on the cards and in the search ==========
+   Which pairing (content_type) and, in the search, why it showed (method).
    Never send here what was typed in the search: it may be a pairing code. */
-document.querySelectorAll(".pair-link").forEach(link => {
+document.querySelectorAll(".pair-link, .pairing a").forEach(link => {
   link.addEventListener("click", () => {
     const card = link.closest(".card");
+    const why = card ? {} : { method: link.closest(".pairing").dataset.by };
     gtag("event", "pair_click", {
       app_name: card?.dataset.name || "none",
-      location: card ? "card" : "search"
+      location: card ? "card" : "search",
+      content_type: Pairing.of(link.href),
+      ...why
     });
   });
+});
+document.addEventListener("pairing", e => {
+  gtag("event", "pair_view", { content_type: e.detail.id, method: e.detail.by });
 });
 
 /* ========== 3c. TRACK: Click on "How to use it" and on the FAQ of the footer ========== */

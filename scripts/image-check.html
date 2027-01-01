@@ -219,6 +219,8 @@ li{overflow-wrap:anywhere}code{color:#9cc2ff}
     d.head.appendChild(still);
     /* Every app on the page, the ones behind "Show more" too. */
     d.querySelectorAll('[data-more]').forEach(function (b) { for (var i = 0; i < 9 && !b.hidden; i++) b.click(); });
+    /* The shortcuts of the search, which only show after something is typed. */
+    d.getElementById('pairing').hidden = false;
     await pictures(d);
     var look = function (img, size, how) {
       if (!img.getClientRects().length) return;

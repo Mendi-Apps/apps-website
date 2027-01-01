@@ -10,7 +10,7 @@
  *   content_group  the version, A, B or C              group_id   the test
  *   character      the visit before: `first` (none), `after_a`, `after_b`, `after_c`
  *   content_id     what: an app, a language, seconds   link_id    where on the page
- *   content_type   the kind of thing                   method     the kind of store link
+ *   content_type   the kind of thing                   method     the kind of store link, or why a link showed
  * The list of events is in README.md, "The ABC test".
  */
 (function () {
@@ -195,7 +195,7 @@
       : up(el, '#launch, #featured') ? 'highlight'
       : up(el, '.card, .app') ? 'list'
       : up(el, '.tabs') ? 'header'
-      : up(el, '.search-container, .tools, .none-found') ? 'search'
+      : up(el, '.search-container, .tools, .answer') ? 'search'
       : up(el, '.consent-bar') ? 'cookies'
       : up(el, 'footer, #contact') ? 'footer'
       : up(el, '#tracker-web, #run-aggregator, .more') ? 'more'
@@ -214,7 +214,7 @@
     ['a[href*="//apps.garmin.com/"]', 'store'],
     ['[data-open], .featured-thumb, .featured-cta', 'app_details'],
     ['[data-more]', 'show_more', function (a) { return a.dataset.more; }],
-    ['.pair-link, [data-pair]', 'pair'],
+    ['.pair-link, [data-pair]', 'pair', function (a) { return window.Pairing ? window.Pairing.of(a.href) : ''; }],
     ['a[href^="/faq/"]', 'faq'],
     ['.lang-option', 'language', function (a) { return a.lang; }],
     ['.lang-btn', 'language_menu'],
@@ -269,6 +269,7 @@
     if (link && link.indexOf('mailto:')) p.link_url = link;
     if (hit.type !== 'no_action') visit.clicks++;
     if (hit.type === 'store') p.method = methodOf(a);
+    if (hit.type === 'pair' && up(a, '.pairing')) p.method = up(a, '.pairing').dataset.by;
     if (hit.type === 'app_details') {
       if (a.dataset.by) p.method = a.dataset.by;
       setTimeout(opened, 0, hit.id, a);
@@ -307,9 +308,15 @@
       /* An e-mail or a long number is not a search. */
       if (!on || !text || text === last || /@|\d{6}/.test(text)) return;
       last = text;
-      var none = document.querySelector('#search-none p:not([hidden]), #none:not([hidden])');
-      send('search', { search_term: text, content_type: none ? 'nothing_found' : 'found', seconds: visit.secs });
+      /* What answered: nothing, the way to type a code (pairing.js) or the apps. */
+      var none = document.querySelector('#search-none > p:not([hidden]), #none:not([hidden])');
+      var pairing = document.querySelector('#pairing:not([hidden])');
+      send('search', { search_term: text, content_type: none ? 'nothing_found' : pairing ? 'pairing' : 'found', seconds: visit.secs });
     }, 1200);
+  }
+  /* The way to type a code showed: which and why, never the text, which may be the code. */
+  function onPairing(e) {
+    if (on) send('pair_view', { content_id: e.detail.id, link_id: 'search', method: e.detail.by, seconds: visit.secs });
   }
 
   /* ---------- start ---------- */
@@ -317,6 +324,7 @@
   document.addEventListener('click', onClick, true);
   document.addEventListener('auxclick', onClick, true);
   document.addEventListener('input', onType, true);
+  document.addEventListener('pairing', onPairing);
   ['pointermove', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (n) {
     document.addEventListener(n, sign, { passive: true, capture: true });
   });
