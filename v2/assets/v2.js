@@ -3,8 +3,9 @@
  * site since the last build, "Show more", search, the details sheet, consent and
  * events.
  *
- * Every event says in its own name which design it came from, `v2b_*` or `v2c_*`,
- * and nothing leaves the page before the visitor accepts. List: v2/README.md.
+ * Every event says in its own name which design it came from, `v2b_*` or `v2c_*`.
+ * Google counts here under the same rules as on the current site: without a yes to
+ * cookies, only anonymous signals. List: v2/README.md.
  */
 (function () {
   'use strict';
@@ -33,18 +34,22 @@
   var on = false;
   function gtag() { window.dataLayer.push(arguments); }
 
-  /* Google's script is only requested here, so without a yes there is nothing
-     on the page that could send anything. */
+  /* Consent Mode v2, as on the current site and the whole family: everything denied
+     until a yes, and what goes before it, or after a no, carries no cookie
+     (ANALYTICS_TRACKING.md, mendelson/website). The bar says so to the visitor. */
+  function consentUpdate(analytics, ads) {
+    gtag('consent', 'update', { analytics_storage: analytics, ad_storage: ads, ad_user_data: ads, ad_personalization: ads });
+  }
   function startAnalytics() {
-    if (on || !window.mmAb || consentGet('mm_consent') !== 'granted') return;
+    if (on || !window.mmAb) return;
     on = true;
-    /* Only banner version 2 names the demographic signals. */
-    var ads = consentGet('mm_consent_v') === '2' ? 'granted' : 'denied';
     var is = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
     window.dataLayer = window.dataLayer || [];
     ownEventsOnly(window.dataLayer);
     gtag('js', new Date());
-    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: ads, ad_user_data: ads, ad_personalization: ads });
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+    /* Only banner version 2 names the demographic signals. */
+    if (consentGet('mm_consent') === 'granted') consentUpdate('granted', consentGet('mm_consent_v') === '2' ? 'granted' : 'denied');
     /* send_page_view: page_view belongs to the current site. mmAbTag (the design
        and the test) and the next three ride along on every event, Google's own
        included. */
@@ -55,7 +60,6 @@
       display_mode: is('(display-mode: standalone)') ? 'standalone' : 'browser'
     }, window.mmAbTag));
     track('page_view');
-    if (here) sawList(here);
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -142,7 +146,7 @@
       var a = findApp(el.dataset.open);
       if (!a) return;
       el.querySelectorAll('[data-slot]').forEach(function (s) { s.innerHTML = V[s.dataset.slot](a, el.dataset.place); });
-      el.setAttribute('aria-label', V.label(a, el.dataset.place));
+      el.querySelector('.opens').setAttribute('aria-label', V.label(a, el.dataset.place));
     });
     ['watch', 'data'].forEach(function (k) {
       document.querySelectorAll('[data-count="' + k + '"]').forEach(function (el) { el.textContent = model[k].length; });
@@ -163,7 +167,7 @@
     var first = $(k + '-grid').children[shown[k]];
     shown[k] += D.config.more;
     cut();
-    first.querySelector('.open').focus({ preventScroll: true });
+    first.querySelector('.opens').focus({ preventScroll: true });
     track('show_more', { content_type: k, results: Math.min(shown[k], model[k].length) });
   }
 
@@ -334,7 +338,7 @@
 
   document.body.addEventListener('click', function (e) {
     touched = true;
-    var el = e.target.closest('a, button');
+    var el = e.target.closest('[data-open]') || e.target.closest('a, button');
     if (e.target === sheet) return sheet.close();
     var inMenu = $('lang').contains(e.target);
     langMenu(!!el && el.className === 'lang-btn' && !$('lang').classList.contains('open') || inMenu && !el);
@@ -376,17 +380,13 @@
     consentSet('mm_consent', answer);
     consentSet('mm_consent_v', '2');
     bar.hidden = true;
-    /* A no after a yes: Google's script is already in the page, so load it anew. */
-    if (answer === 'denied' && on) location.reload();
-    else startAnalytics();
+    if (on) consentUpdate(answer, answer);
   }
 
-  /* Which list is on screen: lights its tab, and is reported once per visit to the
-     page. One seen before the yes to cookies counts if it is still there after it. */
-  var seen = {}, here = '';
+  /* Which list is on screen: lights its tab, and is reported once per visit to the page. */
+  var seen = {};
   function sawList(k) {
-    here = k;
-    if (on && !seen[k]) { seen[k] = true; track('section_view', { content_type: k }); }
+    if (!seen[k]) { seen[k] = true; track('section_view', { content_type: k }); }
   }
   function watchLists() {
     if (!window.IntersectionObserver) return;

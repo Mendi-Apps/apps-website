@@ -34,7 +34,7 @@ decisions, and phase checklist live in
 | Path | What it is |
 |---|---|
 | `/` | Language detector → redirects to `/{lang}/` |
-| `/{lang}/` (28: `/de/ /en/ /es/ … /pt/ /pt-pt/ /zh-cn/ /zh-tw/ /he/ …`) | The apps showcase. Same page in every language; the crawler-facing head (`<html lang>`, `<title>`, `<meta description>`, self-canonical) is baked per language, the visible text is swapped client-side by `assets/js/i18n.js`. Generated from `index.html` — see below. |
+| `/{lang}/` (28: `/de/ /en/ /es/ … /pt/ /pt-pt/ /zh-cn/ /zh-tw/ /he/ …`) | The apps showcase. Same page in every language; what a search engine reads (language, title, description, self-canonical, what a shared link shows, and the text of the page) is baked per language; `assets/js/i18n.js` writes the same texts again in the browser. Generated from `index.html` — see below. |
 | `/v2/`, `/v2/{lang}/` | Source of versions B and C of the ABC test (see "The ABC test"). Visitors see them at `/{lang}/`; opened directly, these addresses hand over to it. Canonical to the current pages, not linked from anywhere. Reads the apps from `index.html`. See [`v2/README.md`](v2/README.md). |
 | `/tracker/` | Garmin Tracker Data Field companion (reads `?trackId=…`; migrated here from mmendelson.com/tracker, which redirects here preserving the query) |
 | `/live_tracker/` | Real-time Garmin LiveTrack map follower (renamed from `/tracker/`; per-user links `/live_tracker/?user=<user>`) |
@@ -55,13 +55,21 @@ English root that redirects `/` → `/{lang}/`). Edit it, then regenerate the
 node scripts/gen-index-pages.js
 ```
 
+The same after a change in `assets/css/visual.css`: the language pages carry the styles
+inside them (the root keeps the link).
+
 The generator ([`scripts/gen-index-pages.js`](scripts/gen-index-pages.js))
-copies `index.html` verbatim into the 28 `{lang}/index.html`, stamping only
-four head fields per language: `<html lang>` (plus `dir="rtl"` for `he`), `<title>`, the meta description,
-and a self-`canonical` (`https://apps.mmendelson.com/{lang}/`). This gives each
-URL a real per-language identity for search engines and social previews while
-the runtime i18n (`assets/js/i18n.js`, which reads the language from the URL
-path) keeps translating the visible content. The shared `hreflang` cluster is
+copies `index.html` into the 28 `{lang}/index.html` and puts in each one, in its
+language: `<html lang>` (plus `dir="rtl"` for `he`), `<title>`, the meta description,
+a self-`canonical` (`https://apps.mmendelson.com/{lang}/`), the `og:` tags a shared link
+shows, the hidden `<h1>` (the title of versions B and C of the ABC test, from
+`v2/build/strings.js`) and every text marked `data-i18n`, plus the descriptions of the
+apps. The texts are the ones of `assets/js/i18n.js`, which the generator runs once per
+language and the page runs again in the browser (it reads the language from the URL
+path). A `data-i18n` element may hold only text; the generator stops otherwise, or
+when a text is missing. It also writes back into `index.html` the names of the pictures
+(`alt`, from `data-name`) and the structured data, and lists the 28 pages in
+`sitemap.xml`, between the `languages` markers. The shared `hreflang` cluster is
 identical across all copies (reciprocal, as required); the root `/` keeps its
 canonical to `https://apps.mmendelson.com/` as the `x-default`. Per-language
 `<title>`/description strings live in the generator's `T` table — bump them
@@ -71,7 +79,7 @@ there, not in the generated files. **Do not hand-edit the 28 generated
 ## Adding an app
 
 - **Card** in `index.html`: set `data-name` exactly as the row key in the metrics API (Google Apps Script), e.g. `Split Pacer Pro`. The card goes in the section of what the app IS — `#watch-faces` or `#data-fields` — because that section is also its JSON-LD `applicationSubCategory` and its category in the carousel (Demotivation, a watch face, sat in Data Fields from 2026-10-25 to 2026-11-06). The `badge-slot` says what it costs: `<span class="trial" data-i18n="freeTrial">FREE TRIAL</span>` on a paid app, `<span class="free" data-i18n="freeBadge">FREE</span>` on a free one (`isPaid` in `script.js` keys on `.trial`, never on `.free`). Its description goes into `appDesc` in `assets/js/i18n.js` for all 28 languages, keyed by `data-name`, and the English one, word for word, into the card's `<p>` (see **The description**). After editing the cards, run `node scripts/gen-index-pages.js` — it refreshes the `SoftwareApplication` structured data (see "Structured data" below) and the 28 language copies.
-- **Thumbnail** in `img/`; for Split Pacer Pro the icon is exported from `../SplitPacerPro/resources/drawables/launcher_icon.svg` (512px PNG as `img/split-pacer-pro.png` — regenerate with the `SplitPacerPro` script `npm run export-launcher-icons` or a one-off `node` + `@resvg/resvg-js` resize if the SVG changes).
+- **Thumbnail** in `img/`, 100 KB at most: a heavy picture is what makes the page slow on a phone (Sunwell, at 180 KB and at the top of versions B and C, took 6 s to show on 2026-12-27). Save a watch face as a PNG with a palette (466 px) and a data field as a JPEG up to 800 px. The generator writes its `alt`. For Split Pacer Pro the icon is exported from `../SplitPacerPro/resources/drawables/launcher_icon.svg` (512px PNG as `img/split-pacer-pro.png` — regenerate with the `SplitPacerPro` script `npm run export-launcher-icons` or a one-off `node` + `@resvg/resvg-js` resize if the SVG changes).
 - **Featured carousel**: first slide uses API field **`app_age_approx_days`** (computed in Apps Script, same rules as the sheet text) or falls back to parsing `app_age` in the browser. **Not** `launch_date`. Ties → higher 7‑day installs, then total downloads. Alongside the all‑time favorite (top app by `total_downloads`), the carousel also features the top app of the **other** category — top data field if the favorite is a watch face, and vice‑versa (`topDataField` / `topWatchFace` reasons, category read from the `#data-fields` / `#watch-faces` section) — so both categories are always represented. Config: [`assets/js/script.js`](assets/js/script.js) (`buildFeaturedCarousel`); reason copy in [`assets/js/i18n.js`](assets/js/i18n.js) (`featuredReasons`). The web app must be **redeployed** after editing [`scripts/garmin-metrics-cache-sync.gs`](scripts/garmin-metrics-cache-sync.gs); run `updateCache()` so the cache sheet matches the source.
 - **The description** (owner, 2026-12-25 and 2026-12-26: it sells, it does not describe; short, clear, and the same on both sites). Each app has one short text per language, `appDesc` in [`assets/js/i18n.js`](assets/js/i18n.js): the card, the carousel and [`/v2/`](v2/README.md) all show it, so there is nothing else to keep in step.
   - **Tone.** Speak to the person about a moment they know, with the app's own attitude: a question, a tease, a joke (Football Matches: "Stuck in a meeting? Your team’s score is on your wrist."). A sentence that only lists what the app shows or how it works is too dry. Take the idea from the store listing (`Connect IQ details/` in its repo) and promise only what the app really does.
@@ -142,7 +150,7 @@ their own draw.
 | B or C does not arrive within 8 seconds | Current site; that visit leaves the test |
 | `/v2/...` opened directly (old links) | Goes to the same language at `/{lang}/`, which draws |
 | `/pair`, `/live_tracker/`, `/tracker/`, `/privacy_policy/` | Not touched |
-| Search engines | The three have the same address, title, description and structured data; `/v2/` names the current page as `canonical`, as [Google asks](https://developers.google.com/search/docs/crawling-indexing/website-testing) |
+| Search engines | They are drawn like anyone else, as [Google asks](https://developers.google.com/search/docs/crawling-indexing/website-testing), and read the same in the three. See "The same for Google" below |
 
 **Links to open one version.** They work with the test on or off, in any language
 (`/en/?ab=b`):
@@ -212,6 +220,28 @@ the cookie bar is accepted. These are the ones to compare:
 - Names were picked among those GA4 already shows in reports. `seconds`, `clicks` and
   `opens` need a custom metric to be read there.
 
+**The same for Google** (owner, 2026-12-27: the three equally good for SEO, for Google and
+for the tracking). `v2/build/test.js` compares the pages of A with the ones of B and C in
+the 28 languages and fails when one of these differs:
+
+| What | How it is kept the same |
+|---|---|
+| Address, title, description, languages, shared link, structured data | B and C copy the head of A (`describe` in `v2/build/build.js`); `/v2/` names the current page as `canonical` |
+| Title of the page, name of each app as a heading, its description, the name of its picture | In the HTML of the three, in the language of the page, before anything runs |
+| Links | Each app leads to the same places in the three. What B and C only show in the details is also in the card, hidden (`links` in `v2/assets/core.js`): the details exist only after a tap, and a search engine does not tap |
+| Counting | The same rules for cookies: before a yes, and after a no, only Google's anonymous signals; a yes or a no holds from that moment on. `ab_*` only after a yes, on the three |
+| Speed | The styles are inside the pages of the three (`gen-index-pages.js` for A, `v2/build/build.js` for B and C), so a phone draws without waiting for one more file. A keeps the place of the highlights while its loading screen is up |
+
+What stays different on purpose: the names of the events, one set per version, and the
+events Google makes by itself (`scroll`, `click`), held back on B and C because they would
+mix with A's. `ab_*` measures the same things on the three.
+
+After a change that could touch any of this, open the three (`/pt/?ab=a`, `?ab=b`,
+`?ab=c`) in [PageSpeed Insights](https://pagespeed.web.dev/) and in the
+[Rich Results Test](https://search.google.com/test/rich-results). PageSpeed on a
+phone, before and after 2026-12-27: A 79 to 88, B 75 to 92, C 52 to 92, and 100 in SEO for
+the three (the number moves 2 or 3 points from one run to the next). A stays behind because of its loading screen, which is part of its design.
+
 **Changing the test.** The settings are the first line of the script in `index.html`:
 `TEST` (its name), `ON`, `AWAY` (how long away ends a visit). After any change:
 
@@ -263,10 +293,11 @@ languages. Event: `pair_click`, with `app_name` (`none` from the search) and
 
 Since 2026-12-26, the same three links in A, B and C, always in the language of the page:
 
-- **"How to use it"** (`.help-link`) on the cards of the Pacer Data Field and Split Pacer
-  Pro, below the store badges, straight to the question of that app. B and C show it in
-  the details, where the pairing link also is: `v2/assets/core.js` reads it from the card,
-  so there is nothing to set there;
+- **"How to use it"** (`.help-link`) on the card of every app with a question of its own in
+  the FAQ (the six data fields, Football Matches, Route Silhouette and its Premium), below
+  the store badges, straight to that question. B and C show it in the details, where the
+  pairing link also is: `v2/assets/core.js` reads it from the card, so there is nothing to
+  set there. `v2/build/test.js` fails when an app with a question has no link;
 - **"FAQ"** (`.foot-faq`) in the footer, to the whole page.
 
 In `index.html` they point to `/faq/en/`, and `scripts/gen-index-pages.js` puts the
@@ -276,8 +307,18 @@ than the store badges on purpose. Event: `faq_click`, with `app_name` (`none` fr
 footer) and `location` (`card` or `footer`).
 
 For a store description, use the address without a language, which picks it by itself:
-<https://apps.mmendelson.com/faq/#pacer> and
-<https://apps.mmendelson.com/faq/#split-pacer-pro>.
+
+| App | Address |
+|---|---|
+| Live Time Predictor | <https://apps.mmendelson.com/faq/#live-time-predictor> |
+| Pacer | <https://apps.mmendelson.com/faq/#pacer> |
+| Tracker | <https://apps.mmendelson.com/faq/#tracker> |
+| Live Predictor Premium | <https://apps.mmendelson.com/faq/#live-predictor-premium> |
+| Split Pacer Pro | <https://apps.mmendelson.com/faq/#split-pacer-pro> |
+| Live Pace Speed Calculator | <https://apps.mmendelson.com/faq/#live-pace-speed-calculator> |
+| Football Matches | <https://apps.mmendelson.com/faq/#football-matches> |
+| Route Silhouette and Premium Route Silhouette | <https://apps.mmendelson.com/faq/#route-silhouette> |
+| Any other app | <https://apps.mmendelson.com/faq/> |
 
 ## Structured data
 
@@ -307,7 +348,7 @@ The questions come in three groups, with a link to each one at the top of the pa
 - **Watch faces:** `#route-silhouette` (the free one and Premium in one answer, because they are set up the same way) and `#football-matches`;
 - **Data fields:** `#which-data-field`, and one for each data field: `#live-time-predictor`, `#pacer`, `#tracker`, `#live-predictor-premium`, `#split-pacer-pro`, `#live-pace-speed-calculator`.
 
-The address of each one is its key in `QUESTIONS`, in `build.js`; the ones about every app have theirs in `IDS`, in `general.js`. A new question starts in English only, and goes to the other languages after the owner validates it; `build.js` says which languages still lack one. Open since 2026-12-26: search engines may list it, the 28 pages are in `sitemap.xml`, and the site links to it ("Links to the FAQ" above).
+The address of each one is its key in `QUESTIONS`, in `build.js`; the ones about every app have theirs in `IDS`, in `general.js`. A new question may start in English only, until the owner validates it: `build.js` leaves it out of a language that does not have it yet, and says which ones lack it. Open since 2026-12-26: search engines may list it, the 28 pages are in `sitemap.xml`, and the site links to it ("Links to the FAQ" above).
 
 It draws no version of the ABC test and looks the same to everyone. It only counts a store opened here for the version the visitor came from ("The ABC test" above, "The FAQ is part of the visit").
 
@@ -343,6 +384,9 @@ After any change:
 node faq/build/build.js && NODE_PATH=/tmp/scratch/node_modules node faq/build/test.js
 ```
 
+The 28 pages are big, so the tests take about a minute. `test.js 1/4` runs only the first of
+four parts, and the four can run side by side.
+
 Then open <https://apps.mmendelson.com/faq/build/check.html> once it is live. It opens every language at 15 widths, from 280 to 1280 px, and lists what is cut, sticks out, does not fit or is too small to read, with every question closed and with each one open. Then it opens and closes them one after the other, and drags the runner while paused and lists what lost its words or kept moving. With `?view=320,360,412&lang=en&at=pacer-goal` it shows the page at those widths, side by side. With `&ref=claude/some-branch` it does the same with a branch, before it is live.
 
 The bar, the footer, the cookie notice, the analytics and the store links are read from `index.html`, `assets/css/visual.css` and `privacy_policy/en/`, and the hours of the free trial from `v2/config.json`. After changing one of those there, run `build.js` again; `test.js` says when the FAQ is out of date.
@@ -357,7 +401,7 @@ The bar, the footer, the cookie notice, the analytics and the store links are re
 
 **Colors of the screen.** Green and red mean what they mean on the watch. In Split Pacer Pro the pace turns red only when it is too slow for the goal, and "--" shows only when the goal is out of reach. In the other data fields: Live Time Predictor and Live Predictor Premium show a distance in green once it is behind, and the pace in green when it is faster than the average, in red when it is slower and in the color of the rest when it is the same; Live Pace Speed Calculator shows a goal in white when the pace of the moment is enough, red when it is not, and green once it is reached. The finish of Split Pacer Pro is the one of version 107: done in time, it shows the pace of the goal and stays green. (Version 106 shows "--" and red at every finish.) `test.js` checks every 10 meters of the example.
 
-**Words inside a drawing.** Only what the app and the watch really write in that language. The data fields have 5 languages (English, French, German, Portuguese, Russian; Live Time Predictor only English and Portuguese, and its word "Pace" is English in both); in the others they write in English, so the drawing does too. The Tracker is the exception: what its followers see is `/tracker/`, a page of this site in the 28 languages, and the drawing takes its words from there. Split Pacer Pro is read from the edition with the free trial: the one paid through Garmin also has Dutch and Spanish, and words some settings in another way. The menus of the watch come from Garmin's manuals. A name that no source confirms is a picture (the runner for Run, the runner and a gear for Run Settings, a circle with a 1 for one field). `test.js` fails when a drawing has any other word.
+**Words inside a drawing.** Only what the app and the watch really write in that language. The data fields have 5 languages (English, French, German, Portuguese, Russian; Live Time Predictor only English and Portuguese, and its word "Pace" is English in both); in the others they write in English, so the drawing does too. The Tracker is the exception: what its followers see is `/tracker/`, a page of this site in the 28 languages, and the drawing takes its words from there. Split Pacer Pro also has Dutch and Spanish. Its words are read from the edition with the free trial, because the two editions word some settings in different ways; the Dutch and the Spanish ones come from the one paid through Garmin. The menus of the watch come from Garmin's manuals. A name that no source confirms is a picture (the runner for Run, the runner and a gear for Run Settings, a circle with a 1 for one field). `test.js` fails when a drawing has any other word.
 
 When the app gets a new language or changes a word:
 

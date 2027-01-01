@@ -577,10 +577,14 @@ test('every other thing that can be pressed has a name, the same on the three ve
 });
 
 test('the links to the FAQ are the same on the three versions, in the language of the page', async () => {
+  /* The cards with "How to use it" and the question each one leads to. */
+  const cards = [...read('index.html').matchAll(/<div class="card" data-name="([^"]+)">(?:(?!<div class="card")[\s\S])*?<a class="help-link" href="\/faq\/en\/(#[a-z-]+)"/g)].map((m) => [m[1], m[2]]);
+  assert(cards.length >= 9, 'cards without the link');
+  const places = ['', ...new Set(cards.map((c) => c[1]))].sort();
   LANGS.forEach((l) => {
     const links = [...new Set(read(l + '/index.html').match(/href="\/faq\/[^"]*"/g))];
-    assert.deepStrictEqual(links.sort(), ['', '#pacer', '#split-pacer-pro'].map((h) => `href="/faq/${l}/${h}"`), l);
-    assert.deepStrictEqual(read('v2/' + l + '/index.html').match(/href="\/faq\/[^"]*"/g), [`href="/faq/${l}/"`], l);
+    assert.deepStrictEqual(links.sort(), places.map((h) => `href="/faq/${l}/${h}"`), l);
+    assert.deepStrictEqual([...new Set(read('v2/' + l + '/index.html').match(/href="\/faq\/[^"]*"/g))].sort(), links, l);
   });
   const seen = {};
   await each({ cookies: YES }, (p, v) => {
@@ -609,7 +613,8 @@ test('the store opened from the FAQ counts for the version the visitor came from
     Object.entries(o.local || {}).forEach(([k, x]) => w.localStorage.setItem(k, x));
     Object.entries(o.session || {}).forEach(([k, x]) => w.sessionStorage.setItem(k, x));
     if (o.consent) w.document.cookie = 'mm_consent=' + o.consent + '; path=/';
-    ['pacer', 'split', 'faq'].forEach((f) => w.eval(read('faq/assets/' + f + '.js')));
+    /* Every script of the FAQ's own, in the order of the page. */
+    [...read('faq/en/index.html').matchAll(/<script src="\/(faq\/assets\/[\w-]+\.js)/g)].forEach(([, f]) => w.eval(read(f)));
     const open = (m) => w.document.querySelector(`#split-pacer-pro .get[data-method="${m}"]`).dispatchEvent(new w.Event('click'));
     return { w, open, ab: (n) => sent.filter((e) => e[1] === 'ab_' + n).map((e) => e[2]), other: () => sent.filter((e) => !/^ab_/.test(e[1])).length, draw: () => JSON.parse(w.localStorage.getItem('mm_ab')) };
   };

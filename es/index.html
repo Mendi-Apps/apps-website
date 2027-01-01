@@ -137,6 +137,16 @@
 <meta name="description" content="Apps de Garmin Connect IQ desarrolladas por M. Mendelson. Data fields y watch faces disponibles en la Connect IQ Store." />
 <link rel="canonical" href="https://apps.mmendelson.com/es/" />
 
+<!-- What a shared link shows. Title, description and address: scripts/gen-index-pages.js. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apps de Garmin – M. Mendelson">
+<meta property="og:description" content="Apps de Garmin Connect IQ desarrolladas por M. Mendelson. Data fields y watch faces disponibles en la Connect IQ Store.">
+<meta property="og:url" content="https://apps.mmendelson.com/es/">
+<meta property="og:image" content="https://apps.mmendelson.com/assets/favicon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+
 <link rel="alternate" hreflang="de"       href="https://apps.mmendelson.com/de/">
 <link rel="alternate" hreflang="en"       href="https://apps.mmendelson.com/en/">
 <link rel="alternate" hreflang="es"       href="https://apps.mmendelson.com/es/">
@@ -170,7 +180,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/visual.css?v=36" />
+<style>:root { --bg: #111; --bg2: #1a1a1a; --bg3: #444; --bg3-hover: #555; --fg: #eee; --muted: #9a9a9a; --line: #333; --accent: #3b82f6; --accent-dim: rgba(59, 130, 246, 0.15); --accent-ink: #fff; } body { margin: 0; font-family: 'IBM Plex Sans', system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; scroll-behavior: smooth; } .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; } nav { background: var(--bg2); border-bottom: 1px solid var(--line); padding: 4px 20px; position: sticky; top: 0; z-index: 999; display: flex; align-items: center; gap: 10px; } nav ul { display: flex; flex-wrap: nowrap; gap: 18px; list-style: none; padding: 0; margin: 0 0 0 auto; overflow-x: auto; scrollbar-width: none; } nav ul::-webkit-scrollbar { display: none; } nav a { color: var(--fg); text-decoration: none; font-size: 15px; } nav a:hover { color: var(--accent); } @media (min-width: 641px) { nav ul li { position: relative; } nav ul li + li::before { content: ''; position: absolute; left: -12px; top: 50%; transform: translateY(-50%); width: 1px; height: 14px; background: rgba(255, 255, 255, 0.2); } } .section { padding: 40px 20px; max-width: 1100px; margin: auto; } .section h2 { text-align: center; margin-bottom: 5px; font-size: 26px; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 500; } .section .desc { text-align: center; opacity: 0.75; margin-bottom: 25px; } .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 30px; } .card { background: var(--bg2); border-radius: 18px; padding: 20px; border: 1px solid #2a2a2a; text-align: center; position: relative; transition: box-shadow 0.25s ease; } .card.highlight { box-shadow: 0 0 0 3px var(--accent); } .card .thumb { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: contain; border-radius: 14px; } .card h3 { margin: 12px 0 6px; font-size: 22px; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 500; } .card p { opacity: 0.8; margin: 4px 0 14px; } .badge-slot { height: 30px; margin-bottom: 6px; } .trial, .free { display: inline-block; padding: 3px 10px; border: 1px solid #666; border-radius: 20px; font-size: 13px; opacity: 0.7; } .ciq-badge img { width: 160px; margin-top: 10px; } .ciq-badge .dark { display: none; } @media (prefers-color-scheme: dark) { .ciq-badge .light { display: none; } .ciq-badge .dark { display: inline; } } @media (prefers-color-scheme: light) { .ciq-badge .light { display: inline; } .ciq-badge .dark { display: none; } } .search-container { text-align: center; padding: 15px; } #search { width: 90%; max-width: 500px; padding: 12px; border-radius: 10px; border: none; font-size: 18px; } .versions { margin-top: 20px; } .versions button { width: 100%; padding: 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); color: var(--fg); } .dropdown { display: none; margin-top: 10px; background: #222; border-radius: 10px; padding: 10px; } .versions.open .dropdown { display: block !important; } .dropdown a { display: block; padding: 6px 0; color: #ccc; text-decoration: none; } .pay-alt { margin-top: 12px; } .pay-alt__text { margin: 0; color: #cfcfcf; font-size: 13px; line-height: 1.4; opacity: 0.85; } .pair-link, .help-link { display: block; width: fit-content; margin-inline: auto; padding: 12px 8px; color: #cfcfcf; font-size: 14px; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; } .pair-link:hover, .help-link:hover { color: #fff; } .card > .pair-link, .card > .help-link { margin-top: 4px; } #search-none p { max-width: 500px; margin: 12px auto 0; font-size: 15px; } #search-none .pair-link { color: var(--fg); font-size: 15px; } #featured-carousel { width: 100%; max-width: 520px; margin: 30px auto; padding: 0 8px; box-sizing: border-box; } .carousel { width: 100%; } .carousel-stage { position: relative; width: 100%; } .carousel-viewport { overflow: hidden; width: 100%; } html:has(#preloader:not(.hide)) .carousel-track:empty { min-height: 487px; } html:has(#preloader:not(.hide)) .carousel-indicators:empty { box-sizing: border-box; min-height: 56px; } .carousel-nav { display: none; position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 44px; height: 44px; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--bg3); border-radius: 50%; background: rgba(26, 26, 26, 0.92); color: var(--fg); font-size: 18px; line-height: 1; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; } .carousel-nav:hover { background: var(--line); border-color: #666; color: #fff; } .carousel-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .carousel-prev { left: -6px; } .carousel-next { right: -6px; } [dir="rtl"] .carousel-prev { left: auto; right: -6px; } [dir="rtl"] .carousel-next { right: auto; left: -6px; } @media (min-width: 768px) { #featured-carousel { max-width: 560px; padding: 0 52px; } .carousel-nav { display: flex; } } .carousel-track { display: flex; transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1); touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; cursor: grab; } .carousel-track:active { cursor: grabbing; } .carousel-slide { width: 100%; min-width: 0; display: flex; justify-content: center; padding: 10px 0; flex: 0 0 100%; } .featured-slide-content { text-align: center; width: 100%; min-width: 0; max-width: 300px; } .featured-label { font-size: 18px; line-height: 1.25; margin-bottom: 8px; opacity: 0.9; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .featured-thumb { display: block; width: 100%; padding: 0; margin: 0; border: none; border-radius: 14px; overflow: hidden; cursor: pointer; background: transparent; transition: transform 0.2s ease, box-shadow 0.2s ease; } .featured-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } @media (hover: hover) and (pointer: fine) { .featured-thumb:hover { transform: scale(1.02); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); } } .featured-thumb img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: contain; display: block; pointer-events: none; } .featured-card-preview h3 { margin: 10px 0 5px; } .featured-card-preview p { opacity: 0.75; margin-bottom: 10px; } .featured-cta { background: var(--bg3); padding: 10px 18px; color: var(--fg); border: none; border-radius: 10px; cursor: pointer; } .carousel-indicators { display: flex; justify-content: center; align-items: center; margin-top: 12px; gap: 4px; padding: 6px 0; } .indicator { width: 12px; height: 12px; padding: 16px; box-sizing: content-box; background-clip: content-box; background-color: var(--bg3-hover); border: none; border-radius: 50%; cursor: pointer; transition: background-color 0.25s ease; -webkit-tap-highlight-color: transparent; } .indicator.active { background-color: #fff; } .momentum { position: relative; } .momentum-tag { font-size: 17px; font-weight: 600; margin: 8px 0 4px; cursor: pointer; } .info-icon { font-size: 15px; margin-left: 4px; opacity: 0.8; } .momentum-positive { color: #4cd964; } .momentum-strong { color: #ffd60a; } .momentum-hot { color: #ff453a; } .tooltip { position: absolute; left: 50%; transform: translateX(-50%); background: var(--bg); border: 1px solid var(--bg3-hover); padding: 10px 14px; border-radius: 10px; font-size: 14px; width: 230px; text-align: left; bottom: calc(100% + 6px); z-index: 50; box-shadow: 0 3px 16px rgba(0, 0, 0, 0.45); --arrow-top: auto; --arrow-bottom: -7px; --arrow-dir: up; } .tooltip::before { content: ""; position: absolute; left: 50%; transform: translateX(-50%); border-left: 7px solid transparent; border-right: 7px solid transparent; } .tooltip[style*="--arrow-dir: up"]::before { border-bottom: 7px solid var(--bg3-hover); top: -7px; } .tooltip::before { border-bottom: 7px solid var(--bg3-hover); top: -7px; } .tip-title { font-weight: 700; margin-bottom: 4px; font-size: 15px; } .tip-message { opacity: 0.85; margin-bottom: 10px; font-size: 13px; } .tip-metrics div { display: flex; justify-content: space-between; padding: 2px 0; font-size: 13px; } .tip-note { margin-top: 8px; font-size: 12px; opacity: 0.7; } .tracker-web-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 30px; max-width: 500px; margin: 20px auto 0; text-align: center; } .tracker-web-card p { opacity: 0.8; font-size: 16px; margin-bottom: 24px; } .tracker-web-btn { display: inline-block; padding: 12px 24px; background: var(--accent); color: var(--accent-ink); text-decoration: none; border-radius: 10px; font-size: 16px; font-weight: 600; transition: filter 0.2s; } .tracker-web-btn:hover { filter: brightness(1.12); } #contact { padding: 60px 20px; text-align: center; } .contact-card { background: var(--bg2); padding: 30px; max-width: 500px; margin: auto; border-radius: 18px; border: 1px solid var(--line); } #emailBtn { margin-top: 10px; padding: 12px 20px; background: var(--bg3); border: none; color: var(--fg); border-radius: 10px; font-size: 16px; } #toTopBtn { position: fixed; bottom: 25px; right: 25px; width: 46px; height: 46px; padding: 0; display: flex; justify-content: center; align-items: center; background: var(--line); color: white; border-radius: 50%; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; font-size: 20px; } #toTopBtn.show { opacity: 1; visibility: visible; } .hidden { display: none !important; } .card-badge { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); backdrop-filter: blur(4px); display: inline-flex; align-items: center; gap: 4px; z-index: 5; } .card-badge.trending  { color: #ff453a; border-color: #ff453a; } .card-badge.popular   { color: #ffd60a; border-color: #ffd60a; } .card-badge.consistent { color: #4cd964; border-color: #4cd964; } .card-badge.fresh     { color: #5ac8f5; border-color: #5ac8f5; } .card-badge.favorite  { color: #ffd60a; border-color: #ffd60a; } .card-badge.engaged   { color: #4cd964; border-color: #4cd964; } .card-badge.premium   { color: #bf5af2; border-color: #bf5af2; } #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; inset: 0; direction: ltr; display: flex; justify-content: center; align-items: center; z-index: 99999; opacity: 1; transform: scale(1); filter: blur(0px); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s cubic-bezier(0.22, 1, 0.36, 1); background: #fafafa; } #loader-container { display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; overflow: hidden; } .loader-fit { flex: none; transform-origin: center center; visibility: hidden; } .loader-fit.fitted { visibility: visible; } @media (prefers-color-scheme: dark) { #preloader { background: var(--bg); } } #preloader.hide { opacity: 0; transform: scale(0.96); filter: blur(3px); } html:has(#preloader:not(.hide)), html:has(#preloader:not(.hide)) body { overflow: hidden; touch-action: none; } :root { --loader-color: #000; } @media (prefers-color-scheme: dark) { :root { --loader-color: #fff; } } .loader-1 { width: 106px; height: 56px; display: block; position: relative; margin: 30px auto; background-image: linear-gradient(var(--loader-color) 50px, transparent 0), linear-gradient(var(--loader-color) 50px, transparent 0), linear-gradient(var(--loader-color) 50px, transparent 0), linear-gradient(var(--loader-color) 50px, transparent 0), radial-gradient(circle 14px, var(--loader-color) 100%, transparent 0); background-size: 48px 15px , 15px 35px, 15px 35px, 25px 15px, 28px 28px; background-position: 25px 5px, 58px 20px, 25px 17px, 2px 37px, 76px 0px; background-repeat: no-repeat; transform: rotate(-45deg); box-sizing: border-box; } .loader-1::after, .loader-1::before { content: ''; position: absolute; width: 56px; height: 56px; border-radius: 50%; border: 6px solid var(--loader-color); background-repeat: no-repeat; background-image: linear-gradient(var(--loader-color) 64px, transparent 0), linear-gradient(var(--loader-color) 66px, transparent 0), radial-gradient(circle 4px, var(--loader-color) 100%, transparent 0); background-size: 40px 1px , 1px 40px, 8px 8px; background-position: center; animation: rotation 0.3s linear infinite; } .loader-1::after { left: -45px; top: -10px; } .loader-1::before { left: 25px; top: 60px; } @keyframes rotation { to { transform: rotate(360deg); } } .loader-2 { width: 96px; height: 48px; display: inline-block; position: relative; background: var(--loader-color); border-radius: 48px 48px 0 0; box-sizing: border-box; overflow: hidden; } .loader-2::after { content: ''; position: absolute; width: 24px; height: 12px; border-radius: 24px 24px 0 0; background: #FF3D00; left: 50%; transform: translateX(-50%); bottom: 0; } .loader-2::before { content: ''; position: absolute; width: 4px; height: 32px; background: #FF3D00; left: 0; right: 0; margin: auto; bottom: 0; transform-origin: 50% 100%; animation: animloader 2s linear infinite alternate; } @keyframes animloader { 0% { transform: rotate(-70deg); } 10% { transform: rotate(-40deg); } 20%, 35%, 45% { transform: rotate(-10deg); } 30%, 40% { transform: rotate(-30deg); } 50%, 60% { transform: rotate(20deg); } 55%, 65%, 75% { transform: rotate(40deg); } 70% { transform: rotate(45deg); } 85%, 90% { transform: rotate(50deg); } 95% { transform: rotate(75deg); } 93%, 100% { transform: rotate(70deg); } } .loader-3 { position: relative; width: 100px; height: 130px; background: var(--loader-color); border-radius: 4px; box-sizing: border-box; } .loader-3:before { content: ''; position: absolute; width: 54px; height: 25px; left: 50%; top: 0; background-image: radial-gradient(ellipse at center, #0000 24%, #de3500 25%, #de3500 64%, #0000 65%), linear-gradient(to bottom, #0000 34%, #de3500 35%); background-size: 12px 12px, 100% auto; background-repeat: no-repeat; background-position: center top; transform: translate(-50%, -65%); box-shadow: 0 -3px rgba(0, 0, 0, 0.25) inset; } .loader-3:after { content: ''; position: absolute; left: 50%; top: 20%; transform: translateX(-50%); width: 66%; height: 60%; background: linear-gradient(to bottom, #f79577 30%, #0000 31%); background-size: 100% 16px; animation: writeDown 2s ease-out infinite; } @keyframes writeDown { 0% { height: 0%; opacity: 0; } 20% { height: 0%; opacity: 1; } 80% { height: 65%; opacity: 1; } 100% { height: 65%; opacity: 0; } } .loader-4 { --color: var(--loader-color); --duration: .7s; position: relative; width: 120px; height: 180px; overflow: visible; transform: translateY(25px); display: flex; justify-content: center; align-items: center; } .loader-4 .outer { animation: outer var(--duration) linear infinite; } .loader-4 .outer .body { background: var(--color); height: 15px; width: 8px; border-radius: 4px; transform-origin: 4px 11px; position: relative; transform: rotate(32deg); animation: body var(--duration) linear infinite; } .loader-4 .outer .body:before { content: ''; width: 8px; height: 8px; border-radius: 4px; bottom: 16px; left: 0; position: absolute; background: var(--color); } .loader-4 .outer .body .arm, .loader-4 .outer .body .arm:before, .loader-4 .outer .body .leg, .loader-4 .outer .body .leg:before { content: ''; position: absolute; width: var(--w, 11px); height: 4px; top: var(--t, 0); left: var(--l, 2px); border-radius: 2px; transform-origin: 2px 2px; background: var(--c, var(--color)); transform: rotate(var(--r, 0deg)); animation: var(--name, arm-leg) var(--duration) linear infinite; } .loader-4 .outer .body .arm.front { --r: 24deg; --r-to: 164deg; } .loader-4 .outer .body .arm.front:before { --l: 7px; --r: -48deg; --r-to: -36deg; --name: arm-b; } .loader-4 .outer .body .arm.behind { --r: 164deg; --r-to: 24deg; } .loader-4 .outer .body .arm.behind:before { --l: 7px; --r: -36deg; --r-to: -48deg; --name: arm-b; } .loader-4 .outer .body .leg.front { --w: 12px; --t: 11px; --r: 10deg; --r-to: 108deg; } .loader-4 .outer .body .leg.front:before { --t: 0; --l: 8px; --r: 18deg; --r-to: 76deg; } .loader-4 .outer .body .leg.behind { --w: 12px; --t: 11px; --c: none; --r: 108deg; --r-to: 10deg; } .loader-4 .outer .body .leg.behind:before { --t: 0; --l: 8px; --c: var(--color); --r: 76deg; --r-to: 18deg; } .loader-4 .outer .body .leg.behind:after { content: ''; position: absolute; top: 0; right: 0; height: 4px; width: 6px; clip-path: polygon(2px 0, 6px 0, 6px 4px, 0 4px); border-radius: 0 2px 2px 0; background: var(--color); } @keyframes outer { 25%, 75% { transform: translateY(4px); } } @keyframes body { 25%, 75% { transform: rotate(24deg); } 50% { transform: rotate(16deg); } } @keyframes arm-leg { 50% { transform: rotate(var(--r-to)); } } @keyframes arm-b { 30%, 70% { transform: rotate(var(--r-to)); } } .loader-5 { width: 90px; height: 12px; --c: var(--loader-color) 50%, transparent 0; background: linear-gradient(90deg ,var(--c)) 0 0%, linear-gradient(-90deg,var(--c)) 0 50%, linear-gradient(90deg ,var(--c)) 0 100%; background-size: 8px calc(100%/3); background-repeat: repeat-x; animation: loaderMove .25s infinite linear; } @keyframes loaderMove { to { background-position: -8px 0%, -8px 50%, -8px 100%; } } #preloader, #loader-container { overflow: visible !important; } .loader-gym { display: flex; justify-content: center; align-items: center; } .gym-container { width: 800px; height: 600px; position: relative; overflow: visible; } .loader-gym .container { position: relative; width: 800px; height: 600px; background: transparent; overflow: visible; } :root { --gym-skin-1: #ffaf72; --gym-skin-2: #f78d5c; --gym-shirt-1: #e75a46; --gym-shirt-2: #cf4444; --gym-thigh: #649740; --gym-hair: #54303c; --gym-bench-main: #476199; --gym-bench-detail: #4a8197; --gym-seat: #4e9993; --gym-weight-outer: #e75a46; --gym-weight-middle: #cf4444; --gym-weight-inner: #5aada7; } @media (prefers-color-scheme: dark) { :root { --gym-skin-1: #d49562; --gym-skin-2: #b4744c; --gym-shirt-1: #c94d3c; --gym-shirt-2: #a93737; --gym-thigh: #5a8038; --gym-hair: #3a272f; --gym-bench-main: #3a4b78; --gym-bench-detail: #3f6c82; --gym-seat: #3b7c75; --gym-weight-outer: #c94d3c; --gym-weight-middle: #a93737; --gym-weight-inner: #4c8781; } } .loader-gym .man { position: absolute; top: 40%; left: 25%; width: 55%; height: 45%; z-index: 3; } .loader-gym .legs { position: absolute; width: 20%; height: 64%; bottom: 4%; } .loader-gym .leg { position: absolute; width: 20%; height: 100%; border-top-left-radius: 30px; border-top-right-radius: 30px; } .loader-gym .leg.one { background: var(--gym-skin-1); left: 20%; z-index: 3; } .loader-gym .leg.two { background: var(--gym-skin-2); left: 10%; z-index: 2; transform: rotate(10deg); } .loader-gym .leg::after { content: ""; background: #53313e; position: absolute; width: 100%; height: 5%; bottom: 0; } .loader-gym .leg::before { content: ""; background: #53313e; position: absolute; width: 50%; height: 5%; bottom: 3px; left: -12%; border-radius: 50%; } .loader-gym .thy { z-index: 2; position: absolute; height: 12%; width: 120%; left: 24%; background: var(--gym-thigh); } .loader-gym .thy::after { content: ""; position: absolute; border-top-left-radius: 40%; border-bottom-left-radius: 40%; top: -70%; height: 240%; width: 25%; right: -20%; background-color: var(--gym-thigh); } .loader-gym .main-parts { position: absolute; left: 33%; width: 40%; height: 30%; top: 15%; } .loader-gym .main-parts .upper { position: absolute; height: 30%; width: 48%; bottom: 36%; background: var(--gym-shirt-1); z-index: 1; transform: rotate(-5deg); } .loader-gym .main-parts .upper .above { position: absolute; right: -104%; top: -92%; width: 150%; height: 331%; background: var(--gym-shirt-1); border-radius: 50%; } .loader-gym .main-parts .lower { position: absolute; height: 40%; width: 100%; bottom: 0%; background: var(--gym-shirt-2); z-index: 2; } .loader-gym .main-parts .lower::after { content: ""; position: absolute; height: 201%; width: 56%; right: 0; top: -99%; border-radius: 100%; background: var(--gym-shirt-2); } .loader-gym .arm { position: absolute; right: 28%; width: 10%; height: 10%; z-index: 5; top: 88px; background: var(--gym-skin-2); border-radius: 30px 5px 5px 30px; } .loader-gym .hand { position: absolute; right: 28%; height: 40%; width: 9%; border-radius: 20px; background: var(--gym-skin-1); z-index: 5; top: 12%; animation: gym-hand 2s infinite; } .loader-gym .weight { position: absolute; height: 30%; width: 18%; border-radius: 50%; border: 4px solid black; left: 57%; top: -10%; background: var(--gym-weight-outer); z-index: 10; animation: gym-hand 2s infinite; } .loader-gym .weight::after { content: ""; background-color: var(--gym-weight-middle); position: absolute; width: 60%; height: 60%; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); } .loader-gym .weight::before { content: ""; background-color: var(--gym-weight-inner); position: absolute; width: 20%; height: 20%; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1; } @keyframes gym-hand { 50% { transform: translateY(-40px); } } .loader-gym .neck { position: absolute; left: 73%; width: 20%; height: 12%; background: var(--gym-skin-2); top: 32%; overflow: hidden; } .loader-gym .head { position: absolute; right: 0; bottom: -8%; width: 69%; height: 166%; border-radius: 50%; background: var(--gym-skin-1); } .loader-gym .nose { width: 10%; height: 10%; position: absolute; right: 5%; top: 21%; display: flex; } .loader-gym .nose div { position: absolute; bottom: -24%; width: 7px; height: 10px; border-radius: 50%; background: var(--gym-skin-1); } .loader-gym .nose div:nth-child(1) { left: 10%; } .loader-gym .nose div:nth-child(2) { left: 50%; } .loader-gym .hairs { position: absolute; left: 86%; height: 20%; width: 10%; top: 23%; } .loader-gym .hairs .lower { position: absolute; bottom: -3px; right: 11px; width: 70%; height: 33%; background: var(--gym-hair); border-radius: 4px; border-bottom-right-radius: 20%; } .loader-gym .hairs .lower::after { content: ""; position: absolute; width: 24%; height: 40%; border-radius: 50%; background: var(--gym-skin-1); } .loader-gym .hairs .upper { position: absolute; right: -10%; bottom: 0; height: 80%; width: 40%; } .loader-gym .hairs .upper div { position: absolute; width: 100%; height: 40%; background: var(--gym-hair); border-radius: 50%; } .loader-gym .hairs .upper div:nth-child(2) { top: 30%; } .loader-gym .hairs .upper div:nth-child(3) { top: 60%; } .loader-gym .bench-container { position: absolute; top: 60%; left: 40%; width: 45%; height: 25%; z-index: 2; } .loader-gym .bench-container .left { position: absolute; top: 10%; left: 0; background: var(--gym-bench-main); width: 5%; height: 90%; } .loader-gym .bench-container .left::after { content: ""; position: absolute; width: 300%; height: 10%; left: -100%; bottom: 0; border-top: 4px solid var(--gym-bench-detail); background: var(--gym-bench-main); } .loader-gym .bench-container .right { z-index: -1; position: absolute; top: -100%; right: 5%; background: var(--gym-bench-main); width: 5%; height: 200%; } .loader-gym .bench-container .right::after { content: ""; position: absolute; width: 400%; height: 5%; left: -150%; bottom: 0; border-top: 4px solid var(--gym-bench-detail); background: var(--gym-bench-main); } .loader-gym .seat { position: absolute; width: 100%; height: 10%; background: var(--gym-seat); border-radius: 15px 15px 0 0; } .loader-gym .rod1 { position: absolute; top: 70%; height: 15%; width: 40%; right: 5%; z-index: 1; } .nav-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 10px 12px 10px 8px; color: var(--fg); flex-direction: column; justify-content: center; gap: 5px; order: 11; } .nav-hamburger span { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s ease, opacity 0.25s ease; } nav.open .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); } nav.open .nav-hamburger span:nth-child(2) { opacity: 0; transform: scaleX(0); } nav.open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); } @media (max-width: 640px) { nav { flex-wrap: wrap; padding: 0 12px; } .nav-hamburger { display: flex; } .lang-selector { margin-inline-start: auto; } nav ul { display: none; flex-direction: column; gap: 0; width: 100%; order: 20; margin-left: 0; padding: 8px 0; border-top: 1px solid var(--line); } nav.open ul { display: flex; } nav a { display: block; padding: 12px 20px; font-size: 16px; text-align: left; } } .lang-selector { position: relative; display: inline-flex; align-items: center; order: 10; } .lang-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 50%; width: 34px; height: 34px; font-size: 18px; line-height: 1; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center; padding: 0; } .lang-btn:hover { background: rgba(255, 255, 255, 0.18); } .lang-dropdown { display: none; position: absolute; inset-inline-end: 0; top: calc(100% + 6px); background: #1e1e1e; border: 1px solid var(--line); border-radius: 10px; max-height: min(70vh, 560px); overflow-y: auto; overscroll-behavior: contain; min-width: 140px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); z-index: 1001; } .lang-selector.open .lang-dropdown { display: block; } .lang-option { display: block; padding: 9px 16px; color: #bbb; text-decoration: none; font-size: 14px; transition: background 0.15s, color 0.15s; } .lang-option:hover { background: #2a2a2a; color: #fff; } .lang-option.active { color: #fff; font-weight: 600; } @media (max-width: 480px) { .lang-btn { width: 30px; height: 30px; font-size: 16px; } } .loader-7 { position: relative; } .loader-7 .treadmill-animation { position: relative; top: -50px; left: -50px; } .loader-7 .runner { position: absolute; left: -50px; top: 7px; animation: tm-jump 0.25s linear infinite; } @keyframes tm-jump { 0% { transform: translateY(0); } 50% { transform: translateY(-15px); } } .loader-7 .runner-body { position: absolute; z-index: 5; width: 50px; height: 30px; border-radius: 0 0 50px 50px; background-color: #119da4; top: -10px; left: -20px; transform: rotate(10deg); } .loader-7 .runner-body:before { content: ""; position: absolute; background-color: #1d4e89; border-radius: 50px 50px 0 0; width: 50px; height: 80px; top: -80px; } .loader-7 .runner-body:after { content: ""; position: absolute; background-color: #e6b8a2; width: 25px; height: 40px; border-radius: 30px; left: 15px; top: -107px; } .loader-7 .right-arm, .loader-7 .left-arm, .loader-7 .right-arm:before, .loader-7 .left-arm:before { position: absolute; width: 20px; height: 60px; border-radius: 30px; transform-origin: top; } .loader-7 .right-arm, .loader-7 .left-arm { top: -75px; left: 0; animation: tm-move 0.5s linear infinite; } .loader-7 .right-arm { background-color: #edc4b3; z-index: 7; } .loader-7 .left-arm { background-color: #deab90; z-index: -3; animation-delay: 0.25s; } .loader-7 .right-arm:after, .loader-7 .left-arm:after { content: ""; position: absolute; border-radius: 50%; width: 25px; height: 25px; top: 75px; left: 35px; } .loader-7 .right-arm:before, .loader-7 .right-arm:after { background-color: #edc4b3; } .loader-7 .left-arm:before, .loader-7 .left-arm:after { background-color: #deab90; } .loader-7 .right-arm:before, .loader-7 .left-arm:before { content: ""; top: 45px; left: -5px; transform: rotate(-45deg); } @keyframes tm-move { 0%, 100% { transform: rotate(65deg); } 15% { transform: rotate(55deg); } 50% { transform: rotate(-35deg); } 75% { transform: rotate(-45deg); } } .loader-7 .runner-legs { position: absolute; transform: rotate(20deg); z-index: 4; } .loader-7 .right-leg, .loader-7 .left-leg, .loader-7 .right-calf, .loader-7 .left-calf, .loader-7 .right-shoe, .loader-7 .left-shoe { position: absolute; transform-origin: top; } .loader-7 .right-leg, .loader-7 .left-leg, .loader-7 .right-calf, .loader-7 .left-calf { width: 22px; height: 70px; } .loader-7 .right-leg, .loader-7 .left-leg { border-radius: 0 0 20px 20px; animation: tm-run 0.5s linear infinite; } .loader-7 .right-leg { background-color: #edc4b3; z-index: 5; box-shadow: inset 0 40px #119da4; } .loader-7 .left-leg { background-color: #deab90; box-shadow: inset 0 40px #19647e; animation-delay: 0.25s; z-index: 2; } .loader-7 .right-calf, .loader-7 .left-calf { top: 57px; animation: tm-calf 0.5s linear infinite; transform: rotate(75deg); } .loader-7 .right-calf { background-color: #edc4b3; } .loader-7 .left-calf { background-color: #deab90; animation-delay: 0.25s; } .loader-7 .right-shoe, .loader-7 .left-shoe { width: 50px; height: 20px; border-radius: 0 30px 0 0; overflow: hidden; top: 50px; } .loader-7 .right-shoe { background-color: #e6dcd7; box-shadow: inset 0 -7px #b8475d; } .loader-7 .left-shoe { background-color: #cdb9ae; box-shadow: inset 0 -7px #83203e; } .loader-7 .right-shoe:before, .loader-7 .left-shoe:before { content: ""; position: absolute; background-color: #333; height: 2px; width: 10px; top: 0; left: 37px; box-shadow: -3px -5px #333, -6px -10px #333; transform: rotate(-75deg); } @keyframes tm-run { 0%, 100% { transform: rotate(-65deg); } 15% { transform: rotate(-55deg); } 50% { transform: rotate(35deg); } 75% { transform: rotate(45deg); } } @keyframes tm-calf { 0%, 100% { transform: rotate(75deg); } 15% { transform: rotate(0deg); } 50% { transform: rotate(0); } 75% { transform: rotate(55deg); } } .loader-7 .runner-face { position: absolute; background-color: #edc4b3; z-index: 8; width: 45px; height: 50px; top: -145px; left: 12px; border-radius: 0 0 20px 5px; transform: rotate(5deg); } .loader-7 .runner-face:before, .loader-7 .runner-face:after { content: ""; position: absolute; border-radius: 50%; } .loader-7 .runner-face:before { width: 5px; height: 10px; top: 15px; left: 25px; background-color: #333; box-shadow: 10px 0 #333; } .loader-7 .runner-face:after { width: 10px; height: 10px; left: 27px; top: 30px; background-color: #c38e70; animation: tm-scale 0.25s linear infinite; } @keyframes tm-scale { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.7); } } .loader-7 .hair { position: absolute; z-index: 5; background-color: #774936; width: 57px; height: 17px; border-radius: 10px 0 20px 0; top: -5px; left: -2px; } .loader-7 .hair:before, .loader-7 .hair:after { content: ""; position: absolute; } .loader-7 .hair:before { background-color: #774936; width: 12px; height: 20px; border-radius: 0 0 15px 0; top: 15px; } .loader-7 .treadmill { position: relative; } .loader-7 .base { position: absolute; overflow: hidden; width: 500px; height: 50px; border-radius: 50px; background-color: #6c757d; top: 135px; left: -200px; border: 5px solid #333; } .loader-7 .base:before { content: ""; position: absolute; width: 500px; height: 5px; top: 70px; background-color: #333; box-shadow: 0 0 #333, 0 -7px #333, 0 -14px #333, 0 -21px #333, 0 -28px #333, 0 -35px #333, 0 -42px #333, 0 -49px #333, 0 -56px #333, 0 -63px #333, 0 -70px #333, 0 -77px #333, 0 -84px #333, 0 -91px #333, 0 -98px #333, 0 -105px #333; animation: tm-mill 0.25s linear infinite; } .loader-7 .base:after { content: ""; position: absolute; border: 5px solid #333; top: -5px; left: -5px; width: 380px; height: 50px; background-color: #343a40; border-radius: 50px; } @keyframes tm-mill { 0% { transform: translateY(0); } 100% { transform: translateY(35px); } } .loader-7 .legs, .loader-7 .legs:before, .loader-7 .legs-behind:before, .loader-7 .legs-behind:after { position: absolute; width: 25px; } .loader-7 .legs, .loader-7 .legs-behind:before { height: 180px; transform: skew(15deg); } .loader-7 .legs { background-color: #212529; top: 25px; z-index: 7; left: 115px; } .loader-7 .legs:before, .loader-7 .legs-behind:after { height: 10px; } .loader-7 .legs:before { content: ""; background-color: #212529; left: -280px; top: 170px; } .loader-7 .legs-behind { position: absolute; width: 500px; height: 50px; background-color: rgba(0, 0, 0, 0.2); border-radius: 50%; top: 170px; z-index: -4; left: -200px; } .loader-7 .legs-behind:before { content: ""; background-color: #adb5bd; top: -150px; left: 400px; } .loader-7 .legs-behind:after { content: ""; background-color: #adb5bd; left: 120px; transform: skew(15deg); top: 20px; } .loader-7 .panel { position: absolute; width: 200px; height: 25px; background-color: #adb5bd; z-index: 8; border-radius: 30px; left: 40px; box-shadow: inset -100px 0 #6c757d; } .loader-7 .panel:before, .loader-7 .panel:after { content: ""; position: absolute; } .loader-7 .panel:before { width: 60px; height: 25px; background-color: #343a40; top: -25px; left: 90px; border-radius: 0 25px 0 0; } .loader-7 .panel:after { border-style: solid; border-width: 30px 0 25px 30px; border-color: transparent transparent #343a40 transparent; height: 0; width: 0; top: -55px; left: 60px; } .loader-8 .pool { margin: 0 auto; width: 800px; position: relative; } .loader-8 .water { background: #a5dee9; padding: 22px 0 2px; border-radius: 16px; } .loader-8 .rope { border: 0; width: 100%; height: 20px; background: #ee4536; margin-bottom: 30px; } .loader-8 .rope:before { margin: 0 10%; display: block; content: ""; position: relative; border-top: 20px dotted #efe429; } .loader-8 .rope:after { margin: 0 10%; display: block; content: ""; position: relative; left: 20px; top: -20px; border-top: 20px dotted #242980; } .loader-8 .swimmer { width: 200px; height: 80px; position: relative; list-style: none; margin: 0; padding: 0; } .loader-8 .swimmer li { position: absolute; } .loader-8 .swimmer li:before { content: ""; display: block; background: #fccd9f; border: 5px solid #000; border-radius: 50px; position: relative; } .loader-8 .swimmer .head { width: 55px; height: 55px; top: -30px; left: 140px; } .loader-8 .swimmer .head:after { content: ""; display: block; width: 50px; height: 25px; border: 5px solid #000; border-radius: 0 0 50px 50px; position: relative; top: -5px; left: 0; background: #fccd9f; } .loader-8 .swimmer .head:before { content: ""; display: block; width: 50px; height: 25px; border: 5px solid #000; border-radius: 50px 50px 0 0; position: relative; top: 0; left: 0; background: #000; } .loader-8 .swimmer .arm { top: 0; left: 30px; width: 200px; height: 20px; } .loader-8 .swimmer .arm:before { width: 100px; height: 20px; } .loader-8 .swimmer .leg { top: 0; left: 0; width: 160px; height: 20px; } .loader-8 .swimmer .leg:before { width: 80px; height: 20px; } .loader-8 .backstroke .head { animation: sw-backstrokeHead 2s linear infinite; } .loader-8 .backstroke .arm  { animation: sw-role 0.75s linear infinite; } .loader-8 .backstroke .leg  { animation: sw-kick 0.5s linear infinite; } .loader-8 .breaststroke .head { left: 0; animation: sw-breaststrokeHead 0.5s linear infinite; } .loader-8 .breaststroke .arm  { left: -30px; animation: sw-role2 1s linear infinite; } .loader-8 .breaststroke .leg  { left: 40px; animation: sw-kick2 1s linear infinite; } .loader-8 .breaststroke .leg:before { left: 80px; } .loader-8 .butterfly .head { animation: sw-butterflyHead 0.75s linear infinite; } .loader-8 .butterfly .arm  { animation: sw-role 0.75s linear infinite; } .loader-8 .butterfly .leg  { animation: sw-kick 0.75s linear infinite; } .loader-8 .free .head { left: 0; animation: sw-butterflyHead 0.3s linear infinite; } .loader-8 .free .arm  { left: -30px; animation: sw-role3 0.3s linear infinite; } .loader-8 .free .leg  { left: 30px; animation: sw-kick3 0.15s linear infinite; } .loader-8 .free .leg:before { left: 80px; } @keyframes sw-backstrokeHead { 0% { transform: rotate(150deg); } 50% { transform: rotate(150deg); top: -35px; } 100% { transform: rotate(150deg); } } @keyframes sw-breaststrokeHead { 0% { transform: rotate(30deg); } 50% { transform: rotate(40deg); top: -40px; } 100% { transform: rotate(30deg); } } @keyframes sw-butterflyHead { 0% { transform: rotate(-30deg); } 50% { transform: rotate(-40deg); top: -50px; } 100% { transform: rotate(-30deg); } } @keyframes sw-role { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } @keyframes sw-role2 { 0% { transform: rotateY(0deg); } 25% { transform: rotateY(60deg); } 50% { transform: rotateY(0deg); } 75% { transform: rotateY(-30deg); } 100% { transform: rotateY(0deg); } } @keyframes sw-role3 { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } } @keyframes sw-kick { 0% { transform: rotate(0deg); } 25% { transform: rotate(30deg); } 50% { transform: rotate(0deg); } 75% { transform: rotate(-30deg); } 100% { transform: rotate(0deg); } } @keyframes sw-kick2 { 0% { transform: rotateY(0deg); } 25% { transform: rotateY(60deg); } 50% { transform: rotateY(0deg); } 75% { transform: rotateY(-30deg); } 100% { transform: rotateY(0deg); } } @keyframes sw-kick3 { 0% { transform: rotate(0deg); } 25% { transform: rotate(30deg); } 50% { transform: rotate(0deg); } 75% { transform: rotate(-30deg); } 100% { transform: rotate(0deg); } } .brand-logo { display: flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; min-height: 40px; } .brand-logo:hover { color: var(--accent); } .site-switch { display: flex; align-items: center; gap: 4px; font-family: 'IBM Plex Mono', monospace; } .site-switch a { color: var(--muted); text-decoration: none; font-size: 13px; padding: 8px 10px; min-height: 40px; display: inline-flex; align-items: center; } .site-switch a:hover { color: var(--accent); } .site-switch a.active { color: var(--accent); border-bottom: 1px solid var(--accent); } footer.site-footer { border-top: 1px solid var(--line); background: var(--bg2); margin-top: 48px; padding: 26px 20px 30px; } .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; } .foot-social { display: flex; flex-wrap: wrap; gap: 2px 16px; font-family: 'IBM Plex Mono', monospace; } .foot-social a, .foot-switch a { color: var(--muted); text-decoration: none; font-size: 13px; min-height: 36px; display: inline-flex; align-items: center; } .foot-social a:hover, .foot-switch a:hover { color: var(--accent); } .foot-switch { display: flex; gap: 14px; font-family: 'IBM Plex Mono', monospace; } .foot-switch a.active { color: var(--accent); } .foot-copy { max-width: 1100px; margin: 14px auto 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); } .foot-cookies, .foot-faq { color: var(--muted); text-decoration: none; } .foot-cookies:hover, .foot-faq:hover { color: var(--accent); } .consent-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2000; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; padding: 14px 20px; background: var(--bg2); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0,0,0,.4); } .consent-bar[hidden] { display: none; } .consent-text { margin: 0; font-size: 13.5px; color: var(--fg); max-width: 60ch; } .consent-actions { display: flex; gap: 10px; } .consent-btn { min-height: 40px; padding: 0 18px; border-radius: 8px; border: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; background: var(--accent); color: var(--accent-ink, #fff); } .consent-btn:hover { filter: brightness(1.1); } .consent-btn--ghost { background: none; border: 1px solid var(--line); color: var(--fg); font-weight: 500; } .consent-btn--ghost:hover { border-color: var(--accent); filter: none; }</style>
 <style>
 .header-subtitle-row{display:flex;align-items:center;justify-content:center;gap:8px;}
 .header-subtitle-row p{margin:0;}
@@ -554,7 +564,7 @@
     <div id="loader-container"></div>
   </div>
 
-  <h1 class="visually-hidden">Garmin Apps</h1>
+  <h1 class="visually-hidden">Apps para tu Garmin</h1>
 
 <nav>
   <a class="brand-logo" href="/" aria-label="apps.mmendelson.com — home">
@@ -607,36 +617,36 @@
     </div>
   </div>
   <ul>
-    <li><a href="#featured"    data-i18n="navFeatured">Featured</a></li>
-    <li><a href="#watch-faces" data-i18n="navWatchFaces">Watch Faces</a></li>
-    <li><a href="#data-fields" data-i18n="navDataFields">Data Fields</a></li>
-    <li><a href="#tracker-web"    data-i18n="navTracker">Live Tracker</a></li>
-    <li><a href="#run-aggregator" data-i18n="navRun">Run Aggregator</a></li>
-    <li><a href="#contact"        data-i18n="navContact">Contact</a></li>
+    <li><a href="#featured"    data-i18n="navFeatured">Destacados</a></li>
+    <li><a href="#watch-faces" data-i18n="navWatchFaces">Esferas</a></li>
+    <li><a href="#data-fields" data-i18n="navDataFields">Campos de datos</a></li>
+    <li><a href="#tracker-web"    data-i18n="navTracker">Rastreador en Vivo</a></li>
+    <li><a href="#run-aggregator" data-i18n="navRun">Agregador de Carreras</a></li>
+    <li><a href="#contact"        data-i18n="navContact">Contacto</a></li>
   </ul>
 </nav>
 
 <div class="search-container">
-  <input type="text" id="search" data-i18n="searchPlaceholder" placeholder="Search apps…">
+  <input type="text" id="search" data-i18n="searchPlaceholder" placeholder="Buscar apps…">
   <div id="search-none" role="status">
-    <p hidden><span data-i18n="searchNone">No app with that name.</span> <span data-i18n="pairHint">Did Route Silhouette show a code on your watch?</span>
-    <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Connect your watch to Strava</a></p>
+    <p hidden><span data-i18n="searchNone">Ninguna app con ese nombre.</span> <span data-i18n="pairHint">¿Route Silhouette muestra un código en el reloj?</span>
+    <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Conectar el reloj con Strava</a></p>
   </div>
 </div>
 
 <!-- ================= FEATURED ================= -->
 <section id="featured" class="section">
-<h2 data-i18n="navFeatured">Featured</h2>
-<p class="desc" data-i18n="featuredDesc">Fresh picks and crowd favorites — updated from live stats.</p>
+<h2 data-i18n="navFeatured">Destacados</h2>
+<p class="desc" data-i18n="featuredDesc">Selecciones frescas y favoritos de la comunidad — actualizados con estadísticas en vivo.</p>
 
 <div id="featured-carousel">
   <div class="carousel">
     <div class="carousel-stage">
-      <button type="button" class="carousel-nav carousel-prev" data-i18n-aria="carouselPrev" aria-label="Previous featured app">&#10094;</button>
+      <button type="button" class="carousel-nav carousel-prev" data-i18n-aria="carouselPrev" aria-label="App destacada anterior">&#10094;</button>
       <div class="carousel-viewport">
         <div class="carousel-track"></div>
       </div>
-      <button type="button" class="carousel-nav carousel-next" data-i18n-aria="carouselNext" aria-label="Next featured app">&#10095;</button>
+      <button type="button" class="carousel-nav carousel-next" data-i18n-aria="carouselNext" aria-label="Siguiente app destacada">&#10095;</button>
     </div>
     <div class="carousel-indicators"></div>
   </div>
@@ -645,18 +655,18 @@
 
 <!-- ================= WATCH FACES ================= -->
 <section id="watch-faces" class="section">
-<h2 data-i18n="navWatchFaces">Watch Faces</h2>
-<p class="desc" data-i18n="watchFacesDesc">Creative watch faces with distinctive visual concepts.</p>
+<h2 data-i18n="navWatchFaces">Esferas</h2>
+<p class="desc" data-i18n="watchFacesDesc">Esferas creativas con conceptos visuales distintivos.</p>
 
 <div class="grid">
 
 <!-- ROUTE SILHOUETTE -->
 <div class="card" data-name="Route Silhouette">
-  <div class="badge-slot"><span class="free" data-i18n="freeBadge">FREE</span></div>
+  <div class="badge-slot"><span class="free" data-i18n="freeBadge">GRATIS</span></div>
 
-  <img class="thumb" src="/img/route-silhouette.png" loading="lazy"/>
+  <img class="thumb" src="/img/route-silhouette.png" loading="lazy" alt="Route Silhouette"/>
   <h3>Route Silhouette</h3>
-  <p>You sweated for this route. Now wear it on your wrist.</p>
+  <p>Esta ruta te costó sudor. Ahora, lúcela en la muñeca.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -670,20 +680,21 @@
   </div>
 
   <a class="ciq-badge" href="https://apps.garmin.com/apps/2ee2a842-8ded-4f19-b9cd-f0d6c621454d">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Route Silhouette, Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Route Silhouette, Connect IQ Store"/>
   </a>
 
-  <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Connect your watch to Strava</a>
+  <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Conectar el reloj con Strava</a>
+  <a class="help-link" href="/faq/es/#route-silhouette" data-i18n="howTo">Cómo se usa</a>
 </div>
 
 <!-- PREMIUM ROUTE SILHOUETTE -->
 <div class="card" data-name="Premium Route Silhouette">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/premium-route-silhouette.png" loading="lazy"/>
+  <img class="thumb" src="/img/premium-route-silhouette.png" loading="lazy" alt="Premium Route Silhouette"/>
   <h3>Premium Route Silhouette</h3>
-  <p>Your route deserves the spotlight. You choose the style.</p>
+  <p>Tu ruta merece protagonismo. El estilo lo eliges tú.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -697,29 +708,30 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/e392daf7-7b55-4ffa-9f18-e77cd8e83906">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Premium Route Silhouette (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Premium Route Silhouette (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="premium-route-silhouette">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/80ff15cd-01ff-4ecc-b9cf-d43c750e8758">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Premium Route Silhouette, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Premium Route Silhouette, Connect IQ Store"/>
     </a>
   </div>
 
-  <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Connect your watch to Strava</a>
+  <a class="pair-link" href="https://api.mmendelson.com/pair" data-i18n="pairLink">Conectar el reloj con Strava</a>
+  <a class="help-link" href="/faq/es/#route-silhouette" data-i18n="howTo">Cómo se usa</a>
 </div>
 
 <!-- TIME ACROSS THE GALAXY -->
 <div class="card" data-name="Time Across The Galaxy">
-  <div class="badge-slot"><span class="free" data-i18n="freeBadge">FREE</span></div>
+  <div class="badge-slot"><span class="free" data-i18n="freeBadge">GRATIS</span></div>
 
-  <img class="thumb" src="/img/galaxy.png" />
+  <img class="thumb" src="/img/galaxy.png" alt="Time Across The Galaxy"/>
   <h3>Time Across The Galaxy</h3>
-  <p>What time is it in a galaxy far, far away? Read it in the local language.</p>
+  <p>¿Qué hora es en una galaxia muy, muy lejana? Léela en el idioma local.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -733,18 +745,18 @@
   </div>
 
   <a class="ciq-badge" href="https://apps.garmin.com/apps/5f4dad46-077c-4876-b860-9000e3285ef1">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Time Across The Galaxy, Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Time Across The Galaxy, Connect IQ Store"/>
   </a>
 </div>
 
 <!-- SOLVE FOR X -->
 <div class="card" data-name="Solve for X">
-  <div class="badge-slot"><span class="free" data-i18n="freeBadge">FREE</span></div>
+  <div class="badge-slot"><span class="free" data-i18n="freeBadge">GRATIS</span></div>
 
-  <img class="thumb" src="/img/solve-for-x.png" loading="lazy"/>
+  <img class="thumb" src="/img/solve-for-x.png" loading="lazy" alt="Solve for X"/>
   <h3>Solve for X</h3>
-  <p>Telling the time got too easy. Solve the equation first.</p>
+  <p>Ver la hora era demasiado fácil. Primero, resuelve la ecuación.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -758,18 +770,18 @@
   </div>
 
   <a class="ciq-badge" href="https://apps.garmin.com/apps/f6ae5589-7a3a-41c3-8f38-d46d39d898bb">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Solve for X, Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Solve for X, Connect IQ Store"/>
   </a>
 </div>
 
 <!-- DYNAMIC HOURS -->
 <div class="card" data-name="Dynamic Hours">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/dynamic-hours.png" loading="lazy"/>
+  <img class="thumb" src="/img/dynamic-hours.png" loading="lazy" alt="Dynamic Hours"/>
   <h3>Dynamic Hours</h3>
-  <p>Your whole day crosses your wrist, one hour at a time.</p>
+  <p>El día entero pasa por tu muñeca, hora a hora.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -783,26 +795,26 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/aeb269d7-e3df-49f9-95d7-5107084f5fc3">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Dynamic Hours (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Dynamic Hours (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="dynamic-hours">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/466cecf3-b4db-4f3d-b7b0-ac00f456de12">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Dynamic Hours, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Dynamic Hours, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 <div class="card" data-name="Football Matches">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/football-matches.png" loading="lazy"/>
+  <img class="thumb" src="/img/football-matches.png" loading="lazy" alt="Football Matches"/>
   <h3>Football Matches</h3>
-  <p>Stuck in a meeting? Your team’s score is on your wrist.</p>
+  <p>¿Reunión interminable? El marcador de tu equipo está en tu muñeca.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -816,26 +828,28 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/009380c9-8085-402d-8f57-a85ec5862da5">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Football Matches (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Football Matches (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="football-matches">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/c1a20142-f24b-49dc-81f4-c8ec688e3aa1">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Football Matches, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Football Matches, Connect IQ Store"/>
     </a>
   </div>
+
+  <a class="help-link" href="/faq/es/#football-matches" data-i18n="howTo">Cómo se usa</a>
 </div>
 
 <div class="card" data-name="Volty">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/volty.png" loading="lazy"/>
+  <img class="thumb" src="/img/volty.png" loading="lazy" alt="Volty"/>
   <h3>Volty</h3>
-  <p>When the battery drops, Volty suffers too. Take good care of him.</p>
+  <p>Cuando baja la batería, Volty sufre con ella. Cuídalo bien.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -849,27 +863,27 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/652e229b-1a38-4f44-87da-d82973c4b622">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Volty (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Volty (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="volty">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/836bd25a-0618-42c8-a58b-813ed84114f3">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Volty, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Volty, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 
 <div class="card" data-name="Discomfort">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/discomfort.png" loading="lazy"/>
+  <img class="thumb" src="/img/discomfort.png" loading="lazy" alt="Discomfort"/>
   <h3>Discomfort</h3>
-  <p>Something is wrong with this watch. Good luck ignoring it.</p>
+  <p>Algo no encaja en este reloj. Suerte intentando ignorarlo.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -883,27 +897,27 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/864768fd-cbd0-45c4-8c2a-010deab9f2cd">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Discomfort (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Discomfort (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="discomfort">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/4631ca8f-5f11-46f9-9e01-3f738c839b8e">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Discomfort, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Discomfort, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 <!-- DEMOTIVATION -->
 <div class="card" data-name="Demotivation">
-  <div class="badge-slot"><span class="free" data-i18n="freeBadge">FREE</span></div>
+  <div class="badge-slot"><span class="free" data-i18n="freeBadge">GRATIS</span></div>
 
-  <img class="thumb" src="/img/demotivation.png" loading="lazy"/>
+  <img class="thumb" src="/img/demotivation.png" loading="lazy" alt="Demotivation"/>
   <h3>Demotivation</h3>
-  <p>A toxic relationship, right on your wrist. And you’ll be back tomorrow.</p>
+  <p>Una relación tóxica en tu propia muñeca. Y mañana volverás.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -917,18 +931,18 @@
   </div>
 
   <a class="ciq-badge" href="https://apps.garmin.com/apps/803da4af-5863-42dd-87d8-e5ad1fe2e121">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Demotivation, Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Demotivation, Connect IQ Store"/>
   </a>
 </div>
 
 <!-- CUTOUT -->
 <div class="card" data-name="Cutout">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/cutout.png" loading="lazy"/>
+  <img class="thumb" src="/img/cutout.png" loading="lazy" alt="Cutout"/>
   <h3>Cutout</h3>
-  <p>A watch that looks like a machine, with your whole day in view.</p>
+  <p>Un reloj con aire de máquina y todo tu día a la vista.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -942,27 +956,27 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/96266569-c295-4098-a2bb-099959899ed6">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Cutout (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Cutout (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="cutout">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/cb888886-eb30-461b-8c92-67eba44fb4e0">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Cutout, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Cutout, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 <!-- MERIDIAN -->
 <div class="card" data-name="Meridian">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/meridian.png" loading="lazy"/>
+  <img class="thumb" src="/img/meridian.png" loading="lazy" alt="Meridian"/>
   <h3>Meridian</h3>
-  <p>For those who live here with their heart in another time zone.</p>
+  <p>Para quien vive aquí con el corazón en otro huso horario.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -976,27 +990,27 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/1bf80cf4-3d4e-4020-819a-894822216685">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Meridian (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Meridian (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="meridian">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/363facb2-b001-48eb-b41d-3462981f6626">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Meridian, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Meridian, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 <!-- NIGHTFIELD -->
 <div class="card" data-name="Nightfield">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/nightfield.png" loading="lazy"/>
+  <img class="thumb" src="/img/nightfield.png" loading="lazy" alt="Nightfield"/>
   <h3>Nightfield</h3>
-  <p>Dark outside? This is its time to shine.</p>
+  <p>¿Ya oscureció? Es su momento de brillar.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1010,26 +1024,26 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/786692e6-99a4-42b6-b178-b045cc598946">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Nightfield (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Nightfield (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="nightfield">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/1b9b6eab-4fbc-44eb-9885-ce987db0e551">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Nightfield, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Nightfield, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 <div class="card" data-name="Backsweep">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/backsweep.png" loading="lazy"/>
+  <img class="thumb" src="/img/backsweep.png" loading="lazy" alt="Backsweep"/>
   <h3>Backsweep</h3>
-  <p>The hands sweep out, swing back and steal the show.</p>
+  <p>Las agujas van, vuelven y se llevan todas las miradas.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1043,27 +1057,27 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/97f18a14-74f2-4d1e-9636-145a6f12baa2">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Backsweep (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Backsweep (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="backsweep">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/63463b63-991a-42e8-a538-5b7908af29a7">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Backsweep, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Backsweep, Connect IQ Store"/>
     </a>
   </div>
 </div>
 
 
 <div class="card" data-name="Sunwell">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/sunwell.png" loading="lazy"/>
+  <img class="thumb" src="/img/sunwell.png" loading="lazy" alt="Sunwell"/>
   <h3>Sunwell</h3>
-  <p>Take the sunrise with you, any time of day.</p>
+  <p>Llévate el amanecer a cualquier hora del día.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1077,16 +1091,16 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/ef1ae444-df96-4272-901e-6c4443e146a8">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Sunwell (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Sunwell (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="sunwell">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/a6372767-869e-4d5f-82f7-e3b79e32fcfe">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Sunwell, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Sunwell, Connect IQ Store"/>
     </a>
   </div>
 </div>
@@ -1095,18 +1109,18 @@
 
 <!-- ================= DATA FIELDS ================= -->
 <section id="data-fields" class="section">
-<h2 data-i18n="navDataFields">Data Fields</h2>
-<p class="desc" data-i18n="dataFieldsDesc">Performance tools for pacing, prediction and live tracking.</p>
+<h2 data-i18n="navDataFields">Campos de datos</h2>
+<p class="desc" data-i18n="dataFieldsDesc">Herramientas de rendimiento para ritmo, predicción y seguimiento en vivo.</p>
 
 <div class="grid">
 
 <!-- LIVE PREDICTOR PREMIUM -->
 <div class="card" data-name="Live Predictor Premium">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/live-predictor-premium.jpeg" loading="lazy"/>
+  <img class="thumb" src="/img/live-predictor-premium.jpeg" loading="lazy" alt="Live Predictor Premium"/>
   <h3>Live Predictor Premium</h3>
-  <p>See how your race will end while you can still change the ending.</p>
+  <p>Descubre cómo acabará la carrera cuando aún puedes cambiar el final.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1120,34 +1134,36 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/050e3354-5f00-4a72-9a88-3371a131d92f">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Live Predictor Premium (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Live Predictor Premium (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="live-predictor-premium">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/f608915d-7edf-49d8-9d8b-69bac9f9db08">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Live Predictor Premium, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Live Predictor Premium, Connect IQ Store"/>
     </a>
   </div>
 
+  <a class="help-link" href="/faq/es/#live-predictor-premium" data-i18n="howTo">Cómo se usa</a>
+
   <div class="versions">
-    <button data-i18n="moreVersions">More versions ▾</button>
+    <button data-i18n="moreVersions">Más versiones ▾</button>
     <div class="dropdown">
-      <a href="https://apps.garmin.com/apps/3df7d8a5-43d4-4d51-b379-abd8b03a84f9" data-i18n="liteVersion">Lite version</a>
+      <a href="https://apps.garmin.com/apps/3df7d8a5-43d4-4d51-b379-abd8b03a84f9" data-i18n="liteVersion">Versión Lite</a>
     </div>
   </div>
 </div>
 
 <!-- LIVE TIME PREDICTOR -->
 <div class="card" data-name="Live Time Predictor">
-  <div class="badge-slot"><span class="free" data-i18n="freeBadge">FREE</span></div>
+  <div class="badge-slot"><span class="free" data-i18n="freeBadge">GRATIS</span></div>
 
-  <img class="thumb" src="/img/live-time-predictor.jpeg" loading="lazy"/>
+  <img class="thumb" src="/img/live-time-predictor.jpeg" loading="lazy" alt="Live Time Predictor"/>
   <h3>Live Time Predictor</h3>
-  <p>Could today be a record? Find out before the finish line.</p>
+  <p>¿Hoy cae el récord? Descúbrelo antes de la meta.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1161,18 +1177,20 @@
   </div>
 
   <a class="ciq-badge" href="https://apps.garmin.com/apps/8faa55af-a318-45a1-a20a-86f3b57e2766">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Live Time Predictor, Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Live Time Predictor, Connect IQ Store"/>
   </a>
+
+  <a class="help-link" href="/faq/es/#live-time-predictor" data-i18n="howTo">Cómo se usa</a>
 </div>
 
 <!-- PACER -->
 <div class="card" data-name="Pacer Data Field">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/pacer.jpeg" loading="lazy"/>
+  <img class="thumb" src="/img/pacer.jpeg" loading="lazy" alt="Pacer Data Field"/>
   <h3>Pacer Data Field</h3>
-  <p>Started slow? Pace and speed adjust live so you still hit your goal.</p>
+  <p>¿Saliste lento? Ritmo y velocidad se ajustan en vivo para lograr tu meta.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1186,38 +1204,38 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/7f0fc44b-4ee7-4b01-b911-ea60205c654b">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Pacer Data Field (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Pacer Data Field (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="pacer">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/738acc8f-c8eb-44cf-a929-b6a2ed083947">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Pacer Data Field, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Pacer Data Field, Connect IQ Store"/>
     </a>
   </div>
 
-  <a class="help-link" href="/faq/es/#pacer" data-i18n="howTo">How to use it</a>
+  <a class="help-link" href="/faq/es/#pacer" data-i18n="howTo">Cómo se usa</a>
 
   <div class="versions">
-    <button data-i18n="moreVersions">More versions ▾</button>
+    <button data-i18n="moreVersions">Más versiones ▾</button>
     <div class="dropdown">
       <a href="https://apps.garmin.com/apps/d9f06aa8-5905-492f-9951-9e0a7b539a41" data-i18n="mirrorB">Mirror B</a>
       <a href="https://apps.garmin.com/apps/947be485-d8f3-4bd2-8a7b-c68ef1a92984" data-i18n="mirrorC">Mirror C</a>
-      <a href="https://apps.garmin.com/apps/0dd6e1a1-b0b5-4e05-80de-8a4d21c2d857" data-i18n="milesVersion">Miles version</a>
+      <a href="https://apps.garmin.com/apps/0dd6e1a1-b0b5-4e05-80de-8a4d21c2d857" data-i18n="milesVersion">Versión millas</a>
     </div>
   </div>
 </div>
 
 <!-- SPLIT PACER PRO -->
 <div class="card" data-name="Split Pacer Pro">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
   <img class="thumb" src="/img/split-pacer-pro.png" loading="lazy" alt="Split Pacer Pro"/>
   <h3>Split Pacer Pro</h3>
-  <p>Lost time on the climb? The split’s pace adjusts live to win it back.</p>
+  <p>¿La subida te frenó? El ritmo del tramo cambia en vivo para recuperar.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1231,29 +1249,29 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/8a352d96-c19d-4a5c-a922-de362349e240">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Get on Connect IQ"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Get on Connect IQ"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Split Pacer Pro (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Split Pacer Pro (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="split-pacer-pro">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/c3be19e9-b06e-482c-96b4-bbbc576288b2">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Get on Connect IQ"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Get on Connect IQ"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Split Pacer Pro, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Split Pacer Pro, Connect IQ Store"/>
     </a>
   </div>
 
-  <a class="help-link" href="/faq/es/#split-pacer-pro" data-i18n="howTo">How to use it</a>
+  <a class="help-link" href="/faq/es/#split-pacer-pro" data-i18n="howTo">Cómo se usa</a>
 </div>
 
 <!-- LIVE PACE SPEED CALCULATOR -->
 <div class="card" data-name="Live Pace Speed Calculator">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/pace-speed-calculator.jpeg" loading="lazy"/>
+  <img class="thumb" src="/img/pace-speed-calculator.jpeg" loading="lazy" alt="Live Pace Speed Calculator"/>
   <h3>Live Pace Speed Calculator</h3>
-  <p>Up to five goals. The pace for each changes live with your run so far.</p>
+  <p>Hasta cinco metas. Cada ritmo cambia en vivo con lo que llevas corrido.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1267,34 +1285,36 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/bacd16b3-8f20-4224-bf7e-c7f0f54f5fac">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Live Pace Speed Calculator (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Live Pace Speed Calculator (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="pace-speed-calculator">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/240b756e-1e5b-4374-9d4b-9e67d5049759">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Live Pace Speed Calculator, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Live Pace Speed Calculator, Connect IQ Store"/>
     </a>
   </div>
 
+  <a class="help-link" href="/faq/es/#live-pace-speed-calculator" data-i18n="howTo">Cómo se usa</a>
+
   <div class="versions">
-    <button data-i18n="moreVersions">More versions ▾</button>
+    <button data-i18n="moreVersions">Más versiones ▾</button>
     <div class="dropdown">
-      <a href="https://apps.garmin.com/apps/41a74229-1e7e-488d-8f43-1d01d28bad27" data-i18n="liteVersion">Lite version</a>
+      <a href="https://apps.garmin.com/apps/41a74229-1e7e-488d-8f43-1d01d28bad27" data-i18n="liteVersion">Versión Lite</a>
     </div>
   </div>
 </div>
 
 <!-- TRACKER -->
 <div class="card" data-name="Tracker Data Field">
-  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">FREE TRIAL</span></div>
+  <div class="badge-slot"><span class="trial" data-i18n="freeTrial">PRUEBA GRATIS</span></div>
 
-  <img class="thumb" src="/img/tracker.jpeg" loading="lazy"/>
+  <img class="thumb" src="/img/tracker.jpeg" loading="lazy" alt="Tracker Data Field"/>
   <h3>Tracker Data Field</h3>
-  <p>Your fans come along, even when they stay home.</p>
+  <p>Tu afición va contigo, aunque se quede en casa.</p>
 
   <div class="momentum">
     <div class="momentum-tag hidden"></div>
@@ -1308,18 +1328,20 @@
   </div>
 
   <a class="ciq-badge" data-method="garmin-pay" href="https://apps.garmin.com/apps/1bcdf5f3-fc2e-460a-80f8-b0c32246f4cd">
-    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+    <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Tracker Data Field (Garmin Pay), Connect IQ Store"/>
+    <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Tracker Data Field (Garmin Pay), Connect IQ Store"/>
   </a>
 
   <div class="pay-alt" data-app="tracker">
-    <p class="pay-alt__text" data-i18n="payAlt">Free trial &amp; alternative payment methods below</p>
+    <p class="pay-alt__text" data-i18n="payAlt">Prueba gratis y métodos de pago alternativos abajo</p>
 
     <a class="ciq-badge" data-method="kiezelpay" href="https://apps.garmin.com/apps/30200a33-2330-4b15-8a6a-e87045bbf126">
-      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy"/>
-      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy"/>
+      <img class="light" src="/img/Connect IQ Badge-Black.svg" loading="lazy" alt="Tracker Data Field, Connect IQ Store"/>
+      <img class="dark" src="/img/Connect IQ Badge-White.svg" loading="lazy" alt="Tracker Data Field, Connect IQ Store"/>
     </a>
   </div>
+
+  <a class="help-link" href="/faq/es/#tracker" data-i18n="howTo">Cómo se usa</a>
 </div>
 
 </div>
@@ -1327,28 +1349,28 @@
 
 <!-- ================= TRACKER WEB ================= -->
 <section id="tracker-web" class="section">
-<h2 data-i18n="navTracker">Live Tracker</h2>
+<h2 data-i18n="navTracker">Rastreador en Vivo</h2>
 <div class="tracker-web-card">
-  <p data-i18n="trackerWebDesc">Follow your activity live directly on Google Maps — with Garmin integration.</p>
-  <a href="/live_tracker/" target="_blank" rel="noopener" class="tracker-web-btn" data-i18n="trackerWebBtn">Open Tracker →</a>
+  <p data-i18n="trackerWebDesc">Sigue atletas con Garmin LiveTrack en tiempo real: ruta en vivo, métricas y tu ubicación en el mapa. Con un clic, Google Maps te guía hasta donde está el atleta.</p>
+  <a href="/live_tracker/" target="_blank" rel="noopener" class="tracker-web-btn" data-i18n="trackerWebBtn">Abrir Rastreador →</a>
 </div>
 </section>
 
 <!-- ================= RUN AGGREGATOR ================= -->
 <section id="run-aggregator" class="section">
-<h2 data-i18n="navRun">Run Aggregator</h2>
+<h2 data-i18n="navRun">Agregador de Carreras</h2>
 <div class="tracker-web-card">
-  <p data-i18n="runWebDesc">Find your next races in one place.</p>
-  <a href="https://run.mmendelson.com" class="tracker-web-btn" data-i18n="runWebBtn">Open Aggregator →</a>
+  <p data-i18n="runWebDesc">Encuentra tus próximas carreras en un solo lugar.</p>
+  <a href="https://run.mmendelson.com" class="tracker-web-btn" data-i18n="runWebBtn">Abrir Agregador →</a>
 </div>
 </section>
 
 <!-- ================= CONTACT ================= -->
 <section id="contact">
   <div class="contact-card">
-    <h2 data-i18n="contactTitle">Contact</h2>
-    <p data-i18n="contactText">Questions, feedback or feature ideas? I'd be glad to hear from you.</p>
-    <button id="emailBtn" data-i18n="contactBtn">Send email</button>
+    <h2 data-i18n="contactTitle">Contacto</h2>
+    <p data-i18n="contactText">¿Preguntas, comentarios o ideas de funciones? Me encantaría escucharte.</p>
+    <button id="emailBtn" data-i18n="contactBtn">Enviar correo</button>
   </div>
 </section>
 
@@ -1369,7 +1391,7 @@
       <a href="https://run.mmendelson.com">Run</a>
     </div>
   </div>
-  <div class="foot-copy"><span data-i18n="footer">© 2026 M. Mendelson</span> · <a href="/faq/es/" class="foot-faq" data-i18n="faq">FAQ</a> · <a href="#" class="foot-cookies" data-consent="reset">Cookies</a></div>
+  <div class="foot-copy"><span data-i18n="footer">© 2026 M. Mendelson</span> · <a href="/faq/es/" class="foot-faq" data-i18n="faq">Preguntas frecuentes</a> · <a href="#" class="foot-cookies" data-consent="reset">Cookies</a></div>
 </footer>
 
 <div id="consent-bar" class="consent-bar" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
@@ -1382,7 +1404,7 @@
 
 <script src="/assets/js/i18n.js?v=7"></script>
 <script src="/assets/js/script.js?v=14"></script>
-<script src="/assets/js/consent.js?v=3"></script>
+<script src="/assets/js/consent.js?v=4"></script>
 <script src="/assets/js/ab.js?v=5"></script>
 
 <script>

@@ -273,7 +273,7 @@ ${s7b}
     <button type="button" class="consent-btn" data-consent="accept"></button>
   </div>
 </div>
-<script src="/assets/js/consent.js?v=3"></script>
+<script src="/assets/js/consent.js?v=4"></script>
 </body>
 </html>
 `;
