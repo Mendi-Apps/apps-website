@@ -182,13 +182,13 @@ the cookie bar is accepted. These are the ones to compare:
 |---|---|---|
 | `ab_view` | page opened | `content_type`: `drawn` (**once per visit, the unit of the test**) or `kept` (its other pages), `method`: `first` or `return`, `level`: which visit of this browser it is |
 | `ab_convert` | **conversion**: the first app opened at the store in the visit | those of `ab_store` |
-| `ab_store` | every app opened at the store | `content_id` (app), `method`, `link_id` (place), `link_url`, `link_domain`, `level` (seconds on the site until then: `0-10`, `11-30`, `31-60`, `61-180`, `181+`), `percent_scrolled`, `seconds`, `clicks`, `opens` (first, second... of the visit) |
+| `ab_store` | every app opened at the store | `content_id` (app), `method`, `link_id` (place), `link_url`, `link_domain`, `content_type` (seconds on the site until then: `0-10`, `11-30`, `31-60`, `61-180`, `181+`), `percent_scrolled`, `seconds`, `clicks`, `opens` (first, second... of the visit) |
 | `ab_details` | details of an app opened (B and C) | `content_id` (app), `link_id` (place), `method`: `button` ("Detalhes") or `picture`, `seconds`, `clicks` |
 | `ab_details_close` | details closed, or the visitor left from them | the same, `content_type`: what came of it (`kiezelpay`, `garmin_pay`, `free`, `other_version`, `pair`, `faq` or `nothing`), `seconds` they stayed open |
 | `ab_click` | anything pressed | `content_type` (what it is), `content_id` (which), `link_id` (place), `link_url`, `method`, `seconds`, `clicks` |
 | `ab_app_view` | an app stayed at least half on screen for a whole second, once per visit and place | `content_id` (app), `link_id`, `seconds` |
 | `ab_scroll` | went deeper on the page, once a second at most: 10, 20 ... 100% | `percent_scrolled`, `content_id` (same number) |
-| `ab_time` | reached 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 300, 600 s on the site | `content_id` (seconds), `seconds`, `percent_scrolled` (the deepest mark so far) |
+| `ab_time` | reached 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 300, 600 s on the site | `content_id` (`5s`, `10s`...: GA4 leaves out a `content_id` made only of digits), `seconds`, `percent_scrolled` (the deepest mark so far) |
 | `ab_search` | stopped typing for 1.2 s | `search_term`, `content_type` (`found`, `nothing_found`), `seconds` |
 
 - `character`, on all of them: the version of the visit before in the same browser
