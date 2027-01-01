@@ -93,11 +93,46 @@ module.exports = {
         over: ['Ura kaže kodo s kzl.io', 'Vaših {h} brezplačnih ur se je izteklo. Če želite aplikacijo obdržati, odprite [kzl.io/code](https://kzl.io/code), vnesite kodo z ure in tam plačajte. Ura naj ostane povezana s telefonom in v 5 minutah se bo aplikacija odklenila sama. Je ne želite? Preprosto jo odstranite. Nikoli vam ne zaračunamo ničesar samodejno.'],
         expired: ['Koda ne deluje', 'Vsaka koda velja eno uro. Znova zaženite uro, da dobite novo, in preverite, ali ste vnesli tisto, ki je zdaj na zaslonu.'],
         other: ['Želim plačati na drugi način', 'Aplikacijo znova namestite z drugim gumbom v trgovini, prvo pa odstranite. Tukaj je [primerjava obeh načinov](#trial-or-not).'],
-        paid: ['Plačilo je opravljeno, a še vedno zahteva kodo', 'Odprite [kzl.io/unlock](https://kzl.io/unlock) ter vnesite kodo z ure in e-poštni naslov, ki ste ga uporabili pri plačilu. Biti mora isti naslov.'],
+        paid: ['Plačilo je opravljeno, a še vedno zahteva kodo', 'Odprite [kzl.io/unlock](https://kzl.io/unlock) ter vnesite kodo z ure in e-poštni naslov, ki ste ga uporabili pri plačilu. Biti mora isti naslov. Je bil to paket aplikacij (bundle)? Poglejte, [kako odklenete aplikacije iz paketa](#bundle).'],
         none: ['Plačilo v trgovini je opravljeno, a kode ni', 'Ne potrebujete je. Z gumbom »{gpay}« je aplikacija že odklenjena. Če kodo kaže Route Silhouette ali Football Matches, to nima zveze s plačilom: namenjena je [povezavi s Stravo](#route-silhouette-strava) ali [izbiri ekip](#football-matches-teams).'],
         receipt: ['Potrebujem starejši nakup ali potrdilo', 'Pri Kiezel Pay je na strani [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Pri Garminu odprite aplikacijo Connect IQ, tapnite svojo profilno sliko in odprite zgodovino nakupov.'],
         back: ['Želim denar nazaj', 'Pri Kiezel Pay pišite [njihovi podpori](https://kiezelpay.com/contact) v 30 dneh. Pri Garminu imate 48 ur: v zgodovini nakupov v aplikaciji Connect IQ izberite aplikacijo, prijavite težavo in zahtevajte vračilo denarja.'],
         free: ['Katere aplikacije so brezplačne?', '{free}. Pri njih ni treba ničesar odkleniti.']
+      }
+    },
+    bundle: {
+      title: 'Paket aplikacij (bundle) je kupljen, ura pa še vedno zahteva nakup. Kaj naj storim?',
+      has: 'Kako vsako aplikacijo odklenete z nakupom pri Kiezel Pay',
+      intro: 'Plačati vam ni treba ničesar več. Vsaka aplikacija iz paketa ima svoj brezplačni preizkus, ki traja {h} ur, in ko se izteče, ura pokaže kodo. Takrat aplikacijo odklenete, samo enkrat, z nakupom, ki ste ga že opravili.',
+      cards: {
+        code: {
+          title: 'Odprite naslov, ki ga kaže ura',
+          text: 'To je [kzl.io/code](https://kzl.io/code). Odprite ga v telefonu ali računalniku.',
+          alt: 'Brezplačni preizkus aplikacije se izteče in ura pokaže naslov kzl.io/code in kodo.'
+        },
+        choose: {
+          title: 'Izberite »Already Purchased«',
+          text: 'Kode ne vnesite na tej prvi strani, saj vodi do novega nakupa. Dotaknite se možnosti <b>Already Purchased</b> (že kupljeno).',
+          alt: 'V telefonu stran zahteva kodo, prst pa se dotakne možnosti Already Purchased.'
+        },
+        unlock: {
+          title: 'Vnesite svoj e-poštni naslov in kodo',
+          text: 'Uporabite e-poštni naslov, s katerim ste kupili paket, in kodo, ki je zdaj na uri. Nato se dotaknite gumba <b>Unlock</b> (odkleni).',
+          alt: 'V telefonu sta vnesena e-poštni naslov in koda, prst pa se dotakne gumba Unlock.'
+        },
+        open: {
+          title: 'Počakajte, da se aplikacija odklene',
+          text: 'To traja največ 5 minut. Ura naj bo povezana s telefonom, telefon pa z internetom.',
+          note: 'Je koda še vedno tam? Če gre za podatkovno polje, zapustite dejavnost in jo znova odprite.',
+          alt: 'Koda izgine z zaslona ure in aplikacija se vrne.'
+        }
+      },
+      list: {
+        each: ['Ali moram to narediti z vsako aplikacijo?', 'Da, z vsako enkrat, ko to zahteva. E-poštni naslov je vedno isti, koda pa je tista, ki jo kaže ta aplikacija. Če vaš paket vključuje tudi aplikacije, ki jih šele pripravljam, je z njimi enako.'],
+        none: ['Ena od aplikacij ne pokaže kode', 'Potem ni treba storiti ničesar. Ali njen brezplačni preizkus še traja ali pa je že odklenjena.'],
+        expired: ['Stran ne sprejme kode', 'Vsaka koda velja eno uro. Znova zaženite uro, da dobite novo.'],
+        email: ['Stran pravi, da nakupa ni', 'Preverite, ali je to naslov, na katerega je prišlo potrdilo o nakupu paketa, in ali ta aplikacija sodi vanj. Če je vse v redu, pišite [podpori Kiezel Pay](https://kiezelpay.com/contact).'],
+        store: ['Trgovina zahteva plačilo pred namestitvijo', 'To je različica »{gpay}«, ki se plača Garminu. Vaš paket je od Kiezel Pay: aplikacijo namestite z gumbom »{try}«.']
       }
     },
     internet: {

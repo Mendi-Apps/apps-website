@@ -93,11 +93,46 @@ module.exports = {
         over: ['Jam tangan saya menampilkan kode dari kzl.io', 'Masa gratis {h} jam Anda sudah habis. Untuk terus memakai aplikasinya, buka [kzl.io/code](https://kzl.io/code), masukkan kode dari jam tangan, lalu bayar di sana. Pastikan jam tangan tetap terhubung ke ponsel, dan aplikasinya terbuka sendiri dalam 5 menit. Tidak jadi? Hapus saja aplikasinya. Tidak pernah ada penagihan otomatis.'],
         expired: ['Kodenya tidak berfungsi', 'Setiap kode berlaku satu jam. Mulai ulang jam tangan untuk mendapat kode baru, dan pastikan Anda memasukkan kode yang sedang tampil di layar.'],
         other: ['Saya ingin membayar dengan cara yang satunya', 'Pasang lagi aplikasinya dengan tombol toko yang satunya, lalu hapus yang pertama. Lihat [perbandingan keduanya](#trial-or-not).'],
-        paid: ['Saya sudah membayar, tetapi masih diminta kode', 'Buka [kzl.io/unlock](https://kzl.io/unlock), lalu masukkan kode dari jam tangan dan email yang Anda pakai saat membayar. Emailnya harus sama.'],
+        paid: ['Saya sudah membayar, tetapi masih diminta kode', 'Buka [kzl.io/unlock](https://kzl.io/unlock), lalu masukkan kode dari jam tangan dan email yang Anda pakai saat membayar. Emailnya harus sama. Yang Anda beli paket aplikasi (bundle)? Lihat [cara membuka kunci aplikasi di dalamnya](#bundle).'],
         none: ['Saya membayar di toko, tetapi tidak mendapat kode', 'Anda tidak memerlukan kode. Dengan “{gpay}”, aplikasinya sudah terbuka sejak awal. Jika yang menampilkan kode adalah Route Silhouette atau Football Matches, itu bukan soal pembayaran: kodenya untuk [menghubungkan Strava](#route-silhouette-strava) atau [memilih tim Anda](#football-matches-teams).'],
         receipt: ['Saya mencari pembelian lama atau tanda terimanya', 'Dengan Kiezel Pay, ada di [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Dengan Garmin, buka aplikasi Connect IQ, ketuk foto profil Anda, lalu buka riwayat pembelian.'],
         back: ['Saya ingin uang saya kembali', 'Dengan Kiezel Pay, hubungi [layanan bantuannya](https://kiezelpay.com/contact) dalam 30 hari. Dengan Garmin, batasnya 48 jam: di riwayat pembelian pada aplikasi Connect IQ, pilih aplikasinya, laporkan masalah, lalu minta pengembalian uang.'],
         free: ['Aplikasi mana yang gratis?', '{free}. Tidak ada yang perlu dibuka kuncinya.']
+      }
+    },
+    bundle: {
+      title: 'Saya sudah membeli paket aplikasi (bundle), tetapi jam tangan masih meminta saya membeli. Apa yang harus saya lakukan?',
+      has: 'Cara membuka kunci setiap aplikasi dengan pembelian Kiezel Pay Anda',
+      intro: 'Anda tidak perlu membayar apa pun lagi. Setiap aplikasi dalam paket punya uji coba gratis {h} jam sendiri, dan setelah itu jam tangan menampilkan kode. Saat itulah Anda membuka kunci aplikasinya, cukup sekali, dengan pembelian yang sudah Anda lakukan.',
+      cards: {
+        code: {
+          title: 'Buka alamat yang tampil di jam tangan',
+          text: 'Alamatnya [kzl.io/code](https://kzl.io/code). Buka di ponsel atau komputer.',
+          alt: 'Uji coba gratis sebuah aplikasi habis, dan jam tangan menampilkan alamat kzl.io/code beserta kode.'
+        },
+        choose: {
+          title: 'Pilih “Already Purchased”',
+          text: 'Jangan masukkan kode di halaman pertama ini, karena halaman ini mengarah ke pembelian baru. Ketuk <b>Already Purchased</b> (sudah dibeli).',
+          alt: 'Di ponsel, halaman meminta kode, dan sebuah jari mengetuk Already Purchased.'
+        },
+        unlock: {
+          title: 'Masukkan email dan kode',
+          text: 'Gunakan email yang Anda pakai saat membeli paket dan kode yang sedang tampil di jam tangan. Lalu ketuk <b>Unlock</b> (buka kunci).',
+          alt: 'Di ponsel, email dan kode sudah terisi, dan sebuah jari mengetuk Unlock.'
+        },
+        open: {
+          title: 'Tunggu sampai aplikasinya terbuka',
+          text: 'Paling lama 5 menit. Pastikan jam tangan tetap terhubung ke ponsel, dan ponsel ke internet.',
+          note: 'Kodenya masih ada? Jika itu bidang data, keluar dari aktivitas lalu buka lagi.',
+          alt: 'Kode hilang dari layar jam tangan, dan aplikasinya kembali.'
+        }
+      },
+      list: {
+        each: ['Apakah ini harus dilakukan untuk semua aplikasi?', 'Ya, satu kali untuk setiap aplikasi, saat aplikasi itu memintanya. Emailnya selalu sama, dan kodenya adalah kode yang ditampilkan aplikasi itu. Jika paket Anda mencakup aplikasi yang saya rilis nanti, caranya sama.'],
+        none: ['Salah satu aplikasi tidak menampilkan kode', 'Kalau begitu, tidak ada yang perlu dilakukan. Aplikasi itu masih dalam uji coba gratis, atau kuncinya sudah terbuka.'],
+        expired: ['Halaman tidak menerima kodenya', 'Setiap kode berlaku satu jam. Mulai ulang jam tangan untuk mendapat kode baru.'],
+        email: ['Halaman menyebut saya belum membeli', 'Pastikan emailnya adalah email yang menerima tanda terima paket, dan aplikasi ini termasuk dalam paket itu. Jika semuanya sudah benar, hubungi [layanan bantuan Kiezel Pay](https://kiezelpay.com/contact).'],
+        store: ['Toko meminta saya membayar sebelum memasang', 'Itu versi “{gpay}”, yang dibayar ke Garmin. Paket Anda berasal dari Kiezel Pay: pasang aplikasinya lewat tombol “{try}”.']
       }
     },
     internet: {

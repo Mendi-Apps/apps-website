@@ -93,11 +93,46 @@ module.exports = {
         over: ['Hodinky ukazují kód z kzl.io', 'Vašich {h} hodin zdarma uplynulo. Pokud si aplikaci chcete nechat, otevřete [kzl.io/code](https://kzl.io/code), zadejte kód z hodinek a zaplaťte tam. Nechte hodinky připojené k telefonu a aplikace se do 5 minut sama odemkne. Nechcete ji? Stačí ji odebrat. Nic se nikdy nestrhne automaticky.'],
         expired: ['Kód nefunguje', 'Každý kód platí hodinu. Restartujte hodinky, dostanete nový, a zkontrolujte, že jste zadali ten, který je právě teď na obrazovce.'],
         other: ['Chci raději zaplatit druhým způsobem', 'Nainstalujte aplikaci znovu druhým tlačítkem v obchodě a tu první odeberte. Tady je [srovnání obou způsobů](#trial-or-not).'],
-        paid: ['Už mám zaplaceno, a pořád to chce kód', 'Otevřete [kzl.io/unlock](https://kzl.io/unlock) a zadejte kód z hodinek a e-mail, který jste použili při platbě. Musí to být stejný e-mail.'],
+        paid: ['Už mám zaplaceno, a pořád to chce kód', 'Otevřete [kzl.io/unlock](https://kzl.io/unlock) a zadejte kód z hodinek a e-mail, který jste použili při platbě. Musí to být stejný e-mail. Byl to balíček aplikací (bundle)? Podívejte se, [jak odemknout aplikace z balíčku](#bundle).'],
         none: ['Mám zaplaceno v obchodě a žádný kód nepřišel', 'Žádný nepotřebujete. S tlačítkem „{gpay}“ je aplikace rovnou odemčená. Pokud kód ukazuje Route Silhouette nebo Football Matches, s platbou to nesouvisí: slouží k [propojení se Stravou](#route-silhouette-strava) nebo k [výběru týmů](#football-matches-teams).'],
         receipt: ['Potřebuji starší nákup nebo účtenku', 'U Kiezel Pay je to na [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). U Garminu otevřete aplikaci Connect IQ, klepněte na svou profilovou fotku a otevřete historii nákupů.'],
         back: ['Chci peníze zpátky', 'U Kiezel Pay napište [jejich podpoře](https://kiezelpay.com/contact) do 30 dnů. U Garminu máte 48 hodin: v historii nákupů v aplikaci Connect IQ vyberte aplikaci, nahlaste problém a požádejte o vrácení peněz.'],
         free: ['Které aplikace jsou zdarma?', '{free}. Není v nich co odemykat.']
+      }
+    },
+    bundle: {
+      title: 'Mám koupený balíček aplikací (bundle), ale hodinky pořád chtějí, ať zaplatím. Co s tím?',
+      has: 'Jak odemknout každou aplikaci díky nákupu u Kiezel Pay',
+      intro: 'Nic dalšího platit nemusíte. Každá aplikace z balíčku má vlastní bezplatnou zkušební dobu {h} hodin, a když skončí, hodinky ukážou kód. Právě tehdy aplikaci odemknete, jen jednou, nákupem, který už máte za sebou.',
+      cards: {
+        code: {
+          title: 'Otevřete adresu, kterou ukazují hodinky',
+          text: 'Je to [kzl.io/code](https://kzl.io/code). Otevřete ji v telefonu nebo na počítači.',
+          alt: 'Bezplatná zkušební doba aplikace skončí a hodinky ukážou adresu kzl.io/code a kód.'
+        },
+        choose: {
+          title: 'Zvolte „Already Purchased“',
+          text: 'Kód na této první stránce nezadávejte, vede totiž k novému nákupu. Klepněte na <b>Already Purchased</b> (už zakoupeno).',
+          alt: 'V telefonu stránka žádá o kód a prst klepne na Already Purchased.'
+        },
+        unlock: {
+          title: 'Zadejte svůj e-mail a kód',
+          text: 'Použijte e-mail, přes který jste balíček koupili, a kód, který je na hodinkách právě teď. Potom klepněte na <b>Unlock</b> (odemknout).',
+          alt: 'V telefonu jsou vyplněné e-mail a kód a prst klepne na Unlock.'
+        },
+        open: {
+          title: 'Počkejte, až se aplikace odemkne',
+          text: 'Trvá to nejvýš 5 minut. Nechte hodinky připojené k telefonu a telefon připojený k internetu.',
+          note: 'Kód tam pořád je? Pokud jde o datové pole, ukončete aktivitu a otevřete ji znovu.',
+          alt: 'Kód zmizí z obrazovky hodinek a aplikace je zpátky.'
+        }
+      },
+      list: {
+        each: ['Musím to udělat u každé aplikace?', 'Ano, u každé jednou, až si o to řekne. E-mail je vždy stejný a kód je ten, který ukazuje daná aplikace. Pokud váš balíček zahrnuje i aplikace, které teprve vydám, u nich je to stejné.'],
+        none: ['Jedna z aplikací žádný kód neukazuje', 'Pak není co řešit. Buď jí ještě běží bezplatná zkušební doba, nebo už je odemčená.'],
+        expired: ['Stránka kód nepřijme', 'Každý kód platí hodinu. Restartujte hodinky a dostanete nový.'],
+        email: ['Stránka tvrdí, že nemám nic koupeno', 'Zkontrolujte, že je to e-mail, na který přišla účtenka za balíček, a že tato aplikace do balíčku patří. Pokud všechno sedí, napište [podpoře Kiezel Pay](https://kiezelpay.com/contact).'],
+        store: ['Obchod chce, ať zaplatím ještě před instalací', 'To je verze „{gpay}“, která se platí Garminu. Váš balíček je od Kiezel Pay: nainstalujte aplikaci tlačítkem „{try}“.']
       }
     },
     internet: {

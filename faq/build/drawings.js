@@ -283,5 +283,5 @@ function step(k, S) {
 module.exports = {
   PACER, raceWatch, partsWatch, map, runner, arch, step, inside, esc, newPage, time: Pacer.time,
   /* for the drawings of the other apps */
-  parts: { R, BLUE, FACE, on, moved, width, word, cell, ringsOf, arcOf, watch, press, small, say, phone, other, STEPS, svg, tick, fitted, lines, arcPath, fresh }
+  parts: { R, BLUE, FACE, field, on, moved, width, word, cell, ringsOf, arcOf, watch, press, small, say, phone, other, STEPS, svg, tick, fitted, lines, arcPath, fresh }
 };

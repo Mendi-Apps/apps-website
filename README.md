@@ -344,7 +344,7 @@ Answers for people who use the apps, with drawings that move. Each question has 
 
 The questions come in three groups, with a link to each one at the top of the page:
 
-- **All apps:** what is the same for every app. `#not-showing`, `#look-and-options`, `#trial-or-not`, `#purchase-and-trial`, `#internet`, `#usage-data`, always in this order;
+- **All apps:** what is the same for every app. `#not-showing`, `#look-and-options`, `#trial-or-not`, `#purchase-and-trial`, `#bundle`, `#internet`, `#usage-data`, always in this order;
 - **Watch faces:** `#route-silhouette` (the free one and Premium in one answer, because they are set up the same way) and `#football-matches`;
 - **Data fields:** `#which-data-field`, and one for each data field: `#live-time-predictor`, `#pacer`, `#tracker`, `#live-predictor-premium`, `#split-pacer-pro`, `#live-pace-speed-calculator`.
 
@@ -367,7 +367,8 @@ It draws no version of the ABC test and looks the same to everyone. It only coun
 | `faq/build/route-drawings.js` | The screens of Route Silhouette and of Premium, the map, and the steps |
 | `faq/build/route-sections.js` | The two parts only Route Silhouette has: "Free or Premium?" and what to do when the route does not show up |
 | `faq/build/general.js` | The questions about every app, and `OFFLINE`, the apps that do not ask for the internet |
-| `faq/build/kiezel.js` | The screen with the code of Kiezel Pay, shown at the end of the free trial |
+| `faq/build/kiezel.js` | The screen with the code of Kiezel Pay, shown at the end of the free trial, and the four steps to unlock an app with a bundle already bought |
+| `faq/build/letters.js` | How wide each letter is, so that a text never leaves its box in a drawing: the longer ones get smaller letters or a second line |
 | `faq/build/settings.js` | "What each setting does", the last part of each answer: the settings of each app in its own order, what each one comes set to and how it looks on the watch |
 | `faq/build/compare.js` | "Which data field should I use?", the six side by side |
 | `faq/build/settings-drawing.js` | The settings on the phone, a long list that scrolls as it is filled in |
@@ -387,11 +388,13 @@ node faq/build/build.js && NODE_PATH=/tmp/scratch/node_modules node faq/build/te
 The 28 pages are big, so the tests take about a minute. `test.js 1/4` runs only the first of
 four parts, and the four can run side by side.
 
-Then open <https://apps.mmendelson.com/faq/build/check.html> once it is live. It opens every language at 15 widths, from 280 to 1280 px, and lists what is cut, sticks out, does not fit or is too small to read, with every question closed and with each one open. Then it opens and closes them one after the other, and drags the runner while paused and lists what lost its words or kept moving. With `?view=320,360,412&lang=en&at=pacer-goal` it shows the page at those widths, side by side. With `&ref=claude/some-branch` it does the same with a branch, before it is live.
+Then open <https://apps.mmendelson.com/faq/build/check.html> once it is live. It opens every language at 15 widths, from 280 to 1280 px, six pages at a time, and lists what is cut, sticks out, does not fit or is too small to read, with every question closed and with each one open. Then it opens and closes them one after the other, and drags the runner while paused and lists what lost its words or kept moving. With `?view=320,360,412&lang=en&at=pacer-goal` it shows the page at those widths, side by side. With `&ref=claude/some-branch` it does the same with a branch, before it is live.
 
 The bar, the footer, the cookie notice, the analytics and the store links are read from `index.html`, `assets/css/visual.css` and `privacy_policy/en/`, and the hours of the free trial from `v2/config.json`. After changing one of those there, run `build.js` again; `test.js` says when the FAQ is out of date.
 
 **How the drawings move.** Each drawing is one SVG with scenes. `data-scenes` on its `<figure>` has the time of each scene; `data-on` says in which scenes a part shows, `data-move` where it goes, `data-lit` when a name of the path lights up. A drawing only moves while it is on the screen, and each one has a pause button. The page is written in the scene that explains the most (`data-still`), so it is complete without JavaScript and for visitors who asked their phone for less movement.
+
+**The pace is never the same.** Whoever looks at a drawing has to see that the average and the pace of the moment are two things, so the runner of each example speeds up and slows down: `RACE` in `faq/assets/pacer.js`, `split.js` and `live.js` says by how many seconds (`by`) at each part of the way. (The followers of the Tracker only see the average.) The average, the time and the finish come from the distance already run, as in the app. `test.js` fails when the two numbers are equal for most of an example.
 
 **The order of the questions**, inside the watch faces and inside the data fields, is the order of their apps on the site, by the rule of versions B and C (`v2/README.md`, "Tags and order of the cards"), and an app without a question is skipped. An answer about two apps goes where the first of them is. Nothing is chosen by hand, except the questions about every app, which stay first and in their own order. `build.js` writes the order of the last known figures, read from `/v2/en/`, and `faq.js` works it out again with the figures of the moment, from the same service and the same rule (`v2/assets/core.js`). Figures that come late move a question only while nobody scrolled, pressed or opened anything; if they do not come, the last known order stays. So the FAQ is built after `/v2/`: `node v2/build/build.js && node faq/build/build.js`.
 
@@ -417,7 +420,7 @@ A language that is new in the app also needs its line in `APP`, in `names.js`.
 
 **What the FAQ says is how the apps are meant to work**, as plain fact. It never says that something is being fixed or is still to come. When the code does something else, the code is what changes: report it, and write the answer for the right behavior.
 
-**The questions about every app.** Read the source again before changing one of them, because most of what they say is not ours: Garmin's and Kiezel Pay's own help pages (refunds, ways to pay, codes, installing again), the manifests of the apps (which ones ask for the internet: `OFFLINE`) and `/privacy_policy/` (usage data, where the FAQ only sums it up and sends people there). The two ways to pay are treated alike, with no prices, and "Garmin Pay" is explained once, because it is also the name of the wallet on the watch.
+**The questions about every app.** Read the source again before changing one of them, because most of what they say is not ours: Garmin's and Kiezel Pay's own help pages (refunds, ways to pay, codes, installing again), the pages of Kiezel Pay where a bundle unlocks an app (`#bundle`, drawn in `kiezel.js` with the words those pages have, always in English), the manifests of the apps (which ones ask for the internet: `OFFLINE`) and `/privacy_policy/` (usage data, where the FAQ only sums it up and sends people there). The two ways to pay are treated alike, with no prices, and "Garmin Pay" is explained once, because it is also the name of the wallet on the watch.
 
 **Links and names inside a text.** `[words](#pacer-settings)` goes to a part of this page and `[words](https://...)` out of it. `{name}` is filled in by `build.js` with a word of the app, of the site or of the settings (`{try}`, `{gpay}`, `{h}`, `{page}`, `{free}`), so it is never typed twice. A name that does not exist stops the build.
 

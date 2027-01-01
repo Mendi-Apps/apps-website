@@ -93,11 +93,46 @@ module.exports = {
         over: ['Meine Uhr zeigt einen Code von kzl.io', 'Deine {h} kostenlosen Stunden sind vorbei. Wenn du die App behalten möchtest, öffne [kzl.io/code](https://kzl.io/code), gib den Code von deiner Uhr ein und bezahle dort. Lass die Uhr mit dem Handy verbunden, dann schaltet sich die App innerhalb von 5 Minuten von selbst frei. Du willst sie nicht? Entferne sie einfach. Es wird nie automatisch etwas abgebucht.'],
         expired: ['Der Code funktioniert nicht', 'Jeder Code gilt eine Stunde. Starte die Uhr neu, um einen neuen zu bekommen, und prüfe, ob du den eingegeben hast, der gerade auf dem Display steht.'],
         other: ['Ich möchte lieber anders bezahlen', 'Installiere die App noch einmal über den anderen Button im Store und entferne die erste. Hier findest du [beide Wege im Vergleich](#trial-or-not).'],
-        paid: ['Ich habe schon bezahlt, und die Uhr fragt trotzdem', 'Öffne [kzl.io/unlock](https://kzl.io/unlock) und gib den Code von deiner Uhr und die E-Mail-Adresse ein, die du beim Bezahlen angegeben hast. Es muss dieselbe Adresse sein.'],
+        paid: ['Ich habe schon bezahlt, und die Uhr fragt trotzdem', 'Öffne [kzl.io/unlock](https://kzl.io/unlock) und gib den Code von deiner Uhr und die E-Mail-Adresse ein, die du beim Bezahlen angegeben hast. Es muss dieselbe Adresse sein. War es ein App-Paket (Bundle)? So [schaltest du die Apps daraus frei](#bundle).'],
         none: ['Ich habe im Store bezahlt und keinen Code bekommen', 'Du brauchst keinen. Mit „{gpay}“ ist die App schon freigeschaltet. Wenn Route Silhouette oder Football Matches einen Code zeigt, geht es nicht ums Bezahlen: Damit [verbindest du Strava](#route-silhouette-strava) oder [wählst deine Teams](#football-matches-teams).'],
         receipt: ['Ich brauche einen früheren Kauf oder den Beleg dazu', 'Bei Kiezel Pay findest du ihn auf [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Bei Garmin öffnest du die Connect IQ App, tippst auf dein Profilbild und dann auf <b>Einkäufe</b>.'],
         back: ['Ich möchte mein Geld zurück', 'Bei Kiezel Pay schreibst du innerhalb von 30 Tagen an [den Support](https://kiezelpay.com/contact). Bei Garmin hast du 48 Stunden: Wähle unter <b>Einkäufe</b> die App, dann <b>Problem melden</b> und <b>Erstattung anfordern</b>.'],
         free: ['Welche Apps sind kostenlos?', '{free}. Da gibt es nichts freizuschalten.']
+      }
+    },
+    bundle: {
+      title: 'Ich habe ein App-Paket (Bundle) gekauft, aber meine Uhr will immer noch, dass ich kaufe. Was tun?',
+      has: 'So schaltest du jede App mit deinem Kauf bei Kiezel Pay frei',
+      intro: 'Du musst nichts mehr bezahlen. Jede App aus dem Paket hat ihre eigene kostenlose Testzeit von {h} Stunden. Wenn sie endet, zeigt die Uhr einen Code. Dann schaltest du die App frei, nur ein einziges Mal, mit dem Kauf, den du schon gemacht hast.',
+      cards: {
+        code: {
+          title: 'Öffne die Adresse, die auf der Uhr steht',
+          text: 'Sie lautet [kzl.io/code](https://kzl.io/code). Öffne sie auf dem Handy oder am Computer.',
+          alt: 'Die kostenlose Testzeit einer App endet, und die Uhr zeigt die Adresse kzl.io/code und einen Code.'
+        },
+        choose: {
+          title: 'Wähle „Already Purchased“',
+          text: 'Gib den Code nicht auf dieser ersten Seite ein, denn sie führt zu einem neuen Kauf. Tippe auf <b>Already Purchased</b> (schon gekauft).',
+          alt: 'Auf dem Handy fragt die Seite nach einem Code, und ein Finger tippt auf Already Purchased.'
+        },
+        unlock: {
+          title: 'Gib deine E-Mail-Adresse und den Code ein',
+          text: 'Nimm die E-Mail-Adresse, mit der du das Paket gekauft hast, und den Code, der jetzt auf der Uhr steht. Tippe dann auf <b>Unlock</b> (freischalten).',
+          alt: 'Auf dem Handy sind E-Mail-Adresse und Code ausgefüllt, und ein Finger tippt auf Unlock.'
+        },
+        open: {
+          title: 'Warte, bis die App freigeschaltet ist',
+          text: 'Das dauert höchstens 5 Minuten. Lass die Uhr mit dem Handy verbunden und das Handy mit dem Internet.',
+          note: 'Der Code ist noch da? Wenn es ein Datenfeld ist, verlass die Aktivität und öffne sie neu.',
+          alt: 'Der Code verschwindet vom Display der Uhr, und die App ist wieder da.'
+        }
+      },
+      list: {
+        each: ['Muss ich das bei jeder App machen?', 'Ja, bei jeder einmal, sobald sie danach fragt. Die E-Mail-Adresse ist immer dieselbe, und der Code ist der, den diese App zeigt. Wenn dein Paket auch die Apps umfasst, die ich später veröffentliche, geht es bei ihnen genauso.'],
+        none: ['Eine der Apps zeigt keinen Code', 'Dann musst du nichts tun. Entweder läuft ihre Testzeit noch, oder sie ist schon freigeschaltet.'],
+        expired: ['Die Seite nimmt den Code nicht an', 'Jeder Code gilt eine Stunde. Starte die Uhr neu, dann bekommst du einen neuen.'],
+        email: ['Die Seite sagt, ich hätte nichts gekauft', 'Prüfe, ob es die E-Mail-Adresse ist, an die der Beleg für das Paket ging, und ob diese App zum Paket gehört. Wenn alles stimmt, schreib an den [Support von Kiezel Pay](https://kiezelpay.com/contact).'],
+        store: ['Im Store soll ich vor dem Installieren bezahlen', 'Das ist die Version „{gpay}“, die du bei Garmin bezahlst. Dein Paket ist von Kiezel Pay: Installiere die App über den Button „{try}“.']
       }
     },
     internet: {

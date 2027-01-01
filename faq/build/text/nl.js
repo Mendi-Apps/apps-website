@@ -93,11 +93,46 @@ module.exports = {
         over: ['Op mijn horloge staat een code van kzl.io', 'Je {h} gratis uren zijn voorbij. Wil je de app houden, open dan [kzl.io/code](https://kzl.io/code), vul de code van je horloge in en betaal daar. Houd je horloge verbonden met je telefoon, dan wordt de app binnen 5 minuten vanzelf ontgrendeld. Wil je hem niet? Verwijder hem dan gewoon. Er wordt nooit automatisch iets afgeschreven.'],
         expired: ['De code werkt niet', 'Elke code is een uur geldig. Start je horloge opnieuw op voor een nieuwe, en kijk of je de code hebt ingevuld die nu op het scherm staat.'],
         other: ['Ik betaal liever op de andere manier', 'Installeer de app opnieuw met de andere knop in de winkel en verwijder de eerste. Hier zie je [de twee manieren naast elkaar](#trial-or-not).'],
-        paid: ['Ik heb al betaald, en hij vraagt er nog steeds om', 'Open [kzl.io/unlock](https://kzl.io/unlock) en vul de code van je horloge in, met het e-mailadres waarmee je hebt betaald. Het moet precies hetzelfde adres zijn.'],
+        paid: ['Ik heb al betaald, en hij vraagt er nog steeds om', 'Open [kzl.io/unlock](https://kzl.io/unlock) en vul de code van je horloge in, met het e-mailadres waarmee je hebt betaald. Het moet precies hetzelfde adres zijn. Was het een bundel apps (bundle)? Lees [hoe je de apps eruit ontgrendelt](#bundle).'],
         none: ['Ik heb in de winkel betaald en geen code gekregen', 'Die heb je niet nodig. Met ‘{gpay}’ is de app meteen ontgrendeld. Laat Route Silhouette of Football Matches een code zien, dan gaat het niet om betalen: daarmee [verbind je Strava](#route-silhouette-strava) of [kies je je teams](#football-matches-teams).'],
         receipt: ['Ik zoek een eerdere aankoop of de bon ervan', 'Bij Kiezel Pay vind je die op [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Bij Garmin open je de Connect IQ-app, tik je op je profielfoto en open je je aankoopgeschiedenis.'],
         back: ['Ik wil mijn geld terug', 'Bij Kiezel Pay schrijf je binnen 30 dagen naar [hun klantenservice](https://kiezelpay.com/contact). Bij Garmin heb je 48 uur: kies de app in je aankoopgeschiedenis, meld een probleem en vraag je geld terug.'],
         free: ['Welke apps zijn gratis?', '{free}. Daar valt niets te ontgrendelen.']
+      }
+    },
+    bundle: {
+      title: 'Ik heb een bundel apps (bundle) gekocht, maar mijn horloge vraagt nog steeds om te kopen. Wat nu?',
+      has: 'Zo ontgrendel je elke app met je aankoop bij Kiezel Pay',
+      intro: 'Je hoeft niets meer te betalen. Elke app uit de bundel heeft zijn eigen gratis proefperiode van {h} uur. Als die voorbij is, toont je horloge een code. Dan ontgrendel je de app, één keer maar, met de aankoop die je al hebt gedaan.',
+      cards: {
+        code: {
+          title: 'Open het adres dat op je horloge staat',
+          text: 'Dat is [kzl.io/code](https://kzl.io/code). Open het op je telefoon of computer.',
+          alt: 'De gratis proefperiode van een app loopt af en het horloge toont het adres kzl.io/code en een code.'
+        },
+        choose: {
+          title: 'Kies ‘Already Purchased’',
+          text: 'Typ de code niet op deze eerste pagina, want die leidt naar een nieuwe aankoop. Tik op <b>Already Purchased</b> (al gekocht).',
+          alt: 'Op de telefoon vraagt de pagina om een code en een vinger tikt op Already Purchased.'
+        },
+        unlock: {
+          title: 'Typ je e-mailadres en de code',
+          text: 'Gebruik het e-mailadres waarmee je de bundel hebt gekocht en de code die nu op je horloge staat. Tik daarna op <b>Unlock</b> (ontgrendelen).',
+          alt: 'Op de telefoon zijn het e-mailadres en de code ingevuld en een vinger tikt op Unlock.'
+        },
+        open: {
+          title: 'Wacht tot de app ontgrendeld is',
+          text: 'Dat duurt hoogstens 5 minuten. Houd je horloge verbonden met je telefoon, en je telefoon met internet.',
+          note: 'Staat de code er nog? Als het een gegevensveld is, sluit je de activiteit en open je die opnieuw.',
+          alt: 'De code verdwijnt van het scherm van het horloge en de app is terug.'
+        }
+      },
+      list: {
+        each: ['Moet ik dit bij elke app doen?', 'Ja, bij elke app één keer, zodra hij erom vraagt. Het e-mailadres is altijd hetzelfde en de code is die van die app. Horen de apps die ik later uitbreng ook bij je bundel, dan gaat het bij die apps net zo.'],
+        none: ['Een van de apps toont geen code', 'Dan hoef je niets te doen. De gratis proefperiode loopt nog, of de app is al ontgrendeld.'],
+        expired: ['De pagina accepteert de code niet', 'Elke code is een uur geldig. Start je horloge opnieuw op om een nieuwe te krijgen.'],
+        email: ['De pagina zegt dat ik niets heb gekocht', 'Controleer of het e-mailadres klopt met dat op het bewijs van je bundel, en of deze app erbij hoort. Klopt alles, schrijf dan naar de [klantenservice van Kiezel Pay](https://kiezelpay.com/contact).'],
+        store: ['De winkel wil dat ik betaal voordat ik installeer', 'Dat is de versie ‘{gpay}’, die je aan Garmin betaalt. Jouw bundel is van Kiezel Pay: installeer de app met de knop ‘{try}’.']
       }
     },
     internet: {

@@ -26,6 +26,7 @@ const names = require('./names.js');
 const { SETTINGS, called } = require('./settings.js');
 const GENERAL = require('./general.js');
 const WHICH = require('./compare.js');
+const KIEZEL = require('./kiezel.js');
 
 const FAQ = path.join(__dirname, '..');
 const ROOT = path.join(FAQ, '..');
@@ -678,6 +679,8 @@ test('the drawings only show words that the app and the watch really show', asyn
     if (avg) assert(own.includes(avg) && own.includes(now), code + ' explains the pace with words that are not on the screen');
    });
    /* The questions about every app show the same screens, and what the watch writes over an app that needs an update. */
+   /* The bundle: the screen of the Pacer, the code of Kiezel Pay and its two pages, which are in English for everyone. */
+   if (text[code].general) check(p, code, 'bundle', [...Object.values(names.app('pacer', code)), ...KIEZEL.WORDS]);
    if (text[code].general) ['not-showing', 'look-and-options'].forEach((q) => {
     const route = names.app('route-silhouette', code), color = (k) => route.route + ' ' + route['is:' + k];
     check(p, code, q, [...Object.values(route), color('red'), color('white'), ...Object.values(names.app('pacer', code)), ...names.faces(code), ...names.menus(code), 'Connect IQ', 'IQ!', ...ROUTE_WORDS]);
