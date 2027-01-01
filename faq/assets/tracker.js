@@ -56,16 +56,17 @@
     RACE: RACE, EVERY: EVERY, START: 3, STILL: LATER, FIRST: FIRST, screen: screen, clock: clock,
     /* from km, to km, how long it takes here, and the numbers it is about */
     MOMENTS: [[0, FIRST, 6000, ''], [FIRST, FIRST, 5500, 'elapsed dist'], [FIRST, LATER, 9000, 'next'], [LATER, LATER, 6000, 'pace'], [LATER, 10, 9000, 'next'], [10, 10, 7000, 'elapsed dist status']],
-    /* `words` are the ones of /tracker/ in the language of the page. */
+    /* `words` are the ones of /tracker/ in the language of the page: the countdown, and the language. */
     view: function (km, _, words) {
       var v = screen(km, words.lang), c = clock(v.clock, words.lang);
       return {
         km: km.toFixed(2) + ' km',
         text: {
-          next: words.next.replace('{time}', v.left), day: c[0], clock: c[1], elapsed: v.elapsed, pace: v.pace, speed: v.speed,
-          dist: v.dist, heart: v.heart, laps: v.laps, status: v.done ? words.stopped : words.recording
+          next: words.next.replace('{time}', v.left), clock: c[1], elapsed: v.elapsed, pace: v.pace, speed: v.speed,
+          dist: v.dist, heart: v.heart, laps: v.laps
         },
-        set: {}, off: {}, heart: null
+        /* These two can take more than one line, so the drawing has them ready. */
+        day: c[0], set: {}, off: { recording: v.done, stopped: !v.done }, heart: null
       };
     }
   };

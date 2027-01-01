@@ -93,11 +93,46 @@ module.exports = {
         over: ['O relógio mostra um código do kzl.io', 'Suas {h} horas grátis acabaram. Para ficar com o app, abra [kzl.io/code](https://kzl.io/code), digite o código que está no relógio e pague lá. Deixe o relógio conectado ao celular, e ele se desbloqueia sozinho em até 5 minutos. Não quer ficar com ele? É só remover o app. Nada é cobrado automaticamente.'],
         expired: ['O código não funciona', 'Cada código vale por uma hora. Reinicie o relógio para receber um novo e confira se digitou o que está na tela agora.'],
         other: ['Prefiro pagar do outro jeito', 'Instale o app de novo pelo outro botão da loja e remova o primeiro. Veja [a comparação entre os dois](#trial-or-not).'],
-        paid: ['Já paguei, e ele continua pedindo', 'Abra [kzl.io/unlock](https://kzl.io/unlock) e digite o código do relógio e o e-mail que você usou para pagar. Tem que ser o mesmo e-mail.'],
+        paid: ['Já paguei, e ele continua pedindo', 'Abra [kzl.io/unlock](https://kzl.io/unlock) e digite o código do relógio e o e-mail que você usou para pagar. Tem que ser o mesmo e-mail. Foi um pacote de apps (bundle)? Veja [como desbloquear os apps dele](#bundle).'],
         none: ['Paguei na loja e não recebi código', 'Você não precisa de código. Com “{gpay}”, o app já vem desbloqueado. Se é o Route Silhouette ou o Football Matches que mostra um código, não tem a ver com pagamento: serve para [conectar o Strava](#route-silhouette-strava) ou [escolher os seus times](#football-matches-teams).'],
         receipt: ['Preciso de uma compra antiga ou do recibo dela', 'Com o Kiezel Pay, está em [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Com a Garmin, abra o app Connect IQ, toque na sua foto de perfil e abra o histórico de compras.'],
         back: ['Quero meu dinheiro de volta', 'Com o Kiezel Pay, escreva para [o suporte deles](https://kiezelpay.com/contact) em até 30 dias. Com a Garmin, o prazo é de 48 horas: no histórico de compras do app Connect IQ, escolha o app, relate um problema e peça o reembolso.'],
         free: ['Quais apps são grátis?', '{free}. Eles não têm nada para desbloquear.']
+      }
+    },
+    bundle: {
+      title: 'Comprei um pacote de apps (bundle), mas o relógio continua pedindo para comprar. O que faço?',
+      has: 'Como desbloquear cada app com a sua compra no Kiezel Pay',
+      intro: 'Você não precisa pagar mais nada. Cada app do pacote vem com o próprio teste grátis de {h} horas e, quando ele acaba, o relógio mostra um código. É nessa hora que você desbloqueia o app, uma única vez, com a compra que já fez.',
+      cards: {
+        code: {
+          title: 'Abra o endereço que está no relógio',
+          text: 'É [kzl.io/code](https://kzl.io/code). Abra no celular ou no computador.',
+          alt: 'O teste grátis de um app acaba, e o relógio mostra o endereço kzl.io/code e um código.'
+        },
+        choose: {
+          title: 'Escolha “Already Purchased”',
+          text: 'Não digite o código nessa primeira página, porque ela leva a uma nova compra. Toque em <b>Already Purchased</b> (já comprei).',
+          alt: 'No celular, a página pede um código, e um dedo toca em Already Purchased.'
+        },
+        unlock: {
+          title: 'Digite seu e-mail e o código',
+          text: 'Use o e-mail com que você comprou o pacote e o código que está no relógio agora. Depois, toque em <b>Unlock</b> (desbloquear).',
+          alt: 'No celular, o e-mail e o código estão preenchidos, e um dedo toca em Unlock.'
+        },
+        open: {
+          title: 'Espere o app desbloquear',
+          text: 'Leva até 5 minutos. Deixe o relógio conectado ao celular, e o celular conectado à internet.',
+          note: 'O código continua lá? Se for um campo de dados, saia da atividade e abra de novo.',
+          alt: 'O código sai da tela do relógio, e o app volta.'
+        }
+      },
+      list: {
+        each: ['Preciso fazer isso com todos os apps?', 'Sim, uma vez com cada um, quando ele pedir. O e-mail é sempre o mesmo, e o código é o que aquele app mostra. Se o seu pacote inclui os apps que eu ainda vou lançar, com eles é igual.'],
+        none: ['Um dos apps não mostra código', 'Então não há nada a fazer. Ou ele ainda está no teste grátis, ou já está desbloqueado.'],
+        expired: ['A página não aceita o código', 'Cada código vale por uma hora. Reinicie o relógio para receber um novo.'],
+        email: ['A página diz que eu não comprei', 'Confira se o e-mail é o mesmo que recebeu o recibo do pacote e se esse app faz parte dele. Se estiver tudo certo, escreva para [o suporte do Kiezel Pay](https://kiezelpay.com/contact).'],
+        store: ['A loja pede para pagar antes de instalar', 'Essa é a versão “{gpay}”, que é paga à Garmin. O seu pacote é do Kiezel Pay: instale o app pelo botão “{try}”.']
       }
     },
     internet: {

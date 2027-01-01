@@ -1,5 +1,5 @@
 /* The questions that are about every app, not about one: it does not show on the watch, how to
-   change its look, the two buttons of the store, purchases, the internet, usage data. Their
+   change its look, the two buttons of the store, purchases, a bundle, the internet, usage data. Their
    words are in `general` of text/<lang>.js; what the watch and the phone show is drawn with
    the pieces of the apps, so it is the same as in their own answers. */
 'use strict';
@@ -19,6 +19,7 @@ const SIGNS = {
   'look-and-options': '<path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="2.600"/><circle cx="10" cy="17" r="2.600"/>',
   'trial-or-not': '<path d="M12 21v-7L5.500 6.500M12 14l6.500-7.500M5 11V6h5M19 11V6h-5"/>',
   'purchase-and-trial': '<path d="M6 3h12v18l-2-1.600l-2 1.600l-2-1.600l-2 1.600l-2-1.600l-2 1.600ZM9.500 8h5M9.500 12h5"/>',
+  bundle: '<path d="M12 2.800l8 4.600v9.200l-8 4.600l-8-4.600V7.400ZM4 7.400l8 4.600l8-4.600M12 12v9.200M8 5.100l8 4.600"/>',
   internet: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.600 4 3.600 14 0 18M12 3c-3.600 4-3.600 14 0 18"/>',
   'usage-data': '<path d="M12 3l7.500 3v5.500c0 4.800-3 7.900-7.500 9.500c-4.500-1.600-7.500-4.700-7.500-9.500V6ZM8.800 12l2.400 2.400l4-4.300"/>'
 };
@@ -98,13 +99,15 @@ function questions(kit) {
 <p>${say(W.text)}</p>
 ${way ? list(way) : ''}${note(W.note)}`, T);
   };
-  const cards = (body) => `<ol class="steps plain">
+  const cards = (body, cls = ' plain') => `<ol class="steps${cls}">
 ${body.join('\n')}
 </ol>`;
   const rows = (entries, more = {}) => `<ul class="qa">
 ${Object.entries(entries).map(([k, [ask, tell]]) => `<li><h4>${say(ask)}</h4><div><p>${say(tell)}</p>${more[k] || ''}</div></li>`).join('\n')}
 </ul>`;
   const { hold } = T.pacer.steps.add.path, route = words('route-silhouette'), field = words('pacer');
+  /* One after the other, so these have numbers. */
+  const unlock = (k) => shown('bundle', k, (alt) => D.step(k, { ...field, app: kiezel, steps: { [k]: { alt } } }));
   const install = (alt) => D.step('install', { ...route, steps: { install: { alt } } });
   const add = (alt) => D.step('add', { ...field, steps: { add: { alt } } });
   const { run, settings: options, one, iq } = T.pacer.steps.add.path, [activities, screens, new_] = field.names.menus;
@@ -130,6 +133,8 @@ ${Object.values(W.list).map(([what, one, two]) => `<li><h4>${say(what)}</h4><p><
 </ul>
 ${W.notes.map(note).join('')}`.trim(),
     'purchase-and-trial': (W) => rows(W.list, { over: `<div class="shots">${shot(kiezel())}</div>` }),
+    bundle: (W) => `${cards(Object.keys(W.cards).map(unlock), '')}
+${rows(W.list)}`,
     internet: (W) => rows(W.list),
     'usage-data': (W) => `<p class="lone"><a class="read" href="/privacy_policy/${kit.lang.code}/">${say(W.read)}${icon('next')}</a></p>`
   };

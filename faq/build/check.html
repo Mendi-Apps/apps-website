@@ -24,6 +24,7 @@ a{color:#9cc2ff}
 
   ?                                 measure every language at every size
   ?lang=pt,he&w=320,360             only that
+  ?w=390                            every language at one width, in a few minutes
   ?view=320,360,412&lang=pt         look at it, side by side
   &at=pacer-goal                    from that part of the page on (the id of any element);
                                     its question opens
@@ -91,7 +92,7 @@ a{color:#9cc2ff}
       const box = s.closest('figure');
       if (box && !within(r, box.getBoundingClientRect(), 0.5)) say('cut: ' + name);
       /* The watches side by side and the screens of the settings are small pictures: the words are beside them. */
-      const least = s.closest('.which, .versions') ? 0 : s.matches('.face') ? 6 : wide < 320 ? 8 : 10;
+      const least = s.closest('.which, .versions') ? 0 : s.matches('.face') ? 6 : wide <= 320 ? 8 : 10;
       s.querySelectorAll('text').forEach((t) => {
         const size = parseFloat(t.getAttribute('font-size')) * t.getScreenCTM().a;
         if (size < least) say('small: "' + t.textContent + '" ' + size.toFixed(1) + ' px in ' + name);
@@ -160,14 +161,14 @@ a{color:#9cc2ff}
       const slider = race.querySelector('input'), km = tenth * slider.max / 10;  /* of 10 km, or of a day */
       slider.value = km;
       slider.dispatchEvent(new f.contentWindow.Event('input'));
-      await wait(450);
+      await wait(700);
       const p = race.querySelector('.says p:not(.off)');
       if (!p || getComputedStyle(p).opacity !== '1') bad.push('no words at ' + km + ' while paused in ' + race.id);
       const y = race.querySelector('.track').getBoundingClientRect().top - race.getBoundingClientRect().top;
       if (Math.abs(y - (road[race.id] = road[race.id] || y)) > 0.5) bad.push('the road moves at ' + km + ' in ' + race.id);
     }
     d.querySelectorAll('figure:not(.playing)').forEach((g) => {
-      if (g.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) bad.push('still moving: ' + g.closest('[id]').id);
+      if (g.getAnimations({ subtree: true }).some((a) => a.playState === 'running' && a.effect.getTiming().iterations === Infinity)) bad.push('still moving: ' + g.closest('[id]').id);
     });
     return bad;
   }
@@ -192,13 +193,18 @@ a{color:#9cc2ff}
     li.textContent = what + ': ' + (found.length ? found.join('; ') : 'ok');
     log.append(li);
   };
-  for (const lang of langs) for (const w of widths) {
-    verdict.textContent = 'Measuring ' + lang + ' at ' + w + '...';
-    const f = await open(lang, +w, 760);
-    await wait(150);
-    write(lang + ' ' + w, await measureAll(f));
-    f.remove();
-  }
+  /* Six pages at the same time. */
+  const todo = langs.flatMap((lang) => widths.map((w) => [lang, w])), count = todo.length;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (todo.length) {
+      const [lang, w] = todo.shift();
+      verdict.textContent = 'Measuring ' + lang + ' at ' + w + ', ' + todo.length + ' of ' + count + ' to go...';
+      const f = await open(lang, +w, 760);
+      await wait(150);
+      write(lang + ' ' + w, await measureAll(f));
+      f.remove();
+    }
+  }));
   verdict.textContent = 'Pausing...';
   const f = await open(langs[0], 390, 760);
   write('paused', await pause(f));

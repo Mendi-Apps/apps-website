@@ -93,11 +93,46 @@ module.exports = {
         over: ['Zegarek pokazuje kod z kzl.io', 'Twoje {h} darmowe godziny minęły. Żeby zatrzymać aplikację, otwórz [kzl.io/code](https://kzl.io/code), wpisz kod z zegarka i tam zapłać. Nie rozłączaj zegarka z telefonem, a aplikacja odblokuje się sama w ciągu 5 minut. Nie chcesz jej? Po prostu ją usuń. Nic nie jest nigdy pobierane automatycznie.'],
         expired: ['Kod nie działa', 'Każdy kod jest ważny przez godzinę. Uruchom zegarek ponownie, żeby dostać nowy, i sprawdź, czy wpisany kod zgadza się z tym, który jest teraz na ekranie.'],
         other: ['Wolę zapłacić w drugi sposób', 'Zainstaluj aplikację ponownie drugim przyciskiem sklepu i usuń pierwszą. Tutaj jest [porównanie obu sposobów](#trial-or-not).'],
-        paid: ['Zapłacone, a zegarek dalej prosi o kod', 'Otwórz [kzl.io/unlock](https://kzl.io/unlock) i wpisz kod z zegarka oraz adres e-mail użyty przy płatności. To musi być ten sam adres.'],
+        paid: ['Zapłacone, a zegarek dalej prosi o kod', 'Otwórz [kzl.io/unlock](https://kzl.io/unlock) i wpisz kod z zegarka oraz adres e-mail użyty przy płatności. To musi być ten sam adres. Czy to był pakiet aplikacji (bundle)? Zobacz, [jak odblokować aplikacje z pakietu](#bundle).'],
         none: ['Zapłacone w sklepie, a kodu nie ma', 'Kod nie jest potrzebny. Z przyciskiem „{gpay}” aplikacja jest od razu odblokowana. Jeśli kod pokazuje Route Silhouette albo Football Matches, nie chodzi o płatność: służy do [połączenia ze Stravą](#route-silhouette-strava) albo do [wyboru drużyn](#football-matches-teams).'],
         receipt: ['Potrzebuję dawnego zakupu albo potwierdzenia', 'Z Kiezel Pay wszystko jest na [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Z Garminem otwórz aplikację Connect IQ, dotknij swojego zdjęcia profilowego i otwórz historię zakupów.'],
         back: ['Chcę zwrotu pieniędzy', 'Z Kiezel Pay napisz do [ich działu pomocy](https://kiezelpay.com/contact) w ciągu 30 dni. Z Garminem masz 48 godzin: w historii zakupów w aplikacji Connect IQ wybierz aplikację, zgłoś problem i poproś o zwrot.'],
         free: ['Które aplikacje są darmowe?', '{free}. Nie trzeba w nich niczego odblokowywać.']
+      }
+    },
+    bundle: {
+      title: 'Pakiet aplikacji (bundle) kupiony, a zegarek nadal prosi o zakup. Co zrobić?',
+      has: 'Jak odblokować każdą aplikację zakupem z Kiezel Pay',
+      intro: 'Nie musisz już nic płacić. Każda aplikacja z pakietu ma własny darmowy okres próbny, {h} godziny, a gdy się skończy, zegarek pokazuje kod. Właśnie wtedy odblokowujesz aplikację, tylko raz, dzięki zakupowi, za który już zapłacono.',
+      cards: {
+        code: {
+          title: 'Otwórz adres widoczny na zegarku',
+          text: 'To [kzl.io/code](https://kzl.io/code). Otwórz go na telefonie lub komputerze.',
+          alt: 'Kończy się darmowy okres próbny aplikacji, a zegarek pokazuje adres kzl.io/code i kod.'
+        },
+        choose: {
+          title: 'Wybierz „Already Purchased”',
+          text: 'Nie wpisuj kodu na tej pierwszej stronie, bo prowadzi ona do nowego zakupu. Dotknij <b>Already Purchased</b> (już kupione).',
+          alt: 'Na telefonie strona prosi o kod, a palec dotyka Already Purchased.'
+        },
+        unlock: {
+          title: 'Wpisz swój e-mail i kod',
+          text: 'Podaj adres e-mail użyty przy zakupie pakietu i kod, który jest teraz na zegarku. Potem dotknij <b>Unlock</b> (odblokuj).',
+          alt: 'Na telefonie wpisane są e-mail i kod, a palec dotyka Unlock.'
+        },
+        open: {
+          title: 'Poczekaj, aż aplikacja się odblokuje',
+          text: 'To trwa najwyżej 5 minut. Zegarek musi być połączony z telefonem, a telefon z internetem.',
+          note: 'Kod nie zniknął? Jeśli to pole danych, wyjdź z aktywności i otwórz ją ponownie.',
+          alt: 'Kod znika z ekranu zegarka, a aplikacja wraca.'
+        }
+      },
+      list: {
+        each: ['Czy muszę to zrobić z każdą aplikacją?', 'Tak, z każdą raz, gdy o to poprosi. E-mail jest zawsze ten sam, a kod to ten, który pokazuje dana aplikacja. Jeśli pakiet obejmuje też aplikacje, które wydam później, z nimi jest tak samo.'],
+        none: ['Jedna z aplikacji nie pokazuje kodu', 'W takim razie nie trzeba nic robić. Albo trwa jeszcze jej darmowy okres próbny, albo jest już odblokowana.'],
+        expired: ['Strona nie przyjmuje kodu', 'Każdy kod jest ważny godzinę. Uruchom zegarek ponownie, a pojawi się nowy.'],
+        email: ['Strona twierdzi, że nie ma takiego zakupu', 'Sprawdź, czy to na ten e-mail przyszło potwierdzenie zakupu pakietu i czy ta aplikacja do niego należy. Jeśli wszystko się zgadza, napisz do [pomocy Kiezel Pay](https://kiezelpay.com/contact).'],
+        store: ['Sklep każe zapłacić przed instalacją', 'To wersja „{gpay}”, za którą płaci się firmie Garmin. Twój pakiet jest z Kiezel Pay: zainstaluj aplikację przyciskiem „{try}”.']
       }
     },
     internet: {

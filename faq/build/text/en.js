@@ -100,11 +100,46 @@ module.exports = {
         over: ['My watch shows a code from kzl.io', 'Your {h} free hours are over. To keep the app, open [kzl.io/code](https://kzl.io/code), type the code on your watch and pay there. Keep the watch connected to your phone, and it unlocks by itself within 5 minutes. Don’t want it? Just remove the app. You’re never charged automatically.'],
         expired: ['The code doesn’t work', 'Each code lasts an hour. Restart your watch to get a new one, and check that you typed the one that’s on the screen now.'],
         other: ['I’d rather pay the other way', 'Install the app again with the other button of the store, and remove the first one. Here’s [how the two compare](#trial-or-not).'],
-        paid: ['I’ve already paid, and it still asks', 'Open [kzl.io/unlock](https://kzl.io/unlock) and type the code on your watch and the email you used to pay. It has to be the same email.'],
+        paid: ['I’ve already paid, and it still asks', 'Open [kzl.io/unlock](https://kzl.io/unlock) and type the code on your watch and the email you used to pay. It has to be the same email. Was it a bundle? See [how to unlock its apps](#bundle).'],
         none: ['I paid in the store and got no code', 'You don’t need one. With “{gpay}”, the app comes unlocked. If it’s Route Silhouette or Football Matches that shows a code, it isn’t about paying: it’s to [connect Strava](#route-silhouette-strava) or to [pick your teams](#football-matches-teams).'],
         receipt: ['I need an old purchase or its receipt', 'With Kiezel Pay, it’s at [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). With Garmin, open the Connect IQ app, tap your profile picture and then <b>Purchase History</b>.'],
         back: ['I want my money back', 'With Kiezel Pay, write to [their support](https://kiezelpay.com/contact) within 30 days. With Garmin, you have 48 hours: in <b>Purchase History</b>, choose the app, then <b>Report a Problem</b> and <b>Request a Refund</b>.'],
         free: ['Which apps are free?', '{free}. They have nothing to unlock.']
+      }
+    },
+    bundle: {
+      title: 'I bought a bundle, but my watch still asks me to buy. What do I do?',
+      has: 'How to unlock each app with your Kiezel Pay purchase',
+      intro: 'You have nothing more to pay. Each app in the bundle comes with its own {h}-hour free trial, and when it ends, your watch shows a code. That’s when you unlock the app, just once, with the purchase you already made.',
+      cards: {
+        code: {
+          title: 'Open the address on your watch',
+          text: 'It’s [kzl.io/code](https://kzl.io/code). Open it on your phone or computer.',
+          alt: 'The free trial of an app ends, and the watch shows the address kzl.io/code and a code.'
+        },
+        choose: {
+          title: 'Choose “Already Purchased”',
+          text: 'Don’t type the code on this first page, because it leads to a new purchase. Tap <b>Already Purchased</b>.',
+          alt: 'On the phone, the page asks for a code, and a finger taps Already Purchased.'
+        },
+        unlock: {
+          title: 'Type your email and the code',
+          text: 'Use the email you bought the bundle with and the code that’s on your watch now. Then tap <b>Unlock</b>.',
+          alt: 'On the phone, the email and the code are filled in, and a finger taps Unlock.'
+        },
+        open: {
+          title: 'Wait for the app to unlock',
+          text: 'It takes up to 5 minutes. Keep your watch connected to your phone, and your phone to the internet.',
+          note: 'Is the code still there? If it’s a data field, leave the activity and open it again.',
+          alt: 'The code leaves the screen of the watch, and the app is back.'
+        }
+      },
+      list: {
+        each: ['Do I have to do this with every app?', 'Yes, once with each one, when it asks. The email is always the same, and the code is the one that app shows. If your bundle includes the apps I release later, it works the same way with them.'],
+        none: ['One of the apps doesn’t show a code', 'Then there’s nothing to do. It’s still in its free trial, or it’s already unlocked.'],
+        expired: ['The page doesn’t accept the code', 'Each code lasts an hour. Restart your watch to get a new one.'],
+        email: ['It says I haven’t bought it', 'Check that the email is the one that got the receipt of the bundle, and that this app is part of it. If it all looks right, write to [Kiezel Pay’s support](https://kiezelpay.com/contact).'],
+        store: ['The store asks me to pay before I install', 'That’s the “{gpay}” version, which is paid to Garmin. Your bundle is from Kiezel Pay: install the app with the “{try}” button.']
       }
     },
     internet: {

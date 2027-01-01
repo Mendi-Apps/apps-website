@@ -6,8 +6,32 @@
 })(this, function () {
   'use strict';
 
+  /* Nobody runs at one pace, and the pace of the moment is not the average. So each leg of an
+     example has a pace, the one its text tells, and `by`: how many seconds above or below it
+     the runner goes, in stretches of the same length. Each `by` adds up to zero, so at the end
+     of the leg the time and the average are the ones of its pace. */
+  function race(r) {
+    var from = 0;
+    r.plan = r.legs;
+    r.legs = [];
+    r.plan.forEach(function (leg) {
+      leg.by.forEach(function (more, i) {
+        r.legs.push({ to: i + 1 < leg.by.length ? from + (leg.to - from) * (i + 1) / leg.by.length : leg.to, pace: leg.pace + more });
+      });
+      from = leg.to;
+    });
+    return r;
+  }
+
   /* 10 km in 50:00. The first half at 5:12 per km, the second at 4:40. */
-  var RACE = { distance: 10, target: 3000, legs: [{ to: 5, pace: 312 }, { to: 10, pace: 280 }] };
+  var RACE = race({
+    distance: 10, target: 3000,
+    legs: [
+      { to: 5, pace: 312, by: [2, -7, 10, -5, -12, 9, -8, 12, -9, 8] },
+      { to: 8, pace: 280, by: [-6, 8, -9, 5, -5, 7] },
+      { to: 10, pace: 280, by: [-7, 6, -4, 5] }
+    ]
+  });
 
   /* The app cuts the decimals off. The little extra keeps 4:48 from turning into
      4:47 because of the way a computer keeps 287.99999. */
@@ -87,6 +111,6 @@
 
   return {
     RACE: RACE, MOMENTS: MOMENTS, START: 1, STILL: 5, DIM: DIM, BRIGHT: BRIGHT,
-    screen: screen, heart: heart, pulse: pulse, view: view, elapsed: elapsed, time: time, whole: whole
+    race: race, screen: screen, heart: heart, pulse: pulse, view: view, elapsed: elapsed, time: time, whole: whole
   };
 });

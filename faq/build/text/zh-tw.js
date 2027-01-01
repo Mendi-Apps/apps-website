@@ -93,11 +93,46 @@ module.exports = {
         over: ['手錶顯示 kzl.io 的代碼', '您的 {h} 小時免費試用已經結束。想繼續使用，請開啟 [kzl.io/code](https://kzl.io/code)，輸入手錶上的代碼並付款。讓手錶與手機保持連線，它會在 5 分鐘內自動解鎖。不想要了？移除應用程式就好，絕對不會自動扣款。'],
         expired: ['代碼不能用', '每個代碼的有效期限是一小時。重新啟動手錶就會拿到新的代碼，也請檢查您輸入的是不是螢幕上現在顯示的那個。'],
         other: ['我想換另一種方式付款', '用商店的另一個按鈕重新安裝應用程式，再移除原本的那個。[這裡有兩種方式的比較](#trial-or-not)。'],
-        paid: ['我已經付款了，它還是跟我要代碼', '開啟 [kzl.io/unlock](https://kzl.io/unlock)，輸入手錶上的代碼和付款時用的電子郵件。必須是同一個電子郵件。'],
+        paid: ['我已經付款了，它還是跟我要代碼', '開啟 [kzl.io/unlock](https://kzl.io/unlock)，輸入手錶上的代碼和付款時用的電子郵件。必須是同一個電子郵件。買的是應用程式組合包（bundle）？請看[如何解鎖組合包裡的應用程式](#bundle)。'],
         none: ['我在商店付了款，卻沒有收到代碼', '您不需要代碼。用「{gpay}」取得的應用程式一開始就是解鎖的。如果顯示代碼的是 Route Silhouette 或 Football Matches，那與付款無關：代碼是用來[連結 Strava](#route-silhouette-strava) 或[選擇球隊](#football-matches-teams)的。'],
         receipt: ['我需要以前的購買紀錄或收據', '如果用的是 Kiezel Pay，請到 [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history) 查看。如果用的是 Garmin，請開啟 Connect IQ 應用程式，點選您的大頭貼照，再開啟購買紀錄。'],
         back: ['我想退款', '如果用的是 Kiezel Pay，請在 30 天內聯絡[他們的客服](https://kiezelpay.com/contact)。如果用的是 Garmin，期限是 48 小時：在 Connect IQ 應用程式的購買紀錄中選擇這個應用程式，回報問題並申請退款。'],
         free: ['哪些應用程式是免費的？', '{free}。它們不需要解鎖。']
+      }
+    },
+    bundle: {
+      title: '我買了應用程式組合包（bundle），手錶卻還是要我購買，怎麼辦？',
+      has: '如何用您在 Kiezel Pay 的購買紀錄解鎖每個應用程式',
+      intro: '您不需要再付任何費用。組合包裡的每個應用程式都有各自的 {h} 小時免費試用，試用結束後，手錶會顯示一個代碼。這時用您已經完成的購買來解鎖這個應用程式就好，只需要一次。',
+      cards: {
+        code: {
+          title: '開啟手錶上顯示的網址',
+          text: '網址是 [kzl.io/code](https://kzl.io/code)。請在手機或電腦上開啟。',
+          alt: '一個應用程式的免費試用結束，手錶顯示網址 kzl.io/code 和一個代碼。'
+        },
+        choose: {
+          title: '選擇「Already Purchased」',
+          text: '不要在這第一個頁面輸入代碼，那樣會進入新的購買。點選 <b>Already Purchased</b>（已經購買）。',
+          alt: '手機上的頁面要求輸入代碼，手指點選 Already Purchased。'
+        },
+        unlock: {
+          title: '輸入電子郵件和代碼',
+          text: '填寫購買組合包時用的電子郵件，以及手錶上現在顯示的代碼，然後點選 <b>Unlock</b>（解鎖）。',
+          alt: '手機上已經填好電子郵件和代碼，手指點選 Unlock。'
+        },
+        open: {
+          title: '等待應用程式解鎖',
+          text: '最多需要 5 分鐘。讓手錶與手機保持連線，手機也要連上網路。',
+          note: '代碼還在？如果是資料欄位，請離開活動再重新開啟。',
+          alt: '代碼從手錶螢幕上消失，應用程式恢復顯示。'
+        }
+      },
+      list: {
+        each: ['每個應用程式都要這樣做嗎？', '是的，每個應用程式在它提示時做一次。電子郵件始終是同一個，代碼則用那個應用程式顯示的。如果您的組合包包含我以後推出的應用程式，做法也一樣。'],
+        none: ['有一個應用程式沒有顯示代碼', '那就什麼都不用做。它可能還在免費試用，也可能已經解鎖了。'],
+        expired: ['頁面不接受代碼', '每個代碼的有效期限是一小時。重新啟動手錶就會拿到新的代碼。'],
+        email: ['頁面說我沒有購買', '請檢查這個電子郵件是不是收到組合包收據的那個，以及這個應用程式是否在組合包裡。如果都沒問題，請聯絡 [Kiezel Pay 的客服](https://kiezelpay.com/contact)。'],
+        store: ['商店要我先付款才能安裝', '那是「{gpay}」版本，款項付給 Garmin。您的組合包來自 Kiezel Pay：請用「{try}」按鈕安裝應用程式。']
       }
     },
     internet: {

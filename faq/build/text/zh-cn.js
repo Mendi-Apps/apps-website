@@ -93,11 +93,46 @@ module.exports = {
         over: ['手表显示 kzl.io 的代码', '你的 {h} 小时免费试用已经结束。想继续使用，请打开 [kzl.io/code](https://kzl.io/code)，输入手表上的代码并付款。让手表保持与手机连接，它会在 5 分钟内自动解锁。不想要了？删除应用就行，绝不会自动扣款。'],
         expired: ['代码用不了', '每个代码的有效期是一小时。重启手表就会得到新的代码，也请检查你输入的是不是屏幕上现在显示的那个。'],
         other: ['我想换另一种方式付款', '用商店的另一个按钮重新安装应用，再删除原来的那个。[这里有两种方式的对比](#trial-or-not)。'],
-        paid: ['我已经付款了，它还在要代码', '打开 [kzl.io/unlock](https://kzl.io/unlock)，输入手表上的代码和付款时用的邮箱。必须是同一个邮箱。'],
+        paid: ['我已经付款了，它还在要代码', '打开 [kzl.io/unlock](https://kzl.io/unlock)，输入手表上的代码和付款时用的邮箱。必须是同一个邮箱。买的是应用套装（bundle）？请看[怎样解锁套装里的应用](#bundle)。'],
         none: ['我在商店里付了款，却没有收到代码', '你不需要代码。用“{gpay}”得到的应用一开始就是解锁的。如果显示代码的是 Route Silhouette 或 Football Matches，那与付款无关：代码是用来[连接 Strava](#route-silhouette-strava) 或[选择球队](#football-matches-teams)的。'],
         receipt: ['我需要以前的购买记录或收据', '如果用的是 Kiezel Pay，请到 [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history) 查看。如果用的是 Garmin，请打开 Connect IQ 应用，点按你的头像，再打开购买记录。'],
         back: ['我想退款', '如果用的是 Kiezel Pay，请在 30 天内联系[他们的客服](https://kiezelpay.com/contact)。如果用的是 Garmin，期限是 48 小时：在 Connect IQ 应用的购买记录里选择这个应用，报告问题并申请退款。'],
         free: ['哪些应用是免费的？', '{free}。它们不需要解锁。']
+      }
+    },
+    bundle: {
+      title: '我买了应用套装（bundle），手表却还是让我购买，怎么办？',
+      has: '怎样用你在 Kiezel Pay 的购买记录解锁每个应用',
+      intro: '你不需要再付任何钱。套装里的每个应用都有各自的 {h} 小时免费试用，试用结束后，手表会显示一个代码。这时用你已经完成的购买来解锁这个应用就行，只需一次。',
+      cards: {
+        code: {
+          title: '打开手表上显示的网址',
+          text: '网址是 [kzl.io/code](https://kzl.io/code)。在手机或电脑上打开。',
+          alt: '一个应用的免费试用结束，手表显示网址 kzl.io/code 和一个代码。'
+        },
+        choose: {
+          title: '选择“Already Purchased”',
+          text: '不要在这第一个页面输入代码，那样会进入新的购买。点按 <b>Already Purchased</b>（已经购买）。',
+          alt: '手机上的页面要求输入代码，手指点按 Already Purchased。'
+        },
+        unlock: {
+          title: '输入邮箱和代码',
+          text: '填写购买套装时用的邮箱，以及手表上现在显示的代码，然后点按 <b>Unlock</b>（解锁）。',
+          alt: '手机上已经填好邮箱和代码，手指点按 Unlock。'
+        },
+        open: {
+          title: '等待应用解锁',
+          text: '最多需要 5 分钟。让手表保持与手机连接，手机保持联网。',
+          note: '代码还在？如果是数据字段，请退出活动再重新打开。',
+          alt: '代码从手表屏幕上消失，应用恢复显示。'
+        }
+      },
+      list: {
+        each: ['每个应用都要这样做吗？', '是的，每个应用在它提示时做一次。邮箱始终是同一个，代码用那个应用显示的。如果你的套装包含我以后推出的应用，做法也一样。'],
+        none: ['有一个应用没有显示代码', '那就什么都不用做。它要么还在免费试用，要么已经解锁了。'],
+        expired: ['页面不接受代码', '每个代码的有效期是一小时。重启手表就会得到新的代码。'],
+        email: ['页面说我没有购买', '请检查这个邮箱是不是收到套装收据的那个，以及这个应用是否在套装里。如果都没问题，请联系 [Kiezel Pay 的客服](https://kiezelpay.com/contact)。'],
+        store: ['商店要我先付款才能安装', '那是“{gpay}”版本，款项付给 Garmin。你的套装来自 Kiezel Pay：请用“{try}”按钮安装应用。']
       }
     },
     internet: {

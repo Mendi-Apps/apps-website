@@ -26,6 +26,7 @@ const names = require('./names.js');
 const { SETTINGS, called } = require('./settings.js');
 const GENERAL = require('./general.js');
 const WHICH = require('./compare.js');
+const KIEZEL = require('./kiezel.js');
 
 const FAQ = path.join(__dirname, '..');
 const ROOT = path.join(FAQ, '..');
@@ -76,7 +77,7 @@ test('the sums are the ones of the app', () => {
   const at = (km) => { const v = Pacer.screen(km); return [v.time, v.avg, v.left, v.eta, v.need, v.gap, v.ahead]; };
   assert.deepStrictEqual(at(5), ['26:00', '5:12/km', '5km', '52:00', '4:48/km', '+2:00', false]);
   assert.deepStrictEqual(at(8), ['40:00', '5:00/km', '2km', '50:00', '5:00/km', '+0:00', true]);
-  assert.deepStrictEqual(at(9), ['44:40', '4:57/km', '1km', '49:37', '5:20/km', '-0:22', true]);
+  assert.deepStrictEqual(at(9), ['44:39', '4:57/km', '1km', '49:37', '5:20/km', '-0:22', true]);
   /* At the end the middle shows the result: distance, time, average pace and difference. */
   assert.deepStrictEqual(at(10), ['49:20', '4:56/km', '10km', '49:20', '4:56/km', '-0:40', true]);
   assert.strictEqual(Pacer.screen(0.62).left, '9.38km');
@@ -122,10 +123,51 @@ test('Split Pacer Pro is red only when too slow, and shows "--" only when the go
 /* What the texts say about the example has to be what the example does. */
 test('the words of the Split Pacer Pro example say what its screen shows', () => {
   const T = text.en['split-pacer-pro'], says = T.race.says.join(' '), { need, eta, gap } = Split.screen(4.5);
-  Split.RACE.legs.forEach((leg) => assert(says.includes(Pacer.time(leg.pace)), 'no ' + leg.pace));
+  Split.RACE.plan.forEach((leg) => assert(says.includes(Pacer.time(leg.pace)), 'no ' + leg.pace));
   [need.slice(0, 4), eta, gap].forEach((x) => assert(T.race.alt.includes(x), 'no ' + x));
   assert(says.includes(Split.screen(6).need.slice(0, 4)) && says.includes(Split.screen(10).time));
   assert.strictEqual(T.race.says.length, Split.MOMENTS.length);
+});
+
+/* The owner, 2026-12-27: the pace has to vary, so that people see that the average and the
+   pace of the moment are not the same thing. What the texts tell stays true on the way. */
+test('the pace varies in every example, and the average and the pace of the moment differ', () => {
+  const all = { pacer: [Pacer, Pacer.screen], split: [Split, Split.screen], time: [LiveTime, LiveTime.screen], premium: [LivePremium, LivePremium.screen], goals: [LiveGoals, LiveGoals.screen] };
+  const every = (from, to, f) => { for (let m = Math.round(from * 1000) + 10; m <= to * 1000; m += 10) f(m / 1000); };
+  const seconds = (s) => s.split(/[:/]/).slice(0, 2).reduce((a, x) => a * 60 + +x, 0);
+  Object.entries(all).forEach(([q, [S, screen]]) => {
+    const { legs, plan } = S.RACE, paces = (from, to) => legs.filter((l) => l.to > from + 1e-9 && l.to <= to + 1e-9).map((l) => l.pace);
+    let from = 0, apart = 0, points = 0;
+    plan.forEach((leg) => {
+      assert.strictEqual(leg.by.reduce((a, x) => a + x, 0), 0, q + ': the leg to ' + leg.to + ' does not end on its pace');
+      assert(Math.abs(Pacer.elapsed(leg.to, S.RACE) - Pacer.elapsed(from, S.RACE) - (leg.to - from) * leg.pace) < 1e-6, q);
+      from = leg.to;
+    });
+    assert(new Set(paces(0, 10)).size >= 10, q + ' goes at too few paces');
+    every(0.5, 10, (km) => { const v = screen(km); points++; if (Math.abs(seconds(v.now) - Pacer.elapsed(km, S.RACE) / km) >= 3) apart++; });
+    assert(apart / points > 0.75, q + ': the two are the same most of the time');
+    /* Long enough to be read: how long each pace stays, in the time of the drawing. */
+    S.MOMENTS.filter(([a, b]) => b > a).forEach(([a, b, ms]) => legs.forEach((l, i) => {
+      const start = i ? legs[i - 1].to : 0, part = Math.min(b, l.to) - Math.max(a, start);
+      if (part > 1e-6 && part < l.to - start + 1e-9) assert(part / (b - a) * ms > 600, q + ': too quick at ' + start);
+    }));
+  });
+  const falls = (S, from, to, what) => { let last = Infinity; every(from, to, (km) => { const now = what(S(km)); assert(now <= last, 'it goes up at ' + km); last = now; }); };
+  const late = (v) => seconds(v.gap.slice(1)) * (v.gap[0] === '-' ? -1 : 1);
+  every(0, 7.99, (km) => assert(!Pacer.screen(km).ahead, 'pacer at ' + km));
+  every(8, 10, (km) => assert(Pacer.screen(km).ahead, 'pacer at ' + km));
+  falls(Pacer.screen, 5, 10, late);
+  every(0, 3, (km) => assert(Split.screen(km).fast, 'split at ' + km));
+  every(3, 6, (km) => assert(!Split.screen(km).fast, 'split at ' + km));
+  every(6, 10, (km) => assert(Split.screen(km).fast, 'split at ' + km));
+  every(6, 8.9, (km) => assert(!Split.screen(km).ahead, 'split at ' + km));
+  every(9, 10, (km) => assert(Split.screen(km).ahead, 'split at ' + km));
+  falls(Split.screen, 6, 10, late);
+  falls(LiveTime.screen, 3, 10, (v) => seconds(v.goals[1].value));
+  falls(LivePremium.screen, 4, 10, (v) => seconds(v.goals[2].value));
+  every(0, 3, (km) => assert.strictEqual(colours(LiveGoals.screen(km)), 'red red red', 'goals at ' + km));
+  every(3, 4.99, (km) => assert.strictEqual(colours(LiveGoals.screen(km)), 'white white white', 'goals at ' + km));
+  every(5, 9.99, (km) => assert.strictEqual(colours(LiveGoals.screen(km)), 'green white red', 'goals at ' + km));
 });
 
 const goals = (v) => v.goals.map((g) => (g.km ? g.km + ' ' : g.name + ' ') + g.value);
@@ -140,7 +182,7 @@ test('the sums of the two predictors are the ones of the apps', () => {
   assert.deepStrictEqual([v.time, ...goals(v).slice(0, 3)], ['51:30', '5km 26:30', '10km 51:30', '15km 1:17:15']);
   assert.strictEqual(colours(v), 'green green white white white');
   /* As fast as the average, the pace keeps the colour of the rest. */
-  assert.strictEqual(LiveTime.screen(0.5).color, '#fff');
+  assert.strictEqual(LiveTime.screen(0).color, '#fff');
   assert.strictEqual(LiveTime.screen(2.9).color, '#FF0000');
   assert.strictEqual(LiveTime.screen(3.1).color, '#00FF00');
   v = LivePremium.screen(4);
@@ -166,12 +208,12 @@ test('the sums of Live Pace Speed Calculator are the ones of the app', () => {
   assert.strictEqual(LiveGoals.screen(LiveGoals.LATE - 0.01).goals[2].color, '#FF0000');
   /* The names and the pace take turns every three seconds. */
   const at = (ms) => { const t = LiveGoals.view(7, ms, { avg: 'Avg', now: 'Instant' }).text; return [t.who, t.own, t.n2, t.n3]; };
-  assert.deepStrictEqual([at(0), at(3000), at(6000)], [['Avg', '5:07/km', '10km', '10km'], ['Instant', '5:06/km', '52:00', '50:00'], ['Avg', '5:07/km', '10km', '10km']]);
+  assert.deepStrictEqual([at(0), at(3000), at(6000)], [['Avg', '5:07/km', '10km', '10km'], ['Instant', '5:01/km', '52:00', '50:00'], ['Avg', '5:07/km', '10km', '10km']]);
   clean(LiveGoals);
 });
 
 test('the page of the Tracker has the numbers of the last time the watch sent them', () => {
-  const words = { next: 'Next {time}', recording: 'R', stopped: 'S', lang: 'en' }, at = (km) => { const t = Tracker.view(km, 0, words).text; return [t.elapsed, t.dist, t.pace, t.laps, t.status]; };
+  const words = { next: 'Next {time}', lang: 'en' }, at = (km) => { const v = Tracker.view(km, 0, words), t = v.text; return [t.elapsed, t.dist, t.pace, t.laps, v.off.recording ? 'S' : 'R']; };
   assert.deepStrictEqual(at(Tracker.FIRST), ['5:00', '0.95 km', '5:15/km', '1', 'R']);
   assert.deepStrictEqual(at(1.5), at(Tracker.FIRST), 'nothing moves until the next one');
   assert.deepStrictEqual(at(Tracker.STILL), ['25:00', '4.81 km', '5:11/km', '5', 'R']);
@@ -202,7 +244,7 @@ test('the route takes the place of the one before it some minutes after the acti
 test('the words of the new examples say what their screens show', () => {
   const word = (s) => ' ' + s.replace(/&nbsp;| /g, ' ') + ' ', says = (q) => word(text.en[q].race.says.join(' ')), alt = (q) => word(text.en[q].race.alt);
   const has = (where, list, q) => list.forEach((x) => assert(where.includes(x), q + ' does not say ' + x));
-  const speed = (S) => S.RACE.legs.map((leg) => Pacer.time(leg.pace));
+  const speed = (S) => S.RACE.plan.map((leg) => Pacer.time(leg.pace));
   Object.entries(QUESTIONS).forEach(([q, { app }]) => assert.strictEqual(text.en[q].race.says.length, app.sums.MOMENTS.length, q));
   let q = 'live-time-predictor';
   has(says(q), [speed(LiveTime)[2], LiveTime.screen(5).goals[0].value, LiveTime.screen(10).time], q);
@@ -555,6 +597,44 @@ test('every setting of an app is explained, by the name the app gives it', () =>
   });
 });
 
+/* By the widths of the letters (letters.js). It misses nothing in the alphabets of the fonts of
+   the page; the other ones are an estimate there, and check.html has the last word. */
+test('the texts of the drawings fit in their boxes, in every language', () => {
+  const { width } = require('./letters.js');
+  /* How a drawing is moved and made smaller inside another one, from left to right. */
+  const place = (e, top) => {
+    let k = 1, x = 0;
+    for (; e && e !== top; e = e.parentNode) {
+      const far = /translate\((-?[\d.]+)px/.exec(e.getAttribute('style') || '');
+      if (far) x += +far[1];
+      for (const [, f, a] of [...(e.getAttribute('transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)].reverse()) {
+        const n = parseFloat(a);
+        if (f === 'translate') x += n; else if (f === 'scale') { x *= n; k *= n; } else if (n % 360) return null;
+      }
+    }
+    return { k, x };
+  };
+  const span = (t, top) => {
+    const p = place(t, top), font = t.closest('[font-family]');
+    if (!p) return [0, 0];
+    const w = t.getAttribute('font-size') * width(t.textContent, font && /Roboto/.test(font.getAttribute('font-family')) ? 'face' : 'sans'), anchor = t.getAttribute('text-anchor');
+    const x = +t.getAttribute('x') - (anchor === 'middle' ? w / 2 : anchor === 'end' ? w : 0);
+    return [p.k * x + p.x, p.k * (x + w) + p.x];
+  };
+  const bad = new Set();
+  languages.forEach(({ code: lang }) => {
+    const d = new JSDOM(files[lang + '/index.html']).window.document;
+    const inside = (t, top, from, to) => { const [a, b] = span(t, top); if (a < from - 1 || b > to + 1) bad.add(lang + ': ' + t.textContent + ' (' + t.closest('[id]').id + ')'); };
+    d.querySelectorAll('main svg[viewBox]').forEach((svg) => { const [x, , w] = svg.getAttribute('viewBox').split(' ').map(Number); svg.querySelectorAll('text').forEach((t) => inside(t, svg, x, x + w)); });
+    d.querySelectorAll('.fit').forEach((g) => {
+      const box = g.querySelector('rect'), p = place(box, g), x = p.k * box.getAttribute('x') + p.x;
+      g.querySelectorAll('text').forEach((t) => inside(t, g, x, x + p.k * box.getAttribute('width')));
+    });
+    d.defaultView.close();
+  });
+  assert.deepStrictEqual([...bad], []);
+});
+
 test('the drawings only show words that the app and the watch really show', async () => {
   /* Also what the apps write with no words: "3km -> 6km", "3km | 14:45 | -0:15", "--", "21.1km",
      "152 bpm", and what the reader types in the settings, digit by digit. */
@@ -565,7 +645,7 @@ test('the drawings only show words that the app and the watch really show', asyn
     tracker: (code) => {
       const page = names.follower(code), track = '7K2QX';
       return [...Object.values(page), 'Track Id: ' + track, 'apps.mmendelson.com/tracker', 'apps.mmendelson .com/tracker ' + track, 'apps.mmendelson', '.com/tracker', ...[1, 2, 3, 4, 5].map((n) => track.slice(0, n)),
-        ...[Tracker.FIRST, 3, Tracker.STILL].flatMap((km) => { const t = Tracker.view(km, 0, { ...page, lang: languages.find((l) => l.code === code).tag }).text; return [t.day, t.clock, t.next, t.status]; })];
+        ...[Tracker.FIRST, 3, Tracker.STILL].flatMap((km) => { const v = Tracker.view(km, 0, { ...page, lang: languages.find((l) => l.code === code).tag }); return [v.day, v.text.clock, v.text.next]; })];
     },
     /* The teams, the league, the ground and the players are made up; the rest is the app's. */
     'football-matches': (code) => {
@@ -578,7 +658,8 @@ test('the drawings only show words that the app and the watch really show', asyn
   };
   const ROUTE_WORDS = ['Sat - 26 Dec 2026', 'Pace', 'Time', 'Wait for pair code...', '(up to 5 minutes)', 'Please visit', 'mmendelson.com/pair', 'and enter the code below', 'to pair your device.',
     'strava.com', 'mmendelson.com', 'Pair Watch', 'Watch code:', 'Next', 'Strava', 'Authorize', 'Paired Successfully', 'No data'];
-  const bare = (t) => t.replace(/\s/g, '');
+  /* Without the hyphen of a word that goes on in the next line. */
+  const bare = (t) => t.replace(/[\s-]/g, '');
   const check = (p, code, q, real) => {
     const words = [...p.d.querySelectorAll('#' + q + ' svg[role="img"]')].flatMap((svg) => {
       /* A long name takes more than one line: the lines of one label count as one. */
@@ -598,6 +679,8 @@ test('the drawings only show words that the app and the watch really show', asyn
     if (avg) assert(own.includes(avg) && own.includes(now), code + ' explains the pace with words that are not on the screen');
    });
    /* The questions about every app show the same screens, and what the watch writes over an app that needs an update. */
+   /* The bundle: the screen of the Pacer, the code of Kiezel Pay and its two pages, which are in English for everyone. */
+   if (text[code].general) check(p, code, 'bundle', [...Object.values(names.app('pacer', code)), ...KIEZEL.WORDS]);
    if (text[code].general) ['not-showing', 'look-and-options'].forEach((q) => {
     const route = names.app('route-silhouette', code), color = (k) => route.route + ' ' + route['is:' + k];
     check(p, code, q, [...Object.values(route), color('red'), color('white'), ...Object.values(names.app('pacer', code)), ...names.faces(code), ...names.menus(code), 'Connect IQ', 'IQ!', ...ROUTE_WORDS]);

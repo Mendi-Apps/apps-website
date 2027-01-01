@@ -93,11 +93,46 @@ module.exports = {
         over: ['Ma montre affiche un code de kzl.io', 'Vos {h} heures gratuites sont écoulées. Pour garder l’application, ouvrez [kzl.io/code](https://kzl.io/code), saisissez le code affiché sur votre montre et payez là. Gardez la montre connectée au téléphone : elle se déverrouille toute seule en 5 minutes au plus. Vous n’en voulez pas ? Supprimez simplement l’application. Rien n’est jamais débité automatiquement.'],
         expired: ['Le code ne fonctionne pas', 'Chaque code est valable une heure. Redémarrez votre montre pour en obtenir un nouveau, et vérifiez que vous avez saisi celui qui est à l’écran en ce moment.'],
         other: ['Je préfère payer de l’autre façon', 'Réinstallez l’application avec l’autre bouton de la boutique, et supprimez la première. Voici [la comparaison des deux](#trial-or-not).'],
-        paid: ['J’ai déjà payé, et elle demande encore un code', 'Ouvrez [kzl.io/unlock](https://kzl.io/unlock) et saisissez le code affiché sur votre montre et l’adresse e-mail utilisée pour payer. Ce doit être la même adresse.'],
+        paid: ['J’ai déjà payé, et elle demande encore un code', 'Ouvrez [kzl.io/unlock](https://kzl.io/unlock) et saisissez le code affiché sur votre montre et l’adresse e-mail utilisée pour payer. Ce doit être la même adresse. C’était un lot d’applications (bundle) ? Voyez [comment déverrouiller celles du lot](#bundle).'],
         none: ['J’ai payé dans la boutique et je n’ai reçu aucun code', 'Vous n’en avez pas besoin. Avec « {gpay} », l’application est déjà déverrouillée. Si c’est Route Silhouette ou Football Matches qui affiche un code, cela n’a rien à voir avec le paiement : il sert à [connecter Strava](#route-silhouette-strava) ou à [choisir vos équipes](#football-matches-teams).'],
         receipt: ['Il me faut un ancien achat ou son reçu', 'Avec Kiezel Pay, c’est sur [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Avec Garmin, ouvrez l’application Connect IQ, touchez votre photo de profil, puis allez dans l’historique des achats.'],
         back: ['Je veux un remboursement', 'Avec Kiezel Pay, écrivez à [leur assistance](https://kiezelpay.com/contact) dans les 30 jours. Avec Garmin, vous avez 48 heures : dans l’historique des achats de l’application Connect IQ, choisissez l’application, signalez un problème et demandez un remboursement.'],
         free: ['Quelles applications sont gratuites ?', '{free}. Il n’y a rien à déverrouiller.']
+      }
+    },
+    bundle: {
+      title: 'J’ai acheté un lot d’applications (bundle), mais ma montre me demande encore d’acheter. Que faire ?',
+      has: 'Comment déverrouiller chaque application avec votre achat Kiezel Pay',
+      intro: 'Vous n’avez plus rien à payer. Chaque application du lot commence par son propre essai gratuit de {h} heures et, quand il se termine, la montre affiche un code. C’est à ce moment-là que vous déverrouillez l’application, une seule fois, avec l’achat que vous avez déjà fait.',
+      cards: {
+        code: {
+          title: 'Ouvrez l’adresse affichée sur la montre',
+          text: 'C’est [kzl.io/code](https://kzl.io/code). Ouvrez-la sur votre téléphone ou votre ordinateur.',
+          alt: 'L’essai gratuit d’une application se termine, et la montre affiche l’adresse kzl.io/code et un code.'
+        },
+        choose: {
+          title: 'Choisissez « Already Purchased »',
+          text: 'Ne saisissez pas le code sur cette première page, car elle mène à un nouvel achat. Touchez <b>Already Purchased</b> (déjà acheté).',
+          alt: 'Sur le téléphone, la page demande un code, et un doigt touche Already Purchased.'
+        },
+        unlock: {
+          title: 'Saisissez votre e-mail et le code',
+          text: 'Utilisez l’adresse e-mail avec laquelle vous avez acheté le lot et le code affiché en ce moment sur la montre. Touchez ensuite <b>Unlock</b> (déverrouiller).',
+          alt: 'Sur le téléphone, l’e-mail et le code sont remplis, et un doigt touche Unlock.'
+        },
+        open: {
+          title: 'Attendez que l’application se déverrouille',
+          text: 'Cela prend 5 minutes au maximum. Gardez la montre connectée au téléphone, et le téléphone à Internet.',
+          note: 'Le code est toujours là ? S’il s’agit d’un champ de données, quittez l’activité et rouvrez-la.',
+          alt: 'Le code disparaît de l’écran de la montre, et l’application revient.'
+        }
+      },
+      list: {
+        each: ['Dois-je le faire pour chaque application ?', 'Oui, une fois pour chacune, quand elle le demande. L’e-mail est toujours le même, et le code est celui que cette application affiche. Si votre lot comprend les applications que je sortirai plus tard, c’est pareil pour elles.'],
+        none: ['L’une des applications n’affiche pas de code', 'Alors, il n’y a rien à faire. Soit elle est encore en essai gratuit, soit elle est déjà déverrouillée.'],
+        expired: ['La page n’accepte pas le code', 'Chaque code est valable une heure. Redémarrez la montre pour en obtenir un nouveau.'],
+        email: ['La page dit que je n’ai rien acheté', 'Vérifiez que l’e-mail est bien celui qui a reçu le reçu du lot et que cette application en fait partie. Si tout est correct, écrivez à [l’assistance de Kiezel Pay](https://kiezelpay.com/contact).'],
+        store: ['La boutique me demande de payer avant d’installer', 'C’est la version « {gpay} », qui se paie à Garmin. Votre lot vient de Kiezel Pay : installez l’application avec le bouton « {try} ».']
       }
     },
     internet: {
