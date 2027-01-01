@@ -129,7 +129,7 @@ mixed in). The result is on his private page "Métricas do site".
 
 | Version | What it is |
 |---|---|
-| **A** | The current site, unchanged |
+| **A** | The current site |
 | **B** | The new design with the store buttons on every card: "Testar grátis" and, under it, the link "Comprar direto". A tap on the picture or the name opens the details |
 | **C** | The new design with a button "Detalhes" on every card. The description, the store buttons, the pairing link and the other versions are in the details it opens |
 
@@ -189,7 +189,8 @@ the cookie bar is accepted. These are the ones to compare:
 | `ab_app_view` | an app stayed at least half on screen for a whole second, once per visit and place | `content_id` (app), `link_id`, `seconds` |
 | `ab_scroll` | went deeper on the page, once a second at most: 10, 20 ... 100% | `percent_scrolled`, `content_id` (same number) |
 | `ab_time` | reached 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 300, 600 s on the site | `content_id` (`5s`, `10s`...: GA4 leaves out a `content_id` made only of digits), `seconds`, `percent_scrolled` (the deepest mark so far) |
-| `ab_search` | stopped typing for 1.2 s | `search_term`, `content_type` (`found`, `nothing_found`), `seconds` |
+| `ab_search` | stopped typing for 1.2 s | `search_term`, `content_type` (`found`, `nothing_found`, `pairing`: answered with the page where the watch's code is typed), `seconds` |
+| `ab_pair_view` | the search showed the way to one of those pages | `content_id` (`strava`, `football_matches`), `method` (why, see "Watch pairing link"), `link_id`, `seconds` |
 
 - `character`, on all of them: the version of the visit before in the same browser
   (`first`, `after_a`, `after_b`, `after_c`). It tells whether somebody who has already
@@ -247,6 +248,12 @@ After a change that could touch any of this, open the three (`/pt/?ab=a`, `?ab=b
 phone, before and after 2026-12-27: A 79 to 88, B 75 to 92, C 52 to 92, and 100 in SEO for
 the three (the number moves 2 or 3 points from one run to the next). A stays behind because of its loading screen, which is part of its design.
 
+**Changes on the three while the test runs.** On the same day on A, B and C, so that they
+stay comparable:
+
+- 2027-01-01: the search answers with the pairing pages ("Watch pairing link"). From then
+  on `ab_search` has the value `pairing`, which used to be counted in `nothing_found`.
+
 **Changing the test.** The settings are the first line of the script in `index.html`:
 `TEST` (its name), `ON`, `AWAY` (how long away ends a visit). After any change:
 
@@ -281,18 +288,91 @@ To look at B and C side by side: `/v2/build/events-check.html?view=390x844&lang=
 
 ## Watch pairing link
 
-Route Silhouette and Premium Route Silhouette show a code on the watch that is
-typed at `https://api.mmendelson.com/pair`. People were typing it in the search
-of this page, so there is a quiet link to that address (`.pair-link`):
+Two kinds of app show a code on the watch, and each code is typed on its own page:
 
-- on the cards of those two apps, below the store badge. An app that starts to
-  use the same pairing gets the same line in its card. **Football Matches does
-  not**: its codes belong to `/fm-pair/`;
-- below the search box, only when nothing matches what was typed.
+| Code of | Page | Size | Apps |
+|---|---|---|---|
+| Strava | `https://api.mmendelson.com/pair` | 4 | Route Silhouette, Premium Route Silhouette |
+| Football Matches | `/fm-pair/?lang={language}` | 5 | Football Matches |
 
-Texts: `pairLink`, `searchNone` and `pairHint` in `assets/js/i18n.js`, 28
-languages. Event: `pair_click`, with `app_name` (`none` from the search) and
-`location` (`card` or `search`). The typed text never goes in it.
+People look for these pages in the search of this site, or type the code itself in it
+(owner, 2026-12-30: "preciso que vc bole a forma ideal para as pessoas encontrarem esse
+link facilmente"). So the search answers with the way in, right under the box, on the
+three versions of the page:
+
+| Typed | What shows |
+|---|---|
+| "strava", or something close to it | The Strava shortcut, and the apps that use it |
+| football, its words (team, match...) or "football matches" | The Football Matches shortcut, and the app |
+| "code", "pair", "connect" and the like | Both shortcuts |
+| Something that looks like a code | The shortcut of the app whose code has that size |
+| A name that no app has | "No app with that name." and both shortcuts |
+| The name of another app | Nothing extra |
+
+The words are known in the 28 languages, and any of them answers on any page: many people
+type in English on a page in their own language. Accents, capitals, an unfinished word and
+a slip in a long word are forgiven.
+
+There is also a quiet link (`.pair-link`) on the cards of the two Strava apps, below the
+store badge.
+
+**Where each thing is.**
+
+| What | Where |
+|---|---|
+| Words, sizes of the codes, which shortcut shows | `assets/js/pairing.js`, one file for the three versions |
+| The shortcuts | `#pairing` in `index.html`. `v2/build/build.js` copies them to B and C |
+| Texts, 28 languages | `pairHint`, `pairLink`, `pairTeams`, `searchNone` in `assets/js/i18n.js` |
+| Look | "PAIRING SHORTCUT" in `assets/css/visual.css`, copied to B and C by the build |
+| Tests | `scripts/test-pairing.js` |
+
+**Adding an app that uses a code.**
+
+1. *An app that uses the Strava page*: add its name to `apps` of `strava` in
+   `assets/js/pairing.js`, and the line `.pair-link` to its card in `index.html`. Go to 5.
+2. *A page of its own*: add an entry to `PAIRINGS` in `assets/js/pairing.js`: `id` (goes in
+   the events), `page` (a piece of the address that only this link has), `apps` (the names on the
+   cards), `code` (how long it is) and `words` (what people call the subject, a line for
+   each language). Two apps with codes of the same size: the first of the list answers for
+   a code, so show both or change the size.
+3. Add its link to `#pairing` in `index.html`, like the other two, with the picture and the
+   name of the app.
+4. Add its text to `assets/js/i18n.js` in the 28 languages, as short as the other two: it
+   has to fit a small phone.
+5. Raise the `?v=` of the files you changed in `index.html` and run the generators:
+
+   ```sh
+   node scripts/gen-index-pages.js && node v2/build/build.js
+   ```
+
+6. Add what people would type to `scripts/test-pairing.js` and run the tests:
+
+   ```sh
+   NODE_PATH=/tmp/v2-test/node_modules node scripts/test-pairing.js
+   NODE_PATH=/tmp/v2-test/node_modules node v2/build/test.js
+   NODE_PATH=/tmp/v2-test/node_modules node scripts/test-ab.js
+   ```
+
+7. After publishing, open `/pt/?ab=a`, `?ab=b` and `?ab=c` on a phone and search for it, and
+   run `/scripts/image-check.html` and `/v2/build/pictures-check.html`.
+
+**To add a word** people use, only the lines `words` (one app) or `ANY` (any app) in
+`assets/js/pairing.js`, then steps 5 and 6. The searches that found nothing are on the
+private page "Métricas do site". Some of them are real codes: never copy one to this
+repository, which is public. Tests use made-up ones.
+
+**Events.** The typed text never goes in these, because it may be a code. Names and
+parameters by version:
+
+| Event | When | A | B and C | The three, `ab_*` |
+|---|---|---|---|---|
+| `pair_view` | a shortcut stayed for 1.2 s, or was clicked before that; once per page for each reason | `content_type`, `method` | `v2b_pair_view`, `v2c_pair_view`: the same | `ab_pair_view`: `content_id`, `method`, `link_id` (`search`), `seconds` |
+| `pair_click` | a pairing page was opened | `content_type`, `method`, `app_name` (`none` from the search), `location` (`card`, `search`) | `v2b_pair_click`, `v2c_pair_click`: `content_type`, `method`, `content_id` (app, only from the details), `link_id` (`sheet`, `search`) | `ab_click` with `content_type` `pair`: `content_id`, `method`, `link_id` |
+
+- Which pairing: `strava` or `football_matches`.
+- `method`, why it showed: `name` (Strava or football was typed), `word` (code, pair...),
+  `code` (looks like a code), `nothing` (no app has that name). A link on a card or in the
+  details has none.
 
 ## Links to the FAQ
 

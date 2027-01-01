@@ -105,6 +105,8 @@
       /* Never what was typed in the search: it may be a pairing code. */
       if (d.app) p.content_id = d.app;
       p.link_id = d.place;
+      p.content_type = window.Pairing.of(a.href);
+      if (a.closest('.pairing')) p.method = a.closest('.pairing').getAttribute('data-by');
       track('pair_click', p);
     } else if (a.matches('a[href^="/faq/"]')) {
       if (d.app) p.content_id = d.app;
@@ -259,21 +261,26 @@
   var searchTimer, lastSearch = '';
 
   function filter() {
-    var words = C.plain(input.value).split(/\s+/).filter(Boolean), found = 0;
+    var words = C.plain(input.value).split(/\s+/).filter(Boolean);
+    var names = [].map.call(document.querySelectorAll('.app'), function (el) { return el.dataset.name; });
+    var hits = names.filter(function (n) { return words.every(function (w) { return (haystack[n] || '').indexOf(w) >= 0; }); });
+    /* The pairing page, for who looks for it here or types the code of the watch: pairing.js
+       says when its links show. Strava and football also bring their apps. */
+    var pairing = window.Pairing.show($('pairing'), input.value, names, hits.length);
+    hits = hits.concat(pairing.apps.filter(function (n) { return names.indexOf(n) >= 0 && hits.indexOf(n) < 0; }));
     ['watch', 'data'].forEach(function (k) {
       var here = 0;
       document.querySelectorAll('#' + k + '-grid .app').forEach(function (el) {
-        var text = haystack[el.dataset.name] || '';
-        var ok = words.every(function (w) { return text.indexOf(w) >= 0; });
-        el.hidden = !ok;
-        if (ok) here++;
+        el.hidden = hits.indexOf(el.dataset.name) < 0;
+        if (!el.hidden) here++;
       });
       $(k).hidden = !here;
-      found += here;
     });
+    var found = hits.length;
     document.body.classList.toggle('filtering', words.length > 0);
-    $('none').hidden = found > 0;
-    $('none-text').textContent = C.fill(D.S.none, { q: input.value.trim() });
+    $('none').hidden = found > 0 || pairing.sure;
+    $('none').textContent = C.fill(D.S.none, { q: input.value.trim() });
+    $('none-clear').hidden = found > 0;
     arrange(); /* figures may have come during a search that is now over */
     return found;
   }
@@ -283,6 +290,9 @@
     clearTimeout(searchTimer);
     searchTimer = setTimeout(function () { sendSearch(found); }, 1200);
   }
+  /* A pairing link showed in the search: which and why, never the text. */
+  document.addEventListener('pairing', function (e) { track('pair_view', { content_type: e.detail.id, method: e.detail.by, link_id: 'search' }); });
+
   /* The word is what shows which apps people look for and do not find. Anything
      that looks like a contact or a document number stays out of it. */
   function sendSearch(found) {

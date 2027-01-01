@@ -288,6 +288,7 @@ async function open(version, o = {}) {
     if (v2) d.documentElement.setAttribute('data-ab', version);
   }
   if (o.visit) w.sessionStorage.setItem('mm_ab_visit', o.visit);
+  w.eval(read('assets/js/pairing.js'));
   if (v2) ['v2/assets/core.js', 'v2/assets/v2.js'].forEach((f) => w.eval(read(f)));
   else {
     w.dataLayer = [];
@@ -654,8 +655,46 @@ test('search: once the typing stops, with whether something was found', async ()
     type('sun'); type('Sunw'); await new Promise((r) => setTimeout(r, 1300));
     type('me@example.com'); await new Promise((r) => setTimeout(r, 1300));
     type('zzzz'); await new Promise((r) => setTimeout(r, 1300));
-    assert.deepStrictEqual(p.ab('search').map((q) => [q.search_term, q.content_type]), [['sunw', 'found'], ['zzzz', 'nothing_found']], v);
+    type('strava'); await new Promise((r) => setTimeout(r, 1300));
+    assert.deepStrictEqual(p.ab('search').map((q) => [q.search_term, q.content_type]), [['sunw', 'found'], ['zzzz', 'nothing_found'], ['strava', 'pairing']], v);
   });
+});
+
+test('the pairing links of the search: what showed and why, what was opened, never the text', async () => {
+  const seen = {}, shows = {};
+  await each({ cookies: YES }, async (p, v) => {
+    const i = p.d.querySelector('#search, #q');
+    const type = (t) => { i.value = t; i.dispatchEvent(new p.w.Event('input', { bubbles: true })); };
+    const open = () => p.d.querySelectorAll('#pairing:not([hidden]) a:not([hidden])');
+    /* The same answer for the same text, and the same apps. */
+    shows[v] = ['strava', 'futebol', 'code', '7k2m', 'ab3cd', 'sunwell', 'xyzwk', ''].map((t) => {
+      type(t);
+      const cards = [...p.d.querySelectorAll('.card, .app')].filter((c) => c.style.display !== 'none' && !c.hidden).map((c) => c.dataset.name).sort();
+      return [t, [...open()].map((a) => a.href), cards, !!p.d.querySelector('#search-none > p:not([hidden]), #none:not([hidden])')];
+    });
+    assert.deepStrictEqual(p.ab('pair_view'), [], 'nothing before the typing stops');
+    type('code '); type('code 7k'); type('code 7k2m');
+    p.click(open()[0].querySelector('b'));
+    type('futebol'); await new Promise((r) => setTimeout(r, 1300));
+    type('ab3cd'); await new Promise((r) => setTimeout(r, 1300));
+    p.click(open()[0]);
+    type('futebo'); await new Promise((r) => setTimeout(r, 1300));
+    seen[v] = [p.ab('pair_view').map((q) => [q.content_id, q.method, q.link_id]), p.ab('click').map((q) => [q.content_type, q.content_id, q.method, q.link_id, q.link_url])];
+    /* Each version also tells its own, under its own name. */
+    const own = { A: '', B: 'v2b_', C: 'v2c_' };
+    ALL.forEach((x) => assert.deepStrictEqual(p.all().filter(([n]) => n === own[x] + 'pair_view').map(([, q]) => [q.content_type, q.method]), x === v ? [['strava', 'code'], ['football_matches', 'name'], ['football_matches', 'code']] : [], v + x));
+    assert.deepStrictEqual(p.all().filter(([n]) => n === own[v] + 'pair_click').map(([, q]) => [q.content_type, q.method, q.location || q.link_id]), [['strava', 'code', 'search'], ['football_matches', 'code', 'search']]);
+    assert(!/7k|ab3cd/i.test(JSON.stringify(p.all().filter(([n]) => /pair|click/.test(n)))), v);
+  });
+  const FM = SITE + '/fm-pair/?lang=en', ST = 'https://api.mmendelson.com/pair';
+  assert.deepStrictEqual(seen.A, [
+    [['strava', 'code', 'search'], ['football_matches', 'name', 'search'], ['football_matches', 'code', 'search']],
+    [['pair', 'strava', 'code', 'search', ST], ['pair', 'football_matches', 'code', 'search', FM]]]);
+  assert.deepStrictEqual([seen.B, seen.C], [seen.A, seen.A]);
+  assert.deepStrictEqual(shows.A.map((x) => [x[0], x[1], x[2].length, x[3]]), [
+    ['strava', [ST], 2, false], ['futebol', [FM], 1, false], ['code', [ST, FM], 0, false], ['7k2m', [ST], 0, false], ['ab3cd', [FM], 0, false],
+    ['sunwell', [], 1, false], ['xyzwk', [ST, FM], 0, true], ['', [], 20, false]]);
+  assert.deepStrictEqual([shows.B, shows.C], [shows.A, shows.A]);
 });
 
 test('every event says the version and the test, and no parameter has a name GA4 reads as traffic', async () => {

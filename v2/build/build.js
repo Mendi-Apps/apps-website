@@ -62,7 +62,7 @@ const copyright = block(/<div class="foot-copy"[\s\S]*?<\/div>/, 'copyright').re
 const faqLink = must(/<a href="\/faq\/en\/" class="foot-faq" data-i18n="faq">[^<]*<\/a>/.exec(copyright), 'no FAQ link in the footer of index.html')[0];
 must(/data-consent="reset"/.test(copyright), 'no cookies link in the footer of index.html');
 
-const FAMILY = ['DESIGN TOKENS', 'LANGUAGE SELECTOR', 'FAMILY CHROME', 'CONSENT BAR'];
+const FAMILY = ['DESIGN TOKENS', 'PAIRING SHORTCUT', 'LANGUAGE SELECTOR', 'FAMILY CHROME', 'CONSENT BAR'];
 const familyCss = (() => {
   const parts = read('assets/css/visual.css').split(/(?=^\/\* =+\n)/m);
   return FAMILY.map((title) => {
@@ -72,11 +72,13 @@ const familyCss = (() => {
   }).join('\n\n') + '\n';
 })();
 
-/* The pairing page of the apps that show Strava activities, off their cards. */
-const pairPage = (apps.find((a) => a.pair) || {}).pair;
+/* The way in for who has a code on the watch, off the current page in the same language:
+   scripts/gen-index-pages.js runs first. */
+const pairing = (lang) => must(/<div class="pairing" id="pairing" hidden>[\s\S]*?<\/div>/.exec(read(lang + '/index.html')), 'no #pairing in ' + lang + '/index.html, run scripts/gen-index-pages.js')[0];
 
-/* The events of the test, the same file on the three versions. */
-const abEvents = must(/<script src="\/assets\/js\/ab\.js\?v=\d+"><\/script>/.exec(indexHtml), 'no ab.js in index.html')[0];
+/* The same files on the three versions: when a pairing link shows, and the events of the test. */
+const script = (f) => must(new RegExp('<script src="/assets/js/' + f + '\\.js\\?v=\\d+"></script>').exec(indexHtml), 'no ' + f + '.js in index.html')[0];
+const pairingRules = script('pairing'), abEvents = script('ab');
 
 /* First thing on a page. In the place of the current one (window.mmAb is there), it
    says which design to show. Opened by its own address, an old link or a page kept by
@@ -117,7 +119,7 @@ function stringsFor(lang) {
     users: clean(site.metrics.activeUsers), active: activeUsers(lang, site.metrics.activeUsers), tag_new: site.featuredReasons.new.badge.word,
     tag_pick: site.featuredReasons.spotlight.badge.word,
     view: site.viewApp, versions: clean(site.moreVersions), search: site.searchPlaceholder,
-    pair: site.pairLink, pair_hint: site.pairHint, how_to: must(site.howTo, 'no howTo in ' + lang)
+    pair: site.pairLink, how_to: must(site.howTo, 'no howTo in ' + lang)
   }, SECTIONS[lang]);
   return { site, S };
 }
@@ -217,9 +219,13 @@ ${brand}
 <button type="button" class="round" id="search-close" aria-label="${esc(S.clear)}">${icon('close', 20)}</button>
 </div></div>
 <div class="wrap" id="lists">
+<div class="answer" id="answer" role="status">
+<p id="none" hidden></p>
+${pairing(lang.code)}
+<button type="button" class="ghost" id="none-clear" hidden>${esc(S.clear)}</button>
+</div>
 ${section('watch')}
 ${section('data')}
-<div class="none-found" id="none" role="status" hidden><p id="none-text"></p>${pairPage ? `<p>${esc(S.pair_hint)} <a class="pair" href="${esc(pairPage)}" data-pair data-place="search">${esc(S.pair)}</a></p>` : ''}<button type="button" class="ghost" id="none-clear">${esc(S.clear)}</button></div>
 </div>
 <div class="wrap more">
 <a href="/live_tracker/"><strong>${esc(site.navTracker)}</strong><span>${esc(trackerLine)}</span></a>
@@ -237,6 +243,7 @@ ${copyright.replace(faqLink, `<a href="/faq/${lang.code}/" class="foot-faq">${es
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-name"><button type="button" class="round" id="sheet-close" aria-label="${esc(S.close)}">${icon('close', 20)}</button><div id="sheet-body"></div></dialog>
 <div class="consent-bar" id="consent-bar" role="dialog" aria-live="polite" aria-label="Cookies" hidden><p class="consent-text">${esc(c.t)} <a href="/privacy_policy/${consentTexts[lang.code] ? lang.code : 'en'}/">${esc(c.p)}</a></p><div class="consent-actions"><button type="button" class="consent-btn consent-btn--ghost" data-consent="denied">${esc(c.d)}</button><button type="button" class="consent-btn" data-consent="granted">${esc(c.a)}</button></div></div>
 <script type="application/json" id="v2-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+${pairingRules}
 <script src="/v2/assets/${version('core.js')}"></script>
 <script src="/v2/assets/${version('v2.js')}"></script>
 ${abEvents}
