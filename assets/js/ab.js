@@ -162,7 +162,7 @@
     visit.depth = Math.max(visit.depth, deepest);
 
     visit.secs++;
-    if (SECONDS.indexOf(visit.secs) >= 0) markSoon('time', { content_id: String(visit.secs), seconds: visit.secs, percent_scrolled: mark(DEPTHS, visit.depth) });
+    if (SECONDS.indexOf(visit.secs) >= 0) markSoon('time', { content_id: visit.secs + 's', seconds: visit.secs, percent_scrolled: mark(DEPTHS, visit.depth) });
 
     /* An app counts once it stayed at least half on screen for a whole second. */
     var before = watched;
@@ -285,7 +285,7 @@
       visit.opens++;
       var o = {
         content_id: p.content_id, method: p.method, link_id: place, link_url: link, link_domain: a.hostname,
-        level: bracket(visit.secs), percent_scrolled: Math.max(visit.depth, deepest),
+        content_type: bracket(visit.secs), percent_scrolled: Math.max(visit.depth, deepest),
         seconds: visit.secs, clicks: visit.clicks, opens: visit.opens
       };
       send('store', o);
@@ -294,6 +294,7 @@
     }
     keep();
   }
+  /* As text: the report reads `level`, and a content_id made only of digits, as a number and leaves it out. */
   function bracket(s) { return s <= 10 ? '0-10' : s <= 30 ? '11-30' : s <= 60 ? '31-60' : s <= 180 ? '61-180' : '181+'; }
 
   /* ---------- search: what was typed, once the typing stops ---------- */

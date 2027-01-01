@@ -304,7 +304,7 @@
     var s = v.secs, o = {
       content_group: d.v, group_id: test, character: d.p ? 'after_' + d.p.toLowerCase() : 'first',
       content_id: a.dataset.app, method: a.dataset.method.replace('-', '_'), link_id: 'faq', link_url: a.href, link_domain: a.hostname,
-      level: s <= 10 ? '0-10' : s <= 30 ? '11-30' : s <= 60 ? '31-60' : s <= 180 ? '61-180' : '181+',
+      content_type: s <= 10 ? '0-10' : s <= 30 ? '11-30' : s <= 60 ? '31-60' : s <= 180 ? '61-180' : '181+',
       percent_scrolled: v.depth, seconds: s, clicks: v.clicks, opens: v.opens
     };
     gtag('event', 'ab_store', o);
