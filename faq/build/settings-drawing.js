@@ -1,14 +1,18 @@
 /* The settings of an app on the phone: a long list that goes up as it is filled in. Used by
    the drawings of every app with more settings than fit on one screen. */
 'use strict';
-const { BLUE, on, moved, width, say, phone } = require('./drawings.js').parts;
+const { BLUE, on, moved, width, say, phone, fitted } = require('./drawings.js').parts;
+const { breaks, part } = require('./letters.js');
 
 const LABEL = 12, LINE = 14.5;
 function wrap(text, most) {
-  const out = [''];
-  text.split(/ (?![:;?!])/).forEach((w) => {  /* French: the colon stays with its word */
-    const now = out[out.length - 1], next = now ? now + ' ' + w : w;
-    if (now && width(next) > most) out.push(w); else out[out.length - 1] = next;
+  const out = [], cuts = [...breaks(text), text.length];
+  let from = 0;
+  cuts.forEach((end, i) => {
+    const next = cuts[i + 1];
+    if (next && width(part(text, from, next)) <= most) return;
+    out.push(part(text, from, end));
+    from = end;
   });
   return out;
 }
@@ -53,9 +57,15 @@ function settings(S, rows, script, still) {
   const moves = scenes.map((s, i) => [i, 0, -s.up]).filter((m, i, list) => !i || m[2] !== list[i - 1][2]);
   const id = S.key + '-' + rows[0][0] + '-list';  /* an app can have two of these lists */
   return phone(12, 6, 196, 258, `
-${say(14, 37, Math.min(14, 165 / width(S.names.name)).toFixed(1), S.names.name, ' font-weight="600" fill="#15171a"')}
+${title(S.names.name)}
 <clipPath id="${id}"><path d="M6 47H190V237q0 15-15 15H21q-15 0-15-15Z"/></clipPath><path d="M6 46.5H190" stroke="#d9dde2"/>
 <g clip-path="url(#${id})"><g transform="translate(0 47)">${moved(moves, still, body)}</g></g>`);
+}
+/* The name of the app, over the list. A long one takes two lines. */
+function title(name) {
+  const t = fitted(name, 165, 14, 11.5);
+  const all = t.list.map((l, i) => say(14, t.list.length > 1 ? 28.5 + i * 13 : 37, t.list.length > 1 ? Math.min(12, t.size) : t.size, l, ' font-weight="600" fill="#15171a"')).join('');
+  return t.list.length > 1 ? `<g class="label">${all}</g>` : all;
 }
 const type = (k, value) => [[250, { in: k, is: '' }], ...[...value].map((_, i) => [i === value.length - 1 ? 650 : 160, { in: k, is: value.slice(0, i + 1) }])];
 const times = (script) => script.map((s) => s[0]);

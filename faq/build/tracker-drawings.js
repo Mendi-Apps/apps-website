@@ -5,7 +5,7 @@
 const Tracker = require('../assets/tracker.js');
 const D = require('./drawings.js');
 const { wrap } = require('./settings-drawing.js');
-const { BLUE, FACE, on, width, word, watch, small, say, phone, STEPS } = D.parts;
+const { BLUE, FACE, on, width, word, watch, small, say, phone, fitted, STEPS } = D.parts;
 
 const ID = '7K2QX', ADDRESS = 'apps.mmendelson.com/tracker';
 
@@ -26,32 +26,44 @@ const KEYS = ['next', ...Object.keys(ROWS)];
 /* Of these, in Hebrew, the words begin on the right; the rest are numbers and begin on the left. */
 const WORDS = ['day', 'clock', 'status'];
 
-const data = (S) => ({ next: S.page.next, recording: S.page.s_recording, stopped: S.page.s_stopped, lang: S.lang });
-const numbers = (S, km) => Tracker.view(km, 0, data(S)).text;
+const data = (S) => ({ next: S.page.next, lang: S.lang });
+const numbers = (S, km) => { const v = Tracker.view(km, 0, data(S)); return { ...v.text, day: v.day, done: !v.off.stopped }; };
 
-const side = (S, x, w, y, text, more = '') => (S.rtl ? say(x + w, y, SIZE, text, ` text-anchor="end"${more}`) : say(x, y, SIZE, text, more));
+const side = (S, x, w, y, text, more = '', size = SIZE) => (S.rtl ? say(x + w, y, size, text, ` text-anchor="end"${more}`) : say(x, y, size, text, more));
 const box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none"/>`;
 const ring = (k, x, y, w, h) => `<rect class="ring" data-cell="${k}" x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/>`;
+
+/* What is beside a label, and in how many lines. The day and the status are words, and a
+   long one takes two. The status is written twice, and only one of them shows. */
+function lines(S, text, key, room) {
+  const split = (t) => { const x = fitted(t, room, SIZE, 11, 3); return Object.assign(x.list, { size: x.size }); };
+  if (key === 'day') return [split(text.day)];
+  if (key === 'status') return [['recording', !text.done], ['stopped', text.done]].map(([k, now]) => Object.assign(split(S.page['s_' + k]), { k, now }));
+  return [[text[key]]];
+}
 
 /* The numbers, on a card so wide. In the example they change (`live`); in the steps they
    don't, and the page goes on below the phone, so only the rows before `end` are drawn. */
 function card(S, x, y, w, text, live, end = Infinity) {
   const label = Math.round((w - 20) * 0.53), value = w - 20 - label - 8, k = (name) => (live ? ` data-k="${name}"` : '');
   const left = S.rtl ? x + 10 + value + 8 : x + 10, right = S.rtl ? x + 10 : x + 10 + label + 8;
-  const put = (key, from, yy) => {
-    const more = ` fill="${INK}"${k(key)}`;
-    return S.rtl && !WORDS.includes(key) ? say(from, yy, SIZE, text[key], more) : side(S, from, value, yy, text[key], more);
-  };
+  const row = (at, n) => (at + 15 + n * STEP).toFixed(1);
+  const put = (key, from, at, n) => lines(S, text, key, value).filter((list) => live || list.now !== false).map((list) => {
+    const more = ` fill="${INK}"${['day', 'status'].includes(key) ? '' : k(key)}`;
+    const all = list.map((t, i) => (S.rtl && !WORDS.includes(key) ? say(from, row(at, n + i), SIZE, t, more) : side(S, from, value, row(at, n + i), t, more, list.size))).join('');
+    return list.length > 1 || (list.k && live) ? `<g${list.k ? k(list.k) : ''} class="label${list.now === false ? ' off' : ''}">${all}</g>` : all;
+  }).join('');
+  const high = (key) => Math.max(...lines(S, text, key, value).map((list) => list.length));
   let at = y + 6, body = '', rings = '';
   Object.entries(ROWS).forEach(([cell, rows]) => {
     const from = at;
     let inside = '';
     rows.forEach(([name, keys]) => {
-      const lines = wrap(S.page[name], label / SIZE), tall = ROW + (Math.max(lines.length, keys.length) - 1) * STEP;
+      const words = wrap(S.page[name], label / SIZE), tall = ROW + (Math.max(words.length, keys.reduce((n, key) => n + high(key), 0)) - 1) * STEP;
       if (at + tall > end) { end = 0; return; }
       if (at > y + 6) body += `<path d="M${x + 10} ${at}H${x + w - 10}" stroke="${LINE}"/>`;
-      inside += `<g class="fit">${box(left, at, label, tall)}<g class="label">${lines.map((l, i) => side(S, left, label, (at + 15 + i * STEP).toFixed(1), l, ` fill="${GREY}"`)).join('')}</g></g>
-<g class="fit">${box(right, at, value, tall)}${keys.map((key, i) => put(key, right, (at + 15 + i * STEP).toFixed(1))).join('')}</g>`;
+      inside += `<g class="fit">${box(left, at, label, tall)}<g class="label">${words.map((l, i) => side(S, left, label, row(at, i), l, ` fill="${GREY}"`)).join('')}</g></g>
+<g class="fit">${box(right, at, value, tall)}${keys.map((key, i) => put(key, right, at, keys.slice(0, i).reduce((n, other) => n + high(other), 0))).join('')}</g>`;
       at += tall;
     });
     body += live ? `<g data-cell="${cell}">${inside}</g>` : inside;
@@ -62,7 +74,7 @@ function card(S, x, y, w, text, live, end = Infinity) {
 }
 /* The countdown over the card. */
 const next = (S, x, y, w, text, live) => {
-  const body = `<g class="fit">${box(x, y - 13, w, 18)}${side(S, x, w, y, text, ` fill="#6ea3f9"${live ? ' data-k="next"' : ''}`)}</g>`;
+  const body = `<g class="fit">${box(x, y - 13, w, 18)}${side(S, x, w, y, text, ` fill="#6ea3f9"${live ? ' data-k="next"' : ''}`, Math.min(SIZE, Math.floor(w / width(text) * 10) / 10))}</g>`;
   return live ? `<g data-cell="next">${body}</g>` : body;
 };
 const nextRing = (x, y, w) => ring('next', x - 7, y - 15, w + 14, 22);

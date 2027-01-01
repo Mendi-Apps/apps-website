@@ -13,6 +13,7 @@
    complete without JavaScript and for who asked their device for less movement. */
 'use strict';
 const Pacer = require('../assets/pacer.js');
+const { width, breaks, part } = require('./letters.js');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const FACE = "font-family=\"'Roboto Condensed', 'Arial Narrow', sans-serif\" font-weight=\"700\"";
@@ -53,10 +54,6 @@ const CELLS = {
 const ARC = 104.4;
 const at = (deg, r) => { const a = deg * Math.PI / 180; return [(r * Math.cos(a)).toFixed(2), (-r * Math.sin(a)).toFixed(2)]; };
 const arcPath = (from, to, r) => `M${at(from, r).join(' ')}A${r} ${r} 0 ${from - to > 180 ? 1 : 0} 1 ${at(to, r).join(' ')}`;
-
-/* About how wide a text is, for each unit of its size: enough to choose the size, and
-   check.html measures the real thing. */
-const width = (text) => [...text].reduce((sum, c) => sum + (/[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(c) ? 0 : /[\u2e80-\ud7ff\uff00-\uff60]/.test(c) ? 1 : /[A-ZА-ЯΑ-Ω&мшщжюыф]/.test(c) ? 0.62 : /[ .,:;iljtfr'()]/.test(c) ? 0.3 : 0.53), 0);
 
 const word = (x, y, size, text, extra = '') => `<text x="${x}" y="${(y + size * 0.355).toFixed(1)}" font-size="${size}" text-anchor="middle"${extra}>${esc(text)}</text>`;
 
@@ -169,9 +166,16 @@ const say = (x, y, size, text, extra = '') => `<text x="${x}" y="${y}" font-size
 const tick = (x, y, k, color) => `<path d="M${x - 9 * k} ${y}l${6.5 * k} ${6.5 * k}L${x + 10 * k} ${y - 7 * k}" fill="none" stroke="${color}" stroke-width="${3.6 * k}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const phone = (x, y, w, h, body, page = '#f4f5f7') => `<g class="fit" transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="20" fill="#2b2f34" stroke="#6b737c" stroke-width="1.5"/><rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="15" fill="${page}"/><rect x="${w / 2 - 16}" y="11" width="32" height="6" rx="3" fill="#2b2f34"/>${body}</g>`;
 
-/* A text in one line if it fits, or in the two closest in size. */
-const cutsOf = (text) => [...text].map((c, i) => (c === ' ' ? [text.slice(0, i), text.slice(i + 1)] : null)).filter(Boolean);
-const halves = (text, most) => (width(text) <= most ? [text] : cutsOf(text).sort((a, b) => Math.max(...a.map(width)) - Math.max(...b.map(width)))[0] || [text]);
+/* A text in so much room: in one line, or in the two or three closest in size, and smaller
+   only when it has to be. `least` is the size at which it takes one more line. */
+const cutsOf = (text) => breaks(text).map((i) => [part(text, 0, i), part(text, i)]);
+function fitted(text, room, size, least, most = 2, font) {
+  const widest = (list) => Math.max(...list.map((t) => width(t, font)));
+  const best = (list) => list.sort((a, b) => widest(a) - widest(b))[0];
+  const ways = [[text], best(cutsOf(text)), most > 2 && best(cutsOf(text).flatMap(([a, b]) => cutsOf(b).map((c) => [a, ...c])))].filter(Boolean);
+  const all = ways.map((list) => ({ list, size: Math.floor(Math.min(size, room / widest(list)) * 10) / 10 }));
+  return all.find((x) => x.size >= least) || all.sort((a, b) => b.size - a.size)[0];
+}
 
 /* 1. The app goes from the phone to the watch. */
 function install(S) {
@@ -179,13 +183,13 @@ function install(S) {
   const icon = (x, y, w) => `<image href="${S.app.icon}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
   const button = (fill, body) => `<g class="fit"><rect x="16" y="150" width="108" height="34" rx="17" fill="${fill}"/>${body}</g>`;
   const arrow = '<path d="M70 157V173M62.5 166.5L70 174L77.5 166.5M61 178.5H79" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
-  /* A long name takes two lines. */
-  const [one, two] = halves(S.names.name, 124 / 14);
-  const title = `<g class="label">${(two ? [[114, one], [130, two]] : [[122, one]]).map(([y, text]) => say(70, y, 14, text, ' text-anchor="middle" font-weight="600" fill="#15171a"')).join('')}</g>`;
+  /* A long name takes two lines, or three. */
+  const name = fitted(S.names.name, 124, 14, 12.5, 3), rows = name.list.length;
+  const title = `<g class="label">${name.list.map((text, i) => say(70, 122 + (i - (rows - 1) / 2) * 15.5, name.size, text, ' text-anchor="middle" font-weight="600" fill="#15171a"')).join('')}</g>`;
   const left = phone(10, 14, 140, 242, `
 ${icon(38, 34, 64)}
 ${title}
-<path d="M34 ${two ? 140 : 136}H106" stroke="#c9ced4" stroke-width="5" stroke-linecap="round"/>
+${rows > 2 ? '' : `<path d="M34 ${rows > 1 ? 140 : 136}H106" stroke="#c9ced4" stroke-width="5" stroke-linecap="round"/>`}
 ${on('0-1', still, button(BLUE, arrow))}
 ${on('2', still, button('#c9d9f5', '<rect class="fillup" x="16" y="150" width="108" height="34" rx="17" fill="#3b82f6"/>'))}
 ${on('3', still, button('#dff3e4', tick(70, 167, 1, '#17692f')))}
@@ -205,7 +209,7 @@ function goal(S) {
   const A = S.names;
   const value = (y, steps) => steps.map(([list, text]) => on(list, still, say(20, y, 15, text, ' font-weight="600" fill="#15171a"'))).join('');
   const caret = (list, y, chars) => on(list, still, `<path class="caret" d="M${21.5 + chars * 9} ${y - 13}v17" stroke="${BLUE}" stroke-width="2"/>`);
-  const row = (y, label, focus, body) => `${say(14, y, Math.min(12, 158 / width(label)).toFixed(1), label, ' fill="#4a5058"')}
+  const row = (y, label, focus, body) => `${say(14, y, Math.min(12, Math.floor(1580 / width(label)) / 10), label, ' fill="#4a5058"')}
 <rect x="14" y="${y + 6}" width="158" height="26" rx="6" fill="#fff" stroke="#b9bfc7"/>${on(focus, still, `<rect x="14" y="${y + 6}" width="158" height="26" rx="6" fill="none" stroke="${BLUE}" stroke-width="2.5"/>`)}${body}`;
   const y = [58, 104, 150, 196];
   const typed = ['1', '10', '100', '1000', '10000'];
@@ -229,7 +233,7 @@ ${row(y[3], A.seconds, '13', value(y[3] + 24, [['0-14', '0']]) + caret('13', y[3
 /* 3. The menus of the watch, down to Pacer. A long name gets smaller, and then two lines. */
 function lines(text) {
   const cuts = cutsOf(text);
-  const size = (list) => Math.min(26, 190 / Math.max(...list.map(width)));
+  const size = (list) => Math.min(26, 190 / Math.max(...list.map((t) => width(t, 'face'))));
   if (size([text]) >= 20 || !cuts.length) return word(0, 0, size([text]).toFixed(1), text);
   const two = cuts.sort((a, b) => size(b) - size(a))[0], s = Math.min(22, size(two));
   return word(0, -12, s.toFixed(1), two[0]) + word(0, 12, s.toFixed(1), two[1]);
@@ -279,5 +283,5 @@ function step(k, S) {
 module.exports = {
   PACER, raceWatch, partsWatch, map, runner, arch, step, inside, esc, newPage, time: Pacer.time,
   /* for the drawings of the other apps */
-  parts: { R, BLUE, FACE, on, moved, width, word, cell, ringsOf, arcOf, watch, press, small, say, phone, other, STEPS, svg, tick, halves, lines, arcPath, fresh }
+  parts: { R, BLUE, FACE, on, moved, width, word, cell, ringsOf, arcOf, watch, press, small, say, phone, other, STEPS, svg, tick, fitted, lines, arcPath, fresh }
 };

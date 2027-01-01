@@ -7,11 +7,17 @@
   'use strict';
 
   /* 10 km in 50:00, passing 3 km at 15:00 and 6 km at 30:00. A fast start, a climb, a descent. */
-  var RACE = {
+  var RACE = Pacer.race({
     distance: 10, target: 3000,
     splits: [{ at: 3, target: 900 }, { at: 6, target: 1800 }],
-    legs: [{ to: 3, pace: 295 }, { to: 6, pace: 325 }, { to: 10, pace: 280 }]
-  };
+    legs: [
+      { to: 3, pace: 295, by: [-6, 4, -8, 5, -3, 8] },
+      { to: 4.5, pace: 325, by: [-9, 6, 3] },
+      { to: 6, pace: 325, by: [-5, 9, -4] },
+      { to: 9, pace: 280, by: [-6, 4, -7, 5, -5, 9] },
+      { to: 10, pace: 280, by: [-8, 9, -6, 5] }
+    ]
+  });
   /* The road of the drawing, from 0 to 1: flat, up to the second split, and down again. */
   function road(km) {
     var x = km <= 3 ? 0 : km <= 6 ? (km - 3) / 3 : (10 - km) / 4;

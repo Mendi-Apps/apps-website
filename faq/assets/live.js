@@ -70,10 +70,17 @@
 
   /* ---------- Live Time Predictor: 10 km with the five distances it comes with ---------- */
 
-  var TIME = {
+  var TIME = Pacer.race({
     distance: 10, goals: [{ km: 5 }, { km: 10 }, { km: 15 }, { km: 21.097 }, { km: 42.195 }],
-    legs: [{ to: 1, pace: 320 }, { to: 3, pace: 335 }, { to: 10, pace: 300 }]
-  };
+    legs: [
+      { to: 1, pace: 320, by: [3, -11, 8] },
+      { to: 3, pace: 335, by: [7, -18, 10, -20, 9, 12] },
+      { to: 5, pace: 300, by: [-7, 9, -10, 8] },
+      { to: 6, pace: 300, by: [-8, 8] },
+      { to: 7.5, pace: 300, by: [-9, 7, 2] },
+      { to: 10, pace: 300, by: [-6, 7, -9, 6, 2] }
+    ]
+  });
   var timeScreen = predictor(TIME);
   /* The word "Pace" is the app's own, in every language. */
   var LiveTime = {
@@ -85,10 +92,17 @@
 
   /* ---------- Live Predictor Premium: two distances and a time ---------- */
 
-  var PREMIUM = {
+  var PREMIUM = Pacer.race({
     distance: 10, goals: [{ km: 5 }, { secs: 1800 }, { km: 10 }],
-    legs: [{ to: 1, pace: 305 }, { to: 4, pace: 325 }, { to: 10, pace: 290 }]
-  };
+    legs: [
+      { to: 1, pace: 305, by: [4, -9, 5] },
+      { to: 4, pace: 325, by: [-8, 7, -14, 9, -11, 5, 12] },
+      { to: 5, pace: 290, by: [-8, 10, -2] },
+      { to: 5.4, pace: 290, by: [6, -6] },
+      { to: 5 + 230 / 290, pace: 290, by: [-7, 7] },  /* 30 minutes */
+      { to: 10, pace: 290, by: [-9, 6, -7, 9, -8, 5, -4, 8] }
+    ]
+  });
   var HALF = reached(1800, PREMIUM);
   var premiumScreen = predictor(PREMIUM);
   var LivePremium = {
@@ -99,10 +113,16 @@
 
   /* ---------- Live Pace Speed Calculator: 10 km with three goals ---------- */
 
-  var GOALS = {
+  var GOALS = Pacer.race({
     distance: 10, goals: [{ km: 5, secs: 1560 }, { km: 10, secs: 3120 }, { km: 10, secs: 3000 }],
-    legs: [{ to: 3, pace: 320 }, { to: 5, pace: 290 }, { to: 10, pace: 306 }]
-  };
+    legs: [
+      { to: 3, pace: 320, by: [5, -5, 9, -7, 6, -8] },
+      { to: 5, pace: 290, by: [-3, 1, -1, 1, 1, 1] },
+      { to: 7, pace: 306, by: [6, -8, 7, -5] },
+      { to: 5 + 1460 / 306, pace: 306, by: [-6, 8, -9, 5, -7, 9] },  /* 50 minutes */
+      { to: 10, pace: 306, by: [0] }
+    ]
+  });
   var LATE = reached(3000, GOALS);
   /* A goal is a distance and a time. It shows the pace that still gets there: white if the pace
      of the moment is enough, red if not. It ends green when the distance comes first, with the
