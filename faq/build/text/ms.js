@@ -303,9 +303,9 @@ module.exports = {
         alt: 'Tetapan pada telefon: 5 jarak pada skrin, iaitu 5000, 10000, 15000, 21097 dan 42195 meter.'
       },
       add: {
-        title: 'Berikan Pacer skrinnya sendiri',
+        title: 'Berikan Live Time Predictor skrinnya sendiri',
         text: 'Pada jam tangan, pilih aktiviti yang anda mahu, contohnya larian (Run), dan tambah skrin data khas untuk Live Time Predictor dengan satu medan sahaja:',
-        note: 'Ulangi langkah ini bagi setiap aktiviti yang anda mahu gunakan dengan Split Pacer Pro. Nama menu di sini dalam bahasa Inggeris dan berbeza sedikit mengikut jam tangan. Pada Instinct 2, pilih susun atur dengan dua medan.',
+        note: 'Ulangi langkah ini bagi setiap aktiviti yang anda mahu gunakan dengan Live Time Predictor. Nama menu di sini dalam bahasa Inggeris dan berbeza sedikit mengikut jam tangan. Pada Instinct 2, pilih susun atur dengan dua medan.',
         alt: 'Menu jam tangan satu demi satu, hingga ke Live Time Predictor.'
       },
       go: {
@@ -348,9 +348,9 @@ module.exports = {
         alt: 'Aplikasi dihantar dari telefon ke jam tangan.'
       },
       add: {
-        title: 'Berikan Pacer skrinnya sendiri',
+        title: 'Berikan Tracker skrinnya sendiri',
         text: 'Pada jam tangan, pilih aktiviti yang anda mahu, contohnya larian (Run), dan tambah skrin data khas untuk Tracker dengan satu medan sahaja:',
-        note: 'Ulangi langkah ini bagi setiap aktiviti yang anda mahu gunakan dengan Split Pacer Pro. Nama menu di sini dalam bahasa Inggeris dan berbeza sedikit mengikut jam tangan. Pada Instinct 2, pilih susun atur dengan dua medan.',
+        note: 'Ulangi langkah ini bagi setiap aktiviti yang anda mahu gunakan dengan Tracker. Nama menu di sini dalam bahasa Inggeris dan berbeza sedikit mengikut jam tangan. Pada Instinct 2, pilih susun atur dengan dua medan.',
         alt: 'Menu jam tangan satu demi satu, hingga ke Tracker Data Field.'
       },
       share: {
@@ -369,7 +369,7 @@ module.exports = {
         title: 'Mula',
         text: 'Mulakan aktiviti anda dan bawa telefon, bersambung dengan jam tangan dan Internet. Telefonlah yang menghantar nombor anda.',
         note: 'Pada penghujungnya, biarkan kira-kira 5 minit antara berhenti dengan menyimpan, supaya pengikut anda mendapat nombor terakhir. Mereka boleh melihatnya sehingga 24 jam.',
-        alt: 'Jam tangan ditatal daripada skrin data lain ke skrin dengan Track ID.'
+        alt: 'Jam tangan menatal dari skrin data lain ke skrin dengan Track ID.'
       }
     },
     parts: {
@@ -413,13 +413,13 @@ module.exports = {
       targets: {
         title: 'Pilih sasaran anda',
         text: 'Pada telefon, buka Live Predictor Premium dalam aplikasi Connect IQ dan ketik <b>Tetapan</b>. Pilih bilangan sasaran yang anda mahu, kemudian isikan setiap jarak dalam meter. Lebih suka masa? Hidupkan suis di atas jarak itu, kemudian isikan jam, minit dan saatnya.',
-        note: 'Sesetengah jam tangan membenarkan paling banyak 3 sasaran. Kebanyakannya juga ada sehingga 3 peringatan: Setiap beberapa minit atau meter, jam tangan bergetar dan memaparkan mesej yang anda tulis, contohnya peringatan untuk minum. Di situ juga anda boleh bertukar daripada pace kepada kelajuan.',
+        note: 'Sesetengah jam tangan membenarkan paling banyak 3 sasaran. Kebanyakannya juga ada sehingga 3 peringatan: setiap beberapa minit atau meter, jam tangan bergetar dan memaparkan mesej yang anda tulis, contohnya peringatan untuk minum. Di situ juga anda boleh bertukar daripada pace kepada kelajuan.',
         alt: 'Tetapan pada telefon: 3 sasaran, iaitu 5000 meter, 30 minit dan 10000 meter.'
       },
       add: {
-        title: 'Berikan Pacer skrinnya sendiri',
+        title: 'Berikan Live Predictor Premium skrinnya sendiri',
         text: 'Pada jam tangan, pilih aktiviti yang anda mahu, contohnya larian (Run), dan tambah skrin data khas untuk Live Predictor Premium dengan satu medan sahaja:',
-        note: 'Ulangi langkah ini bagi setiap aktiviti yang anda mahu gunakan dengan Split Pacer Pro. Nama menu di sini dalam bahasa Inggeris dan berbeza sedikit mengikut jam tangan. Pada Instinct 2, pilih susun atur dengan dua medan.',
+        note: 'Ulangi langkah ini bagi setiap aktiviti yang anda mahu gunakan dengan Live Predictor Premium. Nama menu di sini dalam bahasa Inggeris dan berbeza sedikit mengikut jam tangan. Pada Instinct 2, pilih susun atur dengan dua medan.',
         alt: 'Menu jam tangan satu demi satu, hingga ke Live Predictor Premium.'
       },
       go: {
@@ -470,9 +470,9 @@ module.exports = {
         alt: 'Tetapan pada telefon: 3 sasaran, iaitu 5000 meter dalam 26 minit, 10000 meter dalam 52 minit dan 10000 meter dalam 50 minit.'
       },
       add: {
-        title: 'Berikan Pacer skrinnya sendiri',
+        title: 'Berikan Live Pace Speed Calculator skrinnya sendiri',
         text: 'Pada jam tangan, pilih aktiviti yang anda mahu, contohnya larian (Run), dan tambah skrin data khas untuk Live Pace Speed Calculator dengan satu medan sahaja:',
-        note: 'Ulangi langkah ini bagi setiap aktiviti yang anda mahu gunakan dengan Split Pacer Pro. Nama menu di sini dalam bahasa Inggeris dan berbeza sedikit mengikut jam tangan. Pada Instinct 2, pilih susun atur dengan dua medan.',
+        note: 'Ulangi langkah ini bagi setiap aktiviti yang anda mahu gunakan dengan Live Pace Speed Calculator. Nama menu di sini dalam bahasa Inggeris dan berbeza sedikit mengikut jam tangan. Pada Instinct 2, pilih susun atur dengan dua medan.',
         alt: 'Menu jam tangan satu demi satu, hingga ke Live Pace Speed Calculator.'
       },
       go: {
@@ -619,7 +619,7 @@ module.exports = {
       title: 'Jika laluan tidak muncul, atau terlalu lama',
       intro: 'Semak satu demi satu, bermula dengan yang paling mudah.',
       list: {
-        map: ['Adakah aktiviti itu ada di Strava, lengkap dengan peta?', 'Jam tangan mengambilnya dari situ. Aktiviti tanpa peta, contohnya di atas treadmill, tiada laluan, jadi jam tangan mengekalkan aktiviti terakhir yang mempunyai laluan.'],
+        map: ['Sudahkah aktiviti itu ada di Strava, lengkap dengan peta?', 'Jam tangan mengambilnya dari situ. Aktiviti tanpa peta, contohnya di atas treadmill, tiada laluan, jadi jam tangan mengekalkan aktiviti terakhir yang mempunyai laluan.'],
         phone: ['Adakah telefon anda berdekatan?', 'Jam tangan mencari laluan melalui telefon, dan hanya semasa Route Silhouette menjadi muka jam yang anda gunakan. Pastikan jam tangan bersambung dan telefon dalam talian.'],
         hour: ['Sudah satu jam?', 'Biasanya hanya beberapa minit, tetapi boleh juga selama itu.'],
         activity: ['Dalam Premium, adakah ia ditetapkan untuk mengikuti aktiviti terbaharu?', 'Dalam tetapan, <b>{activity}</b> mesti ditetapkan kepada <b>{latest}</b>. Jika tidak, skrin mengekalkan aktiviti yang anda pilih.'],
@@ -665,10 +665,10 @@ module.exports = {
       invert: 'Hitam di atas putih, bukan putih di atas hitam.',
       heart: 'Lengkok berwarna di sekeliling skrin, dengan kadar denyutan jantung anda dan zonnya. Hanya ada pada skrin bulat berwarna.',
       window: 'Pace semasa ialah purata beberapa saat yang terakhir, dan di sini anda tentukan berapa saat. Lebih banyak saat, lebih stabil nombornya. Lebih sedikit, lebih cepat ia berubah.',
-      rotate: 'Untuk masa sasaran anda lebih banyak daripada yang muat pada skrin. Apabila semua yang kelihatan sudah selesai, yang pertama memberi tempat kepada sasaran seterusnya dalam senarai.',
+      rotate: 'Untuk keadaan apabila sasaran anda lebih banyak daripada yang muat pada skrin. Apabila semua yang kelihatan sudah selesai, yang pertama memberi tempat kepada sasaran seterusnya dalam senarai.',
       count: 'Berapa banyak yang dipaparkan serentak. Lebih sedikit, lebih besar nombornya.',
       alert: 'Jam tangan bergetar dan memaparkan mesej secara berkala, contohnya untuk mengingatkan anda supaya minum. Paling banyak 3.',
-      message: 'Kandungan peringatan. Ia muncul di sebelah perkataan {time}, jadi tulis yang pendek.',
+      message: 'Teks peringatan. Ia muncul di sebelah perkataan {time}, jadi tulis yang pendek.',
       each: 'Sama ada nombor yang seterusnya dikira dalam minit atau meter.',
       every: 'Sekerap mana peringatan muncul lagi. Dalam minit, 15 bermaksud setiap 15 minit. Dalam meter, 5000 bermaksud setiap 5 km.',
       lasts: 'Berapa saat mesej itu kekal pada skrin.'
@@ -678,7 +678,7 @@ module.exports = {
       time: 'Masa sasaran anda. Untuk 50 minit, isikan 0, 50 dan 0.',
       swap: 'Pace purata dan pace semasa bersilih ganti pada skrin. Di sini anda tentukan berapa saat bagi setiap satu.',
       summary: 'Apabila anda menyimpan aktiviti, Garmin Connect turut menyimpan sasaran, masa tamat dan pace purata anda.',
-      laps: 'Untuk masa jam tangan dan papan tanda jarak di laluan tidak sepadan. Tekan butang Lap semasa melepasi papan tanda, dan jarak anda naik ke pusingan penuh yang seterusnya. Matikan pusingan automatik dalam aktiviti, kerana ia juga memberi kesan yang sama.',
+      laps: 'Untuk keadaan apabila jam tangan dan papan tanda jarak di laluan tidak sepadan. Tekan butang Lap semasa melepasi papan tanda, dan jarak anda naik ke pusingan penuh yang seterusnya. Matikan pusingan automatik dalam aktiviti, kerana ia juga memberi kesan yang sama.',
       near: 'Jika ini juga hidup, butang Lap membawa anda ke pusingan penuh yang terdekat, naik atau turun. Berguna jika jam tangan sampai lebih awal daripada papan tanda.',
       lap: 'Jarak antara satu papan tanda dengan yang seterusnya. 1000 bermaksud satu papan tanda setiap kilometer.',
       countdown: 'Memaparkan baki masa sehingga masa sasaran anda, bukan baki jarak.',
@@ -697,7 +697,7 @@ module.exports = {
     'live-time-predictor': {
       record: 'Garmin Connect mendapat graf setiap anggaran, dari awal hingga akhir. Hidupkan ini untuk menyimpan hanya masa akhir.',
       distance: 'Jarak yang anda ingin tahu masa tamatnya, dalam meter. 10 km ialah 10000. Tidak menggunakan kelima-limanya? Biarkan sahaja yang lain.',
-      rotate: 'Untuk masa jarak anda lebih banyak daripada yang muat pada skrin. Apabila semua yang kelihatan sudah selesai, yang pertama memberi tempat kepada jarak seterusnya dalam senarai.'
+      rotate: 'Untuk keadaan apabila jarak anda lebih banyak daripada yang muat pada skrin. Apabila semua yang kelihatan sudah selesai, yang pertama memberi tempat kepada jarak seterusnya dalam senarai.'
     },
     tracker: {
       id: 'Kod yang anda kongsi, sama seperti yang ada pada jam tangan. Jika tertulis <b>undefined</b>, buka dahulu aktiviti dengan Tracker sekali, kemudian kembali ke sini.',
@@ -726,7 +726,7 @@ module.exports = {
       format: 'Mengikut apa yang digunakan oleh jam tangan, atau sentiasa format 24 jam, atau sentiasa AM dan PM.',
       previous: 'Keputusan terakhir kekal pada skrin, di atas perlawanan seterusnya.',
       sides: 'Dua nombor di bawah tarikh. Pilih langkah, kalori, cuaca, air pasang surut yang seterusnya dan banyak lagi. Senarainya bergantung pada apa yang boleh diukur oleh jam tangan anda.',
-      note: 'Skrin kecil ada kurang ruang, jadi pada sesetengah jam tangan tiada nama penuh pasukan atau perlawanan sebelumnya.'
+      note: 'Skrin kecil mempunyai ruang yang terhad, jadi pada sesetengah jam tangan tiada nama penuh pasukan atau perlawanan sebelumnya.'
     },
     'route-silhouette': {
       title: 'Fungsi setiap tetapan dalam versi percuma',
@@ -760,7 +760,7 @@ module.exports = {
     'live-pace-speed-calculator': {
       count: 'Berapa banyak sasaran yang dipaparkan serentak. Lebih sedikit, lebih besar nombornya. Nilai asalnya 3 atau 5, bergantung pada butang kedai yang anda gunakan.',
       goal: 'Setiap sasaran terdiri daripada jarak, dalam meter, dan masa yang anda mahu capai.',
-      rotate: 'Untuk masa sasaran anda lebih banyak daripada yang muat pada skrin. Apabila semua yang kelihatan sudah berakhir, yang pertama memberi tempat kepada sasaran seterusnya dalam senarai.',
+      rotate: 'Untuk keadaan apabila sasaran anda lebih banyak daripada yang muat pada skrin. Apabila semua yang kelihatan sudah berakhir, yang pertama memberi tempat kepada sasaran seterusnya dalam senarai.',
       window: 'Pace semasa ialah purata beberapa saat yang terakhir, dan di sini anda tentukan berapa saat. Inilah yang menjadikan sasaran putih atau merah. Lebih banyak saat, lebih stabil nombornya. Lebih sedikit, lebih cepat ia berubah.',
       swap: 'Berapa saat setiap satu dipaparkan apabila dua perkara bersilih ganti: pace purata dan pace semasa, atau jarak dan masa sesuatu sasaran.'
     }

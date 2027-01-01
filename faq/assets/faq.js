@@ -271,6 +271,11 @@
     follow();
     addEventListener('hashchange', follow);
     addEventListener('resize', room);
+    /* The letters can arrive after the page, and then a question takes more or less room. The
+       one in the address goes back to its place, unless the reader has already moved. */
+    var still = true;
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (e) { addEventListener(e, function () { still = false; }, { passive: true, once: true }); });
+    if (document.fonts) document.fonts.ready.then(function () { room(); if (still) follow(); });
   }
 
   /* ---------- store and languages ---------- */

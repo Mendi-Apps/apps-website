@@ -305,7 +305,7 @@ module.exports = {
       add: {
         title: 'Eigene Datenseite anlegen',
         text: 'Wähle auf der Uhr die gewünschte Aktivität, zum Beispiel Laufen, und lege für Live Time Predictor eine eigene Datenseite mit nur einem Feld an:',
-        note: 'Mach das bei jeder Aktivität, in der du Split Pacer Pro nutzen möchtest. Die Namen unterscheiden sich je nach Uhr ein wenig. Wähle auf einer Instinct 2 das Layout mit zwei Feldern.',
+        note: 'Mach das bei jeder Aktivität, in der du Live Time Predictor nutzen möchtest. Die Namen unterscheiden sich je nach Uhr ein wenig. Wähle auf einer Instinct 2 das Layout mit zwei Feldern.',
         alt: 'Die Menüs der Uhr, eins nach dem anderen, bis zum Live Time Predictor.'
       },
       go: {
@@ -350,7 +350,7 @@ module.exports = {
       add: {
         title: 'Eigene Datenseite anlegen',
         text: 'Wähle auf der Uhr die gewünschte Aktivität, zum Beispiel Laufen, und lege für Tracker eine eigene Datenseite mit nur einem Feld an:',
-        note: 'Mach das bei jeder Aktivität, in der du Split Pacer Pro nutzen möchtest. Die Namen unterscheiden sich je nach Uhr ein wenig. Wähle auf einer Instinct 2 das Layout mit zwei Feldern.',
+        note: 'Mach das bei jeder Aktivität, in der du Tracker nutzen möchtest. Die Namen unterscheiden sich je nach Uhr ein wenig. Wähle auf einer Instinct 2 das Layout mit zwei Feldern.',
         alt: 'Die Menüs der Uhr, eins nach dem anderen, bis zum Tracker Data Field.'
       },
       share: {
@@ -419,7 +419,7 @@ module.exports = {
       add: {
         title: 'Eigene Datenseite anlegen',
         text: 'Wähle auf der Uhr die gewünschte Aktivität, zum Beispiel Laufen, und lege für Live Predictor Premium eine eigene Datenseite mit nur einem Feld an:',
-        note: 'Mach das bei jeder Aktivität, in der du Split Pacer Pro nutzen möchtest. Die Namen unterscheiden sich je nach Uhr ein wenig. Wähle auf einer Instinct 2 das Layout mit zwei Feldern.',
+        note: 'Mach das bei jeder Aktivität, in der du Live Predictor Premium nutzen möchtest. Die Namen unterscheiden sich je nach Uhr ein wenig. Wähle auf einer Instinct 2 das Layout mit zwei Feldern.',
         alt: 'Die Menüs der Uhr, eins nach dem anderen, bis zum Live Predictor Premium.'
       },
       go: {
@@ -472,7 +472,7 @@ module.exports = {
       add: {
         title: 'Eigene Datenseite anlegen',
         text: 'Wähle auf der Uhr die gewünschte Aktivität, zum Beispiel Laufen, und lege für Live Pace Speed Calculator eine eigene Datenseite mit nur einem Feld an:',
-        note: 'Mach das bei jeder Aktivität, in der du Split Pacer Pro nutzen möchtest. Die Namen unterscheiden sich je nach Uhr ein wenig. Wähle auf einer Instinct 2 das Layout mit zwei Feldern.',
+        note: 'Mach das bei jeder Aktivität, in der du Live Pace Speed Calculator nutzen möchtest. Die Namen unterscheiden sich je nach Uhr ein wenig. Wähle auf einer Instinct 2 das Layout mit zwei Feldern.',
         alt: 'Die Menüs der Uhr, eins nach dem anderen, bis zum Live Pace Speed Calculator.'
       },
       go: {

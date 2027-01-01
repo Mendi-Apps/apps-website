@@ -303,9 +303,9 @@ module.exports = {
         alt: 'Innstillingene på telefonen: 5 distanser på skjermen, på 5000, 10000, 15000, 21097 og 42195 meter.'
       },
       add: {
-        title: 'Gi Pacer sin egen skjerm',
+        title: 'Gi Live Time Predictor sin egen skjerm',
         text: 'Velg aktiviteten du vil bruke på klokken, for eksempel Løp, og lag en dataskjerm bare for Live Time Predictor, med ett enkelt felt:',
-        note: 'Gjør det samme for hver aktivitet der du vil bruke Split Pacer Pro. Navnene varierer litt fra klokke til klokke. På en Instinct 2 velger du oppsettet med to felt.',
+        note: 'Gjør det samme for hver aktivitet der du vil bruke Live Time Predictor. Navnene varierer litt fra klokke til klokke. På en Instinct 2 velger du oppsettet med to felt.',
         alt: 'Menyene på klokken, én etter én, helt fram til Live Time Predictor.'
       },
       go: {
@@ -348,9 +348,9 @@ module.exports = {
         alt: 'Appen går fra telefonen til klokken.'
       },
       add: {
-        title: 'Gi Pacer sin egen skjerm',
+        title: 'Gi Tracker sin egen skjerm',
         text: 'Velg aktiviteten du vil bruke på klokken, for eksempel Løp, og lag en dataskjerm bare for Tracker, med ett enkelt felt:',
-        note: 'Gjør det samme for hver aktivitet der du vil bruke Split Pacer Pro. Navnene varierer litt fra klokke til klokke. På en Instinct 2 velger du oppsettet med to felt.',
+        note: 'Gjør det samme for hver aktivitet der du vil bruke Tracker. Navnene varierer litt fra klokke til klokke. På en Instinct 2 velger du oppsettet med to felt.',
         alt: 'Menyene på klokken, én etter én, helt fram til Tracker Data Field.'
       },
       share: {
@@ -417,9 +417,9 @@ module.exports = {
         alt: 'Innstillingene på telefonen: 3 mål, nemlig 5000 meter, 30 minutter og 10000 meter.'
       },
       add: {
-        title: 'Gi Pacer sin egen skjerm',
+        title: 'Gi Live Predictor Premium sin egen skjerm',
         text: 'Velg aktiviteten du vil bruke på klokken, for eksempel Løp, og lag en dataskjerm bare for Live Predictor Premium, med ett enkelt felt:',
-        note: 'Gjør det samme for hver aktivitet der du vil bruke Split Pacer Pro. Navnene varierer litt fra klokke til klokke. På en Instinct 2 velger du oppsettet med to felt.',
+        note: 'Gjør det samme for hver aktivitet der du vil bruke Live Predictor Premium. Navnene varierer litt fra klokke til klokke. På en Instinct 2 velger du oppsettet med to felt.',
         alt: 'Menyene på klokken, én etter én, helt fram til Live Predictor Premium.'
       },
       go: {
@@ -470,9 +470,9 @@ module.exports = {
         alt: 'Innstillingene på telefonen: 3 mål, nemlig 5000 meter på 26 minutter, 10000 meter på 52 minutter og 10000 meter på 50 minutter.'
       },
       add: {
-        title: 'Gi Pacer sin egen skjerm',
+        title: 'Gi Live Pace Speed Calculator sin egen skjerm',
         text: 'Velg aktiviteten du vil bruke på klokken, for eksempel Løp, og lag en dataskjerm bare for Live Pace Speed Calculator, med ett enkelt felt:',
-        note: 'Gjør det samme for hver aktivitet der du vil bruke Split Pacer Pro. Navnene varierer litt fra klokke til klokke. På en Instinct 2 velger du oppsettet med to felt.',
+        note: 'Gjør det samme for hver aktivitet der du vil bruke Live Pace Speed Calculator. Navnene varierer litt fra klokke til klokke. På en Instinct 2 velger du oppsettet med to felt.',
         alt: 'Menyene på klokken, én etter én, helt fram til Live Pace Speed Calculator.'
       },
       go: {

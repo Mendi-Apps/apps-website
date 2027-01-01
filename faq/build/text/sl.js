@@ -73,7 +73,7 @@ module.exports = {
       has: 'Z brezplačnim preizkusom (Kiezel Pay) ali brez njega (Garmin Pay)',
       intro: 'V obeh primerih dobite isto aplikacijo in plačate samo enkrat, brez naročnine. Razlika je le v tem, kdo poskrbi za plačilo: Kiezel Pay ali Garmin.',
       list: {
-        trial: ['Brezplačni preizkus', '{h} ur. Potem se odločite sami.', 'Ga ni. Plačate in aplikacija je vaša.'],
+        trial: ['Brezplačni preizkus', '{h} ur. Potem se odločite sami.', 'Ni ga. Plačate in aplikacija je vaša.'],
         where: ['Kje plačate', 'Na [kzl.io/code](https://kzl.io/code), v telefonu ali računalniku. Kodo, ki jo tam vnesete, vam pokaže ura.', 'Kar v trgovini Connect IQ, s svojim računom Garmin.'],
         ways: ['Načini plačila', 'Kartice in PayPal, poleg tega pa še druge možnosti, odvisno od države. Tu je izbira večja.', 'Visa, Mastercard, American Express in Discover, v državah, kjer Garmin prodaja aplikacije.'],
         memory: ['Ure z malo pomnilnika', 'V aplikaciji je tudi del, ki skrbi za licenco, in ta zaseda pomnilnik. Zato je na takih urah lahko nekoliko preprostejša ali pa na ta način ni na voljo.', 'Za licenco skrbi trgovina, zato ima aplikacija ves pomnilnik zase. Zaradi tega je na voljo za nekaj ur več.'],
@@ -90,12 +90,12 @@ module.exports = {
       has: 'Kode, plačila, potrdila in vračila',
       intro: 'Poiščite, kaj se vam dogaja. Nekateri odgovori so odvisni od gumba, ki ste ga uporabili v trgovini: »{try}« pomeni Kiezel Pay, »{gpay}« pa Garmin.',
       list: {
-        over: ['Ura kaže kodo s kzl.io', 'Vaših {h} brezplačnih ur se je izteklo. Če želite aplikacijo obdržati, odprite [kzl.io/code](https://kzl.io/code), vnesite kodo z ure in tam plačajte. Ura naj ostane povezana s telefonom in v 5 minutah se bo aplikacija odklenila sama. Je ne želite? Preprosto jo odstranite. Nikoli vam ne zaračunamo ničesar samodejno.'],
+        over: ['Ura kaže kodo s kzl.io', 'Vaših {h} brezplačnih ur se je izteklo. Če želite aplikacijo obdržati, odprite [kzl.io/code](https://kzl.io/code), vnesite kodo z ure in tam plačajte. Ura naj ostane povezana s telefonom in v 5 minutah se bo aplikacija odklenila sama. Je ne želite? Preprosto jo odstranite. Samodejno se vam nikoli nič ne zaračuna.'],
         expired: ['Koda ne deluje', 'Vsaka koda velja eno uro. Znova zaženite uro, da dobite novo, in preverite, ali ste vnesli tisto, ki je zdaj na zaslonu.'],
         other: ['Želim plačati na drugi način', 'Aplikacijo znova namestite z drugim gumbom v trgovini, prvo pa odstranite. Tukaj je [primerjava obeh načinov](#trial-or-not).'],
         paid: ['Plačilo je opravljeno, a še vedno zahteva kodo', 'Odprite [kzl.io/unlock](https://kzl.io/unlock) ter vnesite kodo z ure in e-poštni naslov, ki ste ga uporabili pri plačilu. Biti mora isti naslov. Je bil to paket aplikacij (bundle)? Poglejte, [kako odklenete aplikacije iz paketa](#bundle).'],
         none: ['Plačilo v trgovini je opravljeno, a kode ni', 'Ne potrebujete je. Z gumbom »{gpay}« je aplikacija že odklenjena. Če kodo kaže Route Silhouette ali Football Matches, to nima zveze s plačilom: namenjena je [povezavi s Stravo](#route-silhouette-strava) ali [izbiri ekip](#football-matches-teams).'],
-        receipt: ['Potrebujem starejši nakup ali potrdilo', 'Pri Kiezel Pay je na strani [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Pri Garminu odprite aplikacijo Connect IQ, tapnite svojo profilno sliko in odprite zgodovino nakupov.'],
+        receipt: ['Iščem star nakup ali potrdilo zanj', 'Pri Kiezel Pay je na strani [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). Pri Garminu odprite aplikacijo Connect IQ, tapnite svojo profilno sliko in odprite zgodovino nakupov.'],
         back: ['Želim denar nazaj', 'Pri Kiezel Pay pišite [njihovi podpori](https://kiezelpay.com/contact) v 30 dneh. Pri Garminu imate 48 ur: v zgodovini nakupov v aplikaciji Connect IQ izberite aplikacijo, prijavite težavo in zahtevajte vračilo denarja.'],
         free: ['Katere aplikacije so brezplačne?', '{free}. Pri njih ni treba ničesar odkleniti.']
       }
@@ -112,13 +112,13 @@ module.exports = {
         },
         choose: {
           title: 'Izberite »Already Purchased«',
-          text: 'Kode ne vnesite na tej prvi strani, saj vodi do novega nakupa. Dotaknite se možnosti <b>Already Purchased</b> (že kupljeno).',
-          alt: 'V telefonu stran zahteva kodo, prst pa se dotakne možnosti Already Purchased.'
+          text: 'Kode ne vnesite na tej prvi strani, saj vodi do novega nakupa. Tapnite <b>Already Purchased</b> (že kupljeno).',
+          alt: 'V telefonu stran zahteva kodo, prst pa tapne Already Purchased.'
         },
         unlock: {
           title: 'Vnesite svoj e-poštni naslov in kodo',
-          text: 'Uporabite e-poštni naslov, s katerim ste kupili paket, in kodo, ki je zdaj na uri. Nato se dotaknite gumba <b>Unlock</b> (odkleni).',
-          alt: 'V telefonu sta vnesena e-poštni naslov in koda, prst pa se dotakne gumba Unlock.'
+          text: 'Uporabite e-poštni naslov, s katerim ste kupili paket, in kodo, ki je zdaj na uri. Nato tapnite <b>Unlock</b> (odkleni).',
+          alt: 'V telefonu sta vnesena e-poštni naslov in koda, prst pa tapne Unlock.'
         },
         open: {
           title: 'Počakajte, da se aplikacija odklene',
@@ -141,7 +141,7 @@ module.exports = {
       intro: 'Ker potrebuje nekaj, česar na uri ni. Povezava gre prek telefona, razlogi pa so samo trije.',
       list: {
         license: ['Da poskrbi za licenco', 'Potrebuje ga vsaka aplikacija, nameščena z gumbom »{try}«, da odšteva čas brezplačnega preizkusa in se po plačilu odklene.'],
-        data: ['Da vam prinese nekaj od zunaj', 'Vašo pot iz Strave, rezultat tekme ali naslednjo plimo na številčnici. Tracker z njim pokaže vašo dejavnost ljudem, ki vas spremljajo.'],
+        data: ['Da vam prinese nekaj od zunaj', 'Vašo pot iz Strave, rezultat tekme ali naslednjo plimo na številčnici. Tracker prek interneta pokaže vašo dejavnost ljudem, ki vas spremljajo.'],
         usage: ['Da pošlje kratek zapis o uporabi', 'Na primer, na kateri uri je aplikacija. Oglejte si, [kaj se zbira](#usage-data).'],
         offline: ['Nekatere zanj sploh ne prosijo', 'Z gumbom »{gpay}« so to {offline}.']
       }
@@ -550,7 +550,7 @@ module.exports = {
   },
   'route-silhouette': {
     title: 'Kako uporabljam Route Silhouette?',
-    intro: 'Pojdite na tek, s kolesom ali na pohod in obris vaše poti se prikaže na številčnici, skupaj z razdaljo, tempom in časom. Iz Strave pride kar sam.',
+    intro: 'Pojdite teč, kolesarit ali na pohod in obris vaše poti se prikaže na številčnici, skupaj z razdaljo, tempom in časom. Iz Strave pride kar sam.',
     also: 'Na voljo sta dve različici, brezplačna in Premium. Nastavita se enako, zato ta odgovor velja za obe.',
     race: {
       label: 'Primer: od dejavnosti do številčnice',
@@ -601,7 +601,7 @@ module.exports = {
       },
       go: {
         title: 'Počakajte na svojo pot',
-        text: 'Vaša zadnja dejavnost z GPS se prikaže v približno 10 minutah. Odtlej vsaka nova pride sama, običajno v nekaj minutah in vedno približno v eni uri.',
+        text: 'Vaša zadnja dejavnost z GPS se prikaže v približno 10 minutah. Odtlej vsaka nova pride sama, običajno v nekaj minutah, vedno pa najpozneje v približno eni uri.',
         alt: 'Številčnica najprej brez podatkov, nato s potjo, 8.20 km, tempo 5:30 in čas 45.06.'
       }
     },

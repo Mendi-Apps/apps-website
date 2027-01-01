@@ -303,9 +303,9 @@ module.exports = {
         alt: 'Pengaturan di ponsel: 5 jarak di layar, yaitu 5000, 10000, 15000, 21097, dan 42195 meter.'
       },
       add: {
-        title: 'Beri Pacer layar sendiri',
+        title: 'Beri Live Time Predictor layar sendiri',
         text: 'Di jam tangan, pilih aktivitas yang Anda inginkan, misalnya Lari, lalu tambahkan layar data khusus untuk Live Time Predictor dengan satu bidang saja:',
-        note: 'Lakukan hal yang sama di setiap aktivitas yang akan memakai Split Pacer Pro. Nama menu sedikit berbeda di tiap jam tangan. Di Instinct 2, pilih tata letak dengan dua bidang.',
+        note: 'Lakukan hal yang sama di setiap aktivitas yang akan memakai Live Time Predictor. Nama menu sedikit berbeda di tiap jam tangan. Di Instinct 2, pilih tata letak dengan dua bidang.',
         alt: 'Menu jam tangan satu per satu, sampai ke Live Time Predictor.'
       },
       go: {
@@ -348,9 +348,9 @@ module.exports = {
         alt: 'Aplikasi berpindah dari ponsel ke jam tangan.'
       },
       add: {
-        title: 'Beri Pacer layar sendiri',
+        title: 'Beri Tracker layar sendiri',
         text: 'Di jam tangan, pilih aktivitas yang Anda inginkan, misalnya Lari, lalu tambahkan layar data khusus untuk Tracker dengan satu bidang saja:',
-        note: 'Lakukan hal yang sama di setiap aktivitas yang akan memakai Split Pacer Pro. Nama menu sedikit berbeda di tiap jam tangan. Di Instinct 2, pilih tata letak dengan dua bidang.',
+        note: 'Lakukan hal yang sama di setiap aktivitas yang akan memakai Tracker. Nama menu sedikit berbeda di tiap jam tangan. Di Instinct 2, pilih tata letak dengan dua bidang.',
         alt: 'Menu jam tangan satu per satu, sampai ke Tracker Data Field.'
       },
       share: {
@@ -417,9 +417,9 @@ module.exports = {
         alt: 'Pengaturan di ponsel: 3 target, yaitu 5000 meter, 30 menit, dan 10000 meter.'
       },
       add: {
-        title: 'Beri Pacer layar sendiri',
+        title: 'Beri Live Predictor Premium layar sendiri',
         text: 'Di jam tangan, pilih aktivitas yang Anda inginkan, misalnya Lari, lalu tambahkan layar data khusus untuk Live Predictor Premium dengan satu bidang saja:',
-        note: 'Lakukan hal yang sama di setiap aktivitas yang akan memakai Split Pacer Pro. Nama menu sedikit berbeda di tiap jam tangan. Di Instinct 2, pilih tata letak dengan dua bidang.',
+        note: 'Lakukan hal yang sama di setiap aktivitas yang akan memakai Live Predictor Premium. Nama menu sedikit berbeda di tiap jam tangan. Di Instinct 2, pilih tata letak dengan dua bidang.',
         alt: 'Menu jam tangan satu per satu, sampai ke Live Predictor Premium.'
       },
       go: {
@@ -470,9 +470,9 @@ module.exports = {
         alt: 'Pengaturan di ponsel: 3 target, yaitu 5000 meter dalam 26 menit, 10000 meter dalam 52 menit, dan 10000 meter dalam 50 menit.'
       },
       add: {
-        title: 'Beri Pacer layar sendiri',
+        title: 'Beri Live Pace Speed Calculator layar sendiri',
         text: 'Di jam tangan, pilih aktivitas yang Anda inginkan, misalnya Lari, lalu tambahkan layar data khusus untuk Live Pace Speed Calculator dengan satu bidang saja:',
-        note: 'Lakukan hal yang sama di setiap aktivitas yang akan memakai Split Pacer Pro. Nama menu sedikit berbeda di tiap jam tangan. Di Instinct 2, pilih tata letak dengan dua bidang.',
+        note: 'Lakukan hal yang sama di setiap aktivitas yang akan memakai Live Pace Speed Calculator. Nama menu sedikit berbeda di tiap jam tangan. Di Instinct 2, pilih tata letak dengan dua bidang.',
         alt: 'Menu jam tangan satu per satu, sampai ke Live Pace Speed Calculator.'
       },
       go: {

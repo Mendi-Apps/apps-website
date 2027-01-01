@@ -141,7 +141,7 @@ module.exports = {
       intro: 'Zato što joj treba nešto čega na satu nema. Veza ide preko telefona, a razlozi su samo tri.',
       list: {
         license: ['Da se brine o licenciji', 'Treba svakoj aplikaciji instaliranoj gumbom „{try}”, da odbrojava besplatnu probu i da se otključa kad platite.'],
-        data: ['Da vam donese nešto izvana', 'Vašu rutu sa Strave, rezultat utakmice ili sljedeću plimu na brojčaniku. Tracker preko njega pokazuje vašu aktivnost ljudima koji vas prate.'],
+        data: ['Da vam donese nešto izvana', 'Vašu rutu sa Strave, rezultat utakmice ili sljedeću plimu na brojčaniku. Tracker preko interneta pokazuje vašu aktivnost ljudima koji vas prate.'],
         usage: ['Da pošalje kratak zapis o korištenju', 'Na primjer, na kojem je satu aplikacija. Pogledajte [što se prikuplja](#usage-data).'],
         offline: ['Neke ga uopće ne traže', 'S gumbom „{gpay}” to su {offline}.']
       }
@@ -397,7 +397,7 @@ module.exports = {
         'Krećete lagano. Nastavite li tako, 10 km trajat će oko 53 minute.',
         'Ubrzavate na 4:50 po km i sva tri predviđanja postaju bolja.',
         'Prvi cilj: 5 km za 26:10. Postaje zelen i ostaje ondje.',
-        'Sljedeći je vrijeme. Dokle ćete stići za 30 minuta?',
+        'Sljedeći cilj je vrijeme. Dokle ćete stići za 30 minuta?',
         '5,79 km. I taj je gotov.',
         'Ostaje još samo 10 km, a vrijeme i dalje pada.',
         '10 km za 50:20. Sva tri rezultata ostaju na zaslonu.'
@@ -686,7 +686,7 @@ module.exports = {
     },
     'split-pacer-pro': {
       distance: 'Kolika je vaša udaljenost, u metrima. 10 km je 10000.',
-      usePace: 'Kako zadajete konačni cilj. Isključeno znači vrijeme u nastavku. Uključeno znači tempo.',
+      usePace: 'Kako zadajete konačni cilj. Isključeno znači vrijeme koje upišete ispod. Uključeno znači tempo.',
       time: 'Vaše ciljno vrijeme, ako ste odabrali vrijeme. Za 50 minuta to je 0, 50 i 0.',
       pace: 'Vaš prosječni tempo po kilometru od starta do cilja, ako ste odabrali tempo.',
       count: 'Koliko prolaza želite na putu do cilja. S 0 ostaje samo cilj. Na nekim satovima najviše 2.',

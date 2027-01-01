@@ -90,12 +90,12 @@ module.exports = {
       has: 'Kódok, fizetések, bizonylatok és visszatérítések',
       intro: 'Keresse meg, mi történik Önnel. Néhány válasz attól függ, melyik gombot használta az áruházhoz: a „{try}” a Kiezel Payt, a „{gpay}” a Garmint jelenti.',
       list: {
-        over: ['Az órám egy kzl.io-kódot mutat', 'Letelt a(z) {h} ingyenes óra. Ha meg szeretné tartani az alkalmazást, nyissa meg a [kzl.io/code](https://kzl.io/code) oldalt, írja be az órán látható kódot, és fizessen ott. Az óra maradjon kapcsolatban a telefonnal, és az alkalmazás 5 percen belül magától feloldódik. Nem kéri? Egyszerűen távolítsa el. Soha nem terheljük meg automatikusan.'],
+        over: ['Az órám egy kzl.io-kódot mutat', 'Letelt a {h} ingyenes óra. Ha meg szeretné tartani az alkalmazást, nyissa meg a [kzl.io/code](https://kzl.io/code) oldalt, írja be az órán látható kódot, és fizessen ott. Az óra maradjon kapcsolatban a telefonnal, és az alkalmazás 5 percen belül magától feloldódik. Nem kéri? Egyszerűen távolítsa el. Automatikus terhelés soha nincs.'],
         expired: ['Nem működik a kód', 'Minden kód egy óráig érvényes. Indítsa újra az órát, hogy újat kapjon, és ellenőrizze, hogy azt írta-e be, amelyik most látszik a kijelzőn.'],
         other: ['Inkább a másik módon fizetnék', 'Telepítse újra az alkalmazást az áruház másik gombjával, és távolítsa el az elsőt. Itt [összehasonlíthatja a kettőt](#trial-or-not).'],
         paid: ['Már fizettem, mégis kódot kér', 'Nyissa meg a [kzl.io/unlock](https://kzl.io/unlock) oldalt, és írja be az órán látható kódot, valamint azt az e-mail-címet, amellyel fizetett. Ugyanannak a címnek kell lennie. Alkalmazáscsomagot (bundle) vett? Nézze meg, [hogyan oldhatja fel a csomag alkalmazásait](#bundle).'],
         none: ['Az áruházban fizettem, és nem kaptam kódot', 'Nincs is rá szükség. A „{gpay}” gombbal az alkalmazás eleve feloldva érkezik. Ha a Route Silhouette vagy a Football Matches mutat kódot, annak nincs köze a fizetéshez: [a Strava összekapcsolásához](#route-silhouette-strava) vagy [a csapatai kiválasztásához](#football-matches-teams) kell.'],
-        receipt: ['Egy régebbi vásárlásra vagy a bizonylatára van szükségem', 'A Kiezel Pay esetében itt találja: [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). A Garmin esetében nyissa meg a Connect IQ alkalmazást, koppintson a profilképére, majd nyissa meg a vásárlási előzményeket.'],
+        receipt: ['Egy régebbi vásárlást vagy annak bizonylatát keresem', 'A Kiezel Pay esetében itt találja: [kiezelpay.com/purchase-history](https://kiezelpay.com/purchase-history). A Garmin esetében nyissa meg a Connect IQ alkalmazást, koppintson a profilképére, majd nyissa meg a vásárlási előzményeket.'],
         back: ['Vissza szeretném kapni a pénzemet', 'A Kiezel Pay esetében írjon [az ügyfélszolgálatuknak](https://kiezelpay.com/contact) 30 napon belül. A Garmin esetében 48 órája van: a Connect IQ alkalmazás vásárlási előzményeiben válassza ki az alkalmazást, jelentse be a problémát, és kérjen visszatérítést.'],
         free: ['Mely alkalmazások ingyenesek?', '{free}. Ezekben nincs mit feloldani.']
       }
@@ -138,10 +138,10 @@ module.exports = {
     internet: {
       title: 'Miért kér egy alkalmazás engedélyt az internet használatára?',
       has: 'Mire kell, és melyiknek nincs rá szüksége',
-      intro: 'Mert olyasmire van szüksége, ami az órán nincs meg. A kapcsolat a telefonon keresztül megy, és csak három oka van.',
+      intro: 'Mert olyasmire van szüksége, ami az órán nincs meg. A kapcsolat a telefonon keresztül jön létre, és csak három oka van.',
       list: {
         license: ['Hogy kezelje a licencét', 'Minden „{try}” gombbal telepített alkalmazásnak szüksége van rá, hogy mérje a próbaidőt, és feloldódjon, amikor fizet.'],
-        data: ['Hogy kívülről hozzon valamit', 'Az útvonalát a Stravából, egy meccs állását vagy a következő dagályt egy számlapon. A Tracker ezen keresztül mutatja meg a tevékenységét azoknak, akik követik Önt.'],
+        data: ['Hogy kívülről hozzon valamit', 'Az útvonalát a Stravából, egy meccs állását vagy a következő dagályt egy számlapon. A Tracker az interneten keresztül mutatja meg a tevékenységét azoknak, akik követik Önt.'],
         usage: ['Hogy elküldjön egy rövid használati adatsort', 'Például azt, hogy milyen órán fut az alkalmazás. Nézze meg, [mit gyűjtünk](#usage-data).'],
         offline: ['Néhány egyáltalán nem kéri', 'A „{gpay}” gombbal ezek azok: {offline}.']
       }
@@ -274,7 +274,7 @@ module.exports = {
   },
   'live-time-predictor': {
     title: 'Hogyan használható a Live Time Predictor?',
-    intro: 'Egyszerre akár 5 távon mutatja a várható végső idejét, még útközben. Lehet, hogy ma rekordot fut? Látni fogja, ahogy közeledik.',
+    intro: 'Egyszerre akár 5 távon mutatja a várható végső idejét, még útközben. Rekord lesz a mai? Már közben látni fogja, ahogy közeledik.',
     sports: 'Nem csak futáshoz való. A Live Time Predictor minden olyan tevékenységnél működik, amely távolságot mér, például kerékpározásnál, gyaloglásnál vagy túrázásnál.',
     race: {
       label: 'Példa: 10 km futás, ha a legjobb ideje 52:00',
@@ -304,7 +304,7 @@ module.exports = {
       },
       add: {
         title: 'Adjon neki saját képernyőt',
-        text: 'Az órán válassza ki a kívánt tevékenységet, például a Futást, és hozzon létre egy adatképernyőt csak a Live Time Predictornek, egyetlen mezővel:',
+        text: 'Az órán válassza ki a kívánt tevékenységet, például a Futást, és hozzon létre egy adatképernyőt csak a Live Time Predictornak, egyetlen mezővel:',
         note: 'Tegye meg ugyanezt minden tevékenységnél, amelyben használni szeretné. Az elnevezések óránként kissé eltérnek. Instinct 2 órán a kétmezős elrendezést válassza.',
         alt: 'Az óra menüi egymás után, egészen a Live Time Predictorig.'
       },
@@ -397,7 +397,7 @@ module.exports = {
         'Nyugodtan indul. Ha így folytatja, a 10 km körülbelül 53 perc lesz.',
         'Gyorsít 4:50-es kilométerekre, és mindhárom javul.',
         'Az első cél: 5 km 26:10 alatt. Zöldre vált, és ott marad.',
-        'A következő egy idő. Meddig jut el 30 perc alatt?',
+        'A következő cél egy idő. Meddig jut el 30 perc alatt?',
         '5,79 km. Ez is megvan.',
         'Már csak a 10 km van hátra, és az ideje tovább csökken.',
         '10 km 50:20 alatt. Mindhárom eredmény a képernyőn marad.'
@@ -418,7 +418,7 @@ module.exports = {
       },
       add: {
         title: 'Adjon neki saját képernyőt',
-        text: 'Az órán válassza ki a kívánt tevékenységet, például a Futást, és hozzon létre egy adatképernyőt csak a Live Predictor Premiumnek, egyetlen mezővel:',
+        text: 'Az órán válassza ki a kívánt tevékenységet, például a Futást, és hozzon létre egy adatképernyőt csak a Live Predictor Premiumnak, egyetlen mezővel:',
         note: 'Tegye meg ugyanezt minden tevékenységnél, amelyben használni szeretné. Az elnevezések óránként kissé eltérnek. Instinct 2 órán a kétmezős elrendezést válassza.',
         alt: 'Az óra menüi egymás után, egészen a Live Predictor Premiumig.'
       },
@@ -447,11 +447,11 @@ module.exports = {
       label: 'Példa: 5 km 26:00 alatt, valamint 10 km 52:00 vagy akár 50:00 alatt',
       alt: 'Óra a Live Pace Speed Calculatorral 7 km-nél, 35:52-nél. Az 5 km zöld, 25:40 alatt teljesítve. A 10 km-hez 52:00 alatt 5:22 kell kilométerenként, fehérrel. A 10 km-hez 50:00 alatt 4:42 kell kilométerenként, pirossal.',
       says: [
-        '5:20-as kilométerekkel indul. Mindhárom célhoz több kell, ezért pirosak.',
+        '5:20-as kilométerekkel indul. Ez egyik célhoz sem elég, ezért pirosak.',
         'Gyorsít 4:50-re. Ez most már mindegyikhez elég, és fehérre váltanak.',
         '5 km 25:40 alatt. Az első cél zöldre vált, és az idejét mutatja.',
         '5:06-os kilométerekkel meglesz az 52:00. Az 50:00-hoz ez nem elég.',
-        'Az 50 perc 9,77 km-nél letelik. Ez a cél pirosan végződik.',
+        'Az 50 perc 9,77 km-nél letelik. Ez a cél piros marad.',
         'A másik még elérhető.',
         '10 km 51:10 alatt. Háromból két cél megvan.'
       ]
@@ -471,7 +471,7 @@ module.exports = {
       },
       add: {
         title: 'Adjon neki saját képernyőt',
-        text: 'Az órán válassza ki a kívánt tevékenységet, például a Futást, és hozzon létre egy adatképernyőt csak a Live Pace Speed Calculatornek, egyetlen mezővel:',
+        text: 'Az órán válassza ki a kívánt tevékenységet, például a Futást, és hozzon létre egy adatképernyőt csak a Live Pace Speed Calculatornak, egyetlen mezővel:',
         note: 'Tegye meg ugyanezt minden tevékenységnél, amelyben használni szeretné. Az elnevezések óránként kissé eltérnek. Instinct 2 órán a kétmezős elrendezést válassza.',
         alt: 'Az óra menüi egymás után, egészen a Live Pace Speed Calculatorig.'
       },
@@ -558,7 +558,7 @@ module.exports = {
       slider: 'Példa',
       says: [
         'Induljon el a szokásos módon, és rögzítse a tevékenységet.',
-        'Mentse el, és az átkerül a Stravára.',
+        'Mentse el, és átkerül a Stravára.',
         'Az óra magától megkeresi. Ez általában néhány perc, legfeljebb egy óra.',
         'És itt is van: az útvonala, a távval, a tempóval és az idővel.'
       ]
@@ -622,7 +622,7 @@ module.exports = {
         map: ['Fent van a tevékenység a Straván, térképpel együtt?', 'Az óra onnan veszi át. A térkép nélküli tevékenységnek, például a futópadosnak, nincs útvonala, ezért az óra megtartja az utolsót, amelyiknek volt.'],
         phone: ['A közelben van a telefonja?', 'Az óra a telefonon keresztül keresi az útvonalat, és csak akkor, amikor a Route Silhouette a használt számlap. Ellenőrizze, hogy az óra csatlakoztatva van-e, és van-e internet a telefonon.'],
         hour: ['Eltelt már egy óra?', 'Általában néhány perc, de ennyi is lehet.'],
-        activity: ['A Premium be van állítva a tevékenységei követésére?', 'A beállításokban itt: <b>{activity}</b> ennek kell szerepelnie: <b>{latest}</b>. Különben az marad a képernyőn, amelyet kiválasztott.'],
+        activity: ['A Premium be van állítva a tevékenységei követésére?', 'A beállításokban ennél: <b>{activity}</b>, ez legyen kiválasztva: <b>{latest}</b>. Különben az marad a képernyőn, amelyet kiválasztott.'],
         code: ['4 karakteres kód látszik az órán?', 'Akkor a Strava nincs összekapcsolva. Nyissa meg ezt az oldalt: {page}, írja be a képernyőn most látható kódot, és hagyja bejelölve a négyzeteket a Straván.'],
         stopped: ['Működött, aztán abbamaradt?', 'Nyissa meg ezt az oldalt: {page}, és koppintson a <b>Reconnect with Strava</b> gombra. Ehhez nem kell kód. Ha az óra újat mutat, írja be ott.'],
         kzl: ['kzl.io-kódot kér?', 'Az egy másik kód: lejárt a Premium ingyenes próbaideje. Nézze meg, [hogyan intézheti a vásárlást vagy a próbaidőt](#purchase-and-trial).'],

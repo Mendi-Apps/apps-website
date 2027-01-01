@@ -305,7 +305,7 @@ module.exports = {
       add: {
         title: '전용 화면 만들기',
         text: '시계에서 달리기 등 원하는 활동을 고른 다음, 필드가 하나뿐인 Live Time Predictor 전용 데이터 화면을 추가하세요.',
-        note: 'Split Pacer Pro를 쓰고 싶은 활동마다 똑같이 설정하세요. 메뉴 이름은 시계에 따라 조금씩 다릅니다. Instinct 2에서는 필드가 2개인 레이아웃을 고르세요.',
+        note: 'Live Time Predictor를 쓰고 싶은 활동마다 똑같이 설정하세요. 메뉴 이름은 시계에 따라 조금씩 다릅니다. Instinct 2에서는 필드가 2개인 레이아웃을 고르세요.',
         alt: 'Live Time Predictor를 고를 때까지 차례로 이어지는 시계 메뉴.'
       },
       go: {
@@ -350,7 +350,7 @@ module.exports = {
       add: {
         title: '전용 화면 만들기',
         text: '시계에서 달리기 등 원하는 활동을 고른 다음, 필드가 하나뿐인 Tracker 전용 데이터 화면을 추가하세요.',
-        note: 'Split Pacer Pro를 쓰고 싶은 활동마다 똑같이 설정하세요. 메뉴 이름은 시계에 따라 조금씩 다릅니다. Instinct 2에서는 필드가 2개인 레이아웃을 고르세요.',
+        note: 'Tracker를 쓰고 싶은 활동마다 똑같이 설정하세요. 메뉴 이름은 시계에 따라 조금씩 다릅니다. Instinct 2에서는 필드가 2개인 레이아웃을 고르세요.',
         alt: 'Tracker Data Field를 고를 때까지 차례로 이어지는 시계 메뉴.'
       },
       share: {
@@ -419,7 +419,7 @@ module.exports = {
       add: {
         title: '전용 화면 만들기',
         text: '시계에서 달리기 등 원하는 활동을 고른 다음, 필드가 하나뿐인 Live Predictor Premium 전용 데이터 화면을 추가하세요.',
-        note: 'Split Pacer Pro를 쓰고 싶은 활동마다 똑같이 설정하세요. 메뉴 이름은 시계에 따라 조금씩 다릅니다. Instinct 2에서는 필드가 2개인 레이아웃을 고르세요.',
+        note: 'Live Predictor Premium을 쓰고 싶은 활동마다 똑같이 설정하세요. 메뉴 이름은 시계에 따라 조금씩 다릅니다. Instinct 2에서는 필드가 2개인 레이아웃을 고르세요.',
         alt: 'Live Predictor Premium을 고를 때까지 차례로 이어지는 시계 메뉴.'
       },
       go: {
@@ -472,7 +472,7 @@ module.exports = {
       add: {
         title: '전용 화면 만들기',
         text: '시계에서 달리기 등 원하는 활동을 고른 다음, 필드가 하나뿐인 Live Pace Speed Calculator 전용 데이터 화면을 추가하세요.',
-        note: 'Split Pacer Pro를 쓰고 싶은 활동마다 똑같이 설정하세요. 메뉴 이름은 시계에 따라 조금씩 다릅니다. Instinct 2에서는 필드가 2개인 레이아웃을 고르세요.',
+        note: 'Live Pace Speed Calculator를 쓰고 싶은 활동마다 똑같이 설정하세요. 메뉴 이름은 시계에 따라 조금씩 다릅니다. Instinct 2에서는 필드가 2개인 레이아웃을 고르세요.',
         alt: 'Live Pace Speed Calculator를 고를 때까지 차례로 이어지는 시계 메뉴.'
       },
       go: {
