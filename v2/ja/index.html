@@ -143,6 +143,11 @@ background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 [dir="rtl"] .pairing a::after {
 transform: scaleX(-1);
 }
+@media (max-width: 270px) {
+.pairing a::after {
+display: none;
+}
+}
 @media (hover: hover) {
 .pairing a:hover::after {
 filter: brightness(1.12);
@@ -523,7 +528,7 @@ main #search-open,main .searching #search-close{display:none}
 <div class="answer" id="answer" role="status">
 <p id="none" hidden></p>
 <div class="pairing" id="pairing" hidden>
-<p data-i18n="pairHint">時計にコードが表示されましたか？入力はこちら：</p>
+<p data-i18n="pairHint">時計にコードが出たら、ここで入力：</p>
 <a href="https://api.mmendelson.com/pair" data-pair data-place="search"><img src="/img/route-silhouette.png" alt="" width="48" height="48" loading="lazy"/><span><b data-i18n="pairLink">時計を Strava に接続</b> <small>Route Silhouette</small></span></a>
 <a href="/fm-pair/?lang=ja" data-pair data-place="search"><img src="/img/football-matches.png" alt="" width="48" height="48" loading="lazy"/><span><b data-i18n="pairTeams">チームを選ぶ</b> <small>Football Matches</small></span></a>
 </div>

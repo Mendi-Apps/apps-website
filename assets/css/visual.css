@@ -432,6 +432,13 @@ nav a:hover {
   transform: scaleX(-1);
 }
 
+/* A small phone with a large zoom: the words need the room. */
+@media (max-width: 270px) {
+  .pairing a::after {
+    display: none;
+  }
+}
+
 @media (hover: hover) {
   .pairing a:hover::after {
     filter: brightness(1.12);

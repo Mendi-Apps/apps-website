@@ -143,6 +143,11 @@ background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 [dir="rtl"] .pairing a::after {
 transform: scaleX(-1);
 }
+@media (max-width: 270px) {
+.pairing a::after {
+display: none;
+}
+}
 @media (hover: hover) {
 .pairing a:hover::after {
 filter: brightness(1.12);
