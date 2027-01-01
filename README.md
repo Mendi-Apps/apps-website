@@ -568,3 +568,8 @@ Set `REVIEW` to `true` in `faq/build/build.js`, run it and take the pages out of
   ```
 
   This rewrites the 28 localized pages and the three redirect stubs. Bump the "Last updated" date in `privacy-translations.js` when the policy content changes.
+- **Section 5 says what Route Silhouette's server keeps.** It is `sStravaTitle` and `sStravaBody1` to `sStravaBody3`, plus the last sentence of `sIdBody`, in the 28 languages. It is the only section about an account login, and it has to match the server (`strava-backend`). Change it in the same piece of work as any of these:
+  - what the server stores or reads from Strava, or who can open the drawing of the route;
+  - the 30 days without a watch asking for the route, after which the data is deleted, or what stays after that;
+  - how the user deletes the data, or where the server and its database are hosted.
+- **Sections cite each other by number.** `sIdBody` cites sections 3 (live tracking), 4 (tide) and 5 (Strava). When a section comes in or goes out, renumber the titles and check those citations in every language.

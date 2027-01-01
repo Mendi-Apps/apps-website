@@ -231,6 +231,11 @@ ${rows}
   <p>${t.sTideBody1}</p>
   <p>${t.sTideBody2}</p>
 
+  <h2>${t.sStravaTitle}</h2>
+  <p>${t.sStravaBody1}</p>
+  <p>${t.sStravaBody2}</p>
+  <p>${t.sStravaBody3}</p>
+
   <h2>${t.sIdTitle}</h2>
   <p>${t.sIdBody}</p>
 

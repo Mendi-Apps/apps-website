@@ -186,7 +186,7 @@
 </header>
 
 <main>
-  <p class="meta">Zadnje ažuriranje: 22. prosinca 2026.</p>
+  <p class="meta">Zadnje ažuriranje: 1. siječnja 2027.</p>
 
   <div class="intro"><p style="margin:0;">Ova pravila privatnosti odnose se na <strong>sve Garmin Connect IQ aplikacije</strong> koje objavljuje M. Mendelson — i podatkovna polja i brojčanike, uključujući aplikacije koje će biti objavljene u budućnosti (u daljnjem tekstu „Aplikacije”). Objašnjavaju koje podatke o upotrebi Aplikacije prikupljaju, zašto i kakve izbore imate.</p></div>
 
@@ -222,33 +222,38 @@
   <p>Neki brojčanici mogu prikazati vrijeme sljedeće plime ili oseke. Dok imate tu stavku na brojčaniku, sat šalje približan položaj, zaokružen na 0,05 stupnjeva (oko 5 km), usluzi za plimu i oseku koju Programer vodi na platformi Google Apps Script i koja odgovara vremenima plime i oseke za to područje. Položaj se ponovno šalje kada se pomaknete nekoliko kilometara, a inače svakih jedan do tri dana. Aplikacija zahtjevu ne dodaje ništa drugo: ni ime, ni račun, ni identifikator uređaja.</p>
   <p>Položaj se koristi samo za izračun plime i oseke. Ne bilježim ga: kako bi brže odgovarala, usluga podatke o plimi i oseci za svaki zaokruženi položaj čuva najviše šest sati, bez ičega o tome tko je pitao. Kao i kod svake internetske veze, Googleovi poslužitelji primaju IP adresu s koje zahtjev dolazi; ona se ne prosljeđuje usluzi i ja je ne bilježim. Ako više ne želite slati svoj položaj, umjesto plime i oseke odaberite drugu stavku ili deinstalirajte Aplikaciju.</p>
 
-  <h2>5. Ne možete biti osobno identificirani</h2>
-  <p>Aplikacije ne traže i ne prikupljaju vaše ime, adresu e-pošte, broj telefona ni podatke za prijavu u račun, a gore navedeni podaci nisu povezani s vašim identitetom u Garmin Connectu ni u bilo kojem drugom računu. Identifikator uređaja vrijednost je koju daje Garmin i koja samo razlikuje jedan uređaj od drugoga kako bi se zapisi o upotrebi mogli brojati i uklanjati dvostruki — to nije vaše ime i ne koristi se za utvrđivanje tko ste. Zbog toga vas podaci koje Aplikacije prikupljaju sami po sebi ne mogu identificirati kao određenu osobu s imenom. Jedina je iznimka neobavezna značajka praćenja uživo opisana u odjeljku 3: zapisi koje ondje aktivno odlučite dijeliti mogu sadržavati podatke o lokaciji, a svatko s vašim Track ID-jem može ih vidjeti — to je svrha značajke. Sljedeća plima ili oseka (odjeljak 4) također koristi vašu lokaciju, ali samo približan položaj, poslan bez ičega što govori tko ste.</p>
+  <h2>5. Vaša ruta sa Strave (Route Silhouette)</h2>
+  <p>Route Silhouette i Premium Route Silhouette prikazuju rutu vaše posljednje aktivnosti na Stravi, pa trebate povezati svoj račun na Stravi. Prijavljujete se i odobravate pristup na stranici same Strave, gdje birate i hoće li se uključiti privatne aktivnosti. Vašu lozinku nikada ne vidim.</p>
+  <p>Poslužitelj kojim upravljam, smješten na platformama Render i Supabase, zatim čuva vaš ID sportaša na Stravi, pristupne ključeve koje izdaje Strava, vezu s vašim satom i vašu posljednju aktivnost: naslov, sport, datum, udaljenost, vrijeme i crtež rute. Crtež je samo linija, bez karte i bez koordinata, a može ga otvoriti svatko tko ima njegovu web-adresu. U verziji Premium poslužitelj čita i aktivnost koju odaberete za prikaz.</p>
+  <p>Ti se podaci koriste samo za prikaz vaše rute na vašem satu. Ne prodajem ih i ne dijelim ih ni s kim. Ako ih želite izbrisati, opozovite pristup Aplikacije u postavkama Strave ili mi pošaljite e-poruku. Brišu se i ako 30 dana nijedan od vaših satova ne zatraži rutu. Ostaju veza sa satom i neprepoznatljiv oblik vašeg ID-ja sportaša, kako biste se mogli ponovno povezati bez novog koda. I Strava može prikupljati i koristiti podatke o tome kako Aplikacija koristi njezinu uslugu, u skladu s vlastitim pravilima privatnosti.</p>
 
-  <h2>6. Kako se podaci koriste</h2>
+  <h2>6. Ne možete biti osobno identificirani</h2>
+  <p>Aplikacije ne traže i ne prikupljaju vaše ime, adresu e-pošte, broj telefona ni podatke za prijavu u račun, a gore navedeni podaci nisu povezani s vašim identitetom u Garmin Connectu ni u bilo kojem drugom računu. Identifikator uređaja vrijednost je koju daje Garmin i koja samo razlikuje jedan uređaj od drugoga kako bi se zapisi o upotrebi mogli brojati i uklanjati dvostruki — to nije vaše ime i ne koristi se za utvrđivanje tko ste. Zbog toga vas podaci koje Aplikacije prikupljaju sami po sebi ne mogu identificirati kao određenu osobu s imenom. Jedna je od iznimaka neobavezna značajka praćenja uživo opisana u odjeljku 3: zapisi koje ondje aktivno odlučite dijeliti mogu sadržavati podatke o lokaciji, a svatko s vašim Track ID-jem može ih vidjeti — to je svrha značajke. Sljedeća plima ili oseka (odjeljak 4) također koristi vašu lokaciju, ali samo približan položaj, poslan bez ičega što govori tko ste. Još je jedna iznimka Route Silhouette: ako povežete Stravu (odjeljak 5), vaš je sat povezan s vašim računom na Stravi.</p>
+
+  <h2>7. Kako se podaci koriste</h2>
   <ul>
     <li>Za razumijevanje s kojim se uređajima, jezicima i vrstama aktivnosti Aplikacije koriste.</li>
     <li>Za ispravljanje pogrešaka, određivanje prioriteta poboljšanja i izradu skupne statistike upotrebe.</li>
   </ul>
   <p><strong>Ne</strong> prodajem vaše osobne podatke i <strong>ne</strong> koristim ih za oglašavanje niti za izradu oglašivačkih profila.</p>
 
-  <h2>7. Čuvanje &amp; sigurnost podataka</h2>
+  <h2>8. Čuvanje &amp; sigurnost podataka</h2>
   <p>Podaci o upotrebi prenose se šifriranim (HTTPS) vezama i čuvaju samo onoliko dugo koliko je potrebno za rad Aplikacija i izradu statistike, nakon čega se brišu ili čuvaju u skupnom obliku. Nijedan način prijenosa ili pohrane nije 100 % siguran, ali poduzimam razumne mjere za zaštitu malobrojnih prikupljenih podataka.</p>
 
-  <h2>8. Privatnost djece</h2>
+  <h2>9. Privatnost djece</h2>
   <p>Aplikacije su opći alati za fitness i nisu namijenjene djeci. Ne prikupljam svjesno osobne podatke djece mlađe od dobi propisane lokalnim zakonom. Ako smatrate da je dijete dalo takve podatke, javite mi se i izbrisat ću ih.</p>
 
-  <h2>9. Vaša prava &amp; izbori</h2>
+  <h2>10. Vaša prava &amp; izbori</h2>
   <ul>
     <li>Podaci o dobi i spolu dolaze iz vašeg Garmin profila; ta polja u Garmin Connectu možete urediti ili izbrisati u bilo kojem trenutku.</li>
     <li>Aplikaciju možete deinstalirati u bilo kojem trenutku kako bi prestala raditi i slati bilo kakve podatke o upotrebi; praćenje uživo šalje podatke samo dok aktivno koristite Tracker Data Field s Track ID-jem.</li>
     <li>Ovisno o tome gdje živite, možda imate pravo — besplatno — pitati koji su podaci povezani s vašim uređajem te im pristupiti, ispraviti ih ili zatražiti njihovo brisanje. Na zahtjev ću izbrisati sve što je povezano s vašim uređajem ili Track ID-jem i zaustaviti svaku daljnju obradu. Pišite mi na adresu u nastavku.</li>
   </ul>
 
-  <h2>10. Izmjene ovih pravila</h2>
+  <h2>11. Izmjene ovih pravila</h2>
   <p>Ova pravila privatnosti mogu povremeno ažurirati. Datum „Zadnje ažuriranje” na vrhu odgovara najnovijoj verziji. Bitne izmjene bit će prikazane na ovoj stranici.</p>
 
-  <h2>11. Kontakt</h2>
+  <h2>12. Kontakt</h2>
   <p>Pitanja, zahtjevi ili nedoumice u vezi s ovim pravilima ili vašim podacima:<br /> <a href="mailto:apps@mmendelson.com">apps@mmendelson.com</a></p>
   <h2>Analitika web-mjesta i kolačići</h2>
   <p>Ovo web-mjesto dio je obitelji mmendelson.com — mmendelson.com, apps.mmendelson.com i run.mmendelson.com — a sva tri dijele jedno mjerenje Google Analyticsa, pa se posjet koji prelazi s jednog na drugo vidi kao jedno putovanje, a ne kao tri nepovezana posjeta. Google Analytics bilježi skupnu upotrebu: preglede stranica, klikove i slične događaje te državu, regiju, grad, jezik, preglednik, operacijski sustav i vrstu uređaja koje Google izvodi iz zahtjeva. Pohrana analitičkih podataka (kolačići) prema zadanim je postavkama isključena i uključuje se samo ako to prihvatite na traci za kolačiće. Prihvaćanje uključuje i Google Signals, koji dodaje Googleove vlastite procjene dobne skupine, spola i interesa za posjetitelje prijavljene na Google račun s uključenom personalizacijom oglasa — to su procjene Googlea, nikad nešto što ste rekli ovom web-mjestu; izvještavaju se samo skupno, a Google ih potpuno zadržava kada su brojevi premali da bi bili anonimni. Odbijanje ostavlja analitiku bez kolačića: samo skupni brojevi, bez demografskih podataka, bez kolačića. Svoj izbor možete promijeniti u bilo kojem trenutku putem poveznice "Cookies" u podnožju bilo kojeg od tri web-mjesta. Putem analitike web-mjesta ne prikupljaju se podaci koji vas osobno identificiraju, a ona je odvojena od gore opisanih podataka Garmin aplikacija.</p>
