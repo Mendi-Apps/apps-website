@@ -17,6 +17,7 @@ const TRACKER = require('./tracker-drawings.js');
 const FOOTBALL = require('./football-drawings.js');
 const ROUTE = require('./route-drawings.js');
 const { settings } = require('./settings.js');
+const favicons = require('../../scripts/check-favicons.js');
 const WHICH = require('./compare.js');
 const PARTS = require('./route-sections.js');
 const GENERAL = require('./general.js');
@@ -329,10 +330,7 @@ ${cards.join('\n\n')}
 
 /* ---------- pages ---------- */
 
-const icons = `<link rel="icon" href="/assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
-<link rel="apple-touch-icon" href="/assets/favicon-180.png">`;
+const icons = favicons.LINES.join('\n');
 const robots = REVIEW ? '<meta name="robots" content="noindex">\n' : '';
 
 function page(lang) {
@@ -404,7 +402,7 @@ function door() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(text.en.page.h1 + ' – ' + apps('en'))}</title>
 ${robots}<link rel="canonical" href="${SITE}/faq/en/">
-<link rel="icon" href="/assets/favicon.ico" sizes="any">
+${favicons.LINES.join('\n')}
 ${js}
 <noscript><meta http-equiv="refresh" content="0; url=/faq/en/"></noscript>
 </head>
@@ -430,5 +428,6 @@ if (require.main === module) {
     const missing = languages.filter((l) => !text[l.code][k]).map((l) => l.code);
     if (missing.length) console.log('"' + k + '" is not in ' + missing.join(', '));
   });
+  favicons.check();
 }
 module.exports = { build, languages, text, REVIEW, QUESTIONS, order };

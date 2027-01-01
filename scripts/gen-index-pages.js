@@ -411,3 +411,6 @@ for (const [lang, t] of Object.entries(T)) {
   fs.writeFileSync(file, xml.slice(0, s) + START + urls.join("") + "\n" + xml.slice(e));
   console.log(`wrote the ${urls.length} languages in sitemap.xml`);
 }
+
+// No page of the site without its icon in the browser.
+require("./check-favicons.js").check();

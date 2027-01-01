@@ -297,6 +297,9 @@ const redirect = `<!DOCTYPE html>
 <title>Privacy Policy – Garmin Apps by M. Mendelson</title>
 <link rel="canonical" href="https://apps.mmendelson.com/privacy_policy/en/" />
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+<link rel="apple-touch-icon" href="/assets/favicon-180.png" />
 <script>
 (function(){var s=${JSON.stringify(LANGS.map(([c]) => c)).replace(/"/g, "'")};function t(g){var q=String(g||'').toLowerCase().replace(/_/g,'-').split('-'),b=q[0],u=q.slice(1);function h(a){for(var i=0;i<u.length;i++){if(a.indexOf(u[i])>=0)return true;}return false;}if(b==='pt')return h(['pt','ao','mz','cv','gw','st','tl'])?'pt-pt':'pt';if(b==='zh')return h(['hans'])?'zh-cn':(h(['hant','tw','hk','mo'])?'zh-tw':'zh-cn');if(b==='no'||b==='nn')return 'nb';if(b==='iw')return 'he';if(b==='in')return 'id';return s.indexOf(b)>=0?b:null;}var n=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language],l=null;for(var i=0;i<n.length&&!l;i++){l=t(n[i]);}location.replace('/privacy_policy/'+(l||'en')+'/');})();
 </script>
@@ -317,3 +320,6 @@ for (const entry of ["privacy_policy", "policy", "privacy"]) {
   fs.writeFileSync(path.join(dir, "index.html"), redirect);
   console.log("wrote", entry + "/index.html (redirect)");
 }
+
+// No page of the site without its icon in the browser.
+require("./check-favicons.js").check();

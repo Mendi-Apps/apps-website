@@ -28,6 +28,11 @@ decisions, and phase checklist live in
   `top: 0`. The footer's copyright line keeps `data-i18n="footer"`.
 - **Favicon**: `assets/favicon.ico` + `favicon-{32,180,192,512}.png`,
   all derived (resize-only) from the staircase brand image.
+  Every HTML file carries the same four icon lines, redirects and check pages
+  included (owner, 2026-12-30: no site without its icon in the browser), and
+  `/favicon.ico` at the root answers for whatever has no lines, such as a picture.
+  The generators fail if a page lacks them; by itself:
+  `node scripts/check-favicons.js`.
 
 ## Path map
 
