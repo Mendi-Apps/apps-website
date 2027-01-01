@@ -41,7 +41,7 @@ module.exports = {
       },
       list: {
         empty: ['Tu je, ali bez rute ili bez utakmice', 'Sat još treba povezati sa Stravom ili s vašim momčadima. Pogledajte [što učiniti kod Route Silhouette](#route-silhouette-trouble) i [kod Football Matches](#football-matches-code).'],
-        asks: ['Tu je, ali traži kod s kzl.io', 'Besplatna proba je završila. Pogledajte [kako riješiti kupnju ili besplatnu probu](#purchase-and-trial).']
+        asks: ['Tu je, ali traži kod s kzl.io', 'Besplatna proba je završila. Pogledajte [kako riješiti problem s kupnjom ili besplatnom probom](#purchase-and-trial).']
       }
     },
     'look-and-options': {
@@ -82,11 +82,11 @@ module.exports = {
       },
       notes: [
         'Garmin Pay ujedno je ime novčanika kojim se satom plaća u trgovinama. Za kupnju aplikacije ne treba vam na satu.',
-        'Još se dvoumite? Uzmite ono što vam više odgovara: aplikacija je ista. Ako vašeg sata nema na jednoj od stranica, pokušajte s drugom. A ako ste aplikaciju već kupili, pogledajte [kako riješiti kupnju ili besplatnu probu](#purchase-and-trial).'
+        'Još se dvoumite? Uzmite ono što vam više odgovara: aplikacija je ista. Ako vašeg sata nema na jednoj od stranica, pokušajte s drugom. A ako ste aplikaciju već kupili, pogledajte [kako riješiti problem s kupnjom ili besplatnom probom](#purchase-and-trial).'
       ]
     },
     'purchase-and-trial': {
-      title: 'Kako riješiti kupnju ili besplatnu probu?',
+      title: 'Kako riješiti problem s kupnjom ili besplatnom probom?',
       has: 'Kodovi, plaćanja, računi i povrati novca',
       intro: 'Pronađite što se vama događa. Neki odgovori ovise o gumbu koji ste upotrijebili u trgovini: „{try}” znači Kiezel Pay, a „{gpay}” znači Garmin.',
       list: {
@@ -625,7 +625,7 @@ module.exports = {
         activity: ['Prati li Premium vaše aktivnosti?', 'U postavkama za <b>{activity}</b> mora biti odabrano <b>{latest}</b>. Inače na zaslonu ostaje ona koju ste odabrali.'],
         code: ['Je li na satu kod od 4 znaka?', 'Onda Strava nije povezana. Otvorite {page}, upišite kod koji je sada na zaslonu i na Stravi ostavite okvire označene.'],
         stopped: ['Radilo je, a onda je prestalo?', 'Otvorite {page} i dodirnite <b>Reconnect with Strava</b>. Za to vam ne treba kod. Ako sat prikaže novi, upišite ga ondje.'],
-        kzl: ['Traži kod s kzl.io?', 'To je drugi kod: besplatna proba verzije Premium je završila. Pogledajte [kako riješiti kupnju ili besplatnu probu](#purchase-and-trial).'],
+        kzl: ['Traži kod s kzl.io?', 'To je drugi kod: besplatna proba verzije Premium je završila. Pogledajte [kako riješiti problem s kupnjom ili besplatnom probom](#purchase-and-trial).'],
         help: ['I dalje ništa?', 'Pišite mi. Na stranici aplikacije u trgovini Connect IQ odaberite mogućnost prijave problema i napišite koji sat imate.']
       }
     }

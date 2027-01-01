@@ -41,7 +41,7 @@ module.exports = {
       },
       list: {
         empty: ['Den syns, men utan rutt eller match', 'Klockan behöver fortfarande kopplas till Strava eller till dina lag. Se [vad du gör i Route Silhouette](#route-silhouette-trouble) och [i Football Matches](#football-matches-code).'],
-        asks: ['Den syns, men ber om en kod från kzl.io', 'Den kostnadsfria testperioden är slut. Se [hur du reder ut ett köp eller en testperiod](#purchase-and-trial).']
+        asks: ['Den syns, men ber om en kod från kzl.io', 'Den kostnadsfria testperioden är slut. Se [hur du löser ett problem med ett köp eller en testperiod](#purchase-and-trial).']
       }
     },
     'look-and-options': {
@@ -82,11 +82,11 @@ module.exports = {
       },
       notes: [
         'Garmin Pay är också namnet på plånboken som du blippar med i butiker. Du behöver inte ha den på klockan för att köpa en app.',
-        'Fortfarande osäker? Ta den som passar dig bäst: appen är densamma. Är din klocka inte med på den ena sidan provar du den andra. Och har du redan köpt den kan du se [hur du reder ut ett köp eller en testperiod](#purchase-and-trial).'
+        'Fortfarande osäker? Ta den som passar dig bäst: appen är densamma. Är din klocka inte med på den ena sidan provar du den andra. Och har du redan köpt den kan du se [hur du löser ett problem med ett köp eller en testperiod](#purchase-and-trial).'
       ]
     },
     'purchase-and-trial': {
-      title: 'Hur reder jag ut ett köp eller en kostnadsfri testperiod?',
+      title: 'Hur löser jag ett problem med ett köp eller en kostnadsfri testperiod?',
       has: 'Koder, betalningar, kvitton och återbetalning',
       intro: 'Leta upp det som stämmer in på dig. Vissa svar beror på vilken knapp du använde till butiken: ”{try}” är med Kiezel Pay och ”{gpay}” är med Garmin.',
       list: {
@@ -625,7 +625,7 @@ module.exports = {
         activity: ['Är Premium inställt på att följa dina aktiviteter?', 'I inställningarna måste <b>{activity}</b> stå på <b>{latest}</b>. Annars ligger den kvar på den du har valt.'],
         code: ['Står det en kod med 4 tecken på klockan?', 'Då är Strava inte kopplat. Öppna {page}, skriv koden som står på skärmen nu och låt rutorna vara ikryssade i Strava.'],
         stopped: ['Fungerade det förut men inte nu?', 'Öppna {page} och tryck på <b>Reconnect with Strava</b>. Du behöver ingen kod för det. Visar klockan en ny skriver du in den där.'],
-        kzl: ['Ber den om en kod från kzl.io?', 'Det är en annan kod: din kostnadsfria testperiod med Premium är slut. Se [hur du reder ut ett köp eller en testperiod](#purchase-and-trial).'],
+        kzl: ['Ber den om en kod från kzl.io?', 'Det är en annan kod: din kostnadsfria testperiod med Premium är slut. Se [hur du löser ett problem med ett köp eller en testperiod](#purchase-and-trial).'],
         help: ['Fortfarande ingenting?', 'Skriv till mig. Välj alternativet för att rapportera ett problem på appens sida i Connect IQ-butiken och skriv vilken klocka du har.']
       }
     }

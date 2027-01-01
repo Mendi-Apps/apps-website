@@ -41,7 +41,7 @@ module.exports = {
       },
       list: {
         empty: ['Je tam, ale bez trasy nebo bez zápasu', 'Ještě je potřeba ho propojit se Stravou nebo s vašimi týmy. Podívejte se, [co dělat u Route Silhouette](#route-silhouette-trouble) a [u Football Matches](#football-matches-code).'],
-        asks: ['Je tam, ale chce kód z kzl.io', 'Bezplatná zkušební doba skončila. Podívejte se, [jak vyřešit nákup nebo zkušební dobu](#purchase-and-trial).']
+        asks: ['Je tam, ale chce kód z kzl.io', 'Bezplatná zkušební doba skončila. Podívejte se, [jak vyřešit problém s nákupem nebo zkušební dobou](#purchase-and-trial).']
       }
     },
     'look-and-options': {
@@ -82,11 +82,11 @@ module.exports = {
       },
       notes: [
         'Garmin Pay je zároveň název peněženky, kterou se platí hodinkami v obchodech. Ke koupi aplikace ji na hodinkách nepotřebujete.',
-        'Pořád váháte? Vyberte si, co je pro vás pohodlnější: aplikace je stejná. Pokud vaše hodinky na jedné stránce nejsou, zkuste druhou. A pokud už jste aplikaci koupili, podívejte se, [jak vyřešit nákup nebo zkušební dobu](#purchase-and-trial).'
+        'Pořád váháte? Vyberte si, co je pro vás pohodlnější: aplikace je stejná. Pokud vaše hodinky na jedné stránce nejsou, zkuste druhou. A pokud už jste aplikaci koupili, podívejte se, [jak vyřešit problém s nákupem nebo zkušební dobou](#purchase-and-trial).'
       ]
     },
     'purchase-and-trial': {
-      title: 'Jak vyřeším nákup nebo zkušební dobu?',
+      title: 'Jak vyřeším problém s nákupem nebo zkušební dobou?',
       has: 'Kódy, platby, účtenky a vrácení peněz',
       intro: 'Najděte, co se vám právě děje. Některé odpovědi závisejí na tom, které tlačítko v obchodě jste použili: „{try}“ znamená Kiezel Pay a „{gpay}“ znamená Garmin.',
       list: {
@@ -625,7 +625,7 @@ module.exports = {
         activity: ['Máte v Premium nastavenou nejnovější aktivitu?', 'V nastavení musí být u <b>{activity}</b> zvoleno <b>{latest}</b>. Jinak na obrazovce zůstane ta, kterou jste vybrali.'],
         code: ['Je na hodinkách kód se 4 znaky?', 'Pak Strava není propojená. Otevřete {page}, zadejte kód, který je právě teď na obrazovce, a ve Stravě nechte políčka zaškrtnutá.'],
         stopped: ['Fungovalo to a přestalo?', 'Otevřete {page} a klepněte na <b>Reconnect with Strava</b>. Kód k tomu nepotřebujete. Pokud hodinky ukážou nový, zadejte ho tam.'],
-        kzl: ['Chce to kód z kzl.io?', 'To je jiný kód: skončila bezplatná zkušební doba verze Premium. Podívejte se, [jak vyřešit nákup nebo zkušební dobu](#purchase-and-trial).'],
+        kzl: ['Chce to kód z kzl.io?', 'To je jiný kód: skončila bezplatná zkušební doba verze Premium. Podívejte se, [jak vyřešit problém s nákupem nebo zkušební dobou](#purchase-and-trial).'],
         help: ['Pořád nic?', 'Napište mi. Na stránce aplikace v obchodě Connect IQ zvolte možnost nahlásit problém a uveďte, jaké máte hodinky.']
       }
     }
