@@ -423,6 +423,22 @@ Google won't render the app *rich result* (stars/price) yet, but the entities
 are declared correctly. Add rating/price to the generator **only** when real,
 on-page data exists (never invent them — it violates schema policy).
 
+## Sitemap and Google
+
+`sitemap.xml` lists the pages that Google should show: the root, the 28 languages, the 28 FAQ
+pages and the privacy policy in English. `gen-index-pages.js` writes the 28 languages; the rest
+is by hand. List only an address that opens by itself: one that sends the reader elsewhere
+(`/faq/`, `/privacy_policy/`, `/policy/`) stays out, and so do the tools (`/tracker/`,
+`/live_tracker/`, `/fm-pair/`).
+
+Google reads the file by itself once it was submitted, so a new page needs no new submission.
+To submit it again, or after moving the site:
+
+1. Open Google Search Console, property `mmendelson.com`, **Sitemaps**.
+2. Paste `https://apps.mmendelson.com/sitemap.xml` and press **Enviar**.
+3. The list below shows the status and how many pages were found. The count must match
+   `grep -c '<loc>' sitemap.xml` (58 on 2027-01-01).
+
 ## FAQ
 
 Answers for people who use the apps, with drawings that move. Each question has an address of its own (`https://apps.mmendelson.com/faq/en/#pacer`), to send to a user or to put in a store description; `/faq/#pacer` picks the language by itself.
